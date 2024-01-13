@@ -56,996 +56,1005 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - /tmp/postgres:/var/lib/postgresql/data
-  scheduler:
-    <<: *common
-    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-    environment:
-      - GATEWAY_URL=http://gateway-private
-      - BROKER_URL=redis://redis:6379/0
-    depends_on:
-      - redis
-      - gateway-private
-  hooker:
-    <<: *common
-    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - QUEUE=hooks
+#  scheduler:
+#    <<: *common
+#    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
+#    environment:
+#      - GATEWAY_URL=http://gateway-private
+#      - BROKER_URL=redis://redis:6379/0
+#    depends_on:
+#      - redis
+#      - gateway-private
+#  hooker:
+#    <<: *common
+#    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
+#    environment:
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#      - QUEUE=hooks
   merchant-frontend:
     <<: *common
     image: ${REGISTRY_URL}/merchant-frontend:${DEV_IMAGE_TAG}
     ports:
-      - "127.0.0.1:9001:80"
+      - "0.0.0.0:9001:80"
+    environment:
+      - API_URL=${API_URL}
+      - PUBLIC_API_URL=${PUBLIC_API_URL}
   support-frontend:
     <<: *common
     image: ${REGISTRY_URL}/support-frontend:${DEV_IMAGE_TAG}
     ports:
-      - "127.0.0.1:9002:80"
+      - "0.0.0.0:9002:80"
+    environment:
+      - API_URL=${API_URL}
+      - PUBLIC_API_URL=${PUBLIC_API_URL}
   checkout-frontend:
     <<: *common
     image: ${REGISTRY_URL}/checkout-frontend:${DEV_IMAGE_TAG}
     ports:
-      - "127.0.0.1:9003:80"
+      - "0.0.0.0:9003:80"
+    environment:
+      - API_URL=${API_URL}
+      - PUBLIC_API_URL=${PUBLIC_API_URL}
   static-api:
     <<: *common
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
     ports:
-      - "127.0.0.1:8000:80"
-  binance-api:
-    <<: *common
-    image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
-    environment:
-      - API_KEY=${BINANCE_API_KEY?}
-      - SECRET_KEY=${BINANCE_SECRET_KEY?}
-      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
-      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
-      - AVAILABLE_CURRENCIES="BTCUSDT"
-  binance-requestor:
-    <<: *common
-    image: ${REGISTRY_URL}/binance-requestor:${DEV_IMAGE_TAG}
-    environment:
-      - BINANCE_API_URL=http://binance-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BINANCE_REQUESTS_QUEUE=binance-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - binance-api
-  gateway-requestor:
-    <<: *common
-    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - QUEUE=gateway-requests
-      - GATEWAY_URL=http://gateway-private
-    depends_on:
-      - rabbit
-      - gateway-private
-  gateway-private:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8001:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=PRIVATE
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-public:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8002:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=PUBLIC
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-merchant:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8003:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=MERCHANT
-      - IP_REQUIRED=${IP_REQUIRED}
-      - OTP_REQUIRED=${OTP_REQUIRED}
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-support:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8004:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=SUPPORT
-      - IP_REQUIRED=${IP_REQUIRED}
-      - OTP_REQUIRED=${OTP_REQUIRED}
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-admin:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8005:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=ADMIN
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-auth:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8006:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=AUTH
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - SUPPORT_GROUPS=${SUPPORT_GROUPS}
-      - MERCHANT_LOGIN_REDIRECT_URL=${MERCHANT_LOGIN_REDIRECT_URL}
-      - SUPPORT_LOGIN_REDIRECT_URL=${SUPPORT_LOGIN_REDIRECT_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-doc:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8008:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=DOC
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-frontend:
-    <<: *gateway
-    ports:
-      - "127.0.0.1:8007:80"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - GATEWAY_TYPE=FRONTEND
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  gateway-migrate:
-    <<: *gateway
-    command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
-    restart: "no"
-    environment:
-      - DEBUG=${DEBUG:-false}
-      - DISABLE_WITHDRAW=${DEBUG:-false}
-      - DISABLE_CSRF=${DISABLE_CSRF:-false}
-      - DISABLE_CORS=${DISABLE_CORS:-false}
-      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
-      - DISABLE_HSTS=${DISABLE_HSTS:-false}
-      - DISABLE_CSP=${DISABLE_CSP:-false}
-      - DISABLE_FRAME=${DISABLE_FRAME:-false}
-      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
-      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
-      - CSP_ORIGINS=${CSP_ORIGINS}
-      - SECRET_KEY=${SECRET_KEY?}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
-      - DATABASES_NAME=gateway
-      - DATABASES_USER=${DATABASES_USER?}
-      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
-      - DATABASES_HOST=postgres
-      - DATABASES_BACKEND=postgres
-      - EMAIL_HOST=${EMAIL_HOST}
-      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
-      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
-      - EMAIL_PORT=${EMAIL_PORT}
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - WITHDRAW_RABBIT_QUEUE=withdrawals
-      - HOOKER_QUEUE=hooks
-      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
-      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
-      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
-      - BINANCE_API_URL=http://binance-api/
-      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
-      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
-      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
-      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
-      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
-      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
-      - BINANCE_QUEUE=binance-requests
-      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
-      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
-      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
-      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
-      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
-      - STATIC_URL=${STATIC_URL}
-      - LOGIN_URL=${LOGIN_URL}
-      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
-      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
-  btc-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3001:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - BLOCKCHAIN_NETWORK=bitcoin
-      - WITNESS_TYPE=segwit
-      - NETWORK=BTC
-      - SYMBOL=BTC
-      - REST_URL=https://btcbook.nownodes.io/api/
-      - RPC_URL=https://btc.nownodes.io/
-  doge-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3005:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - BLOCKCHAIN_NETWORK=dogecoin
-      - WITNESS_TYPE=legacy
-      - SYMBOL=DOGE
-      - NETWORK=DOGE
-      - REST_URL=https://dogebook.nownodes.io/api/
-      - RPC_URL=https://doge.nownodes.io/
-  ltc-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3004:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - BLOCKCHAIN_NETWORK=litecoin
-      - WITNESS_TYPE=legacy
-      - SYMBOL=LTC
-      - NETWORK=LTC
-      - REST_URL=https://ltcbook.nownodes.io/api/
-      - RPC_URL=https://ltc.nownodes.io/
-  dash-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3006:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - BLOCKCHAIN_NETWORK=dash
-      - WITNESS_TYPE=legacy
-      - SYMBOL=DASH
-      - NETWORK=DASH
-      - REST_URL=https://dashbook.nownodes.io/api/
-      - RPC_URL=https://dash.nownodes.io
-  bch-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3007:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - NETWORK=BCH
-      - BLOCKCHAIN_NETWORK=main
-      - WITNESS_TYPE=segwit
-  eth-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3008:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - RPC_URL=${ETHEREUM_RPC_URL?}
-      - CHAIN_ID=1
-      - REST_URL=${ETHEREUM_REST_URL?}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - NETWORK=ETH
-  zec-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3009:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - BLOCKCHAIN_NETWORK=zcash
-      - NETWORK=ZEC
-  trx-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3002:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - API_KEY=${TRON_API_KEY?}
-      - NETWORK=TRX
-  bnb-api:
-    <<: *blockchain-api
-    ports:
-      - "0.0.0.0:3003:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - RPC_URL=${BSC_RPC_URL?}
-      - REST_URL=${BSC_REST_URL?}
-      - API_KEY=${NOW_NODES_API_KEY?}
-      - CHAIN_ID=56
-      - NETWORK=BNB
-  xrp-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3010:80"
-    environment:
-      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
-      - NETWORK=XRP
-  btc-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://btc-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=btc-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - btc-api
-  ltc-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://ltc-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=ltc-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - ltc-api
-  doge-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://doge-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=doge-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - doge-api
-  dash-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://dash-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=dash-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - dash-api
-  bch-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bch-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=bch-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - bch-api
-  eth-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://eth-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=eth-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${ETHEREUM_BANK_ADDRESS?}
-    depends_on:
-      - rabbit
-      - eth-api
-  zec-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://zec-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=zec-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - zec-api
-  trx-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://trx-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=trx-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${TRON_BANK_ADDRESS?}
-    depends_on:
-      - rabbit
-      - trx-api
-  bnb-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bnb-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=bnb-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${BSC_BANK_ADDRESS?}
-    depends_on:
-      - rabbit
-      - bnb-api
-  xrp-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=xrp-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-    depends_on:
-      - rabbit
-      - xrp-api
-  btc-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://btc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=BTC
-      - BLOCK_TIME=600
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - btc-api
-  doge-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://doge-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=DOGE
-      - BLOCK_TIME=60
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - doge-api
-  ltc-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://ltc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=LTC
-      - BLOCK_TIME=150
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - ltc-api
-  bch-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://bch-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=BCH
-      - BLOCK_TIME=600
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - bch-api
-  dash-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://dash-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=DASH
-      - BLOCK_TIME=150
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - dash-api
-  eth-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://eth-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=ETH
-      - BLOCK_TIME=12
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - eth-api
-  bnb-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://bnb-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=BNB
-      - BLOCK_TIME=3
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - bnb-api
-  trx-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://trx-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=TRX
-      - BLOCK_TIME=3
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - trx-api
-  xrp-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=XRP
-      - BLOCK_TIME=10
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - xrp-api
-  btc-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://btc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=btc-wallets
-    depends_on:
-      - rabbit
-      - btc-api
-      - gateway-private
-  ltc-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://ltc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=ltc-wallets
-    depends_on:
-      - rabbit
-      - ltc-api
-      - gateway-private
-  doge-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://doge-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=doge-wallets
-    depends_on:
-      - rabbit
-      - doge-api
-      - gateway-private
-  dash-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://dash-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=dash-wallets
-    depends_on:
-      - rabbit
-      - dash-api
-      - gateway-private
-  bch-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bch-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=bch-wallets
-    depends_on:
-      - rabbit
-      - bch-api
-      - gateway-private
-  eth-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://eth-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=eth-wallets
-    depends_on:
-      - rabbit
-      - eth-api
-      - gateway-private
-  zec-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://zec-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=zec-wallets
-    depends_on:
-      - rabbit
-      - zec-api
-      - gateway-private
-  trx-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://trx-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=trx-wallets
-    depends_on:
-      - rabbit
-      - trx-api
-      - gateway-private
-  bnb-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bnb-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=bnb-wallets
-    depends_on:
-      - rabbit
-      - bnb-api
-      - gateway-private
-  xrp-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=xrp-wallets
-    depends_on:
-      - rabbit
-      - xrp-api
-      - gateway-private
+      - "0.0.0.0:8000:80"
+#  binance-api:
+#    <<: *common
+#    image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
+#    environment:
+#      - API_KEY=${BINANCE_API_KEY?}
+#      - SECRET_KEY=${BINANCE_SECRET_KEY?}
+#      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
+#      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
+#      - AVAILABLE_CURRENCIES="BTCUSDT"
+#  binance-requestor:
+#    <<: *common
+#    image: ${REGISTRY_URL}/binance-requestor:${DEV_IMAGE_TAG}
+#    environment:
+#      - BINANCE_API_URL=http://binance-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BINANCE_REQUESTS_QUEUE=binance-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - binance-api
+#  gateway-requestor:
+#    <<: *common
+#    image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
+#    environment:
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - QUEUE=gateway-requests
+#      - GATEWAY_URL=http://gateway-private
+#    depends_on:
+#      - rabbit
+#      - gateway-private
+#  gateway-private:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8001:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=PRIVATE
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-public:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8002:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=PUBLIC
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-merchant:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8003:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=MERCHANT
+#      - IP_REQUIRED=${IP_REQUIRED}
+#      - OTP_REQUIRED=${OTP_REQUIRED}
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-support:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8004:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=SUPPORT
+#      - IP_REQUIRED=${IP_REQUIRED}
+#      - OTP_REQUIRED=${OTP_REQUIRED}
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-admin:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8005:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=ADMIN
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-auth:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8006:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=AUTH
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - SUPPORT_GROUPS=${SUPPORT_GROUPS}
+#      - MERCHANT_LOGIN_REDIRECT_URL=${MERCHANT_LOGIN_REDIRECT_URL}
+#      - SUPPORT_LOGIN_REDIRECT_URL=${SUPPORT_LOGIN_REDIRECT_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-doc:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8008:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=DOC
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-frontend:
+#    <<: *gateway
+#    ports:
+#      - "127.0.0.1:8007:80"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - GATEWAY_TYPE=FRONTEND
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  gateway-migrate:
+#    <<: *gateway
+#    command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
+#    restart: "no"
+#    environment:
+#      - DEBUG=${DEBUG:-false}
+#      - DISABLE_WITHDRAW=${DEBUG:-false}
+#      - DISABLE_CSRF=${DISABLE_CSRF:-false}
+#      - DISABLE_CORS=${DISABLE_CORS:-false}
+#      - DISABLE_CONTENT_TYPES=${DISABLE_CONTENT_TYPES:-false}
+#      - DISABLE_HSTS=${DISABLE_HSTS:-false}
+#      - DISABLE_CSP=${DISABLE_CSP:-false}
+#      - DISABLE_FRAME=${DISABLE_FRAME:-false}
+#      - DISABLE_REFERRER=${DISABLE_REFERRER:-false}
+#      - DISABLE_PERMISSION=${DISABLE_PERMISSION:-false}
+#      - CSP_ORIGINS=${CSP_ORIGINS}
+#      - SECRET_KEY=${SECRET_KEY?}
+#      - ALLOWED_HOSTS=${ALLOWED_HOSTS?}
+#      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS}
+#      - DATABASES_NAME=gateway
+#      - DATABASES_USER=${DATABASES_USER?}
+#      - DATABASES_PASSWORD=${DATABASES_PASSWORD?}
+#      - DATABASES_HOST=postgres
+#      - DATABASES_BACKEND=postgres
+#      - EMAIL_HOST=${EMAIL_HOST}
+#      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+#      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+#      - EMAIL_PORT=${EMAIL_PORT}
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - WITHDRAW_RABBIT_QUEUE=withdrawals
+#      - HOOKER_QUEUE=hooks
+#      - PUBLIC_RATE_LIMIT=${PUBLIC_RATE_LIMIT?}
+#      - MERCHANT_RATE_LIMIT=${MERCHANT_RATE_LIMIT?}
+#      - SUPPORT_RATE_LIMIT=${SUPPORT_RATE_LIMIT?}
+#      - BINANCE_API_URL=http://binance-api/
+#      - COIN_MARKET_CAP_API_URL=https://pro-api.coinmarketcap.com/
+#      - COIN_MARKET_CAP_SECRET_KEY=${COIN_MARKET_CAP_SECRET_KEY?}
+#      - LIVE_COIN_WATCH_API_URL=${LIVE_COIN_WATCH_API_URL?}
+#      - LIVE_COIN_WATCH_API_KEY=${LIVE_COIN_WATCH_API_KEY?}
+#      - RECAPTCHA_PUBLIC_KEY=${RECAPTCHA_PUBLIC_KEY?}
+#      - RECAPTCHA_PRIVATE_KEY=${RECAPTCHA_PRIVATE_KEY?}
+#      - BINANCE_QUEUE=binance-requests
+#      - SESSION_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - CSRF_COOKIE_DOMAIN=${COOKIE_DOMAIN}
+#      - TEST_ENVIRONMENT_TOKEN_AUTHENTICATION=${TEST_ENVIRONMENT_TOKEN_AUTHENTICATION}
+#      - WEBSITE_FIRST_PAGE=${WEBSITE_FIRST_PAGE}
+#      - LOGIN_REDIRECT_URL=${LOGIN_REDIRECT_URL}
+#      - LOGOUT_REDIRECT_URL=${LOGOUT_REDIRECT_URL}
+#      - STATIC_URL=${STATIC_URL}
+#      - LOGIN_URL=${LOGIN_URL}
+#      - CHECKOUT_SUBSCRIPTION_URL=${CHECKOUT_SUBSCRIPTION_URL}
+#      - PAYMENT_EXPIRATION=${PAYMENT_EXPIRATION}
+#  btc-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3001:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - BLOCKCHAIN_NETWORK=bitcoin
+#      - WITNESS_TYPE=segwit
+#      - NETWORK=BTC
+#      - SYMBOL=BTC
+#      - REST_URL=https://btcbook.nownodes.io/api/
+#      - RPC_URL=https://btc.nownodes.io/
+#  doge-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3005:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - BLOCKCHAIN_NETWORK=dogecoin
+#      - WITNESS_TYPE=legacy
+#      - SYMBOL=DOGE
+#      - NETWORK=DOGE
+#      - REST_URL=https://dogebook.nownodes.io/api/
+#      - RPC_URL=https://doge.nownodes.io/
+#  ltc-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3004:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - BLOCKCHAIN_NETWORK=litecoin
+#      - WITNESS_TYPE=legacy
+#      - SYMBOL=LTC
+#      - NETWORK=LTC
+#      - REST_URL=https://ltcbook.nownodes.io/api/
+#      - RPC_URL=https://ltc.nownodes.io/
+#  dash-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3006:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - BLOCKCHAIN_NETWORK=dash
+#      - WITNESS_TYPE=legacy
+#      - SYMBOL=DASH
+#      - NETWORK=DASH
+#      - REST_URL=https://dashbook.nownodes.io/api/
+#      - RPC_URL=https://dash.nownodes.io
+#  bch-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3007:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - NETWORK=BCH
+#      - BLOCKCHAIN_NETWORK=main
+#      - WITNESS_TYPE=segwit
+#  eth-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3008:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - RPC_URL=${ETHEREUM_RPC_URL?}
+#      - CHAIN_ID=1
+#      - REST_URL=${ETHEREUM_REST_URL?}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - NETWORK=ETH
+#  zec-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3009:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - BLOCKCHAIN_NETWORK=zcash
+#      - NETWORK=ZEC
+#  trx-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3002:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - API_KEY=${TRON_API_KEY?}
+#      - NETWORK=TRX
+#  bnb-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "0.0.0.0:3003:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - RPC_URL=${BSC_RPC_URL?}
+#      - REST_URL=${BSC_REST_URL?}
+#      - API_KEY=${NOW_NODES_API_KEY?}
+#      - CHAIN_ID=56
+#      - NETWORK=BNB
+#  xrp-api:
+#    <<: *blockchain-api
+#    ports:
+#      - "127.0.0.1:3010:80"
+#    environment:
+#      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+#      - NETWORK=XRP
+#  btc-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://btc-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=btc-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - btc-api
+#  ltc-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://ltc-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=ltc-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - ltc-api
+#  doge-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://doge-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=doge-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - doge-api
+#  dash-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://dash-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=dash-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - dash-api
+#  bch-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://bch-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=bch-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - bch-api
+#  eth-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://eth-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=eth-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#      - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
+#      - BANK_ADDRESS=${ETHEREUM_BANK_ADDRESS?}
+#    depends_on:
+#      - rabbit
+#      - eth-api
+#  zec-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://zec-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=zec-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - zec-api
+#  trx-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://trx-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=trx-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#      - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
+#      - BANK_ADDRESS=${TRON_BANK_ADDRESS?}
+#    depends_on:
+#      - rabbit
+#      - trx-api
+#  bnb-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://bnb-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=bnb-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#      - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
+#      - BANK_ADDRESS=${BSC_BANK_ADDRESS?}
+#    depends_on:
+#      - rabbit
+#      - bnb-api
+#  xrp-requestor:
+#    <<: *blockchain-requestor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://xrp-api/
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - BLOCKCHAIN_REQUESTS_QUEUE=xrp-requests
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#    depends_on:
+#      - rabbit
+#      - xrp-api
+#  btc-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://btc-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=BTC
+#      - BLOCK_TIME=600
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - btc-api
+#  doge-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://doge-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=DOGE
+#      - BLOCK_TIME=60
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - doge-api
+#  ltc-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://ltc-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=LTC
+#      - BLOCK_TIME=150
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - ltc-api
+#  bch-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://bch-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=BCH
+#      - BLOCK_TIME=600
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - bch-api
+#  dash-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://dash-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=DASH
+#      - BLOCK_TIME=150
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - dash-api
+#  eth-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://eth-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=ETH
+#      - BLOCK_TIME=12
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - eth-api
+#  bnb-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://bnb-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=BNB
+#      - BLOCK_TIME=3
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - bnb-api
+#  trx-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://trx-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=TRX
+#      - BLOCK_TIME=3
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - trx-api
+#  xrp-detector:
+#    <<: *detector
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://xrp-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - NETWORK=XRP
+#      - BLOCK_TIME=10
+#      - REDIS_URL=redis://redis:6379/0
+#    depends_on:
+#      - rabbit
+#      - redis
+#      - xrp-api
+#  btc-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://btc-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=btc-wallets
+#    depends_on:
+#      - rabbit
+#      - btc-api
+#      - gateway-private
+#  ltc-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://ltc-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=ltc-wallets
+#    depends_on:
+#      - rabbit
+#      - ltc-api
+#      - gateway-private
+#  doge-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://doge-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=doge-wallets
+#    depends_on:
+#      - rabbit
+#      - doge-api
+#      - gateway-private
+#  dash-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://dash-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=dash-wallets
+#    depends_on:
+#      - rabbit
+#      - dash-api
+#      - gateway-private
+#  bch-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://bch-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=bch-wallets
+#    depends_on:
+#      - rabbit
+#      - bch-api
+#      - gateway-private
+#  eth-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://eth-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=eth-wallets
+#    depends_on:
+#      - rabbit
+#      - eth-api
+#      - gateway-private
+#  zec-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://zec-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=zec-wallets
+#    depends_on:
+#      - rabbit
+#      - zec-api
+#      - gateway-private
+#  trx-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://trx-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=trx-wallets
+#    depends_on:
+#      - rabbit
+#      - trx-api
+#      - gateway-private
+#  bnb-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://bnb-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=bnb-wallets
+#    depends_on:
+#      - rabbit
+#      - bnb-api
+#      - gateway-private
+#  xrp-extractor:
+#    <<: *extractor
+#    environment:
+#      - BLOCKCHAIN_API_URL=http://xrp-api
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_QUEUE=gateway-requests
+#      - WALLET_QUEUE=xrp-wallets
+#    depends_on:
+#      - rabbit
+#      - xrp-api
+#      - gateway-private
 
 networks:
   zion-overlay:
