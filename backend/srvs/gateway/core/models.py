@@ -2896,6 +2896,9 @@ class Payment(TransactionRequest):
 
         for tx in transactions:
             block_date = make_aware(datetime.fromtimestamp(tx["time"]))
+            if int(tx["amount"]) == 1:
+                continue
+
             if block_date < self.created_at:
                 continue
 
