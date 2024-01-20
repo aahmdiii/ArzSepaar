@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { IStatsData } from '../../../core/model';
 import Skeleton from '@mui/material/Skeleton';
+import {Separator} from '@new-zion/theme-ui';
 
 const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
   const { t } = useTranslation();
@@ -22,7 +23,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
             {isLoading || statsData?.referral_count === undefined ? (
               <Skeleton variant="text" animation="wave" />
             ) : (
-              statsData?.referral_count
+              Separator(statsData?.referral_count)
             )}
           </Typography>
         </WidgetCard>
@@ -33,7 +34,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
             {isLoading || statsData?.total === undefined ? (
               <Skeleton variant="text" animation="wave" />
             ) : (
-              `${statsData?.total} $`
+              `${Separator(statsData?.total)} $`
             )}
           </Typography>
         </WidgetCard>
@@ -47,7 +48,7 @@ const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
             {isLoading || statsData?.expected === undefined ? (
               <Skeleton variant="text" animation="wave" />
             ) : (
-              `${statsData?.expected} $`
+              `${Separator(statsData?.expected)} $`
             )}
           </Typography>
         </WidgetCard>

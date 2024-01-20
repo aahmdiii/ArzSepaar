@@ -6,9 +6,9 @@ import { headerListMassWithdrawal } from '../../../core/constant';
 import { IWithdrawalInfoTable } from '../../../core/model';
 import {
   colorStatus,
-  iconStatus,
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
+import {Separator} from '@new-zion/theme-ui';
 
 type ListProps = {
   listWithdrawal?: IWithdrawalInfoTable[];
@@ -35,7 +35,7 @@ const WithdrawalTableModal: FC<ListProps> = ({ listWithdrawal }) => {
               </Typography>
             </TableCell>
             <TableCell align="center" sx={{ padding: '10px !important' }}>
-              {row.amount}
+              {Separator(row.amount)}
             </TableCell>
           </TableRow>
         ))

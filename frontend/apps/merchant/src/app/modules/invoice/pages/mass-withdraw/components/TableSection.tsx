@@ -9,6 +9,7 @@ import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import Typography from '@mui/material/Typography';
 import moment from 'moment/moment';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
+import {Separator} from '@new-zion/theme-ui';
 
 type ListMassWithdrawal = {
   massWithdrawalList: IMassWithdrawal[];
@@ -29,7 +30,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
         total += Number(item.amount);
       });
     }
-    return <Typography variant="xxSmallMedium">{total}</Typography>;
+    return <Typography variant="xxSmallMedium">{Separator(total)}</Typography>;
   }
 
   function User (row: IMassWithdrawal) {

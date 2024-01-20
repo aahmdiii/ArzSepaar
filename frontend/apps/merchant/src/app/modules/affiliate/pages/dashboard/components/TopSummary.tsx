@@ -12,6 +12,7 @@ import { toast } from 'react-toastify';
 import Skeleton from '@mui/material/Skeleton';
 import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {Separator} from '@new-zion/theme-ui';
 
 const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
   const { t } = useTranslation();
@@ -71,7 +72,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
               {isLoading || statsData?.balance === undefined ? (
                 <Skeleton variant="text" animation="wave" />
               ) : (
-                `${statsData?.balance} $`
+                `${Separator(statsData?.balance)} $`
               )}
             </Typography>
             <Box>

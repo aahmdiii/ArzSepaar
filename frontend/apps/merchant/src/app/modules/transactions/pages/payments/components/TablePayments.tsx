@@ -20,6 +20,7 @@ import Typography from '@mui/material/Typography';
 import PaymentModal from './PaymentModal';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import {Separator} from '@new-zion/theme-ui';
 
 const TablePayments: FC<IPaymentTableProp> = ({
   paymentsList,
@@ -76,21 +77,21 @@ const TablePayments: FC<IPaymentTableProp> = ({
                   <TableRow key={index}>
                     <TableCell align="center">{row.reference}</TableCell>
                     <TableCell align="center">
-                      {row.amount}
+                      {Separator(row.amount)}
                       &nbsp; ({row.currency})
                     </TableCell>
                     <TableCell
                       align="center"
                       sx={{ display: isMobile ? 'none' : 'table-cell' }}
                     >
-                      {row.received_amount}
+                      {Separator(row.received_amount)}
                       &nbsp; ({row.currency})
                     </TableCell>
                     <TableCell
                       align="center"
                       sx={{ display: isMobile ? 'none' : 'table-cell' }}
                     >
-                      {row.outcome_amount}
+                      {Separator(row.outcome_amount)}
                       &nbsp; ({row.currency})
                     </TableCell>
                     <TableCell align="center">
