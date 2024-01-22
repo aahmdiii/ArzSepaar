@@ -276,6 +276,12 @@ class DonationFieldRequired(APIException):
     default_code = "required_field"
 
 
+class InvalidKYC(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "kyc has not been done"
+    default_code = "invalid_kyc"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,

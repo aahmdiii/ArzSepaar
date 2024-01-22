@@ -125,6 +125,9 @@ from backend.clients.blockchain import (
 from backend.clients.extractor import (
     AsyncExtractorClient,
 )
+from backend.libs.kyc import (
+    KYC,
+)
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
@@ -145,6 +148,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidCurrency,
     InvalidDecimals,
     InvalidInvoice,
+    InvalidKYC,
     InvalidTransactionHash,
     MultipleDeposit,
     OTPNotEnabledException,
@@ -177,6 +181,9 @@ from backend.srvs.gateway.core.settings import (
     RABBIT_URL,
     REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
+    SUMSUB_APP_TOKEN,
+    SUMSUB_BASE_URL,
+    SUMSUB_SECRET_KEY,
 )
 from backend.srvs.gateway.core.utils import (
     random_hmac_secret,
@@ -206,6 +213,11 @@ live_coin_watch = LiveCoinWatchAdapter(
     price_decimals=PRICE_DECIMALS,
 )
 REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
+kyc = KYC(
+    secret_key=SUMSUB_SECRET_KEY,
+    app_token=SUMSUB_APP_TOKEN,
+    base_url=SUMSUB_BASE_URL,
+)
 
 
 # endregion
@@ -433,6 +445,11 @@ class User(AbstractUser):
         default=Status.NEW,
         db_index=True,
     )
+    kyc_applicant_id: CharField[str] = CharField(
+        max_length=24,
+        null=True,
+        blank=True,
+    )
 
     objects = UserManager()
 
@@ -487,12 +504,23 @@ class User(AbstractUser):
             case "applicantPending":
                 self.kyc_pending_at = timezone.now()
             case "applicantReviewed" | "applicantWorkflowCompleted":
-                if details["reviewResult"] == "GREEN":
+                if details["reviewResult"]["reviewAnswer"] == "GREEN":
+                    self.kyc_applicant_id = details["applicantId"]
                     self.kyc_approved_at = timezone.now()
+                    self.fetch_user_info()
                 else:
                     self.kyc_disapproved_at = timezone.now()
         self.save()
         self.update_status()
+        self.save()
+
+    def fetch_user_info(self):
+        if self.kyc_applicant_id is None:
+            raise InvalidKYC
+
+        result = kyc.get_applicant_data(self.kyc_applicant_id)
+        self.first_name = result["info"]["firstNameEn"]
+        self.last_name = result["info"]["lastNameEn"]
         self.save()
 
     def update_status(self: Self):

@@ -91,6 +91,7 @@ class UserAdmin(BaseUserAdmin):
         "get_otp_secret",
         "approve_kyc",
         "disapprove_kyc",
+        "get_user_info",
     ]
 
     @admin.action(description="get otp secret")
@@ -128,6 +129,15 @@ class UserAdmin(BaseUserAdmin):
             user.kyc_disapproved_at = timezone.now()
             user.kyc_approved_at = None
             user.save()
+
+    @admin.action(description="get user info")
+    def get_user_info(self: Self, request, queryset: QuerySet):
+        user: User
+        for user in queryset:
+            try:
+                user.fetch_user_info()
+            except Exception as ex:
+                messages.error(request, f"User: {user.username} - {str(ex)}")
 
 
 @admin.register(ReferralLink)

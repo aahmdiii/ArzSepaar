@@ -94,11 +94,14 @@ def decrypt(private_key_pem: str, encrypted_text: str) -> str:
     return _decrypt(private_key_pem, encrypted_text_without_prefix)
 
 
-def sign(text: str, hmac_key: str) -> str:
+def sign(text: str, hmac_key: str, digestmod: str = "sha1") -> str:
     hmac_key_bytes = hmac_key.encode("utf-8")
     text_bytes = text.encode("utf-8")
 
-    hmac_obj = hmac.new(hmac_key_bytes, text_bytes, hashlib.sha1)
+    if digestmod == "sha256":
+        hmac_obj = hmac.new(hmac_key_bytes, text_bytes, hashlib.sha256)
+    else:
+        hmac_obj = hmac.new(hmac_key_bytes, text_bytes, hashlib.sha1)
 
     return hmac_obj.hexdigest()
 

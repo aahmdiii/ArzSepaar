@@ -374,6 +374,9 @@ API = {
     ),
     "PAYMENT_EXPIRATION": env.int("PAYMENT_EXPIRATION", 1200),
     "MAX_ESTIMATED_AMOUNT": env.int("MAX_ESTIMATED_AMOUNT", 1000),
+    "SUMSUB_APP_TOKEN": env.str("SUMSUB_APP_TOKEN", ""),
+    "SUMSUB_SECRET_KEY": env.str("SUMSUB_SECRET_KEY", ""),
+    "SUMSUB_BASE_URL": env.str("SUMSUB_BASE_URL", "https://api.sumsub.com"),
 }
 
 AUTH = {

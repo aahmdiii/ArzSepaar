@@ -10,7 +10,7 @@ from backend.clients.gateway import (
     AsyncGatewayClient,
 )
 from backend.libs.cipher import (
-    Cipher,
+    verify,
 )
 from backend.srvs.callback_api.settings import (
     GATEWAY_REQUESTS_QUEUE,
@@ -35,7 +35,7 @@ async def update_kyc_view(request: Request) -> Response:
 
     digest = headers.get("X-Payload-Digest")
 
-    if not Cipher.verify(WEBHOOK_SECRET, body_str, digest):
+    if not verify(WEBHOOK_SECRET, body_str, digest):
         raise Exception("Invalid signature!")
 
     body = await request.json()
