@@ -57,22 +57,6 @@ export interface IModalMember {
   isEditMode: boolean;
 }
 
-export type ApiRequestOptionsMassWithdrawal = {
-  params: {
-    limit?: number;
-    offset?: number;
-  };
-  id?: string;
-};
-
-export type ApiRequestOptionsSubscriptions = {
-  params: {
-    limit?: number;
-    offset?: number;
-  };
-  id?: string;
-};
-
 export interface DonationItem {
   slug: string;
   require_email: boolean;
@@ -113,3 +97,38 @@ export interface IPatchDonation {
   shopId: string;
   payload: DonationItem;
 }
+
+
+export type ApiRequestOptionsMassWithdrawal = {
+  params: {
+    limit?: number;
+    offset?: number | null;
+    reference__icontains?: string;
+    created_at__gt?: string;
+    created_at__lt?: string;
+  };
+  id?: string;
+};
+
+export type ApiRequestOptionsSubscriptions = {
+  params: {
+    limit?: number;
+    offset?: number;
+  };
+  id?: string;
+};
+
+export type GetSubscriptionWithId = {
+  params: {
+    id?: string;
+    idShop?: string;
+  };
+  body?: {
+    order_id?: string;
+    order_description?: string;
+    currency?: string;
+    amount?: string;
+    interval_day?: string;
+    active?: boolean;
+  };
+};

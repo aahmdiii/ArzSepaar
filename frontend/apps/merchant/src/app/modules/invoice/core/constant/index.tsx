@@ -66,19 +66,6 @@ export interface IRows {
   sum: string | number;
 }
 
-export const rows: IRows[] = [
-  {
-    currency: 'BTC',
-    icon: <BtcIcon />,
-    sum: '10',
-  },
-  {
-    currency: 'Eth',
-    icon: <EthIcon />,
-    sum: '10',
-  },
-];
-
 export interface IListTabsItem {
   label: string;
   value: string;
@@ -223,18 +210,6 @@ export const headerMassWithdrawalTableTable: IHeaderCell[] = [
   },
 ];
 
-export const itemListLabelMassWithdrawal = [
-  {
-    label: 'global.reference',
-  },
-  {
-    label: 'global.createdAt',
-  },
-  {
-    label: 'tables.modifiedAt',
-  },
-];
-
 export const headerListMassWithdrawal: IHeaderCell[] = [
   {
     id: '1',
@@ -257,23 +232,3 @@ export const headerListMassWithdrawal: IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
-
-export const colorStatus: IColorStatus = {
-  accepting: '#09BA69',
-  success: '#09BA69',
-  completed: '#09BA69',
-  finished: '#09BA69',
-  approving: '#FBC132',
-  active: '#ff2121',
-  expired: '#ff2121',
-  rejected: '#ff2121',
-  Inactive: '#ff2121',
-  disapproved: '#ff2121',
-  pending: '#FBC132',
-  overpaid: '#FBC132',
-  delayed: '#FBC132',
-  underpaid: '#FBC132',
-  processing: '#FBC132',
-  confirming: '#FBC132',
-  multiple: '#FBC132',
-};
