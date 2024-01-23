@@ -282,6 +282,12 @@ class InvalidKYC(APIException):
     default_code = "invalid_kyc"
 
 
+class InvalidPaymentStatus(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "this payment can not be resolved"
+    default_code = "invalid_payment_status"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,

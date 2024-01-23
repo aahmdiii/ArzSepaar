@@ -724,6 +724,17 @@ class ShopViewSet(
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
             return self.queryset.filter(preliminary_transaction__shop=shop)
 
+        @action(
+            methods=["post"],
+            detail=True,
+            serializer_class=EmptySerializer,
+            url_path="resolve",
+        )
+        def resolve(self: Self, request: Request, pk=None, *args, **kwargs) -> Response:
+            payment: Payment = get_object_or_404(self.get_queryset(), pk=pk)
+            payment.resolve()
+            return Response(status=HTTP_204_NO_CONTENT)
+
     class ConversionsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
         queryset = Conversion.objects.all()

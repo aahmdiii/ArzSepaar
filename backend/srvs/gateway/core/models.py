@@ -149,6 +149,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidDecimals,
     InvalidInvoice,
     InvalidKYC,
+    InvalidPaymentStatus,
     InvalidTransactionHash,
     MultipleDeposit,
     OTPNotEnabledException,
@@ -2240,6 +2241,7 @@ class Payment(TransactionRequest):
         UNDERPAID: str = "UNDERPAID"
         OVERPAID: str = "OVERPAID"
         MULTIPLE: str = "MULTIPLE"
+        RESOLVED: str = "RESOLVED"
 
     class Type(TextChoices):
         INVOICE_PAYMENT: str = "INVOICE_PAYMENT"
@@ -2310,6 +2312,11 @@ class Payment(TransactionRequest):
         default=Status.PENDING,
         db_index=True,
     )
+    overpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    underpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    multiple_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    delayed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    resolved_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
 
     objects = PaymentManager()
 
@@ -3044,7 +3051,7 @@ class Payment(TransactionRequest):
                     Transaction.Type.DEPOSIT,
                     Transaction.Type.MANUAL_COLLECT,
                 ),
-            )
+            ).order_by("-created_at")
 
         if self.rejected_at:
             self.status = self.Status.REJECTED
@@ -3070,17 +3077,39 @@ class Payment(TransactionRequest):
             multiple = deposit_count > 1
 
             if delayed:
+                self.delayed_at = deposits.first().created_at
                 self.status = self.Status.DELAYED
             elif multiple:
+                self.multiple_at = deposits.first().created_at
                 self.status = self.Status.MULTIPLE
             elif underpaid:
+                self.underpaid_at = deposits.first().created_at
                 self.status = self.Status.UNDERPAID
             elif overpaid:
+                self.overpaid_at = deposits.first().created_at
                 self.status = self.Status.OVERPAID
             else:
                 self.status = self.Status.COMPLETED
         elif self.due_date < timezone.now():
             self.status = self.Status.EXPIRED
+
+        if (self.status != self.Status.COMPLETED) and (self.resolved_at is not None):
+            self.status = self.Status.RESOLVED
+
+    def resolve(self: Self):
+        if self.resolved_at is not None:
+            return
+
+        if (
+            self.delayed_at is None
+            and self.multiple_at is None
+            and self.overpaid_at is None
+            and self.underpaid_at is None
+        ):
+            raise InvalidPaymentStatus
+
+        self.resolved_at = timezone.now()
+        self.save()
 
 
 class Withdrawal(TransactionRequest):
