@@ -141,6 +141,7 @@ INSTALLED_APPS = [
     "django_otp.plugins.otp_static",
     "allauth_2fa",
     "phonenumber_field",
+    "analytical",
 ]
 
 MIDDLEWARE = [
@@ -338,6 +339,9 @@ EMAIL_HOST = env.str("EMAIL_HOST")
 EMAIL_HOST_USER = DEFAULT_FROM_EMAIL = env.str("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = env.str("EMAIL_HOST_PASSWORD")
 EMAIL_PORT = env.int("EMAIL_PORT")
+
+# facebook pixel
+FACEBOOK_PIXEL_ID = env.str("FACEBOOK_PIXEL_ID")
 
 # Apps
 ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])

@@ -184,6 +184,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-public:
     <<: *gateway
     ports:
@@ -240,6 +241,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-merchant:
     <<: *gateway
     ports:
@@ -298,6 +300,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-support:
     <<: *gateway
     ports:
@@ -356,6 +359,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-admin:
     <<: *gateway
     ports:
@@ -412,6 +416,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-auth:
     <<: *gateway
     ports:
@@ -471,6 +476,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-doc:
     <<: *gateway
     ports:
@@ -527,6 +533,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-frontend:
     <<: *gateway
     ports:
@@ -583,6 +590,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   gateway-migrate:
     <<: *gateway
     command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
@@ -638,6 +646,7 @@ services:
       - SUMSUB_APP_TOKEN=${SUMSUB_APP_TOKEN}
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
+      - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
   btc-api:
     <<: *blockchain-api
     ports:
