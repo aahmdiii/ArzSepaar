@@ -3181,11 +3181,8 @@ class Withdrawal(TransactionRequest):
             else:
                 raise ValueError("invalid type")
             self.fee = self.currency.calculated_fee
-            self.commission = (
-                self.amount * self.preliminary_transaction.shop.commission_rate
-            )
 
-            if (self.fee + self.commission) >= self.amount:
+            if self.fee >= self.amount:
                 raise DustTransaction
 
             self.status = self.Status.APPROVING
@@ -3234,7 +3231,7 @@ class Withdrawal(TransactionRequest):
                 "withdrawal_id": str(self.id),
                 "sender": hot_wallet_address,
                 "receiver": self.address,
-                "amount": int(self.amount - (self.fee + self.commission)),
+                "amount": int(self.amount - self.fee),
                 "currency": self.currency.name,
                 "private_key": hot_wallet_pk,
             }
