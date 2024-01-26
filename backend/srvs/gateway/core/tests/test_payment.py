@@ -116,7 +116,7 @@ class PaymentViewSetTestCase(APITestCase):
         self.user = User.objects.get(username="max@zion.ae")
 
         with patch(
-            "backend.srvs.gateway.core.signals.get_client_ip"
+            "backend.srvs.gateway.core.signals.get_client_ip",
         ) as mock_get_client_ip:
             mock_get_client_ip.return_value = "localhost"
             self.client.force_login(user=self.user)
@@ -140,7 +140,7 @@ class PaymentViewSetTestCase(APITestCase):
         self.user = User.objects.get(username="max@zion.ae")
 
         with patch(
-            "backend.srvs.gateway.core.signals.get_client_ip"
+            "backend.srvs.gateway.core.signals.get_client_ip",
         ) as mock_get_client_ip:
             mock_get_client_ip.return_value = "localhost"
             self.client.force_login(user=self.user)
