@@ -7,45 +7,13 @@ import {
   UpdateParamsPos,
 } from '@merchant/app/modules/invoice/core/model';
 import {
+  ApiRequestOptionsMassWithdrawal,
+  ApiRequestOptionsSubscriptions, GetSubscriptionWithId,
   ICreateDonation,
   IPatchDonation,
 } from '@merchant/app/modules/account/core/model';
 
 export const SHOP_URL = 'shops/';
-
-type ApiRequestOptionsMassWithdrawal = {
-  params: {
-    limit?: number;
-    offset?: number | null;
-    reference__icontains?: string;
-    created_at__gt?: string;
-    created_at__lt?: string;
-  };
-  id?: string;
-};
-
-type ApiRequestOptionsSubscriptions = {
-  params: {
-    limit?: number;
-    offset?: number;
-  };
-  id?: string;
-};
-
-type GetSubscriptionWithId = {
-  params: {
-    id?: string;
-    idShop?: string;
-  };
-  body?: {
-    order_id?: string;
-    order_description?: string;
-    currency?: string;
-    amount?: string;
-    interval_day?: string;
-    active?: boolean;
-  };
-};
 
 export const posTerminalService = {
   usePostPosTerminal: (payload: IBodyPostLink) =>
