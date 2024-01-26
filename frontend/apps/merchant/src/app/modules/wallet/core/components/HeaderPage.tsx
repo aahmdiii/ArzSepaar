@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { WalletWidgetContainer } from '@merchant/app/modules/wallet/core/style';
 import Skeleton from '@mui/material/Skeleton';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {Separator} from '@new-zion/theme-ui';
 
 export interface IHeaderPage {
   balance: string | number;
@@ -30,9 +31,9 @@ export const HeaderPage: FC<IHeaderPage> = ({ balance }) => {
           >
             <Typography variant="xLarge">
               {balance ? (
-                <>
-                  {Number(balance).toFixed(6).replace(/\d(?=(\d{3})+\.)/g, '$&,')} <Typography variant="xLargeMedium">$</Typography>
-                </>
+                <Box display="flex">
+                  {Separator(balance)}<Typography variant="xLargeMedium">$</Typography>
+                </Box>
               ) : (
                 <Skeleton variant="rectangular" width={150} animation="wave" />
               )}

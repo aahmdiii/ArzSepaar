@@ -1,9 +1,10 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import { WidgetCard } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import Skeleton from '@mui/material/Skeleton';
+import {Separator} from '@new-zion/theme-ui';
 
 export interface IHeaderSection {
   todayAmount: string | number;
@@ -28,7 +29,10 @@ const HeaderSection: FC<IHeaderSection> = ({
           {isLoading || todayAmount === undefined ? (
             <Skeleton />
           ) : (
-            `${todayAmount} $`
+            <Box display="flex">
+              {Separator(todayAmount)}
+              $
+            </Box>
           )}
         </Typography>
       </WidgetCard>
@@ -37,7 +41,10 @@ const HeaderSection: FC<IHeaderSection> = ({
           {isLoading || weekAmount === undefined ? (
             <Skeleton />
           ) : (
-            `${weekAmount} $`
+            <Box display="flex">
+              {Separator(weekAmount)}
+              $
+            </Box>
           )}
         </Typography>
       </WidgetCard>
@@ -46,7 +53,10 @@ const HeaderSection: FC<IHeaderSection> = ({
           {isLoading || monthAmount === undefined ? (
             <Skeleton />
           ) : (
-            `${monthAmount} $`
+            <Box display="flex">
+              {Separator(monthAmount)}
+              $
+            </Box>
           )}
         </Typography>
       </WidgetCard>
@@ -55,7 +65,10 @@ const HeaderSection: FC<IHeaderSection> = ({
           {isLoading || allTimesAmount === undefined ? (
             <Skeleton />
           ) : (
-            `${allTimesAmount} $`
+            <Box display="flex">
+              {Separator(allTimesAmount)}
+              $
+            </Box>
           )}
         </Typography>
       </WidgetCard>

@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import {DateSelect, FilterContainer, TableList, TableRowsLoader, ZionSelect,} from '@new-zion/theme-ui';
+import {DateSelect, FilterContainer, TableList, TableRowsLoader, ZionSelect, Separator} from '@new-zion/theme-ui';
 import React, {FC, ReactNode, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import TextField from '@mui/material/TextField';
@@ -311,7 +311,7 @@ const WithdrawalHistory: FC = () => {
             withdrawalData?.map((row) => (
               <TableRow key={row.id}>
                 <TableCell align="center">{row.reference}</TableCell>
-                <TableCell align="center">{row.amount}</TableCell>
+                <TableCell align="center">{Separator(row.amount)}</TableCell>
                 <TableCell
                   align="center"
                   sx={{ display: isMobile ? 'none' : 'table-cell' }}

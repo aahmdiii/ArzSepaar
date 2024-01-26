@@ -28,6 +28,7 @@ import DatePicker from './lib/date-picker';
 import colors from './config/variable/colors';
 import OTP from './lib/otp';
 import DateSelect from './lib/date-select';
+import Separator from './lib/separator';
 
 export {
   MuiTheme,
@@ -60,4 +61,5 @@ export {
   DateSelect,
   colors,
   OTP,
+  Separator,
 };

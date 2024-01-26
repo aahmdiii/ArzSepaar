@@ -15,10 +15,10 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {IFilterSessionIncome, IIncomes} from '../../../core/model';
 import moment from 'moment';
 import Stack from '@mui/material/Stack';
-import {ZionColor} from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 import baggage from '@new-zion/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
+import {Separator} from '@new-zion/theme-ui';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -296,7 +296,7 @@ const Income: FC = () => {
                 <TableCell align="center">
                   {validateString(row.reference)}
                 </TableCell>
-                <TableCell align="center">{row.estimated_amount}</TableCell>
+                <TableCell align="center">{Separator(row.estimated_amount)}</TableCell>
                 <TableCell align="center">
                   <Box>
                     {moment
