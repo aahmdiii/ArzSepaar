@@ -6,6 +6,7 @@ import Button from '@mui/material/Button';
 import SubscriptionTableModal from './SubscriptionTableModal';
 import { useTranslation } from 'react-i18next';
 import { ZionColor } from '@mui/material/styles/createPalette';
+
 import {
   ISubscriptionInfo,
   ISubscriptions,
@@ -20,7 +21,6 @@ import {
 } from '@merchant/app/modules/invoice/core/service';
 import { toast } from 'react-toastify';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import {Separator} from '@new-zion/theme-ui';
 
 export interface IModalReadOnlySubscription {
   setIsOpen: (value: boolean) => void;
@@ -131,9 +131,6 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
               }
               if (val === null || val === undefined || val === '') {
                 val = '-';
-              }
-              if (title[item] === 'global.amount') {
-                val = Separator(val)
               }
               return (
                 <Typography

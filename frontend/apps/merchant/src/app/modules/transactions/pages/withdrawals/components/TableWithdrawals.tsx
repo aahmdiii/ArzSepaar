@@ -11,7 +11,6 @@ import { IWithdrawalsProps } from '@merchant/app/modules/transactions/core/model
 import moment from 'moment';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {Separator} from '@new-zion/theme-ui';
 
 const TableWithdrawals: FC<IWithdrawalsProps> = ({
   withdrawals,
@@ -38,7 +37,7 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
                 {row.reference}
               </TableCell>
               <TableCell align="center">
-                {Separator(row.amount)} &nbsp;({row.currency})
+                {row.amount} &nbsp;({row.currency})
               </TableCell>
               <TableCell
                 align="center"

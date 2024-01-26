@@ -16,7 +16,6 @@ import Box from '@mui/material/Box';
 import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
 import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
-import {Separator} from '@new-zion/theme-ui';
 
 type SubscriptionsProps = {
   subscriptionsList?: ISubscriptions[];
@@ -73,7 +72,7 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
               {validateString(row.order_id)}
             </TableCell>
             <TableCell align="center">
-              {Separator(`${row.amount} ${row.currency}`)}
+              {validateString(`${row.amount} ${row.currency}`)}
             </TableCell>
             <TableCell
               align="center"

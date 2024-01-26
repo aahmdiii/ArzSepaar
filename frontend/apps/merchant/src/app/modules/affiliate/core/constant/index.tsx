@@ -7,9 +7,9 @@ import BlackLeftBottom from '@new-zion/assets/png/Black_left_bottom.png';
 import WalletB from '@new-zion/assets/png/WalletB.png';
 import BlackRightTop from '@new-zion/assets/png/Black_right_top.png';
 import BlackRightBottom from '@new-zion/assets/png/Black-right-bottom.png';
-import BlackBig from '@new-zion/assets/png/Black_big.png';
-import BlackNormal from '@new-zion/assets/png/Black_normal.png';
-import BlackSmall from '@new-zion/assets/png/Black_small.png';
+import blackBig from '@new-zion/assets/png/Black_big.png';
+import blackNormal from '@new-zion/assets/png/Black_normal.png';
+import blackSmall from '@new-zion/assets/png/Black_small.png';
 import leftMask from '@new-zion/assets/png/left_mask.png';
 import middleMask from '@new-zion/assets/png/middle_mask.png';
 import rightMask from '@new-zion/assets/png/right_mask.png';
@@ -20,17 +20,17 @@ export const maskCard = [
     description: 'affiliate.start.earnWithEveryTransaction',
     big: (
       <Box position={'absolute'} left={5} top={10}>
-        <img src={BlackBig} alt={'circle'} />
+        <img src={blackBig} alt={'circle'} />
       </Box>
     ),
     normal: (
       <Box position={'absolute'} right={100} bottom={-10} sx={{opacity: '0.4'}}>
-        <img src={BlackNormal} alt={'circle'} />
+        <img src={blackNormal} alt={'circle'} />
       </Box>
     ),
     small: (
       <Box position={'absolute'} right={5} top={3}>
-        <img src={BlackSmall} alt={'circle'} />
+        <img src={blackSmall} alt={'circle'} />
       </Box>
     ),
     mask: (
@@ -44,17 +44,17 @@ export const maskCard = [
     description: 'affiliate.start.earnUpTo20',
     big: (
       <Box position={'absolute'} right={0} bottom={0} top={100}>
-        <img src={BlackBig} alt={'circle'} />
+        <img src={blackBig} alt={'circle'} />
       </Box>
     ),
     normal: (
       <Box position={'absolute'} left={5} top={50}>
-        <img src={BlackNormal} alt={'circle'} />
+        <img src={blackNormal} alt={'circle'} />
       </Box>
     ),
     small: (
       <Box position={'absolute'} left={60} top={10}>
-        <img src={BlackSmall} alt={'circle'} />
+        <img src={blackSmall} alt={'circle'} />
       </Box>
     ),
     mask: (
@@ -68,17 +68,17 @@ export const maskCard = [
     description: 'affiliate.start.earnMoneyFrom',
     big: (
       <Box position={'absolute'} right={75} top={0}>
-        <img src={BlackBig} alt={'circle'} />
+        <img src={blackBig} alt={'circle'} />
       </Box>
     ),
     normal: (
       <Box position={'absolute'} left={30} top={50}>
-        <img src={BlackNormal} alt={'circle'} />
+        <img src={blackNormal} alt={'circle'} />
       </Box>
     ),
     small: (
       <Box position={'absolute'} right={0} bottom={0}>
-        <img src={BlackSmall} alt={'circle'} />
+        <img src={blackSmall} alt={'circle'} />
       </Box>
     ),
     mask: (
@@ -120,7 +120,7 @@ export const shapeImage = [
   },
   {
     left: 40,
-    bottom: 20,
+    top: 20,
     path: BlackLeftBottom,
   },
   {

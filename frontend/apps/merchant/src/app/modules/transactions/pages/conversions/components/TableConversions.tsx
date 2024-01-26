@@ -13,7 +13,6 @@ import Typography from '@mui/material/Typography';
 import { ITableConversionsProps } from '@merchant/app/modules/transactions/core/model';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {Separator} from '@new-zion/theme-ui';
 
 const TableConversions: FC<ITableConversionsProps> = ({
   conversionsList,
@@ -45,10 +44,10 @@ const TableConversions: FC<ITableConversionsProps> = ({
                 align="center"
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
-                {Separator(row.amount)}&nbsp;({row.currency})
+                {row.amount}&nbsp;({row.currency})
               </TableCell>
               <TableCell align="center">
-                {Separator(row.converted_amount)}&nbsp;({row.destination_currency})
+                {row.converted_amount}&nbsp;({row.destination_currency})
               </TableCell>
               <TableCell align="center">
                 {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}

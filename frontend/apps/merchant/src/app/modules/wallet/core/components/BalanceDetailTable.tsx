@@ -10,7 +10,6 @@ import {useTranslation} from 'react-i18next';
 import React, {FC} from 'react';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
-import {Separator} from '@new-zion/theme-ui';
 
 export interface IBalanceDetailTable {
   dataTable: IIDetailTable[];
@@ -77,7 +76,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                   <TableCell align="right">
                     <Typography variant="xxSmallSemiBold">
                       <br/>
-                      {Separator(row.balance)}
+                      {parseFloat(row.balance).toLocaleString(undefined, {minimumFractionDigits:6})}
                     </Typography>
                   </TableCell>
                 </TableRow>

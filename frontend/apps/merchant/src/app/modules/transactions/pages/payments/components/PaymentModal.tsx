@@ -1,5 +1,5 @@
-import React, {FC} from 'react';
-import {ZionModal} from '@new-zion/theme-ui';
+import React, { FC } from 'react';
+import { ZionModal } from '@new-zion/theme-ui';
 import {
   IPaymentModal,
   IPaymentTable,
@@ -12,11 +12,10 @@ import {
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
 import moment from 'moment/moment';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import { ZionColor } from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
-import {Separator} from '@new-zion/theme-ui';
 
-const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable}) => {
+const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable }) => {
   const {t} = useTranslation();
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
@@ -28,7 +27,7 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable}) => {
       typeTitle === 'fee' ||
       typeTitle === 'received_amount'
     ) {
-      return Separator(item[typeTitle]) + ` (${item.currency})`;
+      return item[typeTitle] + ` (${item.currency})`;
     } else {
       return item[typeTitle]?.toString();
     }
@@ -48,7 +47,7 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable}) => {
               <Box
                 display="flex"
                 width="100%"
-                flexDirection={{xs: 'column', md: 'row'}}
+                flexDirection={{ xs: 'column', md: 'row' }}
                 justifyContent="space-between"
                 marginTop="7px"
               >

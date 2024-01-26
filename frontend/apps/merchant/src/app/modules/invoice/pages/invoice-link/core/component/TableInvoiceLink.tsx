@@ -17,7 +17,6 @@ import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import {Separator} from '@new-zion/theme-ui';
 
 export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
   invoiceList,
@@ -106,9 +105,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
               {validateString(row.order_id)}
             </TableCell>
             <TableCell align="center">
-              <Box display="flex" justifyContent="center">
-                {Separator(row.amount)} ({row.currency})
-              </Box>
+              {row.amount} ({row.currency})
             </TableCell>
             <TableCell
               align="center"

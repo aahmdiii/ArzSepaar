@@ -8,7 +8,6 @@ import {useLocation} from 'react-router-dom';
 import moment from 'moment/moment';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {DateSelect} from '@new-zion/theme-ui';
-import {Separator} from '@new-zion/theme-ui';
 
 export type StateType = {
   color?: string;
@@ -127,7 +126,7 @@ const FilterTab: FC<IFilterTab> = ({
         {t('analytics.totalAmount')}
       </Typography>
       <Typography variant="xLarge">
-        {Separator(totalAmount)}
+        {totalAmount}
         <Typography variant="xLargeMedium"> $</Typography>
       </Typography>
     </Box>

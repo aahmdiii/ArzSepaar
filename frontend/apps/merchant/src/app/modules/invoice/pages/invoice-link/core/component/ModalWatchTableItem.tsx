@@ -13,7 +13,6 @@ import {
 } from '@merchant/app/modules/invoice/core/constant';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
-import {Separator} from '@new-zion/theme-ui';
 
 const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   itemsModal,
@@ -25,7 +24,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
     } else if (typeTitle === 'amount') {
-      return Separator(item[typeTitle]) + ` (${item.currency})`;
+      return item[typeTitle] + ` (${item.currency})`;
     } else {
       return item[typeTitle]?.toString();
     }

@@ -12,7 +12,6 @@ import { headerList } from '../constant';
 import { IDataPercentage } from '../../../../core/model';
 import SvgIcon from '@mui/material/SvgIcon';
 import { currencyInfo } from '@new-zion/theme-ui';
-import {Separator} from '@new-zion/theme-ui';
 
 type IData = {
   data?: IDataPercentage[];
@@ -55,7 +54,7 @@ const TableCurrency: FC<IData> = ({ data, isLoading }) => {
               </Box>
             </TableCell>
             <TableCell align="right">
-              <Typography variant="xxSmallSemiBold">{Separator(row.amount)}$</Typography>
+              <Typography variant="xxSmallSemiBold">{row.amount}$</Typography>
             </TableCell>
           </TableRow>
         ))
