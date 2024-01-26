@@ -1,10 +1,14 @@
 from rest_framework.test import (
-    APITestCase,
     APIClient,
+    APITestCase,
 )
-from typing_extensions import Self
+from typing_extensions import (
+    Self,
+)
 
-from backend.srvs.gateway.core.models import Network
+from backend.srvs.gateway.core.models import (
+    Network,
+)
 
 
 class NetworkViewSetTestCase(APITestCase):
@@ -13,4 +17,4 @@ class NetworkViewSetTestCase(APITestCase):
 
     def test_count_networks(self: Self):
         networks = Network.objects.all()
-        self.assertEqual(len(networks), 11)
+        assert len(networks) == 11

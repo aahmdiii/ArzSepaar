@@ -1,9 +1,13 @@
-from django.test import SimpleTestCase
-from django.urls import (
-    reverse,
-    resolve,
+from django.test import (
+    SimpleTestCase,
 )
-from typing_extensions import Self
+from django.urls import (
+    resolve,
+    reverse,
+)
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.frontend.views import (
     LoginView,
@@ -14,8 +18,8 @@ from backend.srvs.gateway.frontend.views import (
 class TestUrls(SimpleTestCase):
     def test_login_url_is_resolved(self: Self):
         url = reverse("login")
-        self.assertEquals(resolve(url).func.view_class, LoginView)
+        assert resolve(url).func.view_class == LoginView
 
     def test_signup_url_is_resolved(self: Self):
         url = reverse("signup")
-        self.assertEquals(resolve(url).func.view_class, SignUpView)
+        assert resolve(url).func.view_class == SignUpView

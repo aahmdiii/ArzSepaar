@@ -1,16 +1,28 @@
 import os
-from copy import deepcopy
-from unittest import mock
-from typing_extensions import Self
-
-from django.http.response import HttpResponseBase
-from django.test import (
-    TestCase,
-    Client,
+from copy import (
+    deepcopy,
 )
-from django.urls import reverse
+from unittest import (
+    mock,
+)
 
-from backend.srvs.gateway.core.models import User
+from django.http.response import (
+    HttpResponseBase,
+)
+from django.test import (
+    Client,
+    TestCase,
+)
+from django.urls import (
+    reverse,
+)
+from typing_extensions import (
+    Self,
+)
+
+from backend.srvs.gateway.core.models import (
+    User,
+)
 
 
 class TestViews(TestCase):
@@ -30,7 +42,7 @@ class TestViews(TestCase):
 
     def test_login_GET(self: Self) -> None:
         response = self.client.get(reverse("login"))
-        self.assertEquals(response.status_code, 200)
+        assert response.status_code == 200
         self.assertTemplateUsed(
             response,
             "registration/login.html",
@@ -38,7 +50,7 @@ class TestViews(TestCase):
 
     def test_signup_GET(self: Self) -> None:
         response = self.client.get(reverse("signup"))
-        self.assertEquals(response.status_code, 200)
+        assert response.status_code == 200
         self.assertTemplateUsed(
             response,
             "registration/signup.html",
@@ -49,16 +61,15 @@ class TestViews(TestCase):
 
         response = self._signup_without_captcha(payload)
 
-        self.assertEqual(response.status_code, 302)
+        assert response.status_code == 302
         # check redirects to login
-        self.assertEqual(response.url, reverse('login'))
+        assert response.url == reverse("login")
 
         users = User.objects.all()
-        self.assertEqual(users.count(), 1)
+        assert users.count() == 1
 
     def test_signup_POST_required_field_not_create_user(self: Self) -> None:
         # TODO test for all required fields
-        # required_fields = ["shop", "email", "phone", "password1", "password2"]
 
         required_fields = ["shop"]
         for field in required_fields:
@@ -69,7 +80,7 @@ class TestViews(TestCase):
             self.assertContains(response, "This field is required.")
 
         users = User.objects.all()
-        self.assertEqual(users.count(), 0)
+        assert users.count() == 0
 
     def test_signup_POST_duplicate_email_not_create_user(self: Self) -> None:
         # create user for first time
@@ -89,7 +100,7 @@ class TestViews(TestCase):
         self.assertContains(response, "email already exists.")
 
         users = User.objects.all()
-        self.assertEqual(users.count(), 1)
+        assert users.count() == 1
 
     def test_signup_POST_duplicate_phone_not_create_user(self: Self) -> None:
         # create user for first time
@@ -109,7 +120,7 @@ class TestViews(TestCase):
         self.assertContains(response, "phone already exists.")
 
         users = User.objects.all()
-        self.assertEqual(users.count(), 1)
+        assert users.count() == 1
 
     def test_login_POST_login_successful(self: Self) -> None:
         User.objects.create_user(
@@ -127,10 +138,10 @@ class TestViews(TestCase):
             "g-recaptcha-response": "PASSED",
         }
         response = self._signin_without_captcha(payload)
-        self.assertEqual(response.status_code, 302)
+        assert response.status_code == 302
 
         # check redirects to panel
-        self.assertEqual(response.url, reverse('panel'))
+        assert response.url == reverse("panel")
 
     def test_login_POST_wrong_username_login_fails(self: Self) -> None:
         User.objects.create_user(
@@ -149,11 +160,11 @@ class TestViews(TestCase):
         }
         response = self._signin_without_captcha(payload)
         # check does not redirect to panel
-        self.assertEqual(response.status_code, 200)
+        assert response.status_code == 200
         self.assertContains(
             response,
             "Please enter a correct username and password."
-            " Note that both fields may be case-sensitive."
+            " Note that both fields may be case-sensitive.",
         )
 
     def test_login_POST_wrong_password_login_fails(self: Self) -> None:
@@ -173,18 +184,18 @@ class TestViews(TestCase):
         }
         response = self._signin_without_captcha(payload)
         # check does not redirect to panel
-        self.assertEqual(response.status_code, 200)
+        assert response.status_code == 200
         self.assertContains(
             response,
             "Please enter a correct username and password."
-            " Note that both fields may be case-sensitive."
+            " Note that both fields may be case-sensitive.",
         )
 
     def _signup_without_captcha(self: Self, payload: dict) -> HttpResponseBase:
-        return self._post_without_captcha(reverse('signup'), payload)
+        return self._post_without_captcha(reverse("signup"), payload)
 
     def _signin_without_captcha(self: Self, payload: dict) -> HttpResponseBase:
-        return self._post_without_captcha(reverse('login'), payload)
+        return self._post_without_captcha(reverse("login"), payload)
 
     def _post_without_captcha(
         self: Self,

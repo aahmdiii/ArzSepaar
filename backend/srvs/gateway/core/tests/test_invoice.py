@@ -1,26 +1,38 @@
 import datetime
 import json
 import os
-from unittest.mock import patch
-from typing_extensions import Self
+from unittest.mock import (
+    patch,
+)
 
-from django.urls import reverse
-from django.utils import timezone
-from rest_framework import status
-from rest_framework.response import Response
+from django.urls import (
+    reverse,
+)
+from django.utils import (
+    timezone,
+)
+from rest_framework import (
+    status,
+)
+from rest_framework.response import (
+    Response,
+)
 from rest_framework.test import (
-    APITestCase,
     APIClient,
+    APITestCase,
+)
+from typing_extensions import (
+    Self,
 )
 
 from backend.srvs.gateway.core.models import (
     Currency,
     Invoice,
+    User,
 )
-from backend.srvs.gateway.core.models import User
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
-TEST_DATA_DIR = os.path.join(TESTS_DIR, 'test_data')
+TEST_DATA_DIR = os.path.join(TESTS_DIR, "test_data")
 
 
 class InvoiceViewSetTestCase(APITestCase):
@@ -39,93 +51,90 @@ class InvoiceViewSetTestCase(APITestCase):
         self.invoice_with_payment = Invoice.objects.get(reference="c14643d4fc")
 
     def test_public_generate_payment_invoice(self: Self):
-        url = reverse(
-            'invoices-detail',
-            args=[self.invoice_with_no_payment.id]) + "generate-payment/",
+        url = (
+            reverse("invoices-detail", args=[self.invoice_with_no_payment.id])
+            + "generate-payment/",
+        )
 
         currency = Currency.objects.get(name="BTC")
 
         payload = {
-            "currency": currency.id
+            "currency": currency.id,
         }
-        response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        response = self.client.post(url, payload, format="json")
+        assert response.status_code == status.HTTP_200_OK
 
         # check payment values are correct
-        self.assertEqual(response.data["coin_code"], currency.name)
-        self.assertEqual(float(response.data["amount"]), 0.226993)
-        self.assertEqual(float(response.data["fee"]), 0.001000)
+        assert response.data["coin_code"] == currency.name
+        assert float(response.data["amount"]) == 0.226993
+        assert float(response.data["fee"]) == 0.001
 
     def test_generate_payment_invoice_not_successful_invoice_has_payment(
         self: Self,
     ):
-        url = reverse(
-            'invoices-detail',
-            args=[self.invoice_with_payment.id]) + "generate-payment/",
+        url = (
+            reverse("invoices-detail", args=[self.invoice_with_payment.id])
+            + "generate-payment/",
+        )
 
         currency = Currency.objects.get(name="BTC")
 
         payload = {
-            "currency": currency.id
+            "currency": currency.id,
         }
-        response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        response = self.client.post(url, payload, format="json")
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
 
     def test_private_update_expired_statuses_invoice(self: Self):
-        url = reverse('_invoices-list') + "update-expired-statuses/"
+        url = reverse("_invoices-list") + "update-expired-statuses/"
 
         response: Response
-        with patch('django.utils.timezone.now') as mock_now:
+        with patch("django.utils.timezone.now") as mock_now:
             mock_now.return_value = timezone.make_aware(
                 timezone.datetime(2023, 5, 31),
                 timezone=datetime.timezone.utc,
             )
             response = self.client.post(url)
 
-        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        assert response.status_code == status.HTTP_204_NO_CONTENT
 
         # check invoices got expired
-        self.assertEqual(
-            Invoice.objects.filter(status=Invoice.Status.EXPIRED).count(),
-            0,
-        )
+        assert Invoice.objects.filter(status=Invoice.Status.EXPIRED).count() == 0
 
     def test_private_update_statuses_invoice(self: Self):
-        url = reverse('_invoices-list') + "update-statuses/"
+        url = reverse("_invoices-list") + "update-statuses/"
 
         response: Response
-        with patch('django.utils.timezone.now') as mock_now:
+        with patch("django.utils.timezone.now") as mock_now:
             mock_now.return_value = timezone.make_aware(
                 timezone.datetime(2023, 5, 31),
                 timezone=datetime.timezone.utc,
             )
             response = self.client.post(url)
 
-        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        assert response.status_code == status.HTTP_204_NO_CONTENT
 
         # check invoices got expired
-        self.assertEqual(
-            Invoice.objects.filter(status=Invoice.Status.EXPIRED).count(),
-            0,
-        )
+        assert Invoice.objects.filter(status=Invoice.Status.EXPIRED).count() == 0
 
     def test_self_export_invoice(self: Self):
         self.user = User.objects.get(username="max@zion.ae")
 
-        with (patch('backend.srvs.gateway.core.signals.get_client_ip') as
-              mock_get_client_ip):
+        with patch(
+            "backend.srvs.gateway.core.signals.get_client_ip"
+        ) as mock_get_client_ip:
             mock_get_client_ip.return_value = "localhost"
             self.client.force_login(user=self.user)
 
-        url = reverse('self_invoices-list') + "export/"
+        url = reverse("self_invoices-list") + "export/"
         response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        assert response.status_code == status.HTTP_200_OK
 
         expected_data_path = os.path.join(
             TEST_DATA_DIR,
-            'invoice_self_export.json',
+            "invoice_self_export.json",
         )
-        with open(expected_data_path, 'r') as f:
+        with open(expected_data_path) as f:
             expected_data = json.load(f)
 
         lines = response.content.decode().split()
@@ -141,6 +150,6 @@ class InvoiceViewSetTestCase(APITestCase):
                 row[key] = value
             result.append(row)
 
-        response_data = sorted(result, key=lambda x: x['id'])
+        response_data = sorted(result, key=lambda x: x["id"])
 
-        self.assertEqual(response_data, expected_data)
+        assert response_data == expected_data
