@@ -141,6 +141,7 @@ class ShopSerializer(BaseSerializer):
 class UserSerializer(ModelSerializer):
     tokens: ShopTokenSerializer = ShopTokenSerializer(many=True)
     default_shop: ShopSerializer = ShopSerializer()
+    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = User
@@ -150,17 +151,16 @@ class UserSerializer(ModelSerializer):
             "last_name",
             "email",
             "phone",
-            "is_active",
             "company",
             "tokens",
             "default_shop",
+            "status",
         ]
         read_only_fields = [
             "id",
             "first_name",
             "last_name",
             "email",
-            "is_active",
             "tokens",
             "company",
             "phone",
