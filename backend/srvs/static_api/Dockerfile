@@ -1,4 +1,4 @@
-FROM python:3.10-slim-bullseye as BUILD
+FROM python:3.11-slim-bullseye as BUILD
 
 # copy codes
 COPY backend.srvs.gateway/manage.pex /bin

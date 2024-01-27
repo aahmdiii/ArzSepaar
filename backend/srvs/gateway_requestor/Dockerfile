@@ -1,4 +1,4 @@
-FROM python:3.10-slim-bullseye
+FROM python:3.11-slim-bullseye
 
 COPY backend.srvs.gateway_requestor/run.pex /bin
 
