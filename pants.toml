@@ -15,7 +15,7 @@ backend_packages = [
 enabled = false
 
 [python]
-interpreter_constraints = ["CPython==3.10.*"]
+interpreter_constraints = ["CPython==3.11.*"]
 
 [docker]
 build_args = ["CI_IMAGE_TAG", "CI_IMAGE_TAG_LATEST"]
