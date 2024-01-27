@@ -3181,6 +3181,7 @@ class Withdrawal(TransactionRequest):
             else:
                 raise ValueError("invalid type")
             self.fee = self.currency.calculated_fee
+            self.commission = 0
 
             if self.fee >= self.amount:
                 raise DustTransaction

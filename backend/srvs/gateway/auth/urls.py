@@ -15,18 +15,25 @@ from backend.srvs.gateway.auth.views import (
 )
 
 urlpatterns = [
-    path("signup/", SignUpView.as_view(), name="signup"),
+    path("signup", SignUpView.as_view(), name="signup"),
     path(
-        "password/change/",
+        "password/change",
         PasswordChangeView.as_view(
             success_url=reverse_lazy("account_change_password_done"),
         ),
         name="account_change_password",
     ),
     path(
-        "password/change/done/",
+        "password/reset/key",
+        PasswordChangeView.as_view(
+            success_url=reverse_lazy("account_reset_password_from_key_done"),
+        ),
+        name="account_reset_password_from_key",
+    ),
+    path(
+        "password/change/done",
         TemplateView.as_view(template_name="account/password_change_done.html"),
         name="account_change_password_done",
     ),
-    path("ref/<str:referral_slug>/", referral_view, name="referral"),
+    path("ref/<str:referral_slug>", referral_view, name="referral"),
 ]
