@@ -230,7 +230,7 @@ elif settings.DEBUG:
 
     urlpatterns += [
         path(
-            "core-auth/",
+            "api-auth/",
             include("rest_framework.urls", namespace="rest_framework"),
         ),
         path("schema/", SpectacularAPIView.as_view(), name="schema"),
