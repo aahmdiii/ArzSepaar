@@ -1,5 +1,5 @@
 import React, {FC, ReactNode, useEffect, useState} from 'react';
-import {DateSelect, FilterContainer, ZionSelect,} from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ZionSelect,} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -67,8 +67,11 @@ const Payments: FC = () => {
   const { mutate: getCurrencies } = useMutation(
     transactions.useGetCurrenciesShop
   );
+
   const [currencyList, setCurrencyList] = useState<IOptionItemSelectBox[]>([]);
+  const [filterProps, setFilterProps] = useState<any>();
   const getPaymentsTransactions = (filterParams: object | undefined) => {
+    setFilterProps(filterParams);
     getTransactions(
       { id: currentShop?.id, params: filterParams },
       {
@@ -79,6 +82,7 @@ const Payments: FC = () => {
       }
     );
   };
+
 
   const applyFilter = () => {
     setFieldInput((prevFilterField) => {
@@ -341,6 +345,8 @@ const Payments: FC = () => {
           paymentsList={paymentList}
           isLoading={loadingData}
           count={countPage}
+          getPaymentsTransactions={getPaymentsTransactions}
+          filterProps={filterProps}
         />
         {data?.data.count === 0 && !loadingData && (
           <Box textAlign="left" padding="0 0 20px 20px">

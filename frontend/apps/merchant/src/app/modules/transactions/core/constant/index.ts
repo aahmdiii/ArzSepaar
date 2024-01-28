@@ -332,6 +332,7 @@ export const statusConversions = [
 
 export const colorStatus: IColorStatus = {
   accepting: '#09BA69',
+  resolved: '#09BA69',
   success: '#09BA69',
   completed: '#09BA69',
   finished: '#09BA69',

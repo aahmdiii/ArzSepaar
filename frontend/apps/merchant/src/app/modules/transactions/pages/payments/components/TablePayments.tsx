@@ -1,5 +1,5 @@
-import React, { FC, useState } from 'react';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import React, {FC, useState} from 'react';
+import {TableList, TableRowsLoader} from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {
@@ -21,13 +21,20 @@ import PaymentModal from './PaymentModal';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {Separator} from '@new-zion/theme-ui';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import {useMutation} from '@tanstack/react-query';
+import {transactions} from '@merchant/app/modules/transactions/core/services';
+import {toast} from 'react-toastify';
 
 const TablePayments: FC<IPaymentTableProp> = ({
   paymentsList,
   isLoading,
   count,
+  getPaymentsTransactions,
+  filterProps
 }) => {
   const theme = useTheme();
+  const {currentShop} = useShopContext();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [information, setInformationModal] = useState<IPaymentTable>({
     amount: '',
@@ -63,7 +70,18 @@ const TablePayments: FC<IPaymentTableProp> = ({
     }
     return paymentsListHeaderTable;
   };
-
+  const {mutate: postResolve, isLoading: loading} = useMutation(
+    transactions.usePostResolve
+  );
+  const resolve = () => {
+    postResolve({params: {shopId: currentShop?.id, id: information.id}}, {
+      onSuccess: () => {
+        toast.success('Status has resolved successfully');
+        setIsOpen(false);
+        getPaymentsTransactions(filterProps);
+      }
+    });
+  };
   return (
     <>
       <TableList headerCells={dataHeaderPaymentTable()}>
@@ -82,14 +100,14 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     </TableCell>
                     <TableCell
                       align="center"
-                      sx={{ display: isMobile ? 'none' : 'table-cell' }}
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.received_amount)}
                       &nbsp; ({row.currency})
                     </TableCell>
                     <TableCell
                       align="center"
-                      sx={{ display: isMobile ? 'none' : 'table-cell' }}
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.outcome_amount)}
                       &nbsp; ({row.currency})
@@ -113,7 +131,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     </TableCell>
                     <TableCell
                       align="center"
-                      sx={{ display: isMiniMobile ? 'none' : 'table-cell' }}
+                      sx={{display: isMiniMobile ? 'none' : 'table-cell'}}
                     >
                       {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
                     </TableCell>
@@ -125,9 +143,9 @@ const TablePayments: FC<IPaymentTableProp> = ({
                       }}
                     >
                       <SvgIcon
-                        sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
+                        sx={{width: '20 px', height: '20px', opacity: '0.6'}}
                       >
-                        <EyeIcon />
+                        <EyeIcon/>
                       </SvgIcon>
                     </TableCell>
                   </TableRow>
@@ -136,17 +154,19 @@ const TablePayments: FC<IPaymentTableProp> = ({
             )}
           </>
         ) : isMobile ? (
-          <TableRowsLoader rowsNum={10} column={5} />
+          <TableRowsLoader rowsNum={10} column={5}/>
         ) : isMiniMobile ? (
-          <TableRowsLoader rowsNum={10} column={4} />
+          <TableRowsLoader rowsNum={10} column={4}/>
         ) : (
-          <TableRowsLoader rowsNum={10} column={7} />
+          <TableRowsLoader rowsNum={10} column={7}/>
         )}
       </TableList>
       <PaymentModal
         setIsOpen={setIsOpen}
         isOpen={isOpen}
         listTable={information}
+        resolve={resolve}
+        loading={loading}
       />
     </>
   );

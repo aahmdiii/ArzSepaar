@@ -182,6 +182,10 @@ const SecurityGeneral: FC = () => {
             title={t('global.phoneNumber')}
             informationText={profileInformation?.data.results[0].phone}
           />
+          <InformationCard
+            title={t('account.general.KYCStatus')}
+            informationText={profileInformation?.data.results[0].status}
+          />
         </Box>
       </ZionBaseCard>
       <Box mt={2}>

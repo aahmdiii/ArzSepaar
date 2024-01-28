@@ -272,7 +272,8 @@
     "payinHash": "Payin hash",
     "fee": "Fee",
     "rate": "Rate",
-    "depositHash": "Deposit hash"
+    "depositHash": "Deposit hash",
+    "resolve": "Resolve"
   },
   "analytics": {
     "today": "Today",
@@ -430,7 +431,8 @@
       "addHereTeam": "Add here team members and assign roles of them",
       "chooseWhatFeatures": "Choose what features you want to be available for this user",
       "deleteUser": "Delete User",
-      "access": "Access"
+      "access": "Access",
+      "KYCStatus": "KYC status"
     },
     "security": {
       "description": "We recommend to change your password at least once in a few months for security reasons",

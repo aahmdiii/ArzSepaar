@@ -15,8 +15,10 @@ import moment from 'moment/moment';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import {Separator} from '@new-zion/theme-ui';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
 
-const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable}) => {
+const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve, loading}) => {
   const {t} = useTranslation();
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
@@ -41,8 +43,8 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable}) => {
       minWidth="600px"
       title={'Payment details'}
     >
-      <Box display="flex" alignItems="center" mt={1}>
-        <Box display="flex" flexDirection="column" width="100%" height={'450px'} overflow="scrool">
+      <Box display="flex" flexDirection="column" mt={1}>
+        <Box display="flex" flexDirection="column" width="100%" height={'480px'} overflow="scrool">
           {fieldOrderTransactionModal.map((item: string) => {
             return (
               <Box
@@ -79,6 +81,14 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable}) => {
               </Box>
             );
           })}
+          <Box>
+            <Button variant="contained" sx={{marginBottom: '5px'}} onClick={() => resolve()}>
+              {loading ? (
+                <CircularProgress size={20} color="inherit" />
+              ) : (<Typography>{t('transactions.resolve')}</Typography>)
+              }
+            </Button>
+          </Box>
         </Box>
       </Box>
     </ZionModal>

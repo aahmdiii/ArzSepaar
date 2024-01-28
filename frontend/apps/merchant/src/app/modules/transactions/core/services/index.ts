@@ -1,5 +1,5 @@
 import apiService from '@merchant/core/services';
-import {Params, ParamsId} from '@merchant/core/models';
+import {Params, ParamsId, ParamsResolve} from '@merchant/core/models';
 
 export const SHOP_URL = 'shops/';
 
@@ -12,4 +12,6 @@ export const transactions = {
     apiService.get(SHOP_URL + id + '/withdrawals/?ordering=-created_at', { params }),
   useGetCurrenciesShop: ({ id }: ParamsId) =>
     apiService.get(SHOP_URL + id + '/currencies/?ordering=-created_at&limit=99'),
+  usePostResolve: ({ params }: ParamsResolve) =>
+    apiService.post(`${SHOP_URL}${params.shopId}/payments/${params.id}/resolve/`),
 };

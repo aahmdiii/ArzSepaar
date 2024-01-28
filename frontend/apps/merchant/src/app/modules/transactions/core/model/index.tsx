@@ -28,6 +28,8 @@ export interface IPaymentTableProp {
   paymentsList: IPaymentTable[];
   isLoading: boolean;
   count: number;
+  getPaymentsTransactions: (value: object | undefined) => void;
+  filterProps: object;
 }
 
 export interface IWithdrawals {
@@ -93,6 +95,8 @@ export interface IPaymentModal {
   isOpen: boolean;
   setIsOpen: (event: boolean) => void;
   listTable: IPaymentTable;
+  resolve: () => void;
+  loading: boolean;
 }
 
 export interface IFieldInput {
