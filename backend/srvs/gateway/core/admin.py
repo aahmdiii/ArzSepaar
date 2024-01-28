@@ -692,6 +692,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         "extract_transaction",
         "extract_internal_transaction",
     ]
+    raw_id_fields = ("preliminary_transaction", "moderator")
 
     def transaction_link(self: Self, obj: Payment):
         if len(obj.transactions.all()) == 0:
@@ -993,6 +994,7 @@ class InternalTransactionAdmin(admin.ModelAdmin):
         "transaction__transaction_hash",
     )
     ordering = ("-created_at",)
+    raw_id_fields = ("transaction_request", "shop")
 
     def transaction_request_link(self: Self, obj):
         if obj.transaction_request:
