@@ -341,7 +341,7 @@ EMAIL_HOST_PASSWORD = env.str("EMAIL_HOST_PASSWORD")
 EMAIL_PORT = env.int("EMAIL_PORT")
 
 # facebook pixel
-FACEBOOK_PIXEL_ID = env.str("FACEBOOK_PIXEL_ID")
+FACEBOOK_PIXEL_ID = env.str("FACEBOOK_PIXEL_ID", "0")
 
 # Apps
 ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])
