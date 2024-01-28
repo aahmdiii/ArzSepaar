@@ -40,7 +40,7 @@ jobs:
         env:
           DYNAMIC_TAG: workflow
         run: |
-          pants package ::
+          pants package backend::
       - name: Publish
         run: |
-          pants publish ::
+          pants publish backend::
