@@ -152,8 +152,8 @@ class TronAdapter(BlockchainAdapterInterface):
         amount: int,
     ) -> TransactionBuilder:
         account_resource = self.client.get_account_resource(sender)
-        free_net_limit = account_resource["freeNetLimit"]
-        net_limit = account_resource["NetLimit"]
+        free_net_limit = account_resource.get("freeNetLimit") or 0
+        net_limit = account_resource.get("NetLimit") or 0
         free_net_used = account_resource.get("freeNetUsed") or 0
         net_used = account_resource.get("NetUsed") or 0
         # TODO: we can calculate needed_net in future
