@@ -1,8 +1,10 @@
 from allauth.account.views import (
     PasswordChangeView,
+    password_reset_from_key,
 )
 from django.urls import (
     path,
+    re_path,
     reverse_lazy,
 )
 from django.views.generic import (
@@ -23,11 +25,9 @@ urlpatterns = [
         ),
         name="account_change_password",
     ),
-    path(
-        "password/reset/key",
-        PasswordChangeView.as_view(
-            success_url=reverse_lazy("account_reset_password_from_key_done"),
-        ),
+    re_path(
+        r"^password/reset/key/(?P<uidb36>[0-9A-Za-z]+)-(?P<key>.+)/?$",
+        password_reset_from_key,
         name="account_reset_password_from_key",
     ),
     path(
