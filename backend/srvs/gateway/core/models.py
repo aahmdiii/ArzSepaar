@@ -4192,6 +4192,10 @@ class DailyCurrencyDepositViewTable(ViewTable):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=CRYPTO_DECIMAL_PLACES,
     )
+    amount: DecimalField[int] = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=PRICE_DECIMALS,
+    )
 
     @classmethod
     def get_query(cls):
@@ -4207,6 +4211,7 @@ class DailyCurrencyDepositViewTable(ViewTable):
                 date=Trunc("created_at", "day"),
                 estimated_value=InternalTransaction.estimated_value_calculator(),
                 owner_id=F("shop__owner"),
+                standard_amount=F("amount") / (10 ** F("currency__coin__decimals")),
             )
             .values(
                 "currency__name",
@@ -4217,6 +4222,7 @@ class DailyCurrencyDepositViewTable(ViewTable):
             .annotate(
                 value=Sum("estimated_value"),
                 created_at=F("date"),
+                amount=F("standard_amount"),
                 currency_name=F("currency__name"),
             )
             .order_by("-created_at")
@@ -4235,17 +4241,18 @@ class DailyCurrencyDepositViewTable(ViewTable):
         result = queryset.values(
             "currency_name",
         ).annotate(
-            amount=Sum("value", output_field=DecimalField()),
+            value=Sum("value", output_field=DecimalField()),
+            amount=Sum("amount", output_field=DecimalField()),
         )
 
         total = 0
-        invoices_total = result.aggregate(total_value=Sum("amount"))
+        invoices_total = result.aggregate(total_value=Sum("value"))
         if invoices_total["total_value"]:
             total = invoices_total["total_value"]
 
         result = result.annotate(
             percentage=(
-                (F("amount") * Value(99.99, output_field=DecimalField()))
+                (F("value") * Value(99.99, output_field=DecimalField()))
                 / Value(total, output_field=DecimalField())
             ),
         )

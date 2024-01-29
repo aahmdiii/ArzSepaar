@@ -997,13 +997,17 @@ class InviteSubscriptionCustomerSerializer(Serializer):
 
 class DailyDepositCurrencySerializer(Serializer):
     currency_name = CharField()
-    amount = DecimalField(
+    value = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
     )
     percentage = DecimalField(
         max_digits=5,
         decimal_places=2,
+    )
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=6,
     )
 
 
