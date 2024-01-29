@@ -7,7 +7,6 @@ const AccountRoues = () => {
 
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/analytics/payment/line" />} />
       <Route path="/" element={<Analytics/>} >
         <Route index path="payment/:chartType" element={<PaymentStatistics />} />
         <Route path="currency" element={<CurrencyStatistics />} />

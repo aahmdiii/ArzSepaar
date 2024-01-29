@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import React, { FC, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import TabHeader from '@merchant/app/modules/invoice/core/components/TabHeader';
 import { listTabsItem } from '@merchant/app/modules/invoice/core/constant';
@@ -13,6 +13,10 @@ const InvoiceTools: FC = () => {
     setUrl(newValue);
     navigate(`/payment-tools/${newValue}`);
   };
+
+  useEffect(() => {
+    setUrl(location.pathname.split('/')[2])
+  }, [location.pathname]);
 
   return (
     <Box mb={4} mt={2}>

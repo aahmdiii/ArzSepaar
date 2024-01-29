@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import TabHeader from '@merchant/app/modules/account/core/components/TabHeadet';
 import { listTabsItem } from '@merchant/app/modules/account/core/constant';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -13,6 +13,10 @@ const Account: FC = () => {
     setUrl(newValue);
     navigate(`/account/${newValue}`);
   };
+
+  useEffect(() => {
+    setUrl(location.pathname.split('/')[2])
+  }, [location.pathname]);
 
   return (
     <Box mb={4} mt={2}>

@@ -1,4 +1,4 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {ZionTab} from '@new-zion/theme-ui';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
 import Box from '@mui/material/Box';
@@ -14,6 +14,10 @@ const SettingPage:FC = () => {
     setUrl(newValue)
     navigate(`/settings/${newValue}`)
   }
+
+  useEffect(() => {
+    setUrl(location.pathname.split('/')[2])
+  }, [location.pathname]);
 
   return (
     <>

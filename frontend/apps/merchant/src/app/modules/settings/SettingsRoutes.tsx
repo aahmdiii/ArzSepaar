@@ -9,7 +9,6 @@ import CoinsSettings from '@merchant/app/modules/settings/pages/coins-settings';
 const SettingsRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to='/settings/general' />} />
       <Route>
         <Route path="/" element={<SettingPage />}>
           <Route path="general" element={<General/>} />

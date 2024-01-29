@@ -7,10 +7,6 @@ import Shops from '@merchant/app/modules/account/pages/shops';
 const AccountRoues = () => {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={<Navigate to="/account/general" />}
-      />
       <Route path="/" element={<Account />}>
         <Route index path="/general" element={<General />} />
         <Route path="/security" element={<Security />} />

@@ -13,7 +13,6 @@ import EditSubscription from '@merchant/app/modules/invoice/pages/subscribtion/c
 const InvoiceRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/payment-tools/invoices" />} />
       <Route path="/" element={<InvoiceTools />}>
         <Route path="/invoices" element={<InvoiceLink />} />
         <Route path="/donations" element={<Donation />} />

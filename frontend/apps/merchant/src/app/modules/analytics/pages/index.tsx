@@ -40,6 +40,10 @@ const Analytics: FC = () => {
     );
   }, []);
 
+  useEffect(() => {
+    setUrl(location.pathname.split('/')[2])
+  }, [location.pathname]);
+
   return (
     <>
       <HeaderSection

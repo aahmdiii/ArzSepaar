@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import { ZionTab } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -18,6 +18,9 @@ const Transactions: FC = () => {
     setUrl(newValue);
     navigate(`/transactions/${newValue}`);
   };
+  useEffect(() => {
+    setUrl(location.pathname.split('/')[2])
+  }, [location.pathname]);
   return (
     <Box mt={2} mb={4}>
       <StyledContainer>

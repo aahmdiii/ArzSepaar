@@ -7,7 +7,6 @@ import Withdrawals from '@merchant/app/modules/transactions/pages/withdrawals';
 const TransactionRoutes = () => {
   return (
     <Routes>
-      <Route path='/' element={<Navigate to='/transactions/payments'/>} />
       <Route path='/'  element={<Transactions/>}>
         <Route path='payments' element={<Payments />} />
         <Route path='conversions' element={<Conversions />} />
