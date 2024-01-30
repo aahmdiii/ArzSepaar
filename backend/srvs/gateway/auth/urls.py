@@ -40,5 +40,5 @@ urlpatterns = [
         TemplateView.as_view(template_name="account/password_change_done.html"),
         name="account_change_password_done",
     ),
-    re_path(r"ref/<str:referral_slug>/?$", referral_view, name="referral"),
+    re_path(r"ref/(?P<referral_slug>[-\w]+)/?$", referral_view, name="referral"),
 ]
