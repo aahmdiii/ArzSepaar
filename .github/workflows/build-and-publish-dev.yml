@@ -39,12 +39,30 @@ jobs:
           base-branch: master
       - name: Bootstrap Pants
         run: pants --version
-      - name: Package
+      - name: Package backend
         env:
           DYNAMIC_TAG: workflow
         run: 'pants package backend::'
-      - name: Publish
+      - name: Package checkout panel
+        env:
+          DYNAMIC_TAG: workflow
+        run: 'pants package frontend:checkout-digitalocean-dev'
+      - name: Package merchant panel
+        env:
+          DYNAMIC_TAG: workflow
+        run: 'pants package frontend:merchant-digitalocean-dev'
+      - name: Package support panel
+        env:
+          DYNAMIC_TAG: workflow
+        run: 'pants package frontend:support-digitalocean-dev'
+      - name: Publish backend
         run: 'pants publish backend::'
+      - name: Publish checkout
+        run: 'pants publish frontend:checkout-digitalocean-dev'
+      - name: Publish merchant
+        run: 'pants publish frontend:merchant-digitalocean-dev'
+      - name: Publish support
+        run: 'pants publish frontend:support-digitalocean-dev'
   deploy_dev:
     runs-on: zion-dev
     needs: build_and_push
