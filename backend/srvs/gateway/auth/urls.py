@@ -1,9 +1,9 @@
 from allauth.account.views import (
     PasswordChangeView,
+    confirm_email,
     password_reset_from_key,
 )
 from django.urls import (
-    path,
     re_path,
     reverse_lazy,
 )
@@ -17,9 +17,9 @@ from backend.srvs.gateway.auth.views import (
 )
 
 urlpatterns = [
-    path("signup", SignUpView.as_view(), name="signup"),
-    path(
-        "password/change",
+    re_path(r"signup/?$", SignUpView.as_view(), name="signup"),
+    re_path(
+        r"password/change/?$",
         PasswordChangeView.as_view(
             success_url=reverse_lazy("account_change_password_done"),
         ),
@@ -30,10 +30,15 @@ urlpatterns = [
         password_reset_from_key,
         name="account_reset_password_from_key",
     ),
-    path(
-        "password/change/done",
+    re_path(
+        r"^confirm-email/(?P<key>[-:\w]+)/?$",
+        confirm_email,
+        name="account_confirm_email",
+    ),
+    re_path(
+        r"password/change/done/?$",
         TemplateView.as_view(template_name="account/password_change_done.html"),
         name="account_change_password_done",
     ),
-    path("ref/<str:referral_slug>", referral_view, name="referral"),
+    re_path(r"ref/<str:referral_slug>/?$", referral_view, name="referral"),
 ]
