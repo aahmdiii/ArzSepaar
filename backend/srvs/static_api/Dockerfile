@@ -26,6 +26,7 @@ ENV LIVE_COIN_WATCH_API_KEY=xxx
 ENV LIVE_COIN_WATCH_API_URL=xxx
 ENV CHECKOUT_SUBSCRIPTION_URL=xxx
 ENV FACEBOOK_PIXEL_ID=xxx
+ENV GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=xxx
 
 # extract static files
 RUN /bin/manage.pex collectstatic --noinput
