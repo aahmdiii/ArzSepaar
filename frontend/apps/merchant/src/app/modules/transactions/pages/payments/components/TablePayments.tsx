@@ -75,7 +75,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
   );
   const resolve = () => {
     postResolve({params: {shopId: currentShop?.id, id: information.id}}, {
-      onSuccess: () => {
+      onSuccess: ({data}) => {
         toast.success('Status has resolved successfully');
         setIsOpen(false);
         getPaymentsTransactions(filterProps);
