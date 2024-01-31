@@ -1097,6 +1097,14 @@ services:
       - rabbit
       - xrp-api
       - gateway-private
-
+  callback-api:
+    <<: *common
+    ports:
+      - "127.0.0.1:4000:80"
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests
+      - SUMSUB_WEBHOOK_SECRET=${SUMSUB_WEBHOOK_SECRET}
 networks:
   zion-overlay:

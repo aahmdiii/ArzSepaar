@@ -13,14 +13,14 @@ from backend.libs.cipher import (
     verify,
 )
 from backend.srvs.callback_api.settings import (
-    GATEWAY_REQUESTS_QUEUE,
+    GATEWAY_QUEUE,
     RABBIT_URL,
-    WEBHOOK_SECRET,
+    SUMSUB_WEBHOOK_SECRET,
 )
 
 gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
-    queue=GATEWAY_REQUESTS_QUEUE,
+    queue=GATEWAY_QUEUE,
 )
 
 
@@ -35,7 +35,7 @@ async def update_kyc_view(request: Request) -> Response:
 
     digest = headers.get("X-Payload-Digest")
 
-    if not verify(WEBHOOK_SECRET, body_str, digest):
+    if not verify(SUMSUB_WEBHOOK_SECRET, body_str, digest):
         raise Exception("Invalid signature!")
 
     body = await request.json()
