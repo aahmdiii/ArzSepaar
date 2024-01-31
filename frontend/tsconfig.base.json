@@ -16,9 +16,10 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@checkout/*": ["apps/checkout/src/*"],
       "@merchant/*": ["apps/merchant/src/*"],
       "@support/*": ["apps/support/src/*"],
-      "@checkout/*": ["apps/checkout/src/*"],
+      "@embeds/*": ["apps/embeds/src/*"],
       "@new-zion/assets/font": ["libs/assets/src/css/index.css"],
       "@new-zion/assets/png/*": ["libs/assets/src/png/*"],
       "@new-zion/assets/svg/*": ["libs/assets/src/svg/*"],
