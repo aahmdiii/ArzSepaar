@@ -192,6 +192,7 @@ const components = (theme: Theme) => {
           fontSize: 12,
           fontWeight: 600,
           color: colors.tertiary['100'],
+          width: 'max-content'
         },
       },
     },

@@ -7,7 +7,10 @@ import InputLabel from '@mui/material/InputLabel';
 export const FilledInputCallBack = styled(FilledInput)(({ theme }) => ({
   borderRadius: '8px',
   color: 'none',
-  backgroundColor: `${(theme.palette.secondary as ZionColor)['100']} !important`
+  backgroundColor: `${(theme.palette.secondary as ZionColor)['100']} !important`,
+  fontSize:'14px',
+  fontWeight: '600',
+  width: '85%',
 }))
 
 

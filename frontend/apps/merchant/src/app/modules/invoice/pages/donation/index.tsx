@@ -36,16 +36,13 @@ export const RadioDonation: FC<IRadioDonation> = ({
       display="flex"
       alignItems="center"
       justifyContent="space-between"
-      pr={6}
-      mt={2}
     >
       <Box>
         <Typography
-          variant="smallMedium"
+          variant="smallSemiBold"
           color={(theme) =>
-            (theme.palette.primary as ZionColor)['contrastText']
+            (theme.palette.tertiary as ZionColor)['100']
           }
-          sx={{ opacity: '0.6' }}
         >
           {title}
         </Typography>

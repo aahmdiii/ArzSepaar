@@ -18,6 +18,7 @@ const colors = {
     800: '#E7E5E4',
     900: '#E7E8F1',
     A100: '#DBECDE',
+    A200: '#A5A6A8',
   },
   tertiary: {
     main: '#CBD5E1',

@@ -13,7 +13,7 @@ export const ModalDonation = styled(Box)(({theme}) => ({
   maxHeight: '500px',
   overflowY: 'scroll',
   mt: '10px',
-  paddingRight: 5,
+  paddingRight: '40px',
   paddingTop: 0,
   '&::-webkit-scrollbar': {
     width: '2px',

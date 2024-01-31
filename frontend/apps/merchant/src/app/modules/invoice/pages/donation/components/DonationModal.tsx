@@ -1,14 +1,14 @@
-import { ZionModal } from '@new-zion/theme-ui';
-import React, { FC, ReactNode } from 'react';
+import {ZionModal} from '@new-zion/theme-ui';
+import React, {FC, ReactNode} from 'react';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import { InputLabelEmail } from '@merchant/app/modules/account/core/style';
-import { FilledInputCallBack } from '@merchant/app/modules/settings/pages/general/core/style';
+import {ZionColor} from '@mui/material/styles/createPalette';
+import {InputLabelEmail} from '@merchant/app/modules/account/core/style';
+import {FilledInputCallBack} from '@merchant/app/modules/settings/pages/general/core/style';
 import FormControl from '@mui/material/FormControl';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
-import { ModalDonation } from '@merchant/app/modules/invoice/core/style';
+import {ModalDonation} from '@merchant/app/modules/invoice/core/style';
 import DonationLink from '@merchant/app/modules/invoice/pages/donation/components/DonationLink';
 import {useTranslation} from 'react-i18next';
 
@@ -44,22 +44,25 @@ const DonationModal: FC<IDonationModal> = ({
       isOpen={isOpenModal}
       title={titleModal}
       description={descriptionModal}
-      minWidth="700px"
+      minWidth="600px"
+      maxWidth="600px"
     >
       <ModalDonation>
-        <Typography variant="largeBold" marginTop="10px">
+        <Typography variant="largeBold" marginTop="20px">
           {t('donation.linkAddress')}
         </Typography>
         <Typography
           variant="smallMedium"
-          color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-          sx={{ marginTop: '10px' }}
+          color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+          sx={{marginTop: '7px', opacity: '0.6'}}
         >
           {t('donation.chooseTheAddress')}
         </Typography>
-        <FormControl fullWidth variant="filled" sx={{ mt: 2 }}>
+        <FormControl fullWidth variant="filled" sx={{mt: 1.5}}>
           <InputLabelEmail variant="filled" shrink={true}>
-            {t('donation.donationLink')}
+            <Typography variant="xxxSmallSemiBold">
+              {t('donation.donationLink')}
+            </Typography>
           </InputLabelEmail>
           <FilledInputCallBack
             disableUnderline={true}
@@ -67,28 +70,32 @@ const DonationModal: FC<IDonationModal> = ({
             onChange={(event) => setSlug(event.target.value)}
             startAdornment={
               <InputAdornment position="start">
-                {`${import.meta.env.VITE_CHECKOUT}donation/`}
+                <Typography variant="smallSemiBold" color={(theme) =>
+                  (theme.palette.secondary as ZionColor)['A200']
+                }>
+                  {`${import.meta.env.VITE_CHECKOUT.substr(0, 20)}...donation/`}
+                </Typography>
               </InputAdornment>
             }
           />
         </FormControl>
-        <Box mt={2} display="flex" flexDirection="column">
+        <Box mt={2.5} display="flex" flexDirection="column">
           <Typography variant="largeBold">{t('donation.shownFields')}</Typography>
           <Typography
             variant="smallMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-            sx={{ marginTop: '10px' }}
+            color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+            sx={{marginTop: '5px', opacity: '0.6'}}
           >
             {t('donation.HereYouCanCreateYourDonation')}
           </Typography>
           {children}
         </Box>
-        {isEditMode && <DonationLink slug={slugValue} />}
+        {isEditMode && <DonationLink slug={slugValue}/>}
         <Box display="flex" alignItems="center">
-          <Button variant="contained" size="large" onClick={submitCallBack}>
+          <Button variant="contained" onClick={submitCallBack}>
             {isEditMode ? t('donation.save') : t('global.createLink')}
           </Button>
-          <Button sx={{ ml: 2 }} onClick={cancelCallback}>
+          <Button sx={{ml: 2}} onClick={cancelCallback}>
             <Typography color="error" onClick={() => setIsOpenModal(false)}>
               {t('global.cancel')}
             </Typography>

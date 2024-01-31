@@ -15,6 +15,7 @@ declare module '@mui/material/styles/createPalette' {
     800?: string;
     900?: string;
     '100A'?: string;
+    'A200'?: string;
     dark?: string;
     contrastText?: string;
   }
