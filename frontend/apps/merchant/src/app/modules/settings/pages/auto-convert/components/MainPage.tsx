@@ -137,7 +137,7 @@ const MainPage: FC<IMainPage> = ({
               callback={(event) => setAutoConvertSwitchValue(event)}
               isChecked={autoConvertSwitchValue}
               value={autoConvertSwitchValue}
-              isDisabled={disableChange}
+              isDisabled={true}
             />
           </Box>
           <Box display="flex" flexDirection="column" mt={2}>
