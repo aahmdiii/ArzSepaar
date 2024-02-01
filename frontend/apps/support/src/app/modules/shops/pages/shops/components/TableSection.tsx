@@ -58,8 +58,20 @@ const TableSection: FC<List> = ({ listShops }) => {
         link: '/wallets?shop=' + id,
       },
       {
-        label: 'Transactions',
-        link: '/transactions?shop=' + id,
+        label: 'Payments',
+        link: '/transactions/payments?shop=' + id,
+      },
+      {
+        label: 'Withdrawals',
+        link: '/transactions/withdrawals?shop=' + id,
+      },
+      {
+        label: 'Conversions',
+        link: '/transactions/conversions?shop=' + id,
+      },
+      {
+        label: 'Blockchain Transactions',
+        link: '/blockchain-transactions?shop=' + id,
       },
     ];
   };

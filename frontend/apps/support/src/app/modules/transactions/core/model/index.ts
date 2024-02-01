@@ -1,58 +1,200 @@
 import { ReactNode } from 'react';
 
+export interface IListTabsItem {
+  label: string;
+  value: string;
+  isDisable: boolean;
+}
+
 export interface IGridSection {
   children: ReactNode;
 }
 
-export interface IListTransaction {
+export interface IConversion {
+  reference: string;
+  amount: number;
   currency: string;
+  converted_amount: number;
+  commission: number;
+  type: number;
   created_at: string;
-  amount: string;
-  fee: number;
+  status: string;
   id: string;
-  type: string;
+  destination_currency: string;
 }
 
-export type Params = {
-  id: string;
-};
-
-export interface IDataTransaction {
-  id: string;
-  payment: string;
+export interface IListWithdrawal {
+  reference: string;
+  amount: number;
+  address: string;
   created_at: string;
-  transaction_hash: string;
-  amount: string;
+  status: string;
+  id: string;
   currency: string;
-  fee: string;
-  created_at__gt?: string;
-  created_at__lt?: string;
 }
 
-export interface IFilterSession {
+export interface IGridSection {
+  children: ReactNode;
+}
+
+export interface IListPayment {
+  reference: string;
+  amount: string;
+  address: string;
+  currency: string;
+  created_at: string;
+  status: string;
+  id: string;
+}
+
+export interface IApiConversion {
   limit?: number;
   offset?: number;
-  transactionHash?: string;
   type?: string;
-  shop?: string | null;
-  createdAtLt?: string;
-  createdAtGt?: string;
+  status?: string;
+  created_at__gt?: string;
+  created_at__lt?: string;
+  preliminary_transaction__shop?: string | null;
 }
 
-export interface IFilter {
+export interface IFilterSectionConversion {
+  limit?: number;
+  offset?: number;
+  type?: string;
+  status?: string;
+  createdAtGt?: string;
+  createdAtLt?: string;
+  shop?: string | null;
+}
+
+export interface IFilterSectionPayment {
+  limit?: number;
+  offset?: number;
+  type?: string;
+  status?: string;
+  feePaidByUser?: string;
+  fixesRate?: string;
+  orderId?: string;
+  reference?: string;
+  transactionHash?: string;
+  createdAtGt?: string;
+  createdAtLt?: string;
+  shop?: string | null;
+}
+
+export interface IFilterSectionWithdrawal {
+  limit?: number;
+  offset?: number;
+  address?: string;
+  reference?: string;
+  type?: string;
+  status?: string;
+  createdAtGt: string;
+  createdAtLt: string;
+  shop?: string | null;
+}
+
+export interface APIWithdrawal {
+  limit?: number;
+  offset?: number;
+  address__icontains?: string;
+  reference__icontains?: string;
+  type?: string;
+  status?: string;
+  created_at__gt?: string;
+  created_at__lt?: string;
+  preliminary_transaction__shop?: string | null;
+}
+
+export interface APIPayment {
+  limit?: number;
+  offset?: number;
+  fee_paid_by_user?: string;
+  reference__icontains?: string;
+  type?: string;
+  status?: string;
+  fixed_rate?: string;
+  order_id__icontains?: string;
+  transactions__transaction_hash__icontains?: string;
+  created_at__gt?: string;
+  created_at__lt?: string;
+  preliminary_transaction__shop?: string | null;
+}
+
+export interface IFilterConversion {
   setInputValues: (values: {
-    transaction_hash: string;
     type: string;
-    transaction_request__preliminary_transaction__shop: string | null;
+    status: string;
     created_at__gt: string;
     created_at__lt: string;
+    preliminary_transaction__shop: string | null;
   }) => void;
   inputValues: {
-    transaction_hash: string;
     type: string;
-    transaction_request__preliminary_transaction__shop: string | null;
+    status: string;
     created_at__gt: string;
     created_at__lt: string;
+    preliminary_transaction__shop: string | null;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  totalCount: number;
+  closeFilter: () => void;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
+}
+
+export interface IFilterPayment {
+  setInputValues: (values: {
+    fee_paid_by_user: string;
+    fixed_rate: string;
+    status: string;
+    order_id__icontains: string;
+    reference__icontains: string;
+    type: string;
+    transactions__transaction_hash__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+    preliminary_transaction__shop: string | null;
+  }) => void;
+  inputValues: {
+    fee_paid_by_user: string;
+    fixed_rate: string;
+    status: string;
+    order_id__icontains: string;
+    reference__icontains: string;
+    type: string;
+    transactions__transaction_hash__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+    preliminary_transaction__shop: string | null;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  totalCount: number;
+  closeFilter: () => void;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
+}
+
+export interface IFilterWithdrawal {
+  setInputValues: (values: {
+    address__icontains: string;
+    reference__icontains: string;
+    type: string;
+    status: string;
+    created_at__gt: string;
+    created_at__lt: string;
+    preliminary_transaction__shop: string | null
+  }) => void;
+  inputValues: {
+    address__icontains: string;
+    reference__icontains: string;
+    type: string;
+    status: string;
+    created_at__gt: string;
+    created_at__lt: string;
+    preliminary_transaction__shop:string | null
   };
   apply: () => void;
   isLoading: boolean;

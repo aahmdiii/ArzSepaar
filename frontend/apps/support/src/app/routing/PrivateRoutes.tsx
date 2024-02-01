@@ -1,12 +1,11 @@
 import { FC, lazy, Suspense } from 'react';
 import { Route, Routes, Navigate } from 'react-router-dom';
 import { WithChildren } from '../../core/models';
-import Box from '@mui/material/Box';
 
 const PrivateRoutes = () => {
   const ShopsRoutes = lazy(() => import('../modules/shops/ShopsRoutes'));
-  const TransactionsRoutes = lazy(
-    () => import('../modules/transactions/TransactionsRoutes')
+  const BlockchainTransactionsRoutes = lazy(
+    () => import('@support/app/modules/blockchain-transactions/BlockchainTransactionsRoutes')
   );
   const SessionsRoutes = lazy(
     () => import('../modules/sessions/SessionRoutes')
@@ -14,8 +13,8 @@ const PrivateRoutes = () => {
   const CurrenciesRoutes = lazy(
     () => import('../modules/currencies/CurrenciesRoutes')
   );
-  const RequestRoutes = lazy(
-    () => import('../modules/requests/RequestsRoutes')
+  const TransactionsRoutes = lazy(
+    () => import('@support/app/modules/transactions/TransactionRoutes')
   );
   const UserRoutes = lazy(() => import('../modules/users/UserRoutes'));
   const WalletRoutes = lazy(() => import('../modules/wallets/WalletRoutes'));
@@ -55,7 +54,7 @@ const PrivateRoutes = () => {
           path="blockchain-transactions/*"
           element={
             <SuspensedView>
-              <TransactionsRoutes />
+              <BlockchainTransactionsRoutes />
             </SuspensedView>
           }
         />
@@ -79,7 +78,7 @@ const PrivateRoutes = () => {
           path="transactions/*"
           element={
             <SuspensedView>
-              <RequestRoutes />
+              <TransactionsRoutes />
             </SuspensedView>
           }
         />

@@ -1,20 +1,14 @@
-import React, { FC, useState } from 'react';
+import React, { FC } from 'react';
 import {
-  DateInput,
-  DatePicker, DateSelect,
+  DateSelect,
   FilterContainer,
   ZionSelect,
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { IFilterPayment, IGridSection } from '../../../../core/model';
-import {
-  FeePaidByUser,
-  FixRate,
-  status,
-  typePayment,
-} from '../../../../core/constant';
-import moment from 'moment/moment';
+import { IFilterWithdrawal, IGridSection } from '../../../../core/model';
+import { typeWithdrawal, statusWithdrawal } from '../../../../core/constant';
+import moment from 'moment';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -24,12 +18,12 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
   );
 };
 
-const FilterSection: FC<IFilterPayment> = ({
-  closeFilter,
-  totalCount,
-  isLoading,
+const FilterSection: FC<IFilterWithdrawal> = ({
   inputValues,
   setInputValues,
+  closeFilter,
+  isLoading,
+  totalCount,
   apply,
   datePickerState,
   setDatePickerState
@@ -64,7 +58,7 @@ const FilterSection: FC<IFilterPayment> = ({
       closeFilter={closeFilter}
       totalCount={totalCount}
     >
-      <Grid container gap={1.5}>
+      <Grid container gap={1}>
         <GridSection>
           <TextField
             placeholder="Reference"
@@ -76,20 +70,22 @@ const FilterSection: FC<IFilterPayment> = ({
         </GridSection>
         <GridSection>
           <TextField
-            placeholder="Order ID"
-            value={inputValues.order_id__icontains}
+            placeholder="Address"
+            value={inputValues.address__icontains}
             onChange={(e) =>
-              handleInputChange('order_id__icontains', e.target.value)
+              handleInputChange('address__icontains', e.target.value)
             }
           />
         </GridSection>
         <GridSection>
           <TextField
-            placeholder="Transaction hash"
-            value={inputValues.transactions__transaction_hash__icontains}
+            placeholder="Shop ID"
+            value={
+              inputValues.preliminary_transaction__shop
+            }
             onChange={(e) =>
               handleInputChange(
-                'transactions__transaction_hash__icontains',
+                'preliminary_transaction__shop',
                 e.target.value
               )
             }
@@ -97,30 +93,16 @@ const FilterSection: FC<IFilterPayment> = ({
         </GridSection>
         <GridSection>
           <ZionSelect
-            options={status}
+            options={statusWithdrawal}
             value={inputValues.status}
             callback={(e) => handleInputChange('status', e)}
           />
         </GridSection>
         <GridSection>
           <ZionSelect
-            options={typePayment}
+            options={typeWithdrawal}
             value={inputValues.type}
             callback={(e) => handleInputChange('type', e)}
-          />
-        </GridSection>
-        <GridSection>
-          <ZionSelect
-            options={FixRate}
-            value={inputValues.fixed_rate}
-            callback={(e) => handleInputChange('fixed_rate', e)}
-          />
-        </GridSection>
-        <GridSection>
-          <ZionSelect
-            options={FeePaidByUser}
-            value={inputValues.fee_paid_by_user}
-            callback={(e) => handleInputChange('fee_paid_by_user', e)}
           />
         </GridSection>
         <Grid item xs={12} lg={5} xl={3.5}>

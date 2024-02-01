@@ -8,6 +8,7 @@ import Grid from '@mui/material/Grid';
 import { IGridSection, IFilterConversion } from '../../../../core/model';
 import { statusConversion, typeConversion } from '../../../../core/constant';
 import moment from 'moment';
+import TextField from '@mui/material/TextField';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -69,6 +70,20 @@ const FilterSection: FC<IFilterConversion> = ({
             options={typeConversion}
             value={inputValues.type}
             callback={(e) => handleInputChange('type', e)}
+          />
+        </GridSection>
+        <GridSection>
+          <TextField
+            placeholder="Shop ID"
+            value={
+              inputValues.preliminary_transaction__shop
+            }
+            onChange={(e) =>
+              handleInputChange(
+                'preliminary_transaction__shop',
+                e.target.value
+              )
+            }
           />
         </GridSection>
         <Grid item xs={12} lg={5} xl={3.5}>

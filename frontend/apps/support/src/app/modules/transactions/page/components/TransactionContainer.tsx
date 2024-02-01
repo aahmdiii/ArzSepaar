@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import StyledContainer from '../../core/styled/top-main-container';
 import { ZionColor } from '@mui/material/styles/createPalette';
 
-const RequestContainer = () => {
+const TransactionContainer = () => {
   const location = useLocation();
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
   const navigate = useNavigate();
@@ -41,4 +41,4 @@ const RequestContainer = () => {
   );
 };
 
-export default RequestContainer;
+export default TransactionContainer;

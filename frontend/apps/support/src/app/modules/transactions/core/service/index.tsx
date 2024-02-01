@@ -1,28 +1,67 @@
 import apiService from '../../../../../core/services';
-import { Params } from '../model';
+import {
+  APIPayment,
+  APIWithdrawal,
+  IApiConversion,
+  IFilterSectionConversion,
+} from '../model';
 
-export const GET_TRANSACTIONS = 'transactions/';
+export const GET_CONVERSION = 'conversions/';
+export const GET_WITHDRAWAL = 'withdrawals/';
+export const GET_PAYMENT = 'payments/';
 
-type ApiRequestOptions = {
-  limit?: number;
-  offset?: number;
-  transaction_hash?: string;
-  type?: string;
-  transaction_request__preliminary_transaction__shop?: string | null;
-  created_at__gt?: string;
-  created_at__lt?: string;
+type Params = {
+  id: string;
 };
 
-export const transactionApi = {
-  useTransactionApi: (params: ApiRequestOptions) => {
-    return apiService.get(GET_TRANSACTIONS, {
+type Payload = {
+  id: string;
+  body: object;
+};
+export const requestApi = {
+  useConversionApi: (params: IApiConversion) =>
+    apiService.get(GET_CONVERSION, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }),
+
+  useConversionWithId: ({ id }: Params) => {
+    return apiService.get(`${GET_CONVERSION}${id}/`);
+  },
+
+  useWithdrawalApi: (params: APIWithdrawal) =>
+    apiService.get(GET_WITHDRAWAL, {
+      params: {
+        ...params,
+        ordering: '-created_at',
+      },
+    }),
+
+  useWithdrawalWithId: ({ id }: Params) => {
+    return apiService.get(`${GET_WITHDRAWAL}${id}/`);
+  },
+
+  usePayment: (params: APIPayment) => {
+    return apiService.get(`${GET_PAYMENT}`, {
       params: {
         ...params,
         ordering: '-created_at',
       },
     });
   },
-  useTransactionsApiWithId: ({ id }: Params) => {
-    return apiService.get(`${GET_TRANSACTIONS}${id}/`);
+
+  usePaymentWithId: ({ id }: Params) => {
+    return apiService.get(`${GET_PAYMENT}${id}/`);
   },
+
+  useAcceptConversion: (params: Payload) =>
+    apiService.post(`${GET_CONVERSION}${params.id}/approve/`, params.body),
+  useDisapproveConversion: ({ id }: Params) =>
+    apiService.post(`${GET_CONVERSION}${id}/disapprove/`),
+  useAcceptWithdrawal: (params: Payload) =>
+    apiService.post(`${GET_WITHDRAWAL}${params.id}/approve/`, params.body),
+  useDisapproveWithdrawal: ({ id }: Params) =>
+    apiService.post(`${GET_WITHDRAWAL}${id}/disapprove/`),
 };

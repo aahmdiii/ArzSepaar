@@ -4,7 +4,7 @@ import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useMutation } from '@tanstack/react-query';
-import { transactionApi } from '@support/app/modules/transactions/core/service';
+import { transactionApi } from '@support/app/modules/blockchain-transactions/core/service';
 import { useEffect, useState, FC } from 'react';
 import moment from 'moment';
 import { useLocation } from 'react-router-dom';

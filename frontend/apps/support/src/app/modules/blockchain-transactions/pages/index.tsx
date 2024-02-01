@@ -1,7 +1,7 @@
 import {Outlet} from 'react-router-dom';
 import Box from '@mui/material/Box';
 
-const TransactionContainer = () => {
+const BlockchainTransactionContainer = () => {
 
   return (
     <Box>
@@ -10,4 +10,4 @@ const TransactionContainer = () => {
   )
 }
 
-export default TransactionContainer;
+export default BlockchainTransactionContainer;

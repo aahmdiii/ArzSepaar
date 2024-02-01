@@ -17,6 +17,8 @@ const Payments = () => {
   >();
   const [pagePayment, setPagePayment] = useState(1);
   const [pageCountPayment, setPageCountPayment] = useState<number>();
+  const urlParams = new URLSearchParams(window.location.search);
+  const shop = urlParams.get('shop');
   const [inputValues, setInputValues] = useState({
     fee_paid_by_user: '',
     fixed_rate: '',
@@ -27,6 +29,7 @@ const Payments = () => {
     transactions__transaction_hash__icontains: '',
     created_at__gt: '',
     created_at__lt: '',
+    preliminary_transaction__shop: shop
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -68,20 +71,14 @@ const Payments = () => {
           inputValues.transactions__transaction_hash__icontains,
         created_at__lt: inputValues.created_at__lt,
         created_at__gt: inputValues.created_at__gt,
+        preliminary_transaction__shop: inputValues.preliminary_transaction__shop
       },
       {
-        onSuccess: () => {
-          getPayments(
-            { limit, offset },
-            {
-              onSuccess: ({ data }) => {
-                setPaymentsData(data?.results);
-                if (data) {
-                  setPageCountPayment(Math.ceil(data.count / 10));
-                }
-              },
-            }
-          );
+        onSuccess: ({data}) => {
+          setPaymentsData(data?.results);
+          if (data) {
+            setPageCountPayment(Math.ceil(data.count / 10));
+          }
         },
       }
     );
@@ -100,6 +97,7 @@ const Payments = () => {
     transactionHash,
     createdAtLt,
     createdAtGt,
+    shop,
   }: IFilterSectionPayment) => {
     getPayments(
       {
@@ -114,12 +112,15 @@ const Payments = () => {
         transactions__transaction_hash__icontains: transactionHash,
         created_at__lt: createdAtLt,
         created_at__gt: createdAtGt,
+        preliminary_transaction__shop: shop
       },
       {
         onSuccess: ({ data }) => {
-          setPaymentsData(data?.results);
-          setPageCountPayment(Math.ceil(data.count / 10));
-          setTotalCount(data.count);
+          if (data) {
+            setPaymentsData(data?.results);
+            setPageCountPayment(Math.ceil(data.count / 10));
+            setTotalCount(data.count);
+          }
         },
       }
     );
@@ -134,7 +135,8 @@ const Payments = () => {
     reference: string,
     transactionHash: string,
     createdAtLt: string,
-    createdAtGt: string
+    createdAtGt: string,
+    shop: string | null
   ) => {
     paymentFilter({
       limit: 10,
@@ -148,6 +150,7 @@ const Payments = () => {
       transactionHash,
       createdAtLt,
       createdAtGt,
+      shop
     });
   };
   const updateFilter = (value: {
@@ -160,6 +163,7 @@ const Payments = () => {
     transactions__transaction_hash__icontains: string;
     created_at__lt: string;
     created_at__gt: string;
+    preliminary_transaction__shop: string | null
   }) => {
     setInputValues({
       type: value.type,
@@ -172,6 +176,7 @@ const Payments = () => {
         value.transactions__transaction_hash__icontains,
       created_at__lt: value.created_at__lt,
       created_at__gt: value.created_at__gt,
+      preliminary_transaction__shop: value.preliminary_transaction__shop
     });
   };
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
@@ -188,9 +193,13 @@ const Payments = () => {
       transactions__transaction_hash__icontains: '',
       created_at__lt: '',
       created_at__gt: '',
+      preliminary_transaction__shop: ''
     });
-    filterApply('', '', '', '', '', '', '', '', '');
+    filterApply('', '', '', '', '', '', '', '', '', '');
   };
+  useEffect(() => {
+    filterApply('', '', '', '', '', '', '', '', '', shop);
+  }, [shop]);
   return (
     <Box>
       <StyledContainer>
@@ -207,7 +216,8 @@ const Payments = () => {
               inputValues.reference__icontains,
               inputValues.transactions__transaction_hash__icontains,
               inputValues.created_at__lt,
-              inputValues.created_at__gt
+              inputValues.created_at__gt,
+              inputValues.preliminary_transaction__shop
             )
           }
           isLoading={loading}
