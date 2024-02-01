@@ -25,6 +25,8 @@ export interface IFilterTab {
   setTypeUnit: (e: string) => void;
   stateDatePicker: string[];
   setStateDatePicker: React.Dispatch<React.SetStateAction<string[]>>;
+  setChartType?: React.Dispatch<React.SetStateAction<string>>;
+  chartType?: string,
   acceptDatePicker: () => void;
   isShowAllTime: boolean;
   setIsShowAllTime: (event: boolean) => void;
@@ -41,6 +43,8 @@ const FilterTab: FC<IFilterTab> = ({
   acceptDatePicker,
   isShowAllTime = false,
   setIsShowAllTime,
+  setChartType,
+  chartType
 }) => {
   const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
@@ -117,7 +121,7 @@ const FilterTab: FC<IFilterTab> = ({
             callback={allTimes}
           />
         </Box>
-        {pathName === 'payment' && <ChartTypeTab />}
+        {!pathName && <ChartTypeTab chartType={chartType} setChartType={setChartType} />}
       </Box>
       <Typography
         variant="xxSmallMedium"

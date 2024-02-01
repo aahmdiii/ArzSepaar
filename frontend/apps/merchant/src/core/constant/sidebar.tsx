@@ -25,22 +25,22 @@ export const sidebarTop: Array<INavItem> = [
   {
     title: 'sidebar.paymentTools',
     icon: <BriefcaseSvg />,
-    path: '/payment-tools/invoices',
+    path: '/payment-tools',
   },
   {
     title: 'sidebar.transactions',
     icon: <QueueListSvg />,
-    path: '/transactions/payments',
+    path: '/transactions',
   },
   {
     title: 'sidebar.analytics',
     icon: <ChartBarSvg />,
-    path: '/analytics/payment/line',
+    path: '/analytics',
   },
   {
     title: 'sidebar.affiliate',
     icon: <Affiliate />,
-    path: '/affiliate/start',
+    path: '/affiliate',
   },
 ];
 
@@ -48,12 +48,12 @@ export const sidebarBottom: Array<INavItem> = [
   {
     title: 'sidebar.settings',
     icon: <CogOutlineSvg />,
-    path: '/settings/general',
+    path: '/settings',
   },
   {
     title: 'sidebar.account',
     icon: <Account />,
-    path: '/account/general',
+    path: '/account',
   },
   {
     title: 'Help',

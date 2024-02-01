@@ -15,7 +15,9 @@ const Account: FC = () => {
   };
 
   useEffect(() => {
-    setUrl(location.pathname.split('/')[2])
+    if (location.pathname.split('/')[2])
+      setUrl(location.pathname.split('/')[2])
+    else setUrl('')
   }, [location.pathname]);
 
   return (

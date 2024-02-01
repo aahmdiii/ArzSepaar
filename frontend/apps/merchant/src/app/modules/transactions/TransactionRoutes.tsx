@@ -8,7 +8,7 @@ const TransactionRoutes = () => {
   return (
     <Routes>
       <Route path='/'  element={<Transactions/>}>
-        <Route path='payments' element={<Payments />} />
+        <Route path='' element={<Payments />} />
         <Route path='conversions' element={<Conversions />} />
         <Route path='withdrawals' element={<Withdrawals />} />
       </Route>

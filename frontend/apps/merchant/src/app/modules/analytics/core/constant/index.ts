@@ -1,7 +1,7 @@
 export const tabList = [
   {
     label: 'tabs.paymentStatistics',
-    value: 'payment',
+    value: '',
     isDisable: false,
   },
   {

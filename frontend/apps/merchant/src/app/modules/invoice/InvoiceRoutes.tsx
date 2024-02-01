@@ -14,7 +14,7 @@ const InvoiceRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<InvoiceTools />}>
-        <Route path="/invoices" element={<InvoiceLink />} />
+        <Route path="/" element={<InvoiceLink />} />
         <Route path="/donations" element={<Donation />} />
         <Route path="/subscriptions" element={<Subscriptions />} />
         <Route path="/pos-terminals" element={<PosTerminal />} />

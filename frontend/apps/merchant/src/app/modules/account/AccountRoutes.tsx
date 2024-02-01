@@ -8,7 +8,7 @@ const AccountRoues = () => {
   return (
     <Routes>
       <Route path="/" element={<Account />}>
-        <Route index path="/general" element={<General />} />
+        <Route index path="/" element={<General />} />
         <Route path="/security" element={<Security />} />
         <Route path="/shops" element={<Shops />} />
       </Route>

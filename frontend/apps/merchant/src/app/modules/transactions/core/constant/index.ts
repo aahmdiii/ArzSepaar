@@ -11,7 +11,7 @@ import expiredIcon from '@new-zion/assets/png/uncheck-mark.png';
 export const listTabsItemTransactions: IListTabsItem[] = [
   {
     label: 'Payments',
-    value: 'payments',
+    value: '',
     isDisable: false,
   },
   {

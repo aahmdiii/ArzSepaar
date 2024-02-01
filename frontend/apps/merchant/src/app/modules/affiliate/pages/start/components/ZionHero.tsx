@@ -8,7 +8,7 @@ import world from '@new-zion/assets/png/world.png';
 import funds from '@new-zion/assets/png/funds.png';
 import Button from '@mui/material/Button';
 import {shapeImage} from '../../../core/constant';
-import anonymous from '@new-zion/assets/png/Anonymous.png';
+import anonymous from '@new-zion/assets/png/anonymous.png';
 
 const ZionHero = () => {
   const {t} = useTranslation();

@@ -8,22 +8,22 @@ export interface IBoxFilterDate extends BoxProps {
 }
 
 export interface IChartTypeTabBox extends BoxProps {
-  charttype: string;
+  chartStatus: string;
 }
 
 export const ChartTypeTabBox = styled(Box)<IChartTypeTabBox>(
-  ({theme, charttype}) => ({
+  ({theme, chartStatus}) => ({
     border: '1px solid',
     borderColor:
-      charttype === 'true'
+      chartStatus === 'true'
         ? (theme.palette.success as ZionColor)[50]
         : (theme.palette.secondary as ZionColor)[500],
     color:
-      charttype === 'true'
+      chartStatus === 'true'
         ? (theme.palette.success as ZionColor)[400]
         : (theme.palette.tertiary as ZionColor)[300],
     backgroundColor:
-      charttype === 'true'
+      chartStatus === 'true'
         ? (theme.palette.secondary as ZionColor)[700]
         : theme.palette.secondary.main,
     borderRadius: '8px',

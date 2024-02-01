@@ -1,15 +1,15 @@
 import { IListTabsItem } from '@merchant/core/models';
 import { IHeaderCell } from '@merchant/core/models/TableModel';
 import Box from '@mui/material/Box';
-import BlackLeftTop from '@new-zion/assets/png/Black_left_top.png';
+import BlackLeftTop from '@new-zion/assets/png/black_left_top.png';
 import Coin from '@new-zion/assets/png/coin.png';
-import BlackLeftBottom from '@new-zion/assets/png/Black_left_bottom.png';
-import WalletB from '@new-zion/assets/png/WalletB.png';
-import BlackRightTop from '@new-zion/assets/png/Black_right_top.png';
-import BlackRightBottom from '@new-zion/assets/png/Black-right-bottom.png';
-import BlackBig from '@new-zion/assets/png/Black_big.png';
-import BlackNormal from '@new-zion/assets/png/Black_normal.png';
-import BlackSmall from '@new-zion/assets/png/Black_small.png';
+import BlackLeftBottom from '@new-zion/assets/png/black_left_bottom.png';
+import WalletB from '@new-zion/assets/png/walletB.png';
+import BlackRightTop from '@new-zion/assets/png/black_right_top.png';
+import BlackRightBottom from '@new-zion/assets/png/black-right-bottom.png';
+import BlackBig from '@new-zion/assets/png/black_big.png';
+import BlackNormal from '@new-zion/assets/png/black_normal.png';
+import BlackSmall from '@new-zion/assets/png/black_small.png';
 import leftMask from '@new-zion/assets/png/left_mask.png';
 import middleMask from '@new-zion/assets/png/middle_mask.png';
 import rightMask from '@new-zion/assets/png/right_mask.png';
@@ -92,7 +92,7 @@ export const maskCard = [
 export const listTabsItemAffiliate: IListTabsItem[] = [
   {
     label: 'sidebar.start',
-    value: 'start',
+    value: '',
     isDisable: false,
   },
   {

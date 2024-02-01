@@ -75,7 +75,7 @@ export interface IListTabsItem {
 export const listTabsItem: IListTabsItem[] = [
   {
     label: 'global.invoices',
-    value: 'invoices',
+    value: '',
     isDisable: false,
   },
   {

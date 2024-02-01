@@ -1,14 +1,13 @@
-import React, { FC, useEffect, useState } from 'react';
-import { Charts } from '@new-zion/theme-ui';
-import { useLocation } from 'react-router-dom';
-import { optionBar, optionsLine } from './core/constant';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { useMutation } from '@tanstack/react-query';
-import { analyticsAPI } from '../../core/service';
+import React, {FC, useEffect, useState} from 'react';
+import {Charts} from '@new-zion/theme-ui';
+import {optionBar, optionsLine} from './core/constant';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import {useMutation} from '@tanstack/react-query';
+import {analyticsAPI} from '../../core/service';
 import moment from 'moment/moment';
 import FilterTab from '../../core/component/FilterTab';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 interface IChart {
   created_at?: string;
@@ -16,9 +15,8 @@ interface IChart {
 }
 
 const PaymentStatistics: FC = () => {
-  const location = useLocation();
   const { currentShop } = useShopContext();
-  const chartType = location.pathname.split('/')[3];
+  const [chartType, setChartType] = useState('line');
   const [chartList, setChartList] = useState<IChart[]>([]);
   const date = moment.now();
   const [createdAtGt, setCreatedAtGt] = useState('');
@@ -122,6 +120,8 @@ const PaymentStatistics: FC = () => {
         acceptDatePicker={acceptedDatePicker}
         isShowAllTime={isShowAllTime}
         setIsShowAllTime={setIsShowAllTime}
+        setChartType={setChartType}
+        chartType={chartType}
       />
       {chartType === 'bar' ? (
         <Box

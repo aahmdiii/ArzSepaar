@@ -3,7 +3,7 @@ import {IListTabsItem} from '@merchant/app/modules/account/core/model';
 export const listTabsItem:IListTabsItem[] = [
   {
     label: 'General',
-    value: 'general',
+    value: '',
     isDisable: false,
   },
   {

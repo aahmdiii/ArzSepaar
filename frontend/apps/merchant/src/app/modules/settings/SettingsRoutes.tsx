@@ -11,7 +11,7 @@ const SettingsRoutes = () => {
     <Routes>
       <Route>
         <Route path="/" element={<SettingPage />}>
-          <Route path="general" element={<General/>} />
+          <Route path="/" element={<General/>} />
           <Route path="payments" element={<Payments />} />
           <Route path="auto-convert" element={<AutoConvert />} />
           <Route path="coin-settings" element={<CoinsSettings />} />

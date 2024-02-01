@@ -11,16 +11,13 @@ import CreateNewShop from '@merchant/core/components/CreateNewShop';
 import { useMutation } from '@tanstack/react-query';
 import { getShops } from '@merchant/core/services/shopApi';
 import { toast } from 'react-toastify';
-import { IShopInformation } from '@merchant/core/models/dto';
 import { footerText } from '@merchant/core/constant/footer';
-import {useTranslation} from 'react-i18next';
 import {INavItem} from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
 import {useAllShopContext} from '@merchant/core/context/AllShopProvider';
 
 function App () {
   const { currentShop, setCurrentShop } = useShopContext();
-  const { t } = useTranslation();
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState(false);
   const [isOpenModalPassword, setIsOpenModalPassword] =
