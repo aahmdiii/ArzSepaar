@@ -457,6 +457,10 @@ class PaymentSerializer(BaseSerializer):
         source="preliminary_transaction.shop",
         read_only=True,
     )
+    shop_name: CharField = CharField(
+        source="preliminary_transaction.shop.name",
+        read_only=True,
+    )
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
     order_description: CharField = CharField(read_only=True)
@@ -506,6 +510,7 @@ class PaymentSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "preliminary_transaction",
             "shop",
+            "shop_name",
             "reference",
             "order_id",
             "order_description",
@@ -533,6 +538,10 @@ class PaymentSerializer(BaseSerializer):
 class WithdrawalSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         source="preliminary_transaction.shop",
+        read_only=True,
+    )
+    shop_name: CharField = CharField(
+        source="preliminary_transaction.shop.name",
         read_only=True,
     )
     amount: DecimalField = DecimalField(
@@ -568,6 +577,7 @@ class WithdrawalSerializer(BaseSerializer):
             "reference",
             "preliminary_transaction",
             "shop",
+            "shop_name",
             "currency",
             "amount",
             "address",
@@ -583,6 +593,10 @@ class WithdrawalSerializer(BaseSerializer):
 class ConversionSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         source="preliminary_transaction.shop",
+        read_only=True,
+    )
+    shop_name: CharField = CharField(
+        source="preliminary_transaction.shop.name",
         read_only=True,
     )
     amount: DecimalField = DecimalField(
@@ -622,6 +636,7 @@ class ConversionSerializer(BaseSerializer):
         fields = [
             *BaseSerializer.Meta.fields,
             "shop",
+            "shop_name",
             "reference",
             "preliminary_transaction",
             "amount",
