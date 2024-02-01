@@ -469,8 +469,7 @@ class WithdrawalViewSet(ModelViewSet):
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
-        withdrawal.transaction_hash = validated_data["transaction_hash"]
-        withdrawal.save()
+        withdrawal.set_tx_hash(validated_data["transaction_hash"])
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 

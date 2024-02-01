@@ -3,6 +3,7 @@ from __future__ import (
 )
 
 import decimal
+import time
 from datetime import (
     date,
     datetime,
@@ -3339,6 +3340,13 @@ class Withdrawal(TransactionRequest):
 
             self.extract_transaction()
             self.extract_internal_transaction()
+
+    def set_tx_hash(self, tx_hash):
+        self.transaction_hash = tx_hash
+        self.save()
+
+        time.sleep(60)
+        self.extract_transaction()
 
 
 class Conversion(TransactionRequest):
