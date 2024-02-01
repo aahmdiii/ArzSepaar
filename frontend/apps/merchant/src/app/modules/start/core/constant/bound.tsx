@@ -13,16 +13,6 @@ export const boundList = [
     },
   },
   {
-    title: 'start.monthsFeeFree',
-    description:
-      'start.startWithZion',
-    icon: {
-      path: FeeFree,
-      with: '80px',
-      height: '120px',
-    },
-  },
-  {
     title: 'start.alreadyUsing',
     description:
       'start.getOurExclusivePersonalized',

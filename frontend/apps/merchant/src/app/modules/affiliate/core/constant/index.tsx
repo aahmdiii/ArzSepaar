@@ -5,7 +5,7 @@ import BlackLeftTop from '@new-zion/assets/png/black_left_top.png';
 import Coin from '@new-zion/assets/png/coin.png';
 import BlackLeftBottom from '@new-zion/assets/png/black_left_bottom.png';
 import WalletB from '@new-zion/assets/png/walletB.png';
-import BlackRightTop from '@new-zion/assets/png/black_right_top.png';
+import BlackRightTop from '@new-zion/assets/svg/black_top_right.svg?url';
 import BlackRightBottom from '@new-zion/assets/png/black-right-bottom.png';
 import BlackBig from '@new-zion/assets/png/black_big.png';
 import BlackNormal from '@new-zion/assets/png/black_normal.png';

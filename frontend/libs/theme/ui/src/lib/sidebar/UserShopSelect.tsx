@@ -5,7 +5,7 @@ import { IUserShopSelect } from './core/model/model';
 import {UserShopContainer, WidgetIconContent} from './core/style/styled';
 import { useTranslation } from 'react-i18next';
 import ShopIcon from '@new-zion/assets/png/shop_icon.png';
-import outLetIcon from '@new-zion/assets/png/api.png';
+import OutletIcon from '@new-zion/assets/png/api.png';
 import Link from '@mui/material/Link';
 
 export const UserShopSelect: FC<IUserShopSelect> = ({
@@ -27,7 +27,7 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
     >
       <WidgetIconContent isShopWidget={isShopWidget}>
         <img
-          src={isShopWidget ? ShopIcon : outLetIcon}
+          src={isShopWidget ? ShopIcon : OutletIcon}
           alt=""
           width={40}
           height={40}

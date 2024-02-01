@@ -4,8 +4,8 @@ import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
 import {colors} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import world from '@new-zion/assets/png/world.png';
-import funds from '@new-zion/assets/png/funds.png';
+import earth from '@new-zion/assets/svg/earth.svg?url';
+import funds from '@new-zion/assets/svg/money.svg?url';
 import Button from '@mui/material/Button';
 import {shapeImage} from '../../../core/constant';
 import anonymous from '@new-zion/assets/png/anonymous.png';
@@ -61,7 +61,7 @@ const ZionHero = () => {
           </Box>
           <Divider sx={{background: (theme) => (theme.palette.tertiary as ZionColor)['900']}}/>
           <Box display="flex" padding="10px 20px">
-            <img src={world} alt="world" width="20px" height="20px"/>
+            <img src={earth} alt="earth" width="20px" height="20px"/>
             <Box display="flex" flexDirection="column" ml={2}>
               <Typography variant="largeBold" color={(theme) => (theme.palette.secondary as ZionColor)['main']}>
                 {t('affiliate.start.countries')}
