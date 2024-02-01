@@ -61,7 +61,8 @@ export interface IWidgetCoinSetting {
   activeCoinCategory: boolean,
   callbackCoin: (event: ICurrenciesItem) => void,
   isLoading: boolean,
-  disableChange: boolean
+  disableChange: boolean,
+  setActiveCoinCategory: (value: boolean) => void;
 }
 
 export interface ICurrencyBox extends BoxProps {

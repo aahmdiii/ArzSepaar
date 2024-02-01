@@ -18,7 +18,9 @@ const CoinsSettings:FC = ()  => {
   const [ popularCoin, setPopularCoin ] = useState<ICurrenciesItem[]>([]);
   const [ stableCoin, setStableCoin ] = useState<ICurrenciesItem[]>([]);
   const [ otherCoin, setOtherCoin ] = useState<ICurrenciesItem[]>([]);
-
+  const [isPopular, setIsPopular] = useState<boolean>(true);
+  const [isStableCoins, setIsStableCoins] = useState<boolean>(true);
+  const [isOtherCoins, setIsOtherCoins] = useState<boolean>(true);
   const updateCurrenciesActive = (currencyItem: ICurrenciesItem) => {
     updateCurrencies({
       id: currentShop?.id as string,
@@ -86,7 +88,8 @@ const CoinsSettings:FC = ()  => {
         <WidgetCoinSetting
           isLoading={isLoadingCurrencies}
           callbackCoin={(event) => updateCurrenciesActive(event)}
-          activeCoinCategory={true}
+          activeCoinCategory={isPopular}
+          setActiveCoinCategory={setIsPopular}
           currencyList={popularCoin}
           title={t('settings.coinSetting.popular')}
           disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
@@ -94,7 +97,8 @@ const CoinsSettings:FC = ()  => {
         <WidgetCoinSetting
           isLoading={isLoadingCurrencies}
           callbackCoin={(event) => updateCurrenciesActive(event)}
-          activeCoinCategory={true}
+          activeCoinCategory={isStableCoins}
+          setActiveCoinCategory={setIsStableCoins}
           currencyList={stableCoin}
           title={t('settings.coinSetting.stable')}
           disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
@@ -102,7 +106,8 @@ const CoinsSettings:FC = ()  => {
         <WidgetCoinSetting
           isLoading={isLoadingCurrencies}
           callbackCoin={(event) => updateCurrenciesActive(event)}
-          activeCoinCategory={true}
+          activeCoinCategory={isOtherCoins}
+          setActiveCoinCategory={setIsOtherCoins}
           currencyList={otherCoin}
           title={t('settings.coinSetting.other')}
           disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}

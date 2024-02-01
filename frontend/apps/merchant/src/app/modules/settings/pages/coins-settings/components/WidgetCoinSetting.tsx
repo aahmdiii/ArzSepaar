@@ -1,7 +1,7 @@
-import {FC} from 'react';
+import {FC, useState} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {currencyInfo, MainContainer} from '@new-zion/theme-ui';
+import {currencyInfo, MainContainer, ZionSwitch} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
 import SvgIcon from '@mui/material/SvgIcon';
 import Skeleton from '@mui/material/Skeleton';
@@ -26,7 +26,7 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
   )
 }
 
-const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeCoinCategory, callbackCoin, isLoading, disableChange }) => {
+const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeCoinCategory, callbackCoin, isLoading, disableChange, setActiveCoinCategory }) => {
   return (
     <Box mt={2}>
       <MainContainer>
@@ -34,6 +34,7 @@ const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeC
           <Typography variant="xLarge">
             { title }
           </Typography>
+          <ZionSwitch label={activeCoinCategory ? 'On' : 'Off'} callback={() => setActiveCoinCategory(!activeCoinCategory)} isChecked={activeCoinCategory} isDisabled={false} />
         </Box>
         <Divider />
         <WidgetCardCurrency activeCoinCategory={activeCoinCategory} display="flex" gap={2} py={2} px={3}  alignItems="center" flexWrap="wrap">
