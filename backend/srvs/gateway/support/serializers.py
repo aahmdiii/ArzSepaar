@@ -461,6 +461,10 @@ class PaymentSerializer(BaseSerializer):
         source="preliminary_transaction.shop.name",
         read_only=True,
     )
+    owner_email: CharField = CharField(
+        source="preliminary_transaction.shop.owner.email",
+        read_only=True
+    )
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
     order_description: CharField = CharField(read_only=True)
@@ -511,6 +515,7 @@ class PaymentSerializer(BaseSerializer):
             "preliminary_transaction",
             "shop",
             "shop_name",
+            "owner_email",
             "reference",
             "order_id",
             "order_description",
@@ -543,6 +548,10 @@ class WithdrawalSerializer(BaseSerializer):
     shop_name: CharField = CharField(
         source="preliminary_transaction.shop.name",
         read_only=True,
+    )
+    owner_email: CharField = CharField(
+        source="preliminary_transaction.shop.owner.email",
+        read_only=True
     )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -578,6 +587,7 @@ class WithdrawalSerializer(BaseSerializer):
             "preliminary_transaction",
             "shop",
             "shop_name",
+            "owner_email",
             "currency",
             "amount",
             "address",
@@ -598,6 +608,10 @@ class ConversionSerializer(BaseSerializer):
     shop_name: CharField = CharField(
         source="preliminary_transaction.shop.name",
         read_only=True,
+    )
+    owner_email: CharField = CharField(
+        source="preliminary_transaction.shop.owner.email",
+        read_only=True
     )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -637,6 +651,7 @@ class ConversionSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "shop",
             "shop_name",
+            "owner_email",
             "reference",
             "preliminary_transaction",
             "amount",
