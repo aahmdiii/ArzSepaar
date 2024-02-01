@@ -991,6 +991,7 @@ class Shop(BaseAbstractModel):
         on_delete=RESTRICT,
         db_index=True,
         null=True,
+        blank=True,
     )
     auto_convert: BooleanField[bool] = BooleanField(default=False, null=False)
     hmac_secret: CharField[str] = CharField(
