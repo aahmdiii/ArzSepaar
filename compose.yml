@@ -93,6 +93,13 @@ services:
       - "127.0.0.1:9003:80"
     environment:
       - CONNECT_SRC=${CONNECT_SRC}
+  embeds-frontend:
+    <<: *common
+    image: ${REGISTRY_URL}/embeds-frontend:${DEV_IMAGE_TAG}
+    ports:
+      - "127.0.0.1:9004:80"
+    environment:
+      - CONNECT_SRC=${CONNECT_SRC}
   static-api:
     <<: *common
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}

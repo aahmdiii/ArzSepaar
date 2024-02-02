@@ -45,6 +45,8 @@ jobs:
         run: 'pants package frontend:merchant-digitalocean-dev'
       - name: Package support panel
         run: 'pants package frontend:support-digitalocean-dev'
+      - name: Package embeds panel
+        run: 'pants package frontend:embeds-digitalocean-dev'
       - name: Publish backend panel
         run: 'pants publish backend::'
       - name: Publish checkout panel
@@ -53,6 +55,8 @@ jobs:
         run: 'pants publish frontend:merchant-digitalocean-dev'
       - name: Publish support panel
         run: 'pants publish frontend:support-digitalocean-dev'
+      - name: Publish embeds panel
+        run: 'pants publish frontend:embeds-digitalocean-dev'
   deploy_dev:
     runs-on: zion-dev
     needs: build_and_push

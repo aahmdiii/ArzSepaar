@@ -188,3 +188,54 @@ docker_image(
     ],
 )
 
+docker_image(
+    name="merchant-digitalocean-dev",
+    repository="registry.digitalocean.com/zion-registry/embeds-frontend",
+    image_tags=[
+        "dev-latest",
+        "dev-{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://dev-zion-public-api.devastation.ru/",
+        "APP_NAME=embeds",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
+docker_image(
+    name="merchant-digitalocean-stage",
+    repository="registry.digitalocean.com/zion-registry/embeds-frontend",
+    image_tags=[
+        "stage-latest",
+        "stage-{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://stage-zion-public-api.devastation.ru/",
+        "APP_NAME=embeds",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
+docker_image(
+    name="merchant-digitalocean-prod",
+    repository="registry.digitalocean.com/zion-registry/embeds-frontend",
+    image_tags=[
+        "latest",
+        "{build_args.CI_IMAGE_TAG}",
+    ],
+    extra_build_args=[
+        "VITE_BASE_URL=https://public-api.zionpayment.com/",
+        "APP_NAME=embeds",
+    ],
+    dependencies=[
+        "//nginx",
+        ":files",
+    ],
+)
+
