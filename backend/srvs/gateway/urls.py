@@ -154,10 +154,6 @@ if GATEWAY_TYPE == "AUTH":
         path("", include("allauth.urls")),
         path("", include("allauth_2fa.urls")),
     ]
-if GATEWAY_TYPE == "FRONTEND":
-    urlpatterns += [
-        path("", include("backend.srvs.gateway.frontend.urls")),
-    ]
 if GATEWAY_TYPE == "HEALTH":
     urlpatterns += [
         path("liveness/", liveness),
