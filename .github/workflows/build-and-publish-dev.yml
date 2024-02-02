@@ -30,38 +30,28 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - uses: pantsbuild/actions/init-pants@v4-scie-pants
-        # This action bootstraps pants and manages 2-3 GHA caches.
-        # See: github.com/pantsbuild/actions/tree/main/init-pants/
         with:
           gha-cache-key: cache0-py${{ matrix.python-version }}
           named-caches-hash: ${{ hashFiles('/3rdparty/requirements.txt') }}
-          cache-lmdb-store: 'true'  # defaults to 'false'
+          cache-lmdb-store: 'true'
           base-branch: master
       - name: Bootstrap Pants
         run: pants --version
       - name: Package backend
-        env:
-          DYNAMIC_TAG: workflow
         run: 'pants package backend::'
       - name: Package checkout panel
-        env:
-          DYNAMIC_TAG: workflow
         run: 'pants package frontend:checkout-digitalocean-dev'
       - name: Package merchant panel
-        env:
-          DYNAMIC_TAG: workflow
         run: 'pants package frontend:merchant-digitalocean-dev'
       - name: Package support panel
-        env:
-          DYNAMIC_TAG: workflow
         run: 'pants package frontend:support-digitalocean-dev'
-      - name: Publish backend
+      - name: Publish backend panel
         run: 'pants publish backend::'
-      - name: Publish checkout
+      - name: Publish checkout panel
         run: 'pants publish frontend:checkout-digitalocean-dev'
-      - name: Publish merchant
+      - name: Publish merchant panel
         run: 'pants publish frontend:merchant-digitalocean-dev'
-      - name: Publish support
+      - name: Publish support panel
         run: 'pants publish frontend:support-digitalocean-dev'
   deploy_dev:
     runs-on: zion-dev
