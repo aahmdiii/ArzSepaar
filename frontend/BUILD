@@ -189,7 +189,7 @@ docker_image(
 )
 
 docker_image(
-    name="merchant-digitalocean-dev",
+    name="embeds-digitalocean-dev",
     repository="registry.digitalocean.com/zion-registry/embeds-frontend",
     image_tags=[
         "dev-latest",
@@ -206,7 +206,7 @@ docker_image(
 )
 
 docker_image(
-    name="merchant-digitalocean-stage",
+    name="embeds-digitalocean-stage",
     repository="registry.digitalocean.com/zion-registry/embeds-frontend",
     image_tags=[
         "stage-latest",
@@ -223,7 +223,7 @@ docker_image(
 )
 
 docker_image(
-    name="merchant-digitalocean-prod",
+    name="embeds-digitalocean-prod",
     repository="registry.digitalocean.com/zion-registry/embeds-frontend",
     image_tags=[
         "latest",
