@@ -123,7 +123,6 @@ INSTALLED_APPS = [
     "corsheaders",
     "drf_spectacular",
     "backend.srvs.gateway.core",
-    "backend.srvs.gateway.frontend",
     "backend.srvs.gateway.health",
     "captcha",
     "health_check",
