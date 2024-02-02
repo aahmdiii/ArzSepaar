@@ -164,7 +164,6 @@ TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
-            BASE_DIR / "frontend" / "templates",
             BASE_DIR / "auth" / "templates",
         ],
         "APP_DIRS": True,
@@ -180,7 +179,6 @@ TEMPLATES = [
     },
 ]
 STATICFILES_DIRS = [
-    BASE_DIR / "frontend" / "static",
     BASE_DIR / "auth" / "static",
 ]
 STATIC_URL = env.str("STATIC_URL", default="/static/")

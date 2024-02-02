@@ -186,7 +186,6 @@ if GATEWAY_TYPE == "TEST":
         path("merchant/", include(merchant_router.urls)),
         path("merchant/", include(shop_router.urls)),
         path("admin/", admin.site.urls),
-        path("", include("backend.srvs.gateway.frontend.urls")),
         path("", include("backend.srvs.gateway.auth.urls")),
         path("", include("allauth.urls")),
         path("", include("allauth_2fa.urls")),
