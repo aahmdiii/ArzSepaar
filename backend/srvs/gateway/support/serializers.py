@@ -463,7 +463,7 @@ class PaymentSerializer(BaseSerializer):
     )
     owner_email: CharField = CharField(
         source="preliminary_transaction.shop.owner.email",
-        read_only=True
+        read_only=True,
     )
     reference: CharField = CharField(read_only=True)
     order_id: CharField = CharField(read_only=True)
@@ -551,7 +551,7 @@ class WithdrawalSerializer(BaseSerializer):
     )
     owner_email: CharField = CharField(
         source="preliminary_transaction.shop.owner.email",
-        read_only=True
+        read_only=True,
     )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -611,7 +611,7 @@ class ConversionSerializer(BaseSerializer):
     )
     owner_email: CharField = CharField(
         source="preliminary_transaction.shop.owner.email",
-        read_only=True
+        read_only=True,
     )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
