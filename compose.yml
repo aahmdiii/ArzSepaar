@@ -56,22 +56,22 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - /tmp/postgres:/var/lib/postgresql/data
-  scheduler:
-    <<: *common
-    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-    environment:
-      - GATEWAY_URL=http://gateway-private
-      - BROKER_URL=redis://redis:6379/0
-    depends_on:
-      - redis
-      - gateway-private
-  hooker:
-    <<: *common
-    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
-    environment:
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - QUEUE=hooks
+#  scheduler:
+#    <<: *common
+#    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
+#    environment:
+#      - GATEWAY_URL=http://gateway-private
+#      - BROKER_URL=redis://redis:6379/0
+#    depends_on:
+#      - redis
+#      - gateway-private
+#  hooker:
+#    <<: *common
+#    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
+#    environment:
+#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+#      - QUEUE=hooks
   merchant-frontend:
     <<: *common
     image: ${REGISTRY_URL}/merchant-frontend:${DEV_IMAGE_TAG}
@@ -1048,6 +1048,7 @@ services:
       - gateway-private
   callback-api:
     <<: *common
+    image: ${REGISTRY_URL}/callback-api:${DEV_IMAGE_TAG}
     ports:
       - "127.0.0.1:4000:80"
     environment:
