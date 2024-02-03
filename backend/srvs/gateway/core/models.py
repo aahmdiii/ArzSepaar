@@ -1055,25 +1055,49 @@ class Shop(BaseAbstractModel):
         internal_txs: QuerySet[
             InternalTransaction
         ] = InternalTransaction.objects.filter(shop=self.id)
+
         ins = Sum(
-            (F("amount") / 10 ** F("currency__coin__decimals")),
+            (F("amount")),
             filter=Q(type=InternalTransaction.Type.Deposit),
         )
         outs = Sum(
-            (F("amount") / 10 ** F("currency__coin__decimals")),
+            (F("amount")),
             filter=Q(type=InternalTransaction.Type.Withdraw),
         )
 
-        internal_txs_grouped_by = internal_txs.values(
-            "currency",
-        ).annotate(
-            balance=(
-                Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))
-            ),
-            currency_name=F("currency__name"),
+        internal_txs_grouped_by = (
+            internal_txs.values(
+                "currency",
+            )
+            .annotate(
+                balance=(
+                    Coalesce(ins, decimal.Decimal(0))
+                    - Coalesce(outs, decimal.Decimal(0))
+                ),
+                currency_name=F("currency__name"),
+                coin_decimals=F("currency__coin__decimals"),
+                value=(F("balance") * F("currency__coin__price"))
+                / (10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)),
+            )
+            .annotate(
+                balance=F("balance") / (10 ** F("coin_decimals")),
+            )
         )
-        internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
-        return internal_txs_grouped_by
+
+        total = 0
+        balances_total = internal_txs_grouped_by.aggregate(total_value=Sum("value"))
+        if balances_total["total_value"]:
+            total = balances_total["total_value"]
+
+        balances_result = internal_txs_grouped_by.annotate(
+            percentage=(
+                (F("value") * Value(99.99, output_field=DecimalField()))
+                / Value(total, output_field=DecimalField())
+            ),
+        )
+
+        balances_result = balances_result.order_by("-percentage")
+        return balances_result
 
     @property
     def affiliate_balances(self: Self):

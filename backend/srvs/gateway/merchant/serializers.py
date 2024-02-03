@@ -255,6 +255,14 @@ class ShopBalanceSerializer(Serializer):
         rounding=decimal.ROUND_DOWN,
     )
     currency_name: CharField = CharField()
+    value: DecimalField = DecimalField(
+        max_digits=PRICE_MAX_DIGITS,
+        decimal_places=2,
+    )
+    percentage = DecimalField(
+        max_digits=5,
+        decimal_places=2,
+    )
 
 
 class ShopEstimatedBalanceSerializer(Serializer):
