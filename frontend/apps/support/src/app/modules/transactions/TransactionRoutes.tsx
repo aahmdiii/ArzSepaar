@@ -11,7 +11,6 @@ import MainContainer from '@support/app/modules/transactions/page';
 const TransactionsRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/transactions/conversions" />} />
       <Route>
         <Route element={<MainContainer />}>
           <Route
@@ -24,9 +23,9 @@ const TransactionsRoutes = () => {
           />
           <Route path="/payments/:paymentsId" element={<DetailsPayment />} />
           <Route element={<TransactionContainer />}>
-            <Route path="/conversions" element={<Conversion />} />
-            <Route path="/withdrawals" element={<Withdrawal />} />
-            <Route path="/payments" element={<Payments />} />
+            <Route path="" element={<Conversion />} />
+            <Route path="withdrawals" element={<Withdrawal />} />
+            <Route path="payments" element={<Payments />} />
           </Route>
         </Route>
       </Route>

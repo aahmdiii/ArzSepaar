@@ -9,7 +9,7 @@ export interface IHeaderCell {
 export const listTabsItem: IListTabsItem[] = [
   {
     label: 'Conversions',
-    value: 'conversions',
+    value: '',
     isDisable: false,
   },
   {

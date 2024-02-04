@@ -29,6 +29,7 @@ export interface ISidebar {
   isTopScroll?: boolean;
   logoutUrl: string;
   linkDoc?:string;
+  imageDoc?: string;
   logoutAction?: () => void
 }
 
@@ -42,7 +43,8 @@ const Sidebar: FC<ISidebar> = ({
   isTopScroll = false,
   logoutUrl,
   logoutAction,
-  linkDoc
+  linkDoc,
+  imageDoc
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
@@ -141,6 +143,7 @@ const Sidebar: FC<ISidebar> = ({
                     isShow={isMiniSidebar}
                     isMoreOne={true}
                     linkDoc={linkDoc}
+                    imageDoc={imageDoc}
                   />
                 </Box>
               </Link>

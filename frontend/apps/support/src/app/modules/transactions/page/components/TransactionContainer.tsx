@@ -1,7 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { listTabsItem } from '../../core/constant';
 import Divider from '@mui/material/Divider';
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import TabHeader from '../../core/component/TabHeader';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -16,7 +16,13 @@ const TransactionContainer = () => {
     setUrl(newValue);
     navigate(`/transactions/${newValue}`);
   };
-  return (
+
+  useEffect(() => {
+    setUrl(location.pathname.split('/')[2])
+    if (location.pathname.split('/')[2])
+      setUrl(location.pathname.split('/')[2])
+    else setUrl('')
+  }, [location.pathname]);  return (
     <Box>
       <StyledContainer>
         <Box padding="20px">

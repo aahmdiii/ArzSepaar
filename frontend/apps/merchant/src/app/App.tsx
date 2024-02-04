@@ -15,7 +15,7 @@ import { footerText } from '@merchant/core/constant/footer';
 import {INavItem} from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
 import {useAllShopContext} from '@merchant/core/context/AllShopProvider';
-
+import OutletIcon from '@new-zion/assets/svg/api_icon.svg?url';
 function App () {
   const { currentShop, setCurrentShop } = useShopContext();
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
@@ -98,6 +98,7 @@ function App () {
         isTopScroll={true}
         logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
         linkDoc={import.meta.env.VITE_SWAGGER}
+        imageDoc={OutletIcon}
         logoutAction={() => setCurrentShop(undefined)}
       />
       <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
