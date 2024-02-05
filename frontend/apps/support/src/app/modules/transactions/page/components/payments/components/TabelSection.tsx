@@ -51,21 +51,14 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.amount)}
+              {validateString(item.amount)} {item.currency}
             </TableCell>
             <TableCell
               align="center"
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {validateString(item.currency)}
-            </TableCell>
-            <TableCell
-              align="center"
-              size="small"
-              sx={{ display: isMobile ? 'none' : 'table-cell' }}
-            >
-              {validateString(item.address)}
+              {validateString(item.shop_name)} ({item.owner_email})
             </TableCell>
             <TableCell
               align="center"
@@ -94,7 +87,7 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={7} />
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

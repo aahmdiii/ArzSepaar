@@ -55,7 +55,8 @@
     "pleaseEnterOTP": "Please enter OTP",
     "submit": "Submit",
     "addWallet": "Add wallet",
-    "notFoundData": "Not found data"
+    "notFoundData": "Not found data",
+    "percent": "Percent"
   },
   "sidebar": {
     "transactions": "Transactions",

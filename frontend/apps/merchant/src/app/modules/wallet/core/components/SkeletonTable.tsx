@@ -8,10 +8,13 @@ const SkeletonTable:FC = () => {
   return (
     <TableRow>
       <TableCell>
-        <Skeleton width={100}/>
+        <Skeleton width='100%'/>
+      </TableCell>
+      <TableCell>
+        <Skeleton width='100%'/>
       </TableCell>
       <TableCell align="right" sx={{ display: 'flex' }}>
-        <Skeleton width={100}/>
+        <Skeleton width='100%'/>
       </TableCell>
     </TableRow>
   )

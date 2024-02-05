@@ -73,7 +73,7 @@ const Payments: FC = () => {
       {
         onSuccess: ({ data }) => {
           toast.success('New invoice link has successfully been created');
-          navigate('/payment-tools/invoices');
+          navigate('/payment-tools');
         },
       }
     );

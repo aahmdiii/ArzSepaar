@@ -7,6 +7,11 @@ export const headerTable:IHeaderCell[] = [
     textAlign: 'left',
   },
   {
+    id: '3',
+    label: 'global.percent',
+    textAlign: 'left',
+  },
+  {
     id: '2',
     label: 'global.sum',
     textAlign: 'right',
@@ -16,5 +21,6 @@ export const headerTable:IHeaderCell[] = [
 export interface IIDetailTable {
   currency_name: string,
   icon:  ReactNode,
-  balance: string
+  balance: string;
+  percentage: number;
 }

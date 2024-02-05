@@ -21,6 +21,8 @@ export interface IConversion {
   status: string;
   id: string;
   destination_currency: string;
+  shop_name: string;
+  owner_email: string
 }
 
 export interface IListWithdrawal {
@@ -31,6 +33,8 @@ export interface IListWithdrawal {
   status: string;
   id: string;
   currency: string;
+  shop_name: string;
+  owner_email: string
 }
 
 export interface IGridSection {
@@ -40,7 +44,8 @@ export interface IGridSection {
 export interface IListPayment {
   reference: string;
   amount: string;
-  address: string;
+  shop_name: string;
+  owner_email: string;
   currency: string;
   created_at: string;
   status: string;

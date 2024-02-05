@@ -61,6 +61,13 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
+              {validateString(item.shop_name)}({item.owner_email})
+            </TableCell>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               <Typography
                 variant="xxSmallMedium"
                 color={colorStatus[item.status.toLowerCase()]}
@@ -87,7 +94,7 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6} />
+        <TableRowsLoader rowsNum={10} column={7} />
       )}
     </TableList>
   );

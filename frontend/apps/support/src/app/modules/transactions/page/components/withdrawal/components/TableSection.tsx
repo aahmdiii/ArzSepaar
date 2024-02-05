@@ -58,6 +58,13 @@ const TableSection: FC<ListWithdrawal> = ({ listWithdrawal }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
+              {validateString(item.shop_name)} ({item.owner_email})
+            </TableCell>
+            <TableCell
+              align="center"
+              size="small"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               <Box>
                 {moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
@@ -84,7 +91,7 @@ const TableSection: FC<ListWithdrawal> = ({ listWithdrawal }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={5} />
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

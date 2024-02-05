@@ -22,6 +22,8 @@ const DetailsConversion = () => {
     type: '',
     status: '',
     created_at: '',
+    owner_email: '',
+    shop_name: ''
   });
   const location = useLocation();
   const { mutate: getConversion } = useMutation(requestApi.useConversionWithId);
@@ -43,6 +45,8 @@ const DetailsConversion = () => {
             type: '',
             status: '',
             created_at: '',
+            owner_email: '',
+            shop_name: ''
           };
           data.created_at = moment(
             new Date(data.created_at).toISOString()
@@ -57,6 +61,8 @@ const DetailsConversion = () => {
           listConversion.type = data.type;
           listConversion.status = data.status;
           listConversion.created_at = data.created_at;
+          listConversion.shop_name = data.shop_name;
+          listConversion.owner_email = data.owner_email;
           setDataConversion(listConversion);
         },
       }
@@ -69,6 +75,8 @@ const DetailsConversion = () => {
     currency: 'Currency',
     converted_amount: 'Converted amount',
     destination_currency: 'Destination currency',
+    shop_name: 'Shop name',
+    owner_email: 'Owner email',
     commission: 'Commission',
     type: 'Type',
     status: 'Status',

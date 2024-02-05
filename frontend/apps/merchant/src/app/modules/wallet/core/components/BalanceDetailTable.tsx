@@ -11,6 +11,7 @@ import React, {FC} from 'react';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 import {Separator} from '@new-zion/theme-ui';
+import {PercentBox, ZionWrapper} from '@merchant/core/styles';
 
 export interface IBalanceDetailTable {
   dataTable: IIDetailTable[];
@@ -72,6 +73,23 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                       <Typography variant="xxSmallMedium">
                         {row.currency_name}
                       </Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell align="center">
+                    <Box display="flex" alignItems="center" gap={4}>
+                      <Typography
+                        variant="xxSmallSemiBold"
+                        width="5%"
+                        marginRight="8px"
+                      >
+                        {row.percentage}%
+                      </Typography>
+                      <ZionWrapper width="85%">
+                        <PercentBox
+                          percent={row?.percentage}
+                          currency={row?.currency_name}
+                        />
+                      </ZionWrapper>
                     </Box>
                   </TableCell>
                   <TableCell align="right">
