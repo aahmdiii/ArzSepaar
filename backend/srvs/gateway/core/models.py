@@ -2797,13 +2797,13 @@ class Payment(TransactionRequest):
 
             if hasattr(self.preliminary_transaction, "donationlink"):
                 donation: DonationLink = self.preliminary_transaction.donationlink
-                if donation.require_email and self.donation_email is None:
+                if donation.require_email and not self.donation_email:
                     raise DonationFieldRequired("email is required")
-                if donation.require_name and self.donation_name is None:
+                if donation.require_name and not self.donation_name:
                     raise DonationFieldRequired("name is required")
-                if donation.require_phone and self.donation_phone is None:
+                if donation.require_phone and not self.donation_phone:
                     raise DonationFieldRequired("phone is required")
-                if donation.require_social_link and self.donation_social_link is None:
+                if donation.require_social_link and not self.donation_social_link:
                     raise DonationFieldRequired("social link is required")
 
             if hasattr(self.preliminary_transaction, "invoice"):
