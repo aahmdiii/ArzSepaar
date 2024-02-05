@@ -9,13 +9,13 @@
 <div class="tsw-wrapper">
     <div class="tsw-section">
         <h1>
-            {% trans "Two-Factor Authentication" %}
+            Enter a one-time password from Google authenticator
         </h1>
 
         <form class="tsw-form" method="post">
             {% csrf_token %}
             <h5 class="tsw-input-label">
-                {{ form.otp_token.label }}
+                6-digit code
             </h5>
             {{ form.otp_token }}
 
