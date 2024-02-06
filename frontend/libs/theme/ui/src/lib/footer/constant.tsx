@@ -1,8 +1,8 @@
-import IconFacebook from '@new-zion/assets/svg/facebook-icon.svg';
-import IconTwitter from '@new-zion/assets/svg/twitter-icon.svg';
+// import IconFacebook from '@new-zion/assets/svg/facebook-icon.svg';
+// import IconTwitter from '@new-zion/assets/svg/twitter-icon.svg';
 import IconYoutube from '@new-zion/assets/svg/youtube-icon.svg';
 import IconTelegram from '@new-zion/assets/svg/telegram.svg';
-
+import IconLinkedin from '@new-zion/assets/svg/linkedin.svg'
 export const footerText = [
   {
     title: 'footer.commission',
@@ -30,14 +30,14 @@ export const footerText = [
   },
 ];
 export const footerICon = [
-  {
-    icon: <IconFacebook />,
-    link: ''
-  },
-  {
-    icon: <IconTwitter />,
-    link: ''
-  },
+  // {
+  //   icon: <IconFacebook />,
+  //   link: ''
+  // },
+  // {
+  //   icon: <IconTwitter />,
+  //   link: ''
+  // },
   {
     icon: <IconYoutube />,
     link: ''
@@ -46,4 +46,9 @@ export const footerICon = [
     icon: <IconTelegram />,
     link: 'https://t.me/ZionTechSupportBot'
   },
+  {
+    icon: <IconLinkedin />,
+    link: 'https://www.linkedin.com/company/101514714/'
+  },
+
 ];

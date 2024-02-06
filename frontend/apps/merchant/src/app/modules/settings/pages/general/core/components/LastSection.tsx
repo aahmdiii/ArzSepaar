@@ -13,6 +13,7 @@ import { ITokenListItem } from '@merchant/app/modules/settings/pages/general/cor
 import CircularProgress from '@mui/material/CircularProgress';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { toast } from 'react-toastify';
+import Link from '@mui/material/Link';
 
 export interface ILastSection {
   shopId: string | undefined;
@@ -106,12 +107,14 @@ const LastSection: FC<ILastSection> = ({
                 }
               >
                 {t('settings.general.apiKeyDescription')}
-                <Typography
+                <Link
+                  href={import.meta.env.VITE_SWAGGER}
+                  underline={"none"}
+                  target="_blank"
                   variant="smallSemiBold"
-                  color={(theme) => (theme.palette.success as ZionColor)['400']}
                 >
                   &nbsp;{t('settings.general.apiCheck')}
-                </Typography>
+                </Link>
               </Typography>
             </Box>
             <Box>

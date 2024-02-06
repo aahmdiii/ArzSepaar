@@ -22,20 +22,20 @@ export const footerText = [
   },
 ];
 export const footerICon = [
-  {
-    icon: <IconFacebook />,
-    link: ''
-  },
-  {
-    icon: <IconTwitter />,
-    link: ''
-  },
+  // {
+  //   icon: <IconFacebook />,
+  //   link: ''
+  // },
+  // {
+  //   icon: <IconTwitter />,
+  //   link: ''
+  // },
   {
     icon: <IconYoutube />,
-    link: ''
+    link: ' https://www.youtube.com/@zionpayment'
   },
   {
     icon: <IconTelegram />,
-    link: 'https://t.me/ZionTechSupportBot'
+    link: 'https://t.me/zionpay_media'
   },
 ];

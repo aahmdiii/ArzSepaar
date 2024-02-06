@@ -52,7 +52,7 @@
     "createLink": "Create Link",
     "active": "Active",
     "inactive": "Inactive",
-    "pleaseEnterOTP": "Please enter OTP",
+    "pleaseEnterOTP": "Enter one time password from authenticator app",
     "submit": "Submit",
     "addWallet": "Add wallet",
     "notFoundData": "Not found data",

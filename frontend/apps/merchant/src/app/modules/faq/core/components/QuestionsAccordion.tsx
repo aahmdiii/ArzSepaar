@@ -2,12 +2,12 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
-import {accordionQuestions} from '@merchant/app/modules/faq/core/const';
+import { accordionQuestions } from '@merchant/app/modules/faq/core/const';
 import { AccordionFaq } from '@merchant/app/modules/faq/core/styled';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 const QuestionsAccordion = () => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <Box mt={3}>
       {accordionQuestions.map((item) => (

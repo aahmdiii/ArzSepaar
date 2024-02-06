@@ -10,19 +10,21 @@ import { FormControlLabelPaymentTab } from '@merchant/app/modules/settings/pages
 import Radio from '@mui/material/Radio';
 import Button from '@mui/material/Button';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 export interface IDonationLink {
   slug: string;
 }
 
 const DonationLink: FC<IDonationLink> = ({ slug }) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [buttonStyle, setButtonStyle] = useState('light');
   const [buttonName, setButtonName] = useState('');
   const myLink = `<a href=${
     import.meta.env.VITE_CHECKOUT
   }donation/${slug} target="_blank">${buttonName}</a>`;
+
+  const iframeLink = `<iframe src='${import.meta.env.VITE_EMBEDS}donation/${slug}/' />`
   const embedCode = () => {
     const bgColor = buttonStyle === 'dark' ? 'green' : '#BCE954';
     const colorText = buttonStyle === 'dark' ? 'white' : 'black';
@@ -66,26 +68,18 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
           <Box display="flex">
             <FormControlLabelPaymentTab
               value={'light'}
-              control={<Radio checked={buttonStyle === 'light'} />}
+              control={<Radio checked={buttonStyle === 'light'}/>}
               label={t('global.light')}
             />
             <FormControlLabelPaymentTab
               value={'dark'}
-              control={<Radio checked={buttonStyle === 'dark'} />}
+              control={<Radio checked={buttonStyle === 'dark'}/>}
               label={t('donation.dark')}
             />
           </Box>
         </RadioGroup>
       </Box>
       <Box display={'flex'} flexDirection={'column'}>
-        <Typography variant="largeBold">{t('donation.embedCode')}</Typography>
-        <Typography
-          variant="smallMedium"
-          color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
-          sx={{ marginTop: '10px' }}
-        >
-          {t('donation.placeThisCode')}
-        </Typography>
         <Box
           sx={{ backgroundColor: '#F2FFF2', overflowWrap: 'anywhere' }}
           p={2}
@@ -102,7 +96,34 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
             </Button>
           </Box>
         </Box>
+        <Typography variant="largeBold">{t('donation.embedCode')}</Typography>
+        <Typography
+          variant="smallMedium"
+          color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+          sx={{ marginTop: '10px' }}
+        >
+          {t('donation.placeThisCode')}
+        </Typography>
+        <Box
+          sx={{ backgroundColor: '#F2FFF2', overflowWrap: 'anywhere' }}
+          p={2}
+          borderRadius={2}
+        >
+          <Typography>
+            {iframeLink}
+          </Typography>
+          <Box>
+            <Button
+              variant={'outlined'}
+              size={'small'}
+              onClick={() => copyToClipboard(iframeLink)}
+            >
+              {t('donation.copy')}
+            </Button>
+          </Box>
+        </Box>
       </Box>
+
     </>
   );
 };

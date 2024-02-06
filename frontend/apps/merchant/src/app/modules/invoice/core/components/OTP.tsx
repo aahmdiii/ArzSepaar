@@ -14,7 +14,7 @@ const OTP:FC<ISendOtp> = ({ sendOtp, isOpenModalOtp, setIsOpenModalOtp }) => {
   return (
     <ZionModal isOpen={isOpenModalOtp} setIsOpen={setIsOpenModalOtp} minWidth="400px">
       <TextField
-        placeholder="Please enter OTP"
+        placeholder="Enter one time password from authenticator app"
         sx={{ mt: 2 }}
         onChange={(event) => setOtpCode(event.target.value)}
       />

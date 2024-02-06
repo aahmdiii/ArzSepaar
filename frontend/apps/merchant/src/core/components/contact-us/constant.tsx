@@ -24,11 +24,11 @@ export const contactsList = [
   {
     title: 'Whatsapp',
     icon: <WhatsAppIcon />,
-    link: ''
+    link: 'https://wa.me/message/54XA4NXTRNCZK1'
   },
   {
     title: 'support@zion.ae',
     icon: <EmailIcon />,
-    link: ''
+    link: 'mailto:support@zionpayment.com'
   },
 ];
