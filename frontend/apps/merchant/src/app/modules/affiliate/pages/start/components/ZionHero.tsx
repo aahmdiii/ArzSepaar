@@ -100,7 +100,13 @@ const ZionHero = () => {
         <Box
           display="flex"
         >
-          <img src={anonymous} width="420px" height="380px" alt="Anonymous"/>
+          <img src={anonymous} style={{
+              marginTop: "35px"
+            }}
+            width="340px"
+            height="380px"
+            alt="Anonymous"
+          />
         </Box>
       </Box>
     </Box>
