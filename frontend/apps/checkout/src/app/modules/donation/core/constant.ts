@@ -33,5 +33,5 @@ export const donationDtoOut: IDonationDtoOut = {
   donation_email: '',
   donation_phone: '',
   donation_social_link: '',
-  amount: 0,
+  amount: '',
 };

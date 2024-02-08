@@ -54,7 +54,7 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
           onChange={(event) =>
             setFormData({
               ...formData,
-              amount: +event.target.value,
+              amount: event.target.value as any,
             })
           }
         />

@@ -22,5 +22,5 @@ export interface IDonationDtoOut {
   donation_email: string;
   donation_phone: string;
   donation_social_link: string;
-  amount: number;
+  amount: number | string;
 }
