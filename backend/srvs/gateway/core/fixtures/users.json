@@ -621,7 +621,7 @@
       "kyc_pending_at": "2023-07-11T06:26:57.453Z",
       "kyc_approved_at": "2023-07-12T06:26:57.453Z",
       "kyc_disapproved_at": null,
-      "status": "ACCEPTED",
+      "status": "APPROVED",
       "groups": [],
       "user_permissions": []
     }
