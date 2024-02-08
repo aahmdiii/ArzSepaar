@@ -1,7 +1,10 @@
 import ErrorImage from '@new-zion/assets/svg/error_img.svg?url'
 import Box from '@mui/material/Box';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
 
 const Error404 = ()=> {
+  const { profile } = useShopContext();
+  console.log(profile)
   return (
     <Box display="flex" justifyContent="center" flexDirection="column" alignItems="center" height="77vh">
       <img
@@ -12,7 +15,11 @@ const Error404 = ()=> {
       />
       <h1 className="fw-bolder fs-2hx text-gray-900 mb-4">Oops!</h1>
       <div className="fw-semibold fs-6 text-gray-500 mb-7">
-        You don't have permission to access this page.
+        {profile.status === 'APPROVED' ? (
+          <span>You don't have permission to access this page.</span>
+        ) : (
+          <span> First you need to go through the KYC procedure </span>
+        ) }
       </div>
       <div className="mb-3">
       </div>
