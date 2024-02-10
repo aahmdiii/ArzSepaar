@@ -15,7 +15,7 @@ export const Footer: FC<FooterText> = ({ footerText }) => {
   return (
     <ContainerBox className={'footer'}>
       <Box className={'copyWrite'}>
-        <Typography variant="xxxSmallSemiBold">© Zion, 2023</Typography>
+        <Typography variant="xxxSmallSemiBold">© Zion, 2024</Typography>
       </Box>
       <Box
         display="flex"

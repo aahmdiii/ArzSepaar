@@ -1,7 +1,7 @@
 export interface IListIPs {
   address: string,
   created_at: string,
-  status: number,
+  status: string,
   id: number | string,
 }
 

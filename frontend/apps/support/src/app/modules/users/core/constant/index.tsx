@@ -25,6 +25,6 @@ export const status = [
   { value: 'NEW', label: 'New' },
   { value: 'CREATED', label: 'Created' },
   { value: 'PENDING', label: 'Pending' },
-  { value: 'ACCEPTED', label: 'Accepted' },
-  { value: 'REJECTED', label: 'Rejected' },
+  { value: 'APPROVED', label: 'Approved' },
+  { value: 'DISAPPROVED', label: 'Disapproved' },
 ];

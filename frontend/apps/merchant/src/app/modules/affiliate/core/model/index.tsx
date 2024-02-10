@@ -171,3 +171,63 @@ export interface IIncomes {
   email: string;
   id: string;
 }
+
+
+export interface IFilterIncomesSection {
+  setInputValues: (value: {
+    reference__icontains: string;
+    email__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  }) => void;
+  inputValues: {
+    reference__icontains: string;
+    email__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  closeFilter: () => void;
+  totalCount: number;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
+}
+
+export interface IFilterReferralsSection {
+  setInputValues: (value: {
+    level: string;
+    email__icontains: string;
+  }) => void;
+  inputValues: {
+    level: string;
+    email__icontains: string;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  closeFilter: () => void;
+  totalCount: number;
+}
+
+export interface IFilterWithdrawalHistorySection {
+  setInputValues: (value: {
+    status: string;
+    reference__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+    address__icontains: string;
+  }) => void;
+  inputValues: {
+    status: string;
+    reference__icontains: string;
+    created_at__gt: string;
+    created_at__lt: string;
+    address__icontains: string;
+  };
+  apply: () => void;
+  isLoading: boolean;
+  closeFilter: () => void;
+  totalCount: number;
+  datePickerState: any;
+  setDatePickerState:(values: string[]) => void;
+}

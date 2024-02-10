@@ -1,36 +1,16 @@
-import React, {FC, ReactNode, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import TextField from '@mui/material/TextField';
-import {DateSelect, FilterContainer, TableList, TableRowsLoader,} from '@new-zion/theme-ui';
-import {useTranslation} from 'react-i18next';
-import TableRow from '@mui/material/TableRow';
-import TableCell from '@mui/material/TableCell';
-import Typography from '@mui/material/Typography';
 import Pagination from '@mui/material/Pagination';
-import {incomeListHeaderTable} from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
 import {useMutation} from '@tanstack/react-query';
 import {affiliateService} from '../../../core/services';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {IFilterSessionIncome, IIncomes} from '../../../core/model';
-import moment from 'moment';
 import Stack from '@mui/material/Stack';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 import baggage from '@new-zion/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
-import {Separator} from '@new-zion/theme-ui';
-
-export interface IGridContainer {
-  children: ReactNode;
-}
-
-export const GridContainer: FC<IGridContainer> = ({ children }) => {
-  return (
-    <Grid item xs={12} xl={4}>
-      {children}
-    </Grid>
-  );
-};
+import FilterSection from '@merchant/app/modules/affiliate/pages/dashboard/income/components/FilterSection';
+import TableSection from '@merchant/app/modules/affiliate/pages/dashboard/income/components/TableSection';
 
 const Income: FC = () => {
   const [inputValues, setInputValues] = useState({
@@ -40,7 +20,7 @@ const Income: FC = () => {
     created_at__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
-  const { t } = useTranslation();
+
   const [incomesData, setIncomesData] = useState<IIncomes[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
@@ -148,94 +128,16 @@ const Income: FC = () => {
     });
     filterApply('', '', '', '');
   };
-  const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({ ...inputValues, [field]: value });
-  };
 
-  const validateString = (text: string | undefined) => {
-    if (typeof text === 'string') {
-      return text;
-    }
-    return '-';
-  };
-
-  const { mutate: getIncomeForExportExcel, isLoading: isLoadingExcel } =
-    useMutation(affiliateService.useAffiliateIncome);
-  const { mutate: getIncomeForExportPdf, isLoading: isLoadingPdf } =
-    useMutation(affiliateService.useAffiliateIncome);
-
-  const [excelData, setExcelData] = useState();
-  const downloadExcel = () => {
-    getIncomeForExportExcel(
-      {
-        id: currentShop?.id,
-        params: {
-          limit: 9999,
-          offset: null,
-          reference__icontains: inputValues.reference__icontains,
-          email__icontains: inputValues.email__icontains,
-          created_at__gt: inputValues.created_at__gt,
-          created_at__lt: inputValues.created_at__lt,
-        },
-      },
-      {
-        onSuccess: (data) => {
-          setExcelData(data.data.results);
-        },
-      }
-    );
-  };
-  const [dataDownloadPdf, setDataDownloadPdf] = useState();
-
-  const downloadDataPdf = () => {
-    getIncomeForExportPdf(
-      {
-        id: currentShop?.id,
-        params: {
-          limit: 9999,
-          offset: null,
-          reference__icontains: inputValues.reference__icontains,
-          email__icontains: inputValues.email__icontains,
-          created_at__gt: inputValues.created_at__gt,
-          created_at__lt: inputValues.created_at__lt,
-        },
-      },
-      {
-        onSuccess: (data) => {
-          setDataDownloadPdf(data.data.results);
-        },
-      }
-    );
-  };
 
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
-
-  const acceptedDatePicker = () => {
-    setInputValues((prevState) => ({
-      ...prevState,
-      created_at__gt: moment(datePickerState[0]?.toString())
-        .startOf('day')
-        .format('YYYY-MM-DD'),
-      created_at__lt: moment(datePickerState[1]?.toString())
-        .endOf('day')
-        .format('YYYY-MM-DD'),
-    }));
-  };
-
-  const resetDatePicker = () => {
-    setDatePickerState([]);
-    setInputValues(prevState => ({
-      ...prevState,
-      created_at__gt: '',
-      created_at__lt: ''
-    }))
-  }
 
   return (
     <Box>
       <StyledContainer>
-        <FilterContainer
-          fileName="Incomes"
+        <FilterSection
+          setInputValues={setInputValues}
+          inputValues={inputValues}
           apply={() =>
             filterApply(
               inputValues.reference__icontains,
@@ -249,72 +151,10 @@ const Income: FC = () => {
             closeFilter();
           }}
           totalCount={totalCount}
-          isLoadingPdf={isLoadingPdf}
-          isLoadingExcel={isLoadingExcel}
-          dataForDownload={excelData}
-          dataForDownloadPdf={dataDownloadPdf}
-          dataExportExcel={() => downloadExcel()}
-          dataExportPdf={() => downloadDataPdf()}
-          applyPdf={() => downloadDataPdf()}
-          applyExcel={() => downloadExcel()}
-        >
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <TextField
-                  placeholder={t('global.reference')}
-                  value={inputValues.reference__icontains}
-                  onChange={(e) =>
-                    handleInputChange('reference__icontains', e.target.value)
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <TextField
-                  placeholder={t('global.email')}
-                  value={inputValues.email__icontains}
-                  onChange={(e) =>
-                    handleInputChange('email__icontains', e.target.value)
-                  }
-                />
-              </GridContainer>
-              <Grid item xs={12} lg={5} xl={3.5}>
-                <DateSelect
-                  applySelectDatePicker={acceptedDatePicker}
-                  resetSelectDatePicker={resetDatePicker}
-                  setDatePicker={setDatePickerState}
-                  datePickerVal={datePickerState}
-                />
-              </Grid>
-            </Grid>
-          </Box>
-        </FilterContainer>
-        <TableList headerCells={incomeListHeaderTable}>
-          {incomesData ? (
-            incomesData?.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell align="center">
-                  {validateString(row.reference)}
-                </TableCell>
-                <TableCell align="center">{Separator(row.estimated_amount)}</TableCell>
-                <TableCell align="center">
-                  <Box>
-                    {moment
-                      .utc(new Date(row.created_at).toISOString())
-                      .format('D MMM YYYY, hh:mma')}
-                  </Box>
-                </TableCell>
-                <TableCell align="center">
-                  <Typography variant="xxSmallMedium">
-                    {validateString(row.email)}
-                  </Typography>
-                </TableCell>
-              </TableRow>
-            ))
-          ) : (
-            <TableRowsLoader rowsNum={10} column={4} />
-          )}
-        </TableList>
+          setDatePickerState={setDatePickerState}
+          datePickerState={datePickerState}
+        />
+        <TableSection incomesData={incomesData} />
         {data?.data.count === 0 && !loading && (
           <NotFoundData img={baggage} />
         )}

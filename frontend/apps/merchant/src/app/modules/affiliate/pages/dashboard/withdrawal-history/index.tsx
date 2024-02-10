@@ -1,40 +1,18 @@
 import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import {DateSelect, FilterContainer, TableList, TableRowsLoader, ZionSelect, Separator} from '@new-zion/theme-ui';
-import React, {FC, ReactNode, useEffect, useState} from 'react';
-import {useTranslation} from 'react-i18next';
-import TextField from '@mui/material/TextField';
-import TableCell from '@mui/material/TableCell';
+import React, {FC, useEffect, useState} from 'react';
 import Pagination from '@mui/material/Pagination';
-import TableRow from '@mui/material/TableRow';
-import {headerMobileTableWithdrawalHistory, headerTableWithdrawalHistory,} from '../core/constant';
 import {useMutation} from '@tanstack/react-query';
 import {affiliateService} from '../../../core/services';
 import Stack from '@mui/material/Stack';
 import {IFilterSessionWithdrawal, IWithdrawalHistory,} from '../../../core/model';
-import moment from 'moment/moment';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import {useTheme} from '@mui/material/styles';
-import {status} from '../../../core/constant';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
 import baggage from '@new-zion/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
-
-export interface IGridContainer {
-  children: ReactNode;
-}
-
-export const GridContainer: FC<IGridContainer> = ({ children }) => {
-  return (
-    <Grid item xs={12} sm={12} lg={6} xl={4}>
-      {children}
-    </Grid>
-  );
-};
+import TableSection from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history/components/TableSection';
+import FilterSection from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history/components/FilterSection';
 
 const WithdrawalHistory: FC = () => {
-  const { t } = useTranslation();
   const { currentShop } = useShopContext();
   const [withdrawalData, setWithdrawalData] = useState<IWithdrawalHistory[]>();
   const [pageCount, setPageCount] = useState<number>();
@@ -144,7 +122,7 @@ const WithdrawalHistory: FC = () => {
   };
 
   const closeFilter = () => {
-    setDatePickerField([]);
+    setDatePickerState([]);
     setInputValues({
       reference__icontains: '',
       address__icontains: '',
@@ -154,97 +132,15 @@ const WithdrawalHistory: FC = () => {
     });
     filterApply('', '', '', '', '');
   };
-  const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({ ...inputValues, [field]: value });
-  };
 
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-
-  const dataTableLabel = () => {
-    if (isMobile) {
-      return headerMobileTableWithdrawalHistory;
-    }
-    return headerTableWithdrawalHistory;
-  };
-
-  const { mutate: getWithdrawalForExportExcel, isLoading: isLoadingExcel } =
-    useMutation(affiliateService.useWithdrawalHistory);
-  const { mutate: getWithdrawalForExportPdf, isLoading: isLoadingPdf } =
-    useMutation(affiliateService.useWithdrawalHistory);
-
-  const [excelData, setExcelData] = useState();
-  const downloadExcel = () => {
-    getWithdrawalForExportExcel(
-      {
-        id: currentShop?.id,
-        params: {
-          limit: 9999,
-          offset: null,
-          status: inputValues.status,
-          address__icontains: inputValues.address__icontains,
-          reference__icontains: inputValues.reference__icontains,
-        },
-      },
-      {
-        onSuccess: (data) => {
-          setExcelData(data.data.results);
-        },
-      }
-    );
-  };
-  const [dataDownloadPdf, setDataDownloadPdf] = useState();
-
-  const downloadDataPdf = () => {
-    getWithdrawalForExportPdf(
-      {
-        id: currentShop?.id,
-        params: {
-          limit: 9999,
-          offset: null,
-          status: inputValues.status,
-          address__icontains: inputValues.address__icontains,
-          reference__icontains: inputValues.reference__icontains,
-        },
-      },
-      {
-        onSuccess: (data) => {
-          setDataDownloadPdf(data.data.results);
-        },
-      }
-    );
-  };
-
-  const [datePickerField, setDatePickerField] = useState<string[]>([]);
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-
-  const acceptedDatePicker = () => {
-    setInputValues((prevState) => ({
-      ...prevState,
-      created_at__gt: moment(datePickerField[0]?.toString())
-        .startOf('day')
-        .format('YYYY-MM-DD'),
-      created_at__lt: moment(datePickerField[1]?.toString())
-        .endOf('day')
-        .format('YYYY-MM-DD'),
-    }));
-    setIsDatePickerOpen(false);
-  };
-
-  const resetDatePicker = () => {
-    setDatePickerField([]);
-    setInputValues(prevState => ({
-      ...prevState,
-      created_at__gt: '',
-      created_at__lt: ''
-    }))
-  }
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   return (
     <Box>
       <StyledContainer>
-        <FilterContainer
-          fileName="Withdrawal historys"
+        <FilterSection
+          setInputValues={setInputValues}
+          inputValues={inputValues}
           apply={() =>
             filterApply(
               inputValues.reference__icontains,
@@ -259,94 +155,10 @@ const WithdrawalHistory: FC = () => {
             closeFilter();
           }}
           totalCount={totalCount}
-          isLoadingPdf={isLoadingPdf}
-          isLoadingExcel={isLoadingExcel}
-          dataForDownload={excelData}
-          dataForDownloadPdf={dataDownloadPdf}
-          dataExportExcel={() => downloadExcel()}
-          dataExportPdf={() => downloadDataPdf()}
-          applyPdf={() => downloadDataPdf()}
-          applyExcel={() => downloadExcel()}
-        >
-          <Box display="flex" gap={2} flexWrap="wrap">
-            <Grid container spacing={2}>
-              <GridContainer>
-                <TextField
-                  placeholder={t('global.reference')}
-                  value={inputValues.reference__icontains}
-                  onChange={(e) =>
-                    handleInputChange('reference__icontains', e.target.value)
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <TextField
-                  placeholder={t('tables.address')}
-                  value={inputValues.address__icontains}
-                  onChange={(e) =>
-                    handleInputChange('address__icontains', e.target.value)
-                  }
-                />
-              </GridContainer>
-              <GridContainer>
-                <ZionSelect
-                  options={status}
-                  value={inputValues.status}
-                  callback={(e) => handleInputChange('status', e)}
-                />
-              </GridContainer>
-              <Grid item xs={12} lg={5} xl={3.5}>
-                <DateSelect
-                  applySelectDatePicker={acceptedDatePicker}
-                  resetSelectDatePicker={resetDatePicker}
-                  setDatePicker={setDatePickerField}
-                  datePickerVal={datePickerField}
-                />
-              </Grid>
-            </Grid>
-          </Box>
-        </FilterContainer>
-        <TableList headerCells={dataTableLabel()}>
-          {withdrawalData ? (
-            withdrawalData?.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell align="center">{row.reference}</TableCell>
-                <TableCell align="center">{Separator(row.amount)}</TableCell>
-                <TableCell
-                  align="center"
-                  sx={{ display: isMobile ? 'none' : 'table-cell' }}
-                >
-                  {row.address}
-                </TableCell>
-                <TableCell align="center">
-                  <Box>
-                    {moment
-                      .utc(new Date(row.created_at).toISOString())
-                      .format('D MMM YYYY, hh:mma')}
-                  </Box>
-                </TableCell>
-                <TableCell
-                  align="center"
-                  sx={{ display: isMobile ? 'none' : 'table-cell' }}
-                >
-                  <Box>
-                    {moment
-                      .utc(new Date(row.modified_at).toISOString())
-                      .format('D MMM YYYY, hh:mma')}
-                  </Box>
-                </TableCell>
-                <TableCell
-                  sx={{ display: isMobile ? 'none' : 'table-cell' }}
-                  align="center"
-                >
-                  {row.status}
-                </TableCell>
-              </TableRow>
-            ))
-          ) : (
-            <TableRowsLoader rowsNum={10} column={6} />
-          )}
-        </TableList>
+          setDatePickerState={setDatePickerState}
+          datePickerState={datePickerState}
+        />
+        <TableSection withdrawalData={withdrawalData} />
         {data?.data.count === 0 && !loading && (
           <NotFoundData img={baggage} />
         )}

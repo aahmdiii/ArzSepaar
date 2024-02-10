@@ -13,7 +13,7 @@ export const headerTableWallet: IHeaderCell[] = [
 
 export const status = [
   { value: '', label: 'All Status' },
-  { value: 'PENDING', label: 'Pending' },
-  { value: 'ACTIVE', label: 'Active' },
-  { value: 'INACTIVE', label: 'Inactive' },
+  { value: 'APPROVING', label: 'Approving' },
+  { value: 'APPROVED', label: 'Approved' },
+  { value: 'DISAPPROVED', label: 'Disapproved' },
 ];

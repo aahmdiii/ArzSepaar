@@ -230,8 +230,10 @@ export const level = [
 
 export const status = [
   { value: '', label: 'All Status' },
-  { value: '1', label: 'Accepting' },
-  { value: '2', label: 'Pending' },
-  { value: '3', label: 'Confirming' },
-  { value: '5', label: 'Completed' },
+  { value: 'APPROVING', label: 'Approving' },
+  { value: 'DISAPPROVED', label: 'Disapproving' },
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'CONFIRMING', label: 'Confirming' },
+  { value: 'COMPLETED', label: 'Completed' },
+  { value: 'FAILED', label: 'Failed' },
 ];

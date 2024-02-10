@@ -1,6 +1,6 @@
 export interface IListWallet {
   address: string,
-  status: number,
+  status: string,
   created_at: string,
   id: number,
 }

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -13,6 +13,7 @@ import moment from 'moment';
 import { useMutation } from '@tanstack/react-query';
 import { ipsApi } from '../service';
 import { toast } from 'react-toastify';
+import {colorStatus} from '@support/core/constant/color';
 
 type Ips = {
   listIPs?: IListIPs[];
@@ -83,7 +84,12 @@ const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
               {validateString(item.address)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.status}
+              <Typography
+                variant="xxSmallMedium"
+                color={colorStatus[item.status.toLowerCase()]}
+              >
+                {item.status}
+              </Typography>
             </TableCell>
             <TableCell align="center" size="small">
               <Box>

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -13,6 +13,7 @@ import Typography from '@mui/material/Typography';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { walletApi } from '../service';
+import {colorStatus} from '@support/core/constant/color';
 
 type WalletProps = {
   listWallet?: IListWallet[];
@@ -83,7 +84,12 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
               {validateString(item.address)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.status}
+              <Typography
+                variant="xxSmallMedium"
+                color={colorStatus[item.status.toLowerCase()]}
+              >
+                {item.status}
+              </Typography>
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
