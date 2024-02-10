@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList, ActionsTable } from '@new-zion/theme-ui';
+import { TableRowsLoader, TableList, ActionsTable, Separator } from '@new-zion/theme-ui';
 import {
   headerTablePayment,
   headerTableMobilePayment,
@@ -51,7 +51,7 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(item.amount)} {item.currency}
+              {validateString(Separator(item.amount))} {item.currency}
             </TableCell>
             <TableCell
               align="center"

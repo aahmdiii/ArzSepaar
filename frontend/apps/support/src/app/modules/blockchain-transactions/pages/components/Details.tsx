@@ -1,4 +1,4 @@
-import { Back, ZionBaseCard } from '@new-zion/theme-ui';
+import { Back, ZionBaseCard, Separator } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
@@ -58,9 +58,9 @@ const Details: FC = () => {
           listTransactions.payment = data.payment;
           listTransactions.created_at = data.created_at;
           listTransactions.transaction_hash = data.transaction_hash;
-          listTransactions.amount = data.amount;
+          listTransactions.amount = Separator(data.amount);
           listTransactions.currency = data.currency;
-          listTransactions.fee = data.fee ? data.fee : '-';
+          listTransactions.fee = data.fee ? Separator(data.fee) : '-';
           setDataTransaction(listTransactions);
         },
       }

@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList, ActionsTable } from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, ActionsTable, Separator} from '@new-zion/theme-ui';
 import {
   headerTableConversion,
   headerTableMobileConversion,
@@ -51,10 +51,10 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.amount} {item.currency}
+              {Separator(item.amount)} {item.currency}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.converted_amount} {item.destination_currency}
+              {Separator(item.converted_amount)} {item.destination_currency}
             </TableCell>
             <TableCell
               align="center"

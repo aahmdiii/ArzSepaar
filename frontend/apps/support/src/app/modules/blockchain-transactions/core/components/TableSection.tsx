@@ -8,6 +8,7 @@ import { IListTransaction } from '../../core/model';
 import { headerTable, headerTableMobile } from '../../core/constant';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
+import separator from '../../../../../../../../libs/theme/ui/src/lib/separator';
 
 type TransactionProps = {
   list?: IListTransaction[];
@@ -46,14 +47,14 @@ const TableSection: FC<TransactionProps> = ({ list }) => {
               {validateText(item.currency)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateText(item.amount)}
+              {validateText(separator(item.amount))}
             </TableCell>
             <TableCell
               align="center"
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {validateText(item.fee)}
+              {validateText(separator(item.fee))}
             </TableCell>
             <TableCell
               align="center"

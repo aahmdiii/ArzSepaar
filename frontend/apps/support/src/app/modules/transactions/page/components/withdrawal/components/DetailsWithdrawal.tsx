@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { requestApi } from '../../../../core/service';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
-import { Back, ZionBaseCard, ZionModal } from '@new-zion/theme-ui';
+import {Back, Separator, ZionBaseCard, ZionModal} from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
@@ -57,10 +57,10 @@ const DetailsWithdrawal = () => {
             new Date(data.created_at).toISOString()
           ).format('D MMM YYYY, hh:mma');
           listWithdrawal.reference = data.reference;
-          listWithdrawal.amount = data.amount;
+          listWithdrawal.amount = Separator(data.amount);
           listWithdrawal.currency = data.currency;
-          listWithdrawal.fee = data.fee;
-          listWithdrawal.commission = data.commission;
+          listWithdrawal.fee = Separator(data.fee);
+          listWithdrawal.commission = Separator(data.commission);
           listWithdrawal.address = data.address;
           listWithdrawal.type = data.type;
           listWithdrawal.status = data.status;

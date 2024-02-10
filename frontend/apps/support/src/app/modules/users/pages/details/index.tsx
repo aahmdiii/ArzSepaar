@@ -6,20 +6,45 @@ import { usersApi } from '../../core/service';
 import { useLocation } from 'react-router-dom';
 import moment from 'moment';
 import { useMutation } from '@tanstack/react-query';
-import Typography from '@mui/material/Typography';
-import { colorStatus } from '@support/core/constant/color';
 
 const Details = () => {
   const location = useLocation();
-  const [dataUser, setDataUser] = useState<any>();
+  const [dataUser, setDataUser] = useState({
+    id: '',
+    first_name: '',
+    last_name: '',
+    email: '',
+    is_active: '',
+    status: '',
+    date_joined: '',
+  });
   const { mutate: getUser } = useMutation(usersApi.useUsersApiWithId);
   const id = location.pathname.split('/')[2];
   useEffect(() => {
     getUser(
       { id },
       {
-        onSuccess: (response) => {
-          setDataUser(response);
+        onSuccess: ({data}) => {
+          const listUser = {
+            id: '',
+            first_name: '',
+            last_name: '',
+            email: '',
+            is_active: '',
+            status: '',
+            date_joined: '',
+          };
+          data.date_joined = moment(
+            new Date(data.date_joined).toISOString()
+          ).format('D MMM YYYY, hh:mma');
+          listUser.id = data.id;
+          listUser.first_name = data.first_name ? data.first_name : '-';
+          listUser.last_name = data.last_name ? data.last_name : '-';
+          listUser.email = data.email;
+          listUser.is_active = data.is_active ? 'Active' : 'Inactive';
+          listUser.status = data.status;
+          listUser.date_joined = data.date_joined;
+          setDataUser(listUser);
         },
       }
     );
@@ -38,23 +63,16 @@ const Details = () => {
   return (
     <Box>
       <Back link={-1} />
-      <ZionBaseCard title="Details">
+      <ZionBaseCard title="Payments" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
-            let val = dataUser?.data[key];
-            if (val === '') {
-              val = '-';
-            }
-            if (title[key] === 'date joined') {
-              val = moment(val).format('D MMM YYYY, hh:mma');
-            }
-            if (title[key] === 'active') {
-              val = val ? 'Active' : 'Inactive';
-            }
-            if (title[key] === 'status') {
-              val = val?.toLowerCase();
-            }
-            return <LabelValue key={key} label={title[key]} value={val} />;
+            return (
+              <LabelValue
+                key={key}
+                label={title[key]}
+                value={dataUser[key as keyof typeof dataUser]}
+              />
+            );
           })}
         </Box>
       </ZionBaseCard>

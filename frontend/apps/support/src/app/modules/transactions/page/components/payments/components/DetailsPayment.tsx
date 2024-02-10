@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { requestApi } from '../../../../core/service';
 import moment from 'moment';
 import Box from '@mui/material/Box';
-import { Back, ZionBaseCard } from '@new-zion/theme-ui';
+import { Back, ZionBaseCard, Separator } from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 
 const DetailsPayment = () => {
@@ -68,7 +68,7 @@ const DetailsPayment = () => {
             new Date(data.created_at).toISOString()
           ).format('D MMM YYYY, hh:mma');
           listPayment.reference = data.reference;
-          listPayment.amount = data.amount;
+          listPayment.amount = Separator(data.amount);
           listPayment.currency = data.currency;
           listPayment.order_id = data.order_id ? data.order_id : '-';
           listPayment.order_description = data.order_description
@@ -80,9 +80,9 @@ const DetailsPayment = () => {
           listPayment.status = data.status;
           listPayment.address = data.address ? data.address : '-';
           listPayment.received_amount = data.received_amount
-            ? data.received_amount
+            ? Separator(data.received_amount)
             : '-';
-          listPayment.outcome_amount = data.outcome_amount;
+          listPayment.outcome_amount = Separator(data.outcome_amount);
           listPayment.fixed_rate = data.fixed_rate ? 'Enable' : 'disable';
           listPayment.fee_paid_by_user = data.fee_paid_by_user
             ? 'Enable'
@@ -91,7 +91,7 @@ const DetailsPayment = () => {
           listPayment.commission_paid_by_user = data.commission_paid_by_user
             ? 'Enable'
             : 'disable';
-          listPayment.rate = data.rate ? data.rate : '-';
+          listPayment.rate = data.rate ? Separator(data.rate) : '-';
           listPayment.created_at = data.created_at;
           listPayment.invoice_reference = data.invoice_reference
             ? data.invoice_reference

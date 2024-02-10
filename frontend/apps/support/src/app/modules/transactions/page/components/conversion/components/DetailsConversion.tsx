@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import moment from 'moment';
 import Box from '@mui/material/Box';
-import { Back, ZionBaseCard, ZionModal } from '@new-zion/theme-ui';
+import {Back, Separator, ZionBaseCard, ZionModal} from '@new-zion/theme-ui';
 import { requestApi } from '../../../../core/service';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
@@ -52,12 +52,12 @@ const DetailsConversion = () => {
             new Date(data.created_at).toISOString()
           ).format('D MMM YYYY, hh:mma');
           listConversion.reference = data.reference;
-          listConversion.amount = data.amount;
+          listConversion.amount = Separator(data.amount);
           listConversion.currency = data.currency;
-          listConversion.converted_amount = data.converted_amount;
+          listConversion.converted_amount = Separator(data.converted_amount);
           listConversion.destination_currency = data.active;
           listConversion.destination_currency = data.destination_currency;
-          listConversion.commission = data.commission;
+          listConversion.commission = Separator(data.commission);
           listConversion.type = data.type;
           listConversion.status = data.status;
           listConversion.created_at = data.created_at;

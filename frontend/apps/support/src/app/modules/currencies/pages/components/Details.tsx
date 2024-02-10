@@ -1,4 +1,4 @@
-import { Back, ZionBaseCard } from '@new-zion/theme-ui';
+import {Back, Separator, ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import LabelValue from '../../../../../core/components/label-value';
@@ -47,9 +47,9 @@ const Details = () => {
           listCurrencies.name = data.name;
           listCurrencies.coin = data.coin;
           listCurrencies.network = data.network;
-          listCurrencies.fee = data.fee;
+          listCurrencies.fee = Separator(data.fee);
           listCurrencies.disable = data.active ? 'Enabled' : 'Disabled';
-          listCurrencies.price = data.price;
+          listCurrencies.price = Separator(data.price);
           listCurrencies.created_at = data.created_at;
           setDataCurrencies(listCurrencies);
         },

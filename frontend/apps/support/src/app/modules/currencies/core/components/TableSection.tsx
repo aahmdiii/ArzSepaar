@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, Separator} from '@new-zion/theme-ui';
 import { headerTable, headerTableMobile } from '../constant';
 import { ICurrencies } from '../model';
 import { ActionsTable } from '@new-zion/theme-ui';
@@ -59,10 +59,10 @@ const TableSection: FC<ListCurrencies> = ({ listCurrencies }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {validateString(item.price)}
+              {validateString(Separator(item.price))}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.fee}
+              {Separator(item.fee)}
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
