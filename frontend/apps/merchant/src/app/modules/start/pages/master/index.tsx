@@ -8,8 +8,9 @@ import Box from '@mui/material/Box';
 import {useTranslation} from 'react-i18next';
 import {useMutation} from '@tanstack/react-query';
 import {contactUs} from '@merchant/app/modules/start/core/service';
-import {useState} from 'react';
+import { useEffect, useState } from 'react';
 import {toast} from 'react-toastify';
+import apiService from '@merchant/core/services';
 
 const MasterStart = () => {
   const {mutate: postContactUs, isLoading} = useMutation(
@@ -32,6 +33,12 @@ const MasterStart = () => {
     );
   };
   const {t} = useTranslation();
+  const getData = () => {
+    apiService.get('https://dev-zion-api.devastation.ru/').then(response => console.log(response.data)).catch(e => console.log(e, 'error'))
+  }
+  useEffect(() => {
+    getData();
+  }, []);
   return (
     <Box width="100%">
       <Stack padding={'30px'} gap={'20px'}>

@@ -40,7 +40,7 @@ export const footerICon = [
   // },
   {
     icon: <IconYoutube />,
-    link: ''
+    link: 'https://www.youtube.com/@zionpayment'
   },
   {
     icon: <IconTelegram />,

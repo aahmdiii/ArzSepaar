@@ -94,18 +94,18 @@ const ContactUs:FC<ContactUs> = ({title, description, callback, inputValue, setI
           <List>
             {contactsList.map((item, index) => (
               <ListItem key={index}>
-                <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                  <IconContainer>
-                    <SvgIcon
-                      sx={{
-                        width: 20,
-                        height: 'auto',
-                      }}
-                    >
-                      {item.icon}
-                    </SvgIcon>
-                  </IconContainer>
-                  <Link href={item.link} underline={'none'} target={'_blank'}>
+                <Box>
+                  <Link href={item.link} underline={'none'} target={'_blank'} display={'flex'} alignItems={'center'} gap={'10px'}>
+                    <IconContainer>
+                      <SvgIcon
+                        sx={{
+                          width: 20,
+                          height: 'auto',
+                        }}
+                      >
+                        {item.icon}
+                      </SvgIcon>
+                    </IconContainer>
                     <Typography
                       variant={'smallMedium'}
                       color={'primary.contrastText'}
