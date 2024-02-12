@@ -17,6 +17,7 @@ docker_image(
         "VITE_MERCHANT=https://dev-zion-merchant.devastation.ru/",
         "VITE_LANDING=https://dev-zion.devastation.ru/",
         "VITE_SWAGGER=https://dev-zion-reference.devastation.ru/",
+        "VITE_EMBEDS=https://dev-zion-embeds.devastation.ru/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -39,6 +40,7 @@ docker_image(
         "VITE_MERCHANT=https://stage-zion-merchant.devastation.ru/",
         "VITE_LANDING=https://stage-zion.devastation.ru/",
         "VITE_SWAGGER=https://stage-zion-reference.devastation.ru/",
+        "VITE_EMBEDS=https://stage-zion-embeds.devastation.ru/",
         "APP_NAME=merchant",
     ],
     dependencies=[
@@ -61,6 +63,7 @@ docker_image(
         "VITE_MERCHANT=https://merchant.zionpayment.com/",
         "VITE_LANDING=https://zionpayment.com/",
         "VITE_SWAGGER=https://reference.zionpayment.com/",
+        "VITE_EMBEDS=https://embeds.zionpayment.com/",
         "APP_NAME=merchant",
     ],
     dependencies=[
