@@ -11,7 +11,6 @@ python_sources(
         "//:poetry#psycopg2-binary",
         "//:poetry#django-recaptcha",
         "//:poetry#django-ipware",
-        "//:poetry#django-health-check",
         "//:poetry#psutil",
         "//:poetry#amqp",
         "//:poetry#kombu",
@@ -31,7 +30,6 @@ python_sources(
 
         "backend/srvs/gateway/core",
         "backend/srvs/gateway/auth",
-        "backend/srvs/gateway/health",
     ],
 )
 

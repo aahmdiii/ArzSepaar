@@ -31,9 +31,6 @@ from backend.srvs.gateway.core.views import (
     UsersViewSet,
     WithdrawalViewSet,
 )
-from backend.srvs.gateway.health.views import (
-    liveness,
-)
 from backend.srvs.gateway.merchant.urls import (
     basic_shop_router,
     merchant_router,
@@ -154,27 +151,8 @@ if GATEWAY_TYPE == "AUTH":
         path("", include("allauth.urls")),
         path("", include("allauth_2fa.urls")),
     ]
-if GATEWAY_TYPE == "HEALTH":
-    urlpatterns += [
-        path("liveness/", liveness),
-        path(
-            "ht/",
-            include(
-                "health_check.urls",
-                namespace="health_check",
-            ),
-        ),
-    ]
 if GATEWAY_TYPE == "TEST":
     urlpatterns += [
-        path("liveness/", liveness),
-        path(
-            "ht/",
-            include(
-                "health_check.urls",
-                namespace="health_check",
-            ),
-        ),
         path("_api/", include(private_router.urls)),
         path("support/", include(support_router.urls)),
         path("support/", include(support_shop_router.urls)),

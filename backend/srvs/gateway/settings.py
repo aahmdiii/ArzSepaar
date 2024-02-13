@@ -103,13 +103,6 @@ if not DISABLE_PERMISSION:
         "usb": [],
     }
 
-# Health check
-HEALTH_CHECK = {
-    "DISK_USAGE_MAX": 90,  # percent
-    "MEMORY_MIN": 100,  # in MB
-}
-BROKER_URL = env.str("RABBIT_URL")
-
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -123,25 +116,17 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_spectacular",
-    "backend.srvs.gateway.core",
-    "backend.srvs.gateway.health",
     "captcha",
-    "health_check",
-    "health_check.db",
-    "health_check.cache",
-    "health_check.storage",
-    "health_check.contrib.migrations",
-    "health_check.contrib.psutil",
-    "health_check.contrib.rabbitmq",
     "view_table",
     "allauth",
     "allauth.account",
+    "allauth_2fa",
     "django_otp",
     "django_otp.plugins.otp_totp",
     "django_otp.plugins.otp_static",
-    "allauth_2fa",
     "phonenumber_field",
     "analytical",
+    "backend.srvs.gateway.core",
 ]
 
 MIDDLEWARE = [
