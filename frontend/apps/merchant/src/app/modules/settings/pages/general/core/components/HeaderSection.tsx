@@ -78,7 +78,7 @@ const HeaderSection: FC<IHeaderSection> = ({
           >
             {t('settings.general.callBackUrlDescription')}
           </Typography>
-          <Box width="60%" mt={2}>
+          <Box width={{ lg: '60%', xs: '100%' }} mt={2}>
             <FormControl fullWidth variant="filled">
               <InputLabelCallBack variant="filled" shrink={true}>
                 {t('settings.general.callBackUrl')}

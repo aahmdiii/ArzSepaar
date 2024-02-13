@@ -3,25 +3,26 @@ import SvgIcon from '@mui/material/SvgIcon';
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import { ZionBaseCard, ZionSelect } from '@new-zion/theme-ui';
+import {ZionBaseCard, ZionSelect} from '@new-zion/theme-ui';
 import SubscriptionTitle from '@merchant/app/modules/invoice/pages/subscribtion/components/SubscriptionTitle';
-import { PeriodMonth } from '@merchant/app/modules/invoice/pages/subscribtion/core/constant';
+import {PeriodMonth} from '@merchant/app/modules/invoice/pages/subscribtion/core/constant';
 import Button from '@mui/material/Button';
-import React, { FC, useEffect, useState } from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import TextField from '@mui/material/TextField';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import {useNavigate} from 'react-router-dom';
+import {useTranslation} from 'react-i18next';
 import * as XLSX from 'xlsx';
-import { useMutation } from '@tanstack/react-query';
-import { subscriptionService } from '@merchant/app/modules/invoice/core/service';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { ICustomer } from '@merchant/app/modules/invoice/core/model';
-import TableCreateSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/TableCreateSubscription';
-import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
-import { toast } from 'react-toastify';
+import {useMutation} from '@tanstack/react-query';
+import {subscriptionService} from '@merchant/app/modules/invoice/core/service';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import {ICustomer} from '@merchant/app/modules/invoice/core/model';
+import TableCreateSubscription
+  from '@merchant/app/modules/invoice/pages/subscribtion/components/TableCreateSubscription';
+import {IOptionSelect} from '@merchant/app/modules/settings/core/model';
+import {toast} from 'react-toastify';
 import Question from '@new-zion/assets/svg/question.svg';
 import Tooltip from '@mui/material/Tooltip';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 export interface IFieldSubscription {
   title: string;
@@ -43,24 +44,24 @@ export const FieldSubscription: FC<IFieldSubscription> = ({
   return (
     <Box>
       <Box display="flex" alignItems="center">
-        <SubscriptionTitle title={title} />
-        {tooltipTitle && (
-          <Tooltip
-            title={
-              <Typography
-                variant="xxSmallMedium"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['main']}
-              >
-                {tooltipTitle}
-              </Typography>
-            }
-            arrow
-          >
-            <SvgIcon sx={{ width: '16px', height: '16px', marginLeft: '5px' }}>
-              <Question />
-            </SvgIcon>
-          </Tooltip>
-        )}
+        <SubscriptionTitle title={title}/>
+        {/* {tooltipTitle && ( */}
+        {/*  // <Tooltip */}
+        {/*  //   title={ */}
+        {/*  //     <Typography */}
+        {/*  //       variant="xxSmallMedium" */}
+        {/*  //       color={(theme) => (theme.palette.tertiary as ZionColor)['main']} */}
+        {/*  //     > */}
+        {/*  //       {tooltipTitle} */}
+        {/*  //     </Typography> */}
+        {/*  //   } */}
+        {/*  //   arrow */}
+        {/*  // > */}
+        {/*  //   <SvgIcon sx={{width: '16px', height: '16px', marginLeft: '5px'}}> */}
+        {/*  //     <Question/> */}
+        {/*  //   </SvgIcon> */}
+        {/*  // </Tooltip> */}
+        {/* )} */}
       </Box>
       <TextField
         placeholder={placeholder}
@@ -74,8 +75,8 @@ export const FieldSubscription: FC<IFieldSubscription> = ({
 
 const CreateSubscription = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
-  const { currentShop } = useShopContext();
+  const {t} = useTranslation();
+  const {currentShop} = useShopContext();
   const [listCurrency, setListCurrency] = useState<IOptionSelect[]>([]);
   const [addEmail, setAddEmail] = useState('');
   const [createNewSubscriptionField, setCreateNewSubscriptionField] = useState({
@@ -87,7 +88,7 @@ const CreateSubscription = () => {
     order_description: '',
     customers: [] as ICustomer[],
   });
-  const { mutate: createNewSubscriptions } = useMutation(
+  const {mutate: createNewSubscriptions} = useMutation(
     subscriptionService.useCreateSubscription
   );
 
@@ -97,9 +98,9 @@ const CreateSubscription = () => {
 
     reader.onload = function (e: any) {
       const data = new Uint8Array(e.target.result);
-      const workbook = XLSX.read(data, { type: 'array' });
+      const workbook = XLSX.read(data, {type: 'array'});
       const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+      const jsonData = XLSX.utils.sheet_to_json(worksheet, {header: 1});
       jsonData.slice(1).map((item: any) => {
         setCreateNewSubscriptionField((prevState) => ({
           ...prevState,
@@ -122,7 +123,7 @@ const CreateSubscription = () => {
         payload: createNewSubscriptionField,
       },
       {
-        onSuccess: ({ data }) => {
+        onSuccess: ({data}) => {
           toast.success('Create New subscription success');
           navigate('/payment-tools/subscriptions');
         },
@@ -130,7 +131,7 @@ const CreateSubscription = () => {
     );
   };
 
-  const { mutate: getCurrenciesList } = useMutation(
+  const {mutate: getCurrenciesList} = useMutation(
     subscriptionService.useGetCurrencies
   );
   useEffect(() => {
@@ -143,7 +144,7 @@ const CreateSubscription = () => {
         },
       },
       {
-        onSuccess: ({ data }) => {
+        onSuccess: ({data}) => {
           setCreateNewSubscriptionField((prevState) => ({
             ...prevState,
             currency: data.results[0].name,
@@ -169,7 +170,7 @@ const CreateSubscription = () => {
 
   const handleAddEmail = () => {
     if (!addEmail.trim()) {
-      toast.error('Please enter an email')
+      toast.error('Please enter an email');
       return;
     }
     if (!isValidEmail(addEmail)) {
@@ -197,15 +198,15 @@ const CreateSubscription = () => {
       <Box
         display="flex"
         pb={2}
-        sx={{ cursor: 'pointer' }}
+        sx={{cursor: 'pointer'}}
         onClick={() => navigate('/payment-tools/subscriptions')}
       >
         <SvgIcon>
-          <ArrowLeft />
+          <ArrowLeft/>
         </SvgIcon>
         <Typography variant="largeBold">Subscriptions</Typography>
       </Box>
-      <Divider />
+      <Divider/>
       <Box mt={2}>
         <ZionBaseCard
           title="subscription.create.title"
@@ -218,7 +219,7 @@ const CreateSubscription = () => {
             display="flex"
             flexDirection="column"
             gap={2}
-            width={{ lg: '40%', xs: '100%' }}
+            width={{lg: '40%', xs: '100%'}}
           >
             <FieldSubscription
               title={t('global.orderId')}
@@ -245,7 +246,7 @@ const CreateSubscription = () => {
               rows={5}
             />
             <Box>
-              <SubscriptionTitle title="Currency" />
+              <SubscriptionTitle title="Currency"/>
               <ZionSelect
                 value={createNewSubscriptionField.currency}
                 options={listCurrency}
@@ -268,7 +269,7 @@ const CreateSubscription = () => {
               }}
             />
             <Box>
-              <SubscriptionTitle title={t('subscription.frequency')} />
+              <SubscriptionTitle title={t('subscription.frequency')}/>
               <ZionSelect
                 options={PeriodMonth}
                 value={createNewSubscriptionField.interval_day}
@@ -317,7 +318,7 @@ const CreateSubscription = () => {
                 }
               >
                 <TextField
-                  sx={{ display: 'none' }}
+                  sx={{display: 'none'}}
                   id="contained-button-file"
                   type="file"
                   onChange={(event) => handleFileChange(event)}
@@ -328,30 +329,30 @@ const CreateSubscription = () => {
                       {t('massWithdrawal.upload')} CVS {t('subscription.create.file')}
                     </Button>
                   </label>
-                  <Tooltip
-                    title={
-                      <Typography
-                        variant="xxSmallMedium"
-                        color={(theme) =>
-                          (theme.palette.tertiary as ZionColor)['main']
-                        }
-                      >
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                      </Typography>
-                    }
-                    arrow
-                  >
-                    <SvgIcon
-                      sx={{
-                        width: '20px',
-                        height: '20px',
-                        marginLeft: '5px',
-                        marginTop: '14px',
-                      }}
-                    >
-                      <Question />
-                    </SvgIcon>
-                  </Tooltip>
+                  {/* <Tooltip */}
+                  {/*  title={ */}
+                  {/*    <Typography */}
+                  {/*      variant="xxSmallMedium" */}
+                  {/*      color={(theme) => */}
+                  {/*        (theme.palette.tertiary as ZionColor)['main'] */}
+                  {/*      } */}
+                  {/*    > */}
+                  {/*      Lorem ipsum dolor sit amet, consectetur adipiscing elit. */}
+                  {/*    </Typography> */}
+                  {/*  } */}
+                  {/*  arrow */}
+                  {/* > */}
+                  {/*  <SvgIcon */}
+                  {/*    sx={{ */}
+                  {/*      width: '20px', */}
+                  {/*      height: '20px', */}
+                  {/*      marginLeft: '5px', */}
+                  {/*      marginTop: '14px', */}
+                  {/*    }} */}
+                  {/*  > */}
+                  {/*    <Question /> */}
+                  {/*  </SvgIcon> */}
+                  {/* </Tooltip> */}
                 </Box>
               </Box>
               {createNewSubscriptionField.customers.length > 0 && (

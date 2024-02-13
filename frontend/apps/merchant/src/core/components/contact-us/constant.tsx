@@ -27,7 +27,7 @@ export const contactsList = [
     link: 'https://wa.me/message/54XA4NXTRNCZK1'
   },
   {
-    title: 'support@zion.ae',
+    title: 'support@zionpayment.com',
     icon: <EmailIcon />,
     link: 'mailto:support@zionpayment.com'
   },

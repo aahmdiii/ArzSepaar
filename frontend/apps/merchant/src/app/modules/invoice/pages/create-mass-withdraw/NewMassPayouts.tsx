@@ -117,7 +117,7 @@ const NewMassPayouts: FC = () => {
                         (theme.palette.success as ZionColor)['400']
                       }
                     >
-                      &nbsp; support@zion.ae
+                      &nbsp; support@zionpayment.com
                     </Typography>
                   </Typography>
                 </Box>

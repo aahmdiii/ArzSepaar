@@ -13,6 +13,9 @@ const SkeletonTokenTable: FC = () => {
       <TableCell align="center">
         <Skeleton />
       </TableCell>
+      <TableCell align="center">
+        <Skeleton />
+      </TableCell>
     </TableRow>
   );
 };

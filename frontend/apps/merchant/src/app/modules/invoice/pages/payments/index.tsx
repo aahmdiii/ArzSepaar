@@ -158,25 +158,25 @@ const Payments: FC = () => {
             <Typography variant="largeBold">
               {t('invoiceTools.createInvoice.rateTitle')}
             </Typography>
-            <Tooltip
-              title={
-                <Typography
-                  variant="xxSmallMedium"
-                  color={(theme) =>
-                    (theme.palette.tertiary as ZionColor)['main']
-                  }
-                >
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                </Typography>
-              }
-              arrow
-            >
-              <SvgIcon
-                sx={{ width: '18px', height: '18px', marginLeft: '5px' }}
-              >
-                <Question />
-              </SvgIcon>
-            </Tooltip>
+            {/* <Tooltip */}
+            {/*  title={*/}
+            {/*    <Typography*/}
+            {/*      variant="xxSmallMedium"*/}
+            {/*      color={(theme) =>*/}
+            {/*        (theme.palette.tertiary as ZionColor)['main']*/}
+            {/*      }*/}
+            {/*    >*/}
+            {/*      Lorem ipsum dolor sit amet, consectetur adipiscing elit.*/}
+            {/*    </Typography>*/}
+            {/*  }*/}
+            {/*  arrow*/}
+            {/* > */}
+            {/*  <SvgIcon*/}
+            {/*    sx={{ width: '18px', height: '18px', marginLeft: '5px' }}*/}
+            {/*  >*/}
+            {/*    <Question />*/}
+            {/*  </SvgIcon>*/}
+            {/* </Tooltip> */}
           </Box>
           <Box display="flex" flexDirection="column" mt="10px">
             <Box display="flex" alignItems="center">

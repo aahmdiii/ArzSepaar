@@ -76,7 +76,7 @@ const LastSection: FC<ILastSection> = ({
             sx={{ cursor: 'pointer' }}
             onClick={() => copyToClipboard(hmacSecret ? hmacSecret : '')}
           >
-            <Typography variant="xLarge" color="success.main">
+            <Typography variant="xLarge" color="success.main" sx={{wordBreak: 'break-all'}}>
               {hmacSecret == null ? 'Not Found' : hmacSecret}
             </Typography>
             <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>
@@ -109,7 +109,7 @@ const LastSection: FC<ILastSection> = ({
                 {t('settings.general.apiKeyDescription')}
                 <Link
                   href={import.meta.env.VITE_SWAGGER}
-                  underline={"none"}
+                  underline="none"
                   target="_blank"
                   variant="smallSemiBold"
                 >

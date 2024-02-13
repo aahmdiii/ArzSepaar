@@ -94,8 +94,8 @@
     "verifyYourIdentity": "Verify your identity",
     "completeKYC": "Complete KYC to get full access to your sales dashboard and payments - it won't take more than 10 minutes!",
     "startVerification": "Start verification",
-    "createAShop": "Create a shop",
-    "quicklySetUp": "Quickly set up and start accepting cryptocurrency payments! Learn more about",
+    "addAWallet": "Add a wallet",
+    "connectYourWallet": "Connect your wallet and get instant access to fund withdrawal",
     "paymentMethods": "payment methods by following the link.",
     "chooseAConvenient": "Choose a convenient way to connect",
     "integrateZion": "Integrate Zion into your business manually using the",
@@ -125,7 +125,8 @@
     "startReceivingDescription": "Use our documentation to integrate Zion into your website",
     "seeDoc": "See Documentation",
     "otherOptions": "Other options",
-    "moreQuestions": "More questions"
+    "moreQuestions": "More questions",
+    "connect": "Connect"
   },
   "wallet": {
     "estimated": "Estimated Balance",

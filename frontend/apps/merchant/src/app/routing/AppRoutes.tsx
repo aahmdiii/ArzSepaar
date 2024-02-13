@@ -8,7 +8,7 @@ import Faq from '@merchant/app/modules/faq/pages';
 import {ShopProvider} from '@merchant/core/context/ShopProvider';
 import {AllShopProvider} from '@merchant/core/context/AllShopProvider';
 
-function AppRoutes() {
+function AppRoutes () {
   return (
     <BrowserRouter>
       <Routes>

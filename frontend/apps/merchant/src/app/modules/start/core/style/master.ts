@@ -103,8 +103,7 @@ export const ImageContainer = styled(Box)({
 
 export const MoreQuestion = styled(Button)({
   display: 'inline-flex',
-  height: '22px',
-  padding: '3px 10px',
+  padding: '0 10px',
   alignItems: 'center',
   gap: '8px',
   borderRadius: '8px',

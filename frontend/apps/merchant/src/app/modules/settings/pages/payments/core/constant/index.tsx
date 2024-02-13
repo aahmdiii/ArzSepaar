@@ -10,13 +10,13 @@ export const headerTableCommissionsSettings: IHeaderCell[] = [
     label: 'tables.serviceCommission',
     id: '2',
     textAlign: 'center',
-    tooltip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    // tooltip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
   },
   {
     label: 'tables.networkCommission',
     id: '2',
     textAlign: 'right',
-    tooltip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    // tooltip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
   },
 ];
 export const optionsSelect = [

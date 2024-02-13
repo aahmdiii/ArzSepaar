@@ -31,22 +31,22 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
     <Box mb={2}>
       <Box display="flex" alignItems="center">
         <Typography variant="largeBold">{title}</Typography>
-        <Tooltip
-          sx={{ padding: '10px' }}
-          title={
-            <Typography
-              variant="xxSmallMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['main']}
-            >
-              {tooltipText}
-            </Typography>
-          }
-          arrow
-        >
-          <SvgIcon sx={{ width: '20px', height: '20px', marginLeft: '5px' }}>
-            <Question />
-          </SvgIcon>
-        </Tooltip>
+        {/* <Tooltip */}
+        {/*  sx={{ padding: '10px' }} */}
+        {/*  title={ */}
+        {/*    <Typography */}
+        {/*      variant="xxSmallMedium" */}
+        {/*      color={(theme) => (theme.palette.tertiary as ZionColor)['main']} */}
+        {/*    > */}
+        {/*      {tooltipText} */}
+        {/*    </Typography> */}
+        {/*  } */}
+        {/*  arrow */}
+        {/* > */}
+        {/*  <SvgIcon sx={{ width: '20px', height: '20px', marginLeft: '5px' }}> */}
+        {/*    <Question /> */}
+        {/*  </SvgIcon> */}
+        {/* </Tooltip> */}
       </Box>
       <Box width={{ lg: '30%', xs: '100%' }} my={1}>
         {isLoading ? (

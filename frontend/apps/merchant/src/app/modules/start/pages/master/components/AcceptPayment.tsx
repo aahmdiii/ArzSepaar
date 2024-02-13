@@ -72,7 +72,7 @@ const AcceptPayment = () => {
             </StepButton>
             <Stack width={'85%'}>
               <Typography variant={'largeBold'} color={'primary.contrastText'}>
-                {t('start.createAShop')}
+                {t('start.addAWallet')}
               </Typography>
               <Box display={'flex'} flexWrap={'wrap'} gap={'5px'}>
                 <Typography
@@ -80,16 +80,8 @@ const AcceptPayment = () => {
                   color={'primary.contrastText'}
                   sx={{ opacity: 0.76 }}
                 >
-                  {t('start.quicklySetUp')}
+                  {t('start.connectYourWallet')}
                 </Typography>
-                <Link to={'/'} style={{ textDecoration: 'unset' }}>
-                  <Typography
-                    variant={'smallMedium'}
-                    sx={{ color: '#09BA69', opacity: 0.76 }}
-                  >
-                    {t('start.paymentMethods')}
-                  </Typography>
-                </Link>
               </Box>
             </Stack>
           </Box>
@@ -101,9 +93,9 @@ const AcceptPayment = () => {
                 marginLeft: '10px',
               }}
               variant={'contained'}
-              onClick={() => navigate('/account/shops')}
+              onClick={() => navigate('/account/security')}
             >
-              {t('global.create')}
+              {t('start.connect')}
             </Button>
           </Box>
         </ListItemPayment>
