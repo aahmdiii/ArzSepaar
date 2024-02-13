@@ -102,7 +102,6 @@ from backend.srvs.gateway.merchant.serializers import (
     PosLinkSerializer,
     ReferralLinkSerializer,
     ShopBalanceSerializer,
-    ShopCreateSerializer,
     ShopCurrencySerializer,
     ShopEstimatedBalanceSerializer,
     ShopIPSerializer,
@@ -160,6 +159,7 @@ class SessionViewSet(ReadOnlyModelViewSet):
 
 
 class ShopViewSet(
+    CreateModelMixin,
     RetrieveModelMixin,
     ListModelMixin,
     UpdateModelMixin,
@@ -178,31 +178,6 @@ class ShopViewSet(
     def get_queryset(self: Self) -> QuerySet:
         user: User = User.objects.get(id=self.request.user.id)
         return user.available_shops
-
-    @action(
-        methods=["post"],
-        detail=False,
-        url_path="create-with-password",
-        permission_classes=[
-            IsAuthenticated,
-            IsOwnerOrMemberPermission,
-            WithPasswordPermission,
-        ],
-        serializer_class=ShopCreateSerializer,
-    )
-    def create_with_password(self: Self, request: Request) -> Response:
-        serializer = ShopCreateSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        user: User = User.objects.get(id=request.user.id)
-        shop: Shop = Shop.objects.create(
-            owner=user,
-            name=validated_data.get("name"),
-        )
-
-        result_serializer = ShopCreateSerializer(instance=shop)
-        return Response(result_serializer.data, status=HTTP_201_CREATED)
 
     @action(
         methods=["post"],

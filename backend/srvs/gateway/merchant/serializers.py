@@ -103,7 +103,7 @@ class ShopTokenSerializer(ModelSerializer):
 
 class ShopSerializer(BaseSerializer):
     owner = HiddenField(default=CurrentUserDefault())
-    name: CharField = CharField(read_only=True)
+    name: CharField = CharField()
     active: BooleanField = BooleanField(read_only=True)
     webhook_url: URLField = URLField(read_only=True)
     auto_convert_currency_name = CharField(
@@ -111,7 +111,7 @@ class ShopSerializer(BaseSerializer):
         read_only=True,
     )
     hmac_secret: CharField = CharField(read_only=True)
-    membership: SerializerMethodField = SerializerMethodField()
+    membership: SerializerMethodField = SerializerMethodField(read_only=True)
 
     class Meta:
         model = Shop

@@ -153,11 +153,11 @@ class IsOwnerOrMemberPermission(BasePermission):
 
         view_action = self.get_view_action(view)
         # handle /shops/
-        if view_action in ("ShopViewSet_list", "ShopViewSet_None"):
-            return True
-
-        # handle /shops/create_with_password/
-        if view_action == "ShopViewSet_create_with_password":
+        if view_action in (
+            "ShopViewSet_list",
+            "ShopViewSet_None",
+            "ShopViewSet_create",
+        ):
             return True
 
         shop_id = view.kwargs.get("shop_pk")
