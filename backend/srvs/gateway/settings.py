@@ -1,4 +1,3 @@
-import os.path
 from pathlib import (
     Path,
 )
@@ -236,7 +235,7 @@ else:
     ]
 
 with open(
-    os.path.join(BASE_DIR, "core", "templates", "swagger", "description.html"),
+    BASE_DIR / "core" / "templates" / "swagger" / "description.html",
 ) as f:
     description = f.read()
 
