@@ -70,6 +70,7 @@ if not DISABLE_CSP:
     CSP_FRAME_SRC = (*CSP_CONFIG,)
     CSP_FONT_SRC = (*CSP_CONFIG,)
     CSP_IMG_SRC = (*CSP_CONFIG,)
+    CSP_SCRIPT_SRC_ELEM = (*CSP_CONFIG,)
 
 # Clickjacking
 DISABLE_FRAME = env.bool("DISABLE_FRAME", default=False)
