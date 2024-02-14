@@ -75,7 +75,6 @@ export interface ICurrenciesItem {
 export type CreateWithPassword = {
   payload: {
     name: string;
-    password: string;
   };
 };
 

@@ -64,11 +64,10 @@ function App () {
     setSidebarBottomItems(updatedSidebarBottom);
   }, [currentShop]);
 
-  const createNewShop = (name: string, password: string) => {
+  const createNewShop = (name: string) => {
     createShopWithPassword(
       {
         payload: {
-          password: password,
           name: name,
         },
       },
@@ -123,7 +122,7 @@ function App () {
         setIsOpenModalCreate={setOpenModalCreateShop}
       />
       <CreateNewShop
-        createShop={(name, password) => createNewShop(name, password)}
+        createShop={(name) => createNewShop(name)}
         setIsOpenModal={() => setIsOpenModalPassword(!isOpenModalPassword)}
         isOpenModal={isOpenModalPassword}
       />

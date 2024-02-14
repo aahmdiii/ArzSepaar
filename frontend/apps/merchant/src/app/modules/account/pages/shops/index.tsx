@@ -51,11 +51,10 @@ const Shops: FC = () => {
     );
   };
 
-  const createShopWithPassword = (shopName: string, password: string) => {
+  const createShopWithPassword = (shopName: string) => {
     createShop(
       {
         payload: {
-          password: password,
           name: shopName,
         },
       },
@@ -165,8 +164,8 @@ const Shops: FC = () => {
         <AddNewShopModal
           isEditModal={editModeForModal}
           editModal={(name, password) => updateName(name, password)}
-          createShop={(name, password) =>
-            createShopWithPassword(name, password)
+          createShop={(name) =>
+            createShopWithPassword(name)
           }
           isOpen={openNewShopModal}
           setIsOpen={() => setOpenNewShopModal(!openNewShopModal)}
