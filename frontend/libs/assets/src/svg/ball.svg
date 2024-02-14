@@ -1,0 +1,10 @@
+<svg height="50" width="50" xmlns="http://www.w3.org/2000/svg">
+	<defs>
+		<radialGradient id="grad1" cx="60%" cy="40%">
+			<stop offset="0%" stop-color="lightgray" />
+			<stop offset="100%" stop-color="black" />
+		</radialGradient>
+	</defs>
+	<ellipse cx="50%" cy="50%" rx="25" ry="25" fill="url(#grad1)" />
+	Sorry, your browser does not support inline SVG.
+</svg>

@@ -1,4 +1,4 @@
-import Box from '@mui/material/Box';
+  import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
@@ -92,11 +92,35 @@ const ZionHero = () => {
           background: 'radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.22) , rgba(112, 112, 112, 0.00) 100%)',
         }}
       >
-        {shapeImage.map((item) => (
-          <Box position={'absolute'} right={item.right} bottom={item.bottom} left={item.left} top={item.top}>
-            <img src={item.path} alt={'circle'}/>
-          </Box>
-        ))}
+        {shapeImage.map((item) =>
+          item.noSVG ? (
+            <Box
+              position={'absolute'}
+              right={item.right}
+              bottom={item.bottom}
+              left={item.left}
+              top={item.top}
+              height={item.height}
+              width={item.width}
+              style={item.style}
+            >
+              <img src={item.path} alt="O"/>
+            </Box>
+          ) : (
+            <Box
+              position={'absolute'}
+              right={item.right}
+              bottom={item.bottom}
+              left={item.left}
+              top={item.top}
+              height={item.height}
+              width={item.width}
+              style={item.style}
+            >
+              {item.path}
+            </Box>
+          )
+        )}
         <Box
           display="flex"
         >

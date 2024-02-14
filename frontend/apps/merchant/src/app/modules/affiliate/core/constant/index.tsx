@@ -1,15 +1,10 @@
 import { IListTabsItem } from '@merchant/core/models';
 import { IHeaderCell } from '@merchant/core/models/TableModel';
 import Box from '@mui/material/Box';
-import BlackLeftTop from '@new-zion/assets/png/black_left_top.png';
+import Ball from '@new-zion/assets/svg/ball.svg';
 import Coin from '@new-zion/assets/png/coin.png';
-import BlackLeftBottom from '@new-zion/assets/png/black_left_bottom.png';
-import WalletB from '@new-zion/assets/png/walletB.png';
 import BlackRightTop from '@new-zion/assets/svg/black_top_right.svg?url';
-import BlackRightBottom from '@new-zion/assets/png/black-right-bottom.png';
-import BlackBig from '@new-zion/assets/png/black_big.png';
-import BlackNormal from '@new-zion/assets/png/black_normal.png';
-import BlackSmall from '@new-zion/assets/png/black_small.png';
+import WalletB from '@new-zion/assets/png/walletB.png';
 import leftMask from '@new-zion/assets/png/left_mask.png';
 import middleMask from '@new-zion/assets/png/middle_mask.png';
 import rightMask from '@new-zion/assets/png/right_mask.png';
@@ -19,18 +14,43 @@ export const maskCard = [
     title: 'affiliate.start.zionHero',
     description: 'affiliate.start.earnWithEveryTransaction',
     big: (
-      <Box position={'absolute'} left={5} top={10}>
-        <img src={BlackBig} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        left={5}
+        top={10}
+        style={{
+          filter: "blur(8px) brightness(.5)",
+          transform: "scale(.6)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     normal: (
-      <Box position={'absolute'} right={100} bottom={-10} sx={{opacity: '0.4'}}>
-        <img src={BlackNormal} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        right={100}
+        bottom={-10}
+        sx={{opacity: '0.4'}}
+        style={{
+          filter: "blur(8px) brightness(.3)",
+          transform: "scale(.4)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     small: (
-      <Box position={'absolute'} right={5} top={3}>
-        <img src={BlackSmall} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        right={5}
+        top={3}
+        style={{
+          filter: "blur(15px) brightness(.6)",
+          transform: "scale(.2)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     mask: (
@@ -43,18 +63,43 @@ export const maskCard = [
     title: 'affiliate.start.salesHero',
     description: 'affiliate.start.earnUpTo20',
     big: (
-      <Box position={'absolute'} right={0} bottom={0} top={100}>
-        <img src={BlackBig} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        right={0}
+        bottom={0}
+        top={100}
+        style={{
+          filter: "blur(8px) brightness(.5)",
+          transform: "scale(.6)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     normal: (
-      <Box position={'absolute'} left={5} top={50}>
-        <img src={BlackNormal} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        left={5}
+        top={50}
+        style={{
+          filter: "blur(8px) brightness(.3)",
+          transform: "scale(.4)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     small: (
-      <Box position={'absolute'} left={60} top={10}>
-        <img src={BlackSmall} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        left={60}
+        top={10}
+        style={{
+          filter: "blur(15px) brightness(.6)",
+          transform: "scale(.2)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     mask: (
@@ -67,18 +112,42 @@ export const maskCard = [
     title: 'affiliate.start.affiliateHero',
     description: 'affiliate.start.earnMoneyFrom',
     big: (
-      <Box position={'absolute'} right={75} top={0}>
-        <img src={BlackBig} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        right={75}
+        top={0}
+        style={{
+          filter: "blur(8px) brightness(.5)",
+          transform: "scale(.6)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     normal: (
-      <Box position={'absolute'} left={30} top={50}>
-        <img src={BlackNormal} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        left={30}
+        top={50}
+        style={{
+          filter: "blur(8px) brightness(.3)",
+          transform: "scale(.4)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     small: (
-      <Box position={'absolute'} right={0} bottom={0}>
-        <img src={BlackSmall} alt={'circle'} />
+      <Box
+        position={'absolute'}
+        right={0}
+        bottom={0}
+        style={{
+          filter: "blur(15px) brightness(.6)",
+          transform: "scale(.2)"
+        }}
+      >
+        <Ball />
       </Box>
     ),
     mask: (
@@ -109,34 +178,55 @@ export const listTabsItemAffiliate: IListTabsItem[] = [
 
 export const shapeImage = [
   {
-    left: 90,
+    width: 30,
+    height: 30,
+    left: 120,
     top: 50,
-    path: BlackLeftTop,
+    path: <Ball />,
+    style: {
+      filter: "blur(4px) brightness(.2)",
+      transform: "scale(.7)",
+    }
   },
   {
-    left: 5,
-    top: 90,
+    left: 45,
+    top: 120,
     path: Coin,
+    noSVG: true,
   },
   {
-    left: 40,
-    bottom: 20,
-    path: BlackLeftBottom,
+    width: 60,
+    height: 60,
+    left: 90,
+    bottom: 80,
+    path: <Ball />,
+    style: {
+      filter: "grayscale(1) blur(3px) brightness(.3)",
+      transform: "scale(1.5)"
+    }
   },
   {
     right:60,
     top:75,
-    path: WalletB
+    path: WalletB,
+    noSVG: true,
   },
   {
     right:0,
     top:0,
-    path: BlackRightTop
+    path: BlackRightTop,
+    noSVG: true,
   },
   {
-    right:90,
+    width: 15,
+    height: 15,
+    right: 150,
     bottom: 85,
-    path: BlackRightBottom
+    path: <Ball />,
+    style: {
+      filter: "grayscale(1) blur(2px) brightness(.4)",
+      transform: "scale(.5)"
+    }
   },
 ];
 export const headerTableReferral: IHeaderCell[] = [

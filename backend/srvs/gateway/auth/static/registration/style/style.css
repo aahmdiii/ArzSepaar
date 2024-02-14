@@ -147,7 +147,7 @@ body {
 }
 
 .login-button {
-    width: 73%;
+    width: 81%;
     height: 42px;
     color: white;
     background-color: #65b567;
@@ -382,7 +382,7 @@ li {
 }
 
 .recaptcha_wrapper {
-    transform: scale(.85);
+    transform: scale(.955);
 }
 
 @media screen and (max-width: 800px) {
