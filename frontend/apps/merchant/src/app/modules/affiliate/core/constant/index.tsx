@@ -152,7 +152,7 @@ export const maskCard = [
     ),
     mask: (
       <Box marginRight="20px">
-        <img src={rightMask} alt={'circle'} />
+        <img src={rightMask} alt={'a-mask'} />
       </Box>
     )
   }
