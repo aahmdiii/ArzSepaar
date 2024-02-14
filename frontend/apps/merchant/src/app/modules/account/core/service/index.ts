@@ -14,7 +14,7 @@ export const accountService = {
   useUpdateDefaultShop: ({ id }: ParamsId) =>
     apiService.post(`/shops/${id}/default/`),
   useCreateShop: ({ payload }: CreateWithPassword) =>
-    apiService.post('/shops/create-with-password/', payload),
+    apiService.post('/shops/', payload),
   useUpdateShop: ({ id, payload }: IUpdateShop) =>
     apiService.post(`shops/${id}/update-with-password/`, payload),
   useGetMembers: ({ shopId }: IGetMembers) =>

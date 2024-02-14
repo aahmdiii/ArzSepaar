@@ -19,20 +19,14 @@ import { useTheme } from '@mui/material/styles';
 export interface ICreateNewShop {
   isOpenModal: boolean,
   setIsOpenModal: () => void,
-  createShop: (name: string, password: string) => void,
+  createShop: (name: string) => void,
 }
 
 const CreateNewShop:FC<ICreateNewShop> = ({ setIsOpenModal, isOpenModal, createShop }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const [showPassword, setShowPassword] = useState(false);
-  const [ password, setPassword ] = useState('');
   const [ name, setName ] = useState('');
-  const handleClickShowPassword = () => setShowPassword((show) => !show);
-  const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-  };
 
   const childrenComponent = () => {
     return (
@@ -48,34 +42,8 @@ const CreateNewShop:FC<ICreateNewShop> = ({ setIsOpenModal, isOpenModal, createS
             onChange={(event) => setName(event.target.value)}
             placeholder={t('global.shopName')}
           />
-          <FormControl sx={{ mt: 1, width: '100%' }}>
-            <InputBase
-              sx={{ padding: 1, borderRadius: 1, backgroundColor: '#f3f4f6' }}
-              type={showPassword ? 'text' : 'password'}
-              placeholder={t('global.yourCurrentPassword')}
-              onChange={(event) => setPassword(event.target.value)}
-              endAdornment={
-                <InputAdornment position="end">
-                  <IconButton
-                    onClick={handleClickShowPassword}
-                    onMouseDown={handleMouseDownPassword}
-                  >
-                    {showPassword ? (
-                      <SvgIcon sx={{width: '20px' }}>
-                        <VisibilityOff />
-                      </SvgIcon>
-                    ) : (
-                      <SvgIcon sx={{ width: '20px' }}>
-                        <Visibility />
-                      </SvgIcon>
-                    )}
-                  </IconButton>
-                </InputAdornment>
-              }
-            />
-          </FormControl>
         </Box>
-        <Button variant="contained" onClick={() => createShop(name, password)}>
+        <Button variant="contained" onClick={() => createShop(name)}>
           {t('account.shops.createShop')}
         </Button>
       </Box>

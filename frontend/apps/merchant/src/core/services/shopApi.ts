@@ -5,5 +5,5 @@ export const getShops = {
   useGetProfile: () => apiService.get('profile/'),
   useGetShops: () => apiService.get('shops/'),
   useUpdateShopActive: ({ id }: ParamsId) => apiService.post(`/shops/${id}/default/`),
-  useCreateShop: ({ payload }: CreateWithPassword) => apiService.post('/shops/create-with-password/', payload)
+  useCreateShop: ({ payload }: CreateWithPassword) => apiService.post('/shops/', payload)
 };

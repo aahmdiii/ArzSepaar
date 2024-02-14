@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 export interface IAddNewShopModal {
   isOpen: boolean;
   setIsOpen: () => void;
-  createShop: (name: string, password: string) => void;
+  createShop: (name: string) => void;
   editModal: (name: string, password: string) => void;
   isEditModal: boolean;
 }
@@ -60,37 +60,39 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
             onChange={(event) => setName(event.target.value)}
             placeholder={t('global.shopName')}
           />
-          <FormControl sx={{ mt: 1, width: '100%' }}>
-            <InputBase
-              sx={{ padding: 1, borderRadius: 1, backgroundColor: '#f3f4f6' }}
-              type={showPassword ? 'text' : 'password'}
-              placeholder={t('global.yourCurrentPassword')}
-              onChange={(event) => setPassword(event.target.value)}
-              endAdornment={
-                <InputAdornment position="end">
-                  <IconButton
-                    onClick={handleClickShowPassword}
-                    onMouseDown={handleMouseDownPassword}
-                  >
-                    {showPassword ? (
-                      <SvgIcon sx={{ width: '20px' }}>
-                        <VisibilityOff />
-                      </SvgIcon>
-                    ) : (
-                      <SvgIcon sx={{ width: '20px' }}>
-                        <Visibility />
-                      </SvgIcon>
-                    )}
-                  </IconButton>
-                </InputAdornment>
-              }
-            />
-          </FormControl>
+          {isEditModal && (
+            <FormControl sx={{ mt: 1, width: '100%' }}>
+              <InputBase
+                sx={{ padding: 1, borderRadius: 1, backgroundColor: '#f3f4f6' }}
+                type={showPassword ? 'text' : 'password'}
+                placeholder={t('global.yourCurrentPassword')}
+                onChange={(event) => setPassword(event.target.value)}
+                endAdornment={
+                  <InputAdornment position="end">
+                    <IconButton
+                      onClick={handleClickShowPassword}
+                      onMouseDown={handleMouseDownPassword}
+                    >
+                      {showPassword ? (
+                        <SvgIcon sx={{ width: '20px' }}>
+                          <VisibilityOff />
+                        </SvgIcon>
+                      ) : (
+                        <SvgIcon sx={{ width: '20px' }}>
+                          <Visibility />
+                        </SvgIcon>
+                      )}
+                    </IconButton>
+                  </InputAdornment>
+                }
+              />
+            </FormControl>
+          )}
         </Box>
         <Button
           variant="contained"
           onClick={() =>
-            isEditModal ? editModal(name, password) : createShop(name, password)
+            isEditModal ? editModal(name, password) : createShop(name)
           }
         >
           {isEditModal ? t('account.shops.submitEdit') : t('account.shops.createShop')}
