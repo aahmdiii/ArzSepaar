@@ -145,20 +145,13 @@ class BitcoinAdapter(BlockchainAdapterInterface):
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
         if not height:
             height = await self.get_height()
-        block_hash = self._rpc_get(method="getblockhash", params=[height])
 
         txs = []
         if self.symbol == "DOGE":
-            block_info = self._rpc_get(
-                method="getblock",
-                params=[block_hash["result"]],
-            )
-            result = block_info["result"]
-            for tx in result["tx"]:
-                tx_info = self._rpc_get(method="getrawtransaction", params=[tx])
-                tx_obj = BitcoinTransaction.parse(tx_info["result"])
-                txs.append(tx_obj)
+            result = self._rest_get("v2/block/" + str(height))
+            txs = result["txs"]
         else:
+            block_hash = self._rpc_get(method="getblockhash", params=[height])
             block_info = self._rpc_get(
                 method="getblock",
                 params=[block_hash["result"], 2],
@@ -173,10 +166,13 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         _transactions = []
         for transaction in txs:
-            txs = self._parse_transaction_rpc(transaction)
-            if not txs:
+            if self.symbol == "DOGE":
+                parsed_txs = self._parse_transaction(transaction)
+            else:
+                parsed_txs = self._parse_transaction_rpc(transaction)
+            if not parsed_txs:
                 continue
-            _transactions += txs
+            _transactions += parsed_txs
 
         block = BlockTransaction()
         block.height = result["height"]
