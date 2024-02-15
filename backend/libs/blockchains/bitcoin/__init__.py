@@ -385,44 +385,9 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         self: Self,
         tx_hash: str,
     ) -> list[HeightTransaction]:
-        tx_info = self._rpc_get(
-            method="getrawtransaction",
-            params=[tx_hash, True],
-        )
-        tx_info = tx_info["result"]
-
-        block_info = self._rpc_get(
-            method="getblock",
-            params=[tx_info["blockhash"]],
-        )
-
-        tx_obj = BitcoinTransaction.parse(tx_info["hex"])
-        fee = 0
-        for input_ in tx_obj.inputs:
-            input_info = self._rpc_get(
-                method="getrawtransaction",
-                params=[input_.prev_txid.hex(), True],
-            )
-            input_info = input_info["result"]
-            input_obj = BitcoinTransaction.parse(input_info["hex"])
-
-            fee += input_obj.outputs[input_.output_n_int].value
-
-        for output in tx_obj.outputs:
-            fee -= output.value
-
-        txs = self._parse_transaction_rpc(tx_obj)
-
-        results = []
-        for tx in txs:
-            height_tx = HeightTransaction(
-                **tx,
-                height=block_info["result"]["height"],
-                fee=fee,
-            )
-            results.append(height_tx)
-
-        return results
+        tx_info = self._rest_get("/api/v2/tx/" + tx_hash)
+        parsed_tx_info = self._parse_transaction(tx_info)
+        return parsed_tx_info
 
     async def get_simple_block(self: Self) -> Block:
         height = await self.get_height()
