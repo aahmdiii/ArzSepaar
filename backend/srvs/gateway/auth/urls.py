@@ -13,6 +13,7 @@ from django.views.generic import (
 
 from backend.srvs.gateway.auth.views import (
     SignUpView,
+    kyc_view,
     referral_view,
 )
 
@@ -41,4 +42,5 @@ urlpatterns = [
         name="account_change_password_done",
     ),
     re_path(r"ref/(?P<referral_slug>[-\w]+)/?$", referral_view, name="referral"),
+    re_path(r"kyc/?$", kyc_view, name="kyc"),
 ]

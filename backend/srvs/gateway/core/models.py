@@ -149,7 +149,6 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidCurrency,
     InvalidDecimals,
     InvalidInvoice,
-    InvalidKYC,
     InvalidPaymentStatus,
     InvalidTransactionHash,
     MultipleDeposit,
@@ -185,6 +184,7 @@ from backend.srvs.gateway.core.settings import (
     ROUND_DECIMAL,
     SUMSUB_APP_TOKEN,
     SUMSUB_BASE_URL,
+    SUMSUB_LEVEL_NAME,
     SUMSUB_SECRET_KEY,
 )
 from backend.srvs.gateway.core.utils import (
@@ -219,6 +219,7 @@ kyc = KYC(
     secret_key=SUMSUB_SECRET_KEY,
     app_token=SUMSUB_APP_TOKEN,
     base_url=SUMSUB_BASE_URL,
+    level_name=SUMSUB_LEVEL_NAME,
 )
 
 
@@ -517,12 +518,20 @@ class User(AbstractUser):
         self.save()
 
     def fetch_user_info(self):
-        if self.kyc_applicant_id is None:
-            raise InvalidKYC
+        result = kyc.get_applicant_data(self.email)
+        match result["review"]["reviewStatus"]:
+            case "completed":
+                if result["review"]["reviewResult"] == "GREEN":
+                    self.kyc_approved_at = timezone.now()
+                    self.first_name = result["info"]["firstNameEn"]
+                    self.last_name = result["info"]["lastNameEn"]
+                else:
+                    self.kyc_disapproved_at = timezone.now()
+            case "init" | "onHold" | "pending":
+                self.kyc_pending_at = timezone.now()
 
-        result = kyc.get_applicant_data(self.kyc_applicant_id)
-        self.first_name = result["info"]["firstNameEn"]
-        self.last_name = result["info"]["lastNameEn"]
+        self.save()
+        self.update_status()
         self.save()
 
     def update_status(self: Self):

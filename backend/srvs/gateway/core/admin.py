@@ -81,10 +81,11 @@ class UserAdmin(BaseUserAdmin):
     _fieldsets[1][1]["fields"] += ("default_shop",)
     _fieldsets[1][1]["fields"] += ("kyc_approved_at",)
     _fieldsets[1][1]["fields"] += ("kyc_disapproved_at",)
+    _fieldsets[1][1]["fields"] += ("status",)
     fieldsets = _fieldsets
 
     _list_display = BaseUserAdmin.list_display
-    _list_display += ("kyc_approved_at", "kyc_disapproved_at")
+    _list_display += ("kyc_approved_at", "kyc_disapproved_at", "status")
     list_display = _list_display
 
     actions = [

@@ -361,9 +361,6 @@ API = {
     ),
     "PAYMENT_EXPIRATION": env.int("PAYMENT_EXPIRATION", 1200),
     "MAX_ESTIMATED_AMOUNT": env.int("MAX_ESTIMATED_AMOUNT", 1000),
-    "SUMSUB_APP_TOKEN": env.str("SUMSUB_APP_TOKEN", ""),
-    "SUMSUB_SECRET_KEY": env.str("SUMSUB_SECRET_KEY", ""),
-    "SUMSUB_BASE_URL": env.str("SUMSUB_BASE_URL", "https://api.sumsub.com"),
 }
 
 AUTH = {
@@ -373,4 +370,11 @@ AUTH = {
     "SUPPORT_GROUPS": env.list("SUPPORT_GROUPS", default=[]),
     "MERCHANT_LOGIN_REDIRECT_URL": env.str("MERCHANT_LOGIN_REDIRECT_URL", "/"),
     "SUPPORT_LOGIN_REDIRECT_URL": env.str("SUPPORT_LOGIN_REDIRECT_URL", "/"),
+}
+
+SHARED = {
+    "SUMSUB_APP_TOKEN": env.str("SUMSUB_APP_TOKEN", ""),
+    "SUMSUB_SECRET_KEY": env.str("SUMSUB_SECRET_KEY", ""),
+    "SUMSUB_BASE_URL": env.str("SUMSUB_BASE_URL", "https://api.sumsub.com"),
+    "SUMSUB_LEVEL_NAME": env.str("SUMSUB_LEVEL_NAME", "production_1"),
 }

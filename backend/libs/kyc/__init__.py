@@ -20,15 +20,17 @@ class KYC:
         secret_key: str,
         app_token: str,
         base_url: str,
+        level_name: str,
         requests_timeout: int = 60,
     ) -> None:
         self.secret_key = secret_key
         self.app_token = app_token
         self.base_url = base_url
         self.requests_timeout = requests_timeout
+        self.level_name = level_name
 
-    def get_applicant_data(self: Self, applicant_id: str) -> dict:
-        url = self.base_url + "/resources/applicants/" + applicant_id + "/one"
+    def get_applicant_data(self: Self, email: str) -> dict:
+        url = self.base_url + "/resources/applicants/-;externalUserId=" + email + "/one"
         resp = self._sign_request(requests.Request("GET", url))
         s = requests.Session()
         response = s.send(resp, timeout=self.requests_timeout)
@@ -36,6 +38,30 @@ class KYC:
             result = response.json()
             return result
         raise KYCError(f"Error retrieving user data: {response.json()['description']}")
+
+    def get_access_token(self: Self, email: str) -> str:
+        params = {
+            "userId": email,
+            "ttlInSecs": "600",
+            "levelName": self.level_name,
+        }
+        headers = {
+            "Content-Type": "application/json",
+            "Content-Encoding": "utf-8",
+        }
+        resp = self._sign_request(
+            requests.Request(
+                "POST",
+                self.base_url + "/resources/accessTokens",
+                params=params,
+                headers=headers,
+            ),
+        )
+        s = requests.Session()
+        response = s.send(resp, timeout=self.requests_timeout)
+        token = response.json()["token"]
+
+        return token
 
     def _sign_request(
         self: Self,
