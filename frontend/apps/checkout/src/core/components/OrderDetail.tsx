@@ -5,7 +5,8 @@ import { InvoiceOrderButton } from '@checkout/app/styled';
 import React, {FC, useContext} from 'react';
 import Divider from '@mui/material/Divider';
 import {LoadingContext} from '@checkout/core/context/Loading';
-import {Skeleton} from '@mui/material';
+import Skeleton from '@mui/material/Skeleton';
+import {Separator} from '@new-zion/theme-ui';
 
 type Props = {
   shopName: string;
@@ -65,9 +66,9 @@ const OrderDetail: FC<Props> = ({ shopName, amount,currency }) => {
               >
                 Order amount
               </Typography>
-              <Box display={'flex'} gap={'5px'}>
+              <Box display={'flex'} gap={'5px'} flexWrap="wrap">
                 <Typography variant={'xLarge'} color={'secondary.main'}>
-                  {amount}
+                  {Separator(amount)}
                 </Typography>
                 <Typography
                   variant={'xLargeMedium'}

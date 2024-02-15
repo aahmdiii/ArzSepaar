@@ -34,7 +34,7 @@ const Subscription = () => {
     <InvoiceContainer>
       <InvoiceHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
-          DB Zion
+          Zion payment
         </Typography>
       </InvoiceHeader>
       <Container sx={{ maxWidth: 'unset !important' }}>

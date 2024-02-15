@@ -32,7 +32,7 @@ const TopSection: FC<Top> = ({
                   Welcome Back, Chris!
                 </Typography>
                 <Typography sx={{ marginTop: '10px' }} variant="smallMedium">
-                  AppStack Dashboard
+                  Zion Support
                 </Typography>
               </Box>
               <Box display="flex" alignItems="end">

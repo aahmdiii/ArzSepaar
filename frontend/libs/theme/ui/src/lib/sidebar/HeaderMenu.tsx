@@ -15,7 +15,7 @@ export const HeaderMenu: FC<IHeaderMenu> = ({callback}) => {
       <Box></Box>
       <Box>
         <Typography variant='xLargeMedium'>
-          DB Zion
+          Zion payment
         </Typography>
       </Box>
       <Box marginTop={2} onClick={callback}>

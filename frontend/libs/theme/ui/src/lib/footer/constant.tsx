@@ -3,6 +3,7 @@
 import IconYoutube from '@new-zion/assets/svg/youtube-icon.svg';
 import IconTelegram from '@new-zion/assets/svg/telegram.svg';
 import IconLinkedin from '@new-zion/assets/svg/linkedin.svg'
+import IconWhatsAp from '@new-zion/assets/svg/whatsapp.svg';
 export const footerText = [
   {
     title: 'footer.commission',
@@ -50,5 +51,8 @@ export const footerICon = [
     icon: <IconLinkedin />,
     link: 'https://www.linkedin.com/company/101514714/'
   },
-
+  {
+    icon: <IconWhatsAp />,
+    link: 'https://wa.me/message/54XA4NXTRNCZK1'
+  },
 ];
