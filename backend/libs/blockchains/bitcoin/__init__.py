@@ -1,6 +1,9 @@
 from enum import (
     Enum,
 )
+from time import (
+    sleep,
+)
 from typing import (
     Literal,
 )
@@ -207,6 +210,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         if result["error"]:
             raise BlockChainError(result["error"])
 
+        sleep(60)
         return result["result"]
 
     def _rest_get(self: Self, url: str) -> dict:
