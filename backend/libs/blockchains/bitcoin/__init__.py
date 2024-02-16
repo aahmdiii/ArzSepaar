@@ -28,9 +28,6 @@ from typing_extensions import (
     Self,
 )
 
-from backend.libs.log import (
-    log,
-)
 from backend.libs.networks.http import (
     HTTPError,
 )
@@ -149,30 +146,12 @@ class BitcoinAdapter(BlockchainAdapterInterface):
         if not height:
             height = await self.get_height()
 
-        txs = []
-        if self.symbol == "DOGE":
-            result = self._rest_get("v2/block/" + str(height))
-            txs = result["txs"]
-        else:
-            block_hash = self._rpc_get(method="getblockhash", params=[height])
-            block_info = self._rpc_get(
-                method="getblock",
-                params=[block_hash["result"], 2],
-            )
-            result = block_info["result"]
-            for tx in result["tx"]:
-                try:
-                    tx_obj = BitcoinTransaction.parse(tx["hex"])
-                    txs.append(tx_obj)
-                except Exception as e:
-                    log.error(e)
-
+        result = self._rest_get("v2/block/" + str(height))
+        txs = result["txs"]
         _transactions = []
         for transaction in txs:
-            if self.symbol == "DOGE":
-                parsed_txs = self._parse_transaction(transaction)
-            else:
-                parsed_txs = self._parse_transaction_rpc(transaction)
+            parsed_txs = self._parse_transaction(transaction)
+
             if not parsed_txs:
                 continue
             _transactions += parsed_txs
