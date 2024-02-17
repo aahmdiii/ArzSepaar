@@ -10,7 +10,7 @@ import {useMutation} from '@tanstack/react-query';
 import {contactUs} from '@merchant/app/modules/start/core/service';
 import { useEffect, useState } from 'react';
 import {toast} from 'react-toastify';
-import apiService from '@merchant/core/services';
+import ReactGA from 'react-ga';
 
 const MasterStart = () => {
   const {mutate: postContactUs, isLoading} = useMutation(
@@ -20,31 +20,40 @@ const MasterStart = () => {
     name: '',
     phone: '',
   });
+
+  useEffect(() => {
+    ReactGA.initialize('GTM-WF6Z9BG4');
+  }, []);
+
   const contact = () => {
     postContactUs(
       {inputValue},
       {
         onSuccess: ({data}) => {
           toast.success('Information was sent successfully');
+          ReactGA.event({
+            category: 'event',
+            action: 'lk_contact_us_FORM_SENT_ZP'
+          });
           inputValue.name = '';
           inputValue.phone = '';
         },
       }
     );
   };
-  const {t} = useTranslation();
-  const getData = () => {
-    apiService.get('https://dev-zion-api.devastation.ru/').then(response => console.log(response.data)).catch(e => console.log(e, 'error'))
+  const actionConnectWallet = () => {
+    ReactGA.event({
+      category: 'event',
+      action: 'lk_create_BTN_CLICK_ZP'
+    });
   }
-  useEffect(() => {
-    getData();
-  }, []);
+  const {t} = useTranslation();
   return (
     <Box width="100%">
       <Stack padding={'30px'} gap={'20px'}>
         <Welcome />
         <Bound />
-        <AcceptPayment />
+        <AcceptPayment action={actionConnectWallet} />
         <Box>
           <ContactUs
             title={t('start.contactUs')}

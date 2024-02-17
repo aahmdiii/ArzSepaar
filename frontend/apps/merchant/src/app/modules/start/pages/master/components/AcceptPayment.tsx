@@ -12,8 +12,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
+import { FC } from 'react';
 
-const AcceptPayment = () => {
+interface IAcceptPayment {
+  action: () => void
+}
+
+const AcceptPayment:FC<IAcceptPayment> = ({ action }) => {
   const {t} = useTranslation();
   const navigate = useNavigate();
   return (
@@ -93,7 +98,10 @@ const AcceptPayment = () => {
                 marginLeft: '10px',
               }}
               variant={'contained'}
-              onClick={() => navigate('/account/security')}
+              onClick={() => {
+                navigate('/account/security');
+                action()
+              }}
             >
               {t('start.connect')}
             </Button>
