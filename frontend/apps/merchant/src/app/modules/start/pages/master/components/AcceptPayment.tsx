@@ -55,7 +55,7 @@ const AcceptPayment:FC<IAcceptPayment> = ({ action }) => {
             </Stack>
           </Box>
           <Box>
-            <a href={import.meta.env.VITE_KYC_LINK}>
+            <a href={`${import.meta.env.VITE_AUTH}kyc/`} target={'_blank'}>
               <Button
                 sx={{
                   background: '#09BA69 !important',
