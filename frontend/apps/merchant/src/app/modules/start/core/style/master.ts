@@ -14,6 +14,7 @@ export const StartContainer = styled(Box)(({ theme }) => ({
   // backgroundColor: (theme.palette.secondary as ZionColor)['50'],
 }));
 export const WelcomeContainer = styled(Box)(({ theme }) => ({
+  overflow: 'clip',
   width: '100%',
   display: 'flex',
   justifyContent: 'space-between',

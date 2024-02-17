@@ -7,7 +7,7 @@ import BlackRightTop from '@new-zion/assets/svg/black_top_right.svg?url';
 import WalletB from '@new-zion/assets/png/walletB.png';
 import leftMask from '@new-zion/assets/png/left_mask.png';
 import middleMask from '@new-zion/assets/png/middle_mask.png';
-import rightMask from '@new-zion/assets/png/right_mask.png';
+import RightMask from '@new-zion/assets/svg/right-mask.svg';
 
 export const maskCard = [
   {
@@ -151,8 +151,19 @@ export const maskCard = [
       </Box>
     ),
     mask: (
-      <Box marginRight="20px">
-        <img src={rightMask} alt={'a-mask'} />
+      <Box
+        position="relative"
+        marginRight="20px"
+        right={175}
+        bottom={70}
+        style={{
+          transform: "scale(.045) rotate(10deg)",
+          filter: "brightness(.6) grayscale(1)"
+        }}
+      >
+        <Box position="absolute">
+          <RightMask />
+        </Box>
       </Box>
     )
   }

@@ -2,10 +2,8 @@ import BitcoinConverter from '@new-zion/assets/svg/bitcoin-convert.svg';
 import Percentage from '@new-zion/assets/svg/percentage.svg';
 import ShapeMask from '@new-zion/assets/svg/shape-mask.svg';
 import Headset from '@new-zion/assets/svg/headset-one.svg';
-import circleStyleTop from '@new-zion/assets/png/dealerz_top.png';
-import circleStyleLeft from '@new-zion/assets/png/dealerz_left.png';
-import circleStyleRightBottom from '@new-zion/assets/png/dearlz_right_button.png';
 import Box from '@mui/material/Box';
+import Ball from '@new-zion/assets/svg/ball.svg';
 
 export const welcomeList = [
   {
@@ -36,27 +34,59 @@ export const welcomeList = [
 
 export const shapes = {
   top: (
-    <Box position={'absolute'} left={0} top={0}>
-      <img src={circleStyleTop} alt="circleStyle_top" />
+    <Box
+      position={'absolute'}
+      left={-100}
+      top={-120}
+      style={{
+        border: "1px solid white",
+        borderRadius: "60%",
+        filter: "blur(2px) brightness(.4)",
+        transform: "scale(6)"
+      }}
+    >
+      <Ball />
     </Box>
   ),
   rightTop: (
-    <Box position={'absolute'} right={20} top={20}>
-      <img src={circleStyleRightBottom} alt="circleStyleRight_bottom" />
+    <Box
+      position={'absolute'}
+      right={50}
+      top={50}
+      style={{
+        filter: "blur(8px) brightness(.7)",
+        transform: "scale(1)"
+      }}
+    >
+      <Ball />
     </Box>
   ),
   left: (
-    <Box position={'absolute'} left={'30%'} top={100}>
-      <img src={circleStyleLeft} alt={'circle'} />
+    <Box
+      position={'absolute'}
+      left={100}
+      top={120}
+      style={{
+        border: ".5px solid white",
+        borderRadius: "100%",
+        filter: "blur(2px) brightness(.5)",
+        transform: "scale(.4)"
+      }}
+    >
+      <Ball />
     </Box>
   ),
   rightBottom: (
-    <Box position={'absolute'} right={0} bottom={0}>
-      <img
-        src={circleStyleRightBottom}
-        alt="circle_1"
-        style={{ width: 100, height: 100 }}
-      />
+    <Box
+      position={'absolute'}
+      right={10}
+      bottom={50}
+      style={{
+        filter: "blur(8px) brightness(.7)",
+        transform: "scale(1.5)"
+      }}
+    >
+      <Ball />
     </Box>
   ),
 };
