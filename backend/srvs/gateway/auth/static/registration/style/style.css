@@ -265,7 +265,6 @@ li {
 }
 
 .footer {
-    /*position: fixed;*/
     display: flex;
     justify-content: space-evenly;
     bottom: 0;
@@ -282,11 +281,9 @@ li {
 
 .footer-items {
     height: 13px;
-    width: 503px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-right: 5rem;
     user-select: none;
 }
 
@@ -341,7 +338,7 @@ li {
 }
 
 .icon-size-f {
-    width: 9px;
+    width: 15px;
     height: 15px;
     margin: auto;
 }
