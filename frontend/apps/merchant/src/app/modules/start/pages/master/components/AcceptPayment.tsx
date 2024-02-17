@@ -55,7 +55,7 @@ const AcceptPayment:FC<IAcceptPayment> = ({ action }) => {
             </Stack>
           </Box>
           <Box>
-            <a href="https://in.sumsub.com/idensic/l/#/uni_8ehYo6kPRHkx4GMW">
+            <a href={import.meta.env.VITE_KYC_LINK}>
               <Button
                 sx={{
                   background: '#09BA69 !important',

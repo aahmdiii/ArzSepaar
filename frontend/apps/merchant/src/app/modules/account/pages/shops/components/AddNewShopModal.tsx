@@ -52,7 +52,9 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
         </Box>
         <Box mb={2}>
           <Typography color="GrayText">
-            {t('account.shops.descriptionModal')}
+            {isEditModal
+              ? t('')
+              : t('account.shops.descriptionModal')}
           </Typography>
         </Box>
         <Box>
