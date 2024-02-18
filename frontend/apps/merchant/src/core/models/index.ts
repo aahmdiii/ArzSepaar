@@ -82,7 +82,7 @@ export interface IUpdateShop {
   id: string;
   payload: {
     active?: boolean;
-    password: string;
+    password?: string;
     name?: string;
     webhook_url?: string;
   };

@@ -16,7 +16,7 @@ export const accountService = {
   useCreateShop: ({ payload }: CreateWithPassword) =>
     apiService.post('/shops/', payload),
   useUpdateShop: ({ id, payload }: IUpdateShop) =>
-    apiService.post(`shops/${id}/update-with-password/`, payload),
+    apiService.patch(`shops/${id}/`, payload),
   useGetMembers: ({ shopId }: IGetMembers) =>
     apiService.get(`/shops/${shopId}/members/?ordering=-created_at`),
   useCreateMember: ({ shopId, payload }: ICreateMember) =>

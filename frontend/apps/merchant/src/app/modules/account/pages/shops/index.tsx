@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { FC, useEffect, useState } from 'react';
+import {FC, useEffect, useState} from 'react';
 import HeaderSection from '@merchant/app/modules/account/pages/shops/components/HeaderSection';
 import AddNewShopModal from '@merchant/app/modules/account/pages/shops/components/AddNewShopModal';
 import CardShops from '@merchant/app/modules/account/pages/shops/components/CardShops';
@@ -9,11 +9,9 @@ import { accountService } from '@merchant/app/modules/account/core/service';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { IProfile } from '@merchant/core/models/dto';
 import { toast } from 'react-toastify';
-import PasswordModal from '@merchant/app/modules/account/pages/shops/components/PasswordModal';
 import {useAllShopContext} from '@merchant/core/context/AllShopProvider';
 
 const Shops: FC = () => {
-  const [openModalPass, setOpenModalPass] = useState<boolean>(false);
   const [editModeForModal, setEditModalForModal] = useState(false);
   const { currentShop, setCurrentShop } = useShopContext();
   const { allShops, setAllShops } = useAllShopContext();
@@ -68,51 +66,54 @@ const Shops: FC = () => {
     );
   };
 
-  const activeCallback = (id: string, isActive: boolean) => {
-    setOpenModalPass(true);
-    setUpdateActive((prevState) => ({
-      ...prevState,
-      id: id,
-      isActive: isActive,
-    }));
-  };
-
-  const activeShop = (password: string) => {
+  const activeShop = (id: string) => {
     updateShop(
       {
-        id: updateActive.id,
+        id: id,
         payload: {
-          password: password,
           active: updateActive.isActive,
         },
       },
       {
         onSuccess: ({ data }) => {
           toast.success('Success change shop status');
-          setOpenModalPass(false);
-          allShops.map((item: any) => {
-            if (item.id === updateActive.id) {
-              item.active = updateActive.isActive;
-            }
-          });
+          setAllShops((prevShops) =>
+            prevShops.map((item: any) =>
+              item.id === id ? { ...item, active: updateActive.isActive } : item
+            )
+          );
         },
       }
     );
   };
 
-  const updateName = (name: string, password: string) => {
+  useEffect(() => {
+    if (updateActive.id) {
+      activeShop(updateActive.id);
+    }
+  }, [updateActive.isActive]);
+  const activeCallback = (id: string, isActive: boolean) => {
+    setUpdateActive((prevState) => ({
+      ...prevState,
+      id: id,
+      isActive: isActive,
+    }));
+
+    // Call activeShop here
+    activeShop(id);
+  };
+
+  const updateName = (name: string) => {
     updateShop(
       {
         id: shopIdForEdit,
         payload: {
-          password: password,
           name: name,
         },
       },
       {
         onSuccess: ({ data }) => {
           toast.success('Success change shop name');
-          setOpenModalPass(false);
           setOpenNewShopModal(false);
           allShops.map((item: any) => {
             if (shopIdForEdit === (currentShop?.id as string)) {
@@ -149,7 +150,7 @@ const Shops: FC = () => {
                     setShopIdForEdit(item.id);
                   }}
                   defaultCallback={() => defaultCallback(item.id, item.name)}
-                  activeCallback={() => activeCallback(item.id, !item.active)}
+                  activeCallback={() => { activeCallback(item.id, !item.active)}}
                   shopName={item.name}
                   isCheckedActive={item.active}
                   isCheckedDefault={item.id === (currentShop?.id as string)}
@@ -163,17 +164,12 @@ const Shops: FC = () => {
 
         <AddNewShopModal
           isEditModal={editModeForModal}
-          editModal={(name, password) => updateName(name, password)}
+          editModal={(name) => updateName(name)}
           createShop={(name) =>
             createShopWithPassword(name)
           }
           isOpen={openNewShopModal}
           setIsOpen={() => setOpenNewShopModal(!openNewShopModal)}
-        />
-        <PasswordModal
-          activeShop={(password) => activeShop(password)}
-          isOpen={openModalPass}
-          setIsOpen={setOpenModalPass}
         />
       </Box>
     </Box>
