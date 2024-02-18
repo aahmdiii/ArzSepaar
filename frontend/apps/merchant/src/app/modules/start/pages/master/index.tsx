@@ -37,6 +37,9 @@ const MasterStart = () => {
           });
           inputValue.name = '';
           inputValue.phone = '';
+
+          // @ts-ignore
+          dataLayer.push({'event':'lk_contact_us_FORM_SENT_ZP'})
         },
       }
     );
@@ -46,6 +49,9 @@ const MasterStart = () => {
       category: 'event',
       action: 'lk_create_BTN_CLICK_ZP'
     });
+
+    // @ts-ignore
+    dataLayer.push({'event':'lk_create_BTN_CLICK_ZP'})
   }
   const {t} = useTranslation();
   return (
