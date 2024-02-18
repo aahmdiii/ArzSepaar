@@ -31,7 +31,6 @@ from rest_framework.response import (
     Response,
 )
 from rest_framework.status import (
-    HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_204_NO_CONTENT,
 )
@@ -78,7 +77,6 @@ from backend.srvs.gateway.core.permissions import (
     IsWalletValidPermission,
     WithKYCPermission,
     WithOTPPermission,
-    WithPasswordPermission,
 )
 from backend.srvs.gateway.core.serializers import (
     EmptySerializer,
@@ -108,7 +106,6 @@ from backend.srvs.gateway.merchant.serializers import (
     ShopSerializer,
     ShopTokenSerializer,
     ShopTotalInvoicesDigestSerializer,
-    ShopUpdateWithPasswordSerializer,
     ShopWalletSerializer,
     SubscriptionSerializer,
     UserContactUs,
@@ -178,32 +175,6 @@ class ShopViewSet(
     def get_queryset(self: Self) -> QuerySet:
         user: User = User.objects.get(id=self.request.user.id)
         return user.available_shops
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=ShopUpdateWithPasswordSerializer,
-        url_path="update-with-password",
-        permission_classes=[
-            IsAuthenticated,
-            IsOwnerOrMemberPermission,
-            WithPasswordPermission,
-        ],
-    )
-    def update_with_password(self: Self, request: Request, pk=None) -> Response:
-        shop: Shop = get_object_or_404(self.get_queryset(), pk=pk)
-        serializer = ShopUpdateWithPasswordSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        shop.update(
-            name=validated_data.get("name"),
-            active=validated_data.get("active"),
-            webhook_url=validated_data.get("webhook_url"),
-        )
-
-        result_serializer = ShopUpdateWithPasswordSerializer(instance=shop)
-        return Response(result_serializer.data, status=HTTP_200_OK)
 
     @action(
         methods=["post"],

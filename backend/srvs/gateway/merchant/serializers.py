@@ -69,8 +69,6 @@ from backend.srvs.gateway.core.serializers import (
 )
 from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
-    PERCENTAGE_DECIMAL_PLACES,
-    PERCENTAGE_MAX_DIGITS,
     PRICE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
@@ -103,9 +101,9 @@ class ShopTokenSerializer(ModelSerializer):
 
 class ShopSerializer(BaseSerializer):
     owner = HiddenField(default=CurrentUserDefault())
-    name: CharField = CharField()
-    active: BooleanField = BooleanField(read_only=True)
-    webhook_url: URLField = URLField(read_only=True)
+    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
+    active: BooleanField = BooleanField(required=False)
+    webhook_url: URLField = URLField(max_length=500, required=False)
     auto_convert_currency_name = CharField(
         source="auto_convert_currency.name",
         read_only=True,
@@ -165,86 +163,6 @@ class UserSerializer(ModelSerializer):
             "company",
             "phone",
             "default_shop",
-        ]
-
-
-class ShopCreateSerializer(BaseSerializer):
-    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=True)
-    password: CharField = CharField(required=True, write_only=True)
-    active: BooleanField = BooleanField(read_only=True)
-    webhook_url: URLField = URLField(read_only=True)
-    underpaid_threshold: DecimalField = DecimalField(
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        min_value=0,
-        max_value=0.1,
-        read_only=True,
-    )
-    overpaid_threshold: DecimalField = DecimalField(
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        min_value=0,
-        max_value=0.1,
-        read_only=True,
-    )
-    auto_convert_currency = CharField(
-        source="auto_convert_currency.name",
-        read_only=True,
-    )
-    auto_convert: BooleanField = BooleanField(read_only=True)
-
-    class Meta:
-        model = Shop
-        fields = [
-            "name",
-            "password",
-            "active",
-            "webhook_url",
-            "underpaid_threshold",
-            "overpaid_threshold",
-            "auto_convert_currency",
-            "auto_convert",
-        ]
-
-
-class ShopUpdateWithPasswordSerializer(BaseSerializer):
-    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
-    active: BooleanField = BooleanField(required=False)
-    webhook_url: URLField = URLField(max_length=500, required=False)
-
-    password: CharField = CharField(required=True, write_only=True)
-
-    underpaid_threshold: DecimalField = DecimalField(
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        min_value=0,
-        max_value=0.1,
-        read_only=True,
-    )
-    overpaid_threshold: DecimalField = DecimalField(
-        decimal_places=PERCENTAGE_DECIMAL_PLACES,
-        max_digits=PERCENTAGE_MAX_DIGITS,
-        min_value=0,
-        max_value=0.1,
-        read_only=True,
-    )
-    auto_convert_currency: CharField = CharField(
-        source="auto_convert_currency.name",
-        read_only=True,
-    )
-    auto_convert: BooleanField = BooleanField(read_only=True)
-
-    class Meta:
-        model = Shop
-        fields = [
-            "name",
-            "password",
-            "active",
-            "webhook_url",
-            "underpaid_threshold",
-            "overpaid_threshold",
-            "auto_convert_currency",
-            "auto_convert",
         ]
 
 
