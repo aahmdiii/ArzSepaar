@@ -50,8 +50,7 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
               display: isMobile ? 'none' : 'flex',
             }}
             onClick={() =>
-              copyToClipboard(`${import.meta.env.VITE_CHECKOUT}subscription/
-            ${row.id}/`)
+              copyToClipboard(`${import.meta.env.VITE_CHECKOUT}subscription/${row.id}/`)
             }
           >
             <Typography sx={{ cursor: 'pointer' }} variant="xxSmallMedium">
