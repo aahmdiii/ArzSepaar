@@ -9,7 +9,6 @@ import { footerText } from '@support/core/constant/footer';
 
 const App = () => {
   const [isMiniSidebar, setIsMiniSidebar] = useState(false);
-
   return (
     <>
       <Sidebar

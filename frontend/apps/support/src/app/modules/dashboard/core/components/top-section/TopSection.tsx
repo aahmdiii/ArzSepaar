@@ -6,6 +6,7 @@ import Typography from '@mui/material/Typography';
 import searching from '../../assets/searching.png';
 import { MainContainer } from '@new-zion/theme-ui';
 import MapChart from '@support/app/modules/dashboard/core/components/top-section/MapChart';
+import {useProfileContext} from '@support/core/context/ProfileProvider';
 
 type Top = {
   commission: number | undefined;
@@ -21,6 +22,7 @@ const TopSection: FC<Top> = ({
   monthlyBalanceLoading,
   balance,
 }) => {
+  const { profile } = useProfileContext();
   return (
     <Box width="100%" flexDirection={{xs: 'column', xxl: 'row'}} display="flex" justifyContent="space-between" gap={2}>
       <Box width={{xs: '100%', xxl: '40%'}} display="flex" flexDirection="column">
@@ -28,8 +30,8 @@ const TopSection: FC<Top> = ({
           <StyledWidget>
             <Box padding="15px" display="flex">
               <Box width="50%" display="flex" flexDirection="column">
-                <Typography variant="mediumSemiBold">
-                  Welcome Back, Chris!
+                <Typography variant="xxSmallSemiBold">
+                  Welcome Back, {profile?.email}!
                 </Typography>
                 <Typography sx={{ marginTop: '10px' }} variant="smallMedium">
                   Zion Support

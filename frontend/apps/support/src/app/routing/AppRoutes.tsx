@@ -1,19 +1,23 @@
 import { FC } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { PrivateRoutes } from './PrivateRoutes';
-import ErrorsPage from '../modules/errors/ErrorsPage';
 import App from '../App';
 import Dashboard from '@support/app/modules/dashboard/pages';
+import {ProfileProvider} from '@support/core/context/ProfileProvider';
+import {AuthError, ErrorsPage} from '@new-zion/theme-ui';
 
 const AppRoutes: FC = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<App />}>
-          <Route path="error/*" element={<ErrorsPage />} />
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/*" element={<PrivateRoutes />} />
-          <Route index element={<Dashboard />} />
+        <Route path="auth/error/*" element={<AuthError auth={import.meta.env.VITE_AUTH}/>}/>
+        <Route element={<ProfileProvider/>}>
+          <Route element={<App />}>
+            <Route path="error/*" element={<ErrorsPage/>}/>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/*" element={<PrivateRoutes />} />
+            <Route index element={<Dashboard />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

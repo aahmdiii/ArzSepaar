@@ -29,6 +29,8 @@ import colors from './config/variable/colors';
 import OTP from './lib/otp';
 import DateSelect from './lib/date-select';
 import Separator from './lib/separator';
+import AuthError from './lib/error/AuthError';
+import ErrorsPage from './lib/error/ErrorsPage';
 
 export {
   MuiTheme,
@@ -62,4 +64,6 @@ export {
   colors,
   OTP,
   Separator,
+  AuthError,
+  ErrorsPage
 };

@@ -1,10 +1,15 @@
+// @ts-ignore
 import ErrorImage from '@new-zion/assets/svg/error_img.svg?url'
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import {useNavigate} from 'react-router-dom';
-import Link from '@mui/material/Link';
+import {FC} from 'react';
 
-const Error401 = ()=> {
+type Auth = {
+  auth: string
+}
+const Error403:FC<Auth> = ({auth})=> {
+  const navigate = useNavigate();
   return (
     <Box display="flex" justifyContent="center" flexDirection="column" alignItems="center" height="77vh">
       <img
@@ -20,13 +25,11 @@ const Error401 = ()=> {
       <div className="mb-11">
       </div>
       <div className="mb-0">
-        <Box py={2} px={5} mt={2} borderRadius={2} sx={{ backgroundColor: '#09BA69' }}>
-          <Link href={`${import.meta.env.VITE_AUTH}login/`} underline={'none'} color={'secondary.main'}>
-            Go to the login
-          </Link>
-        </Box>
+        <Button variant="contained" onClick={() => navigate(`${auth}login/`)}>
+          Go to the login
+        </Button>
       </div>
     </Box>
   );
 }
-export default Error401;
+export default Error403;

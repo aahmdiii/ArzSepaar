@@ -1,4 +1,5 @@
-import ErrorImage from '@new-zion/assets/svg/error_img.svg?url'
+// @ts-ignore
+import ErrorImage from '@new-zion/assets/svg/error_img.svg?url';
 import Box from '@mui/material/Box';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 
