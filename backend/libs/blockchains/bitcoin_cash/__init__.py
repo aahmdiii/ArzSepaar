@@ -182,7 +182,7 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
             item = Unspent(
                 amount=int(utxo["value"]),
                 confirmations=utxo["confirmations"],
-                script="",
+                script=ki.scriptcode.hex(),
                 txid=utxo["txid"],
                 txindex=utxo["vout"],
             )
