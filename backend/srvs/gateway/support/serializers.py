@@ -71,6 +71,25 @@ class UserGroupSerializer(ModelSerializer):
         ]
 
 
+class ProfileSerializer(ModelSerializer):
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "email",
+            "phone",
+        ]
+        read_only_fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "email",
+            "phone",
+        ]
+
+
 class UserSerializer(ModelSerializer):
     status: CharField = CharField(read_only=True)
     invitee: CharField = CharField(

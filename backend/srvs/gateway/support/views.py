@@ -106,6 +106,7 @@ from backend.srvs.gateway.support.serializers import (
     PaymentPrivateKeySerializer,
     PaymentSerializer,
     PosLinkSerializer,
+    ProfileSerializer,
     ReferralLinkSerializer,
     ShopCurrencySerializer,
     ShopIPSerializer,
@@ -123,6 +124,20 @@ from backend.srvs.gateway.support.serializers import (
     WalletSerializer,
     WithdrawalSerializer,
 )
+
+
+class ProfileViewSet(
+    ListModelMixin,
+    GenericViewSet,
+):
+    queryset = User.objects.all()
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "support"
+    serializer_class = ProfileSerializer
+
+    def get_queryset(self: Self) -> QuerySet:
+        user = self.request.user
+        return self.queryset.filter(id=user.id)
 
 
 class UserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):

@@ -20,6 +20,7 @@ from backend.srvs.gateway.support.views import (
     NetworkViewSet,
     PaymentViewSet,
     PosLinkViewSet,
+    ProfileViewSet,
     SessionViewSet,
     ShopIPViewSet,
     ShopViewSet,
@@ -35,6 +36,11 @@ support_router: BaseRouter
 
 support_router = routers.DefaultRouter() if settings.DEBUG else routers.SimpleRouter()
 
+support_router.register(
+    r"profile",
+    ProfileViewSet,
+    basename="support_profile",
+)
 support_router.register(
     r"users",
     UserViewSet,
