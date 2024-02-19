@@ -37,6 +37,7 @@ from rest_framework.response import (
 )
 from rest_framework.status import (
     HTTP_200_OK,
+    HTTP_204_NO_CONTENT,
 )
 from rest_framework.viewsets import (
     GenericViewSet,
@@ -156,6 +157,43 @@ class UserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         "referral_link__shop__owner__email": ["icontains"],
     }
     ordering_fields = ["date_joined"]
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="update-kyc",
+    )
+    def update_kyc(self: Self, request: Request, pk=None) -> Response:
+        user: User = self.get_object()
+        user.update_kyc()
+        return Response(status=HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="approve-kyc",
+    )
+    def approve_kyc(self: Self, request: Request, pk=None) -> Response:
+        user: User = self.get_object()
+        user.kyc_approved_at = timezone.now()
+        user.kyc_disapproved_at = None
+        user.save()
+        return Response(status=HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        url_path="disapprove-kyc",
+    )
+    def disapprove_kyc(self: Self, request: Request, pk=None) -> Response:
+        user: User = self.get_object()
+        user.kyc_disapproved_at = timezone.now()
+        user.kyc_approved_at = None
+        user.save()
+        return Response(status=HTTP_204_NO_CONTENT)
 
     @action(
         methods=["patch"],

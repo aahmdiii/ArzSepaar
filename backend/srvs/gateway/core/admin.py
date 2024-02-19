@@ -136,7 +136,7 @@ class UserAdmin(BaseUserAdmin):
         user: User
         for user in queryset:
             try:
-                user.fetch_user_info()
+                user.update_kyc()
             except Exception as ex:
                 messages.error(request, f"User: {user.username} - {str(ex)}")
 

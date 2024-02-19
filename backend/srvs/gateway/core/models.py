@@ -128,6 +128,7 @@ from backend.clients.extractor import (
 )
 from backend.libs.kyc import (
     KYC,
+    KYCError,
 )
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
@@ -149,6 +150,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidCurrency,
     InvalidDecimals,
     InvalidInvoice,
+    InvalidKYC,
     InvalidPaymentStatus,
     InvalidTransactionHash,
     MultipleDeposit,
@@ -510,15 +512,18 @@ class User(AbstractUser):
                 if details["reviewResult"]["reviewAnswer"] == "GREEN":
                     self.kyc_applicant_id = details["applicantId"]
                     self.kyc_approved_at = timezone.now()
-                    self.fetch_user_info()
+                    self.update_kyc()
                 else:
                     self.kyc_disapproved_at = timezone.now()
         self.save()
         self.update_status()
         self.save()
 
-    def fetch_user_info(self):
-        result = kyc.get_applicant_data(self.email)
+    def update_kyc(self):
+        try:
+            result = kyc.get_applicant_data(self.email)
+        except KYCError as ex:
+            raise InvalidKYC from ex
         match result["review"]["reviewStatus"]:
             case "completed":
                 if result["review"]["reviewResult"] == "GREEN":
