@@ -11,7 +11,7 @@ import {contactUs} from '@merchant/app/modules/start/core/service';
 import { useEffect, useState } from 'react';
 import {toast} from 'react-toastify';
 import ReactGA from 'react-ga';
-
+declare const dataLayer:any;
 const MasterStart = () => {
   const {mutate: postContactUs, isLoading} = useMutation(
     contactUs.useContactUs
@@ -38,7 +38,6 @@ const MasterStart = () => {
           inputValue.name = '';
           inputValue.phone = '';
 
-          // @ts-ignore
           dataLayer.push({'event':'lk_contact_us_FORM_SENT_ZP'})
         },
       }
@@ -50,7 +49,6 @@ const MasterStart = () => {
       action: 'lk_create_BTN_CLICK_ZP'
     });
 
-    // @ts-ignore
     dataLayer.push({'event':'lk_create_BTN_CLICK_ZP'})
   }
   const {t} = useTranslation();
