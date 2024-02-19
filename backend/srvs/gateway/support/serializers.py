@@ -154,6 +154,7 @@ class ShopSerializer(BaseSerializer):
             "auto_convert",
             "balance",
             "mock",
+            "commission_rate",
         ]
 
 
