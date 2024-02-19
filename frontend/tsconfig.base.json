@@ -17,14 +17,14 @@
     "baseUrl": ".",
     "paths": {
       "@checkout/*": ["apps/checkout/src/*"],
-      "@merchant/*": ["apps/merchant/src/*"],
-      "@support/*": ["apps/support/src/*"],
       "@embeds/*": ["apps/embeds/src/*"],
+      "@merchant/*": ["apps/merchant/src/*"],
       "@new-zion/assets/font": ["libs/assets/src/css/index.css"],
       "@new-zion/assets/png/*": ["libs/assets/src/png/*"],
       "@new-zion/assets/svg/*": ["libs/assets/src/svg/*"],
       "@new-zion/react-query": ["libs/react-query/src/index.ts"],
-      "@new-zion/theme-ui": ["libs/theme/ui/src/index.ts"]
+      "@new-zion/theme-ui": ["libs/theme/ui/src/index.ts"],
+      "@support/*": ["apps/support/src/*"]
     },
     "types": ["@svgx/vite-plugin-react", "node", "vite/client"]
   },

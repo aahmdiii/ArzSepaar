@@ -48,6 +48,6 @@ export default defineConfig({
     globals: true,
     cache: { dir: '../../node_modules/.vitest' },
     environment: 'jsdom',
-    include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    include: ['e2e/**/*.spec.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
   },
 });
