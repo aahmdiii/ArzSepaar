@@ -875,6 +875,19 @@ services:
       - rabbit
       - redis
       - bch-api
+  zec-detector:
+    <<: *detector
+    environment:
+      - BLOCKCHAIN_API_URL=http://zec-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=ZEC
+      - BLOCK_TIME=70
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - zec-api
   dash-detector:
     <<: *detector
     environment:
