@@ -13,7 +13,11 @@
     "build-support": "nx run support:build",
     "build-embeds": "nx run embeds:build",
     "build-all": "npx nx run-many -t build",
-    "start-test": "npx playwright test"
+    "start-test": "npx playwright test",
+    "playwright": "npx playwright test --project=chromium",
+    "playwright:debug": "npx playwright test --project=chromium --debug",
+    "playwright:ui": "npx playwright test --project=chromium --ui",
+    "playwright:report": "npx playwright show-report"
   },
   "private": true,
   "dependencies": {
