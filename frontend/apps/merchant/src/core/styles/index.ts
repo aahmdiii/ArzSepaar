@@ -18,7 +18,8 @@ export const UserShopContainer = styled(Box)<IUserShopContainer>(
     transition: '0.1s all ease-out',
     width: '100%',
     margin: '0 auto',
-    cursor: isDefault === 'true' ? '' : 'pointer'
+    cursor: isDefault === 'true' ? '' : 'pointer',
+    marginTop: '5px'
   })
 );
 

@@ -52,7 +52,6 @@ const General: FC = () => {
         id: currentShop?.id as string,
         payload: {
           name: changeWithPasswordField.shopName,
-          password: changeWithPasswordField.password,
         },
       },
       {
@@ -73,7 +72,6 @@ const General: FC = () => {
         id: currentShop?.id as string,
         payload: {
           webhook_url: changeWithPasswordField.shopName,
-          password: changeWithPasswordField.password,
         },
       },
       {
@@ -109,12 +107,6 @@ const General: FC = () => {
             shopName: evnet,
           }))
         }
-        setPassword={(evnet) =>
-          setChangeWithPasswordField((prevState) => ({
-            ...prevState,
-            password: evnet,
-          }))
-        }
       />
       <ModalEdit
         isProcessActive={isLoadingUpdatePassword}
@@ -127,12 +119,6 @@ const General: FC = () => {
           setChangeWithPasswordField((prevState) => ({
             ...prevState,
             shopName: evnet,
-          }))
-        }
-        setPassword={(evnet) =>
-          setChangeWithPasswordField((prevState) => ({
-            ...prevState,
-            password: evnet,
           }))
         }
       />

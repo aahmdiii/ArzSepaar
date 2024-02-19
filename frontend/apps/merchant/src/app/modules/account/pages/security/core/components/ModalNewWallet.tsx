@@ -1,11 +1,12 @@
 import { ZionModal, ZionSelect } from '@new-zion/theme-ui';
-import { FC } from 'react';
+import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import {useTranslation} from 'react-i18next';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IModalNewWallet {
   isOpen: boolean;
@@ -15,18 +16,8 @@ export interface IModalNewWallet {
   submitAction: () => void;
   setAddress: (event: string) => void;
   currencyList: IOptionSelect[];
+  createWalletLoading: boolean
 }
-
-export const currencyList = [
-  {
-    label: 'BNB',
-    value: 'BNB',
-  },
-  {
-    label: 'BTC',
-    value: 'BTC',
-  },
-];
 
 const ModalNewWallet: FC<IModalNewWallet> = ({
   isOpen,
@@ -36,6 +27,7 @@ const ModalNewWallet: FC<IModalNewWallet> = ({
   submitAction,
   setAddress,
   currencyList,
+  createWalletLoading
 }) => {
   const {t} = useTranslation();
   return (
@@ -55,7 +47,13 @@ const ModalNewWallet: FC<IModalNewWallet> = ({
         />
       </Box>
       <Button variant="contained" onClick={submitAction}>
-        {t('global.submit')}
+        {
+          createWalletLoading ? (
+            <CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />
+          ) : (
+            t('global.submit')
+          )
+        }
       </Button>
     </ZionModal>
   );

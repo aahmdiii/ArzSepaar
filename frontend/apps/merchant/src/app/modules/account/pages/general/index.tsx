@@ -62,7 +62,7 @@ const SecurityGeneral: FC = () => {
     data: memberList,
     isLoading: loadingGetLoading,
   } = useMutation(accountService.useGetMembers);
-  const { mutate: createMember } = useMutation(accountService.useCreateMember);
+  const { mutate: createMember, isLoading: createLoading } = useMutation(accountService.useCreateMember);
   const { mutate: deleteMember } = useMutation(accountService.useDeleteMember);
   const [openModal, setOpenModal] = useState(false);
   const { currentShop } = useShopContext();
@@ -217,6 +217,7 @@ const SecurityGeneral: FC = () => {
         submitModalTitle={isEditMode ? t('account.general.saveChanges') : t('account.general.inviteUser')}
         submitModalAction={createNewMember}
         descriptionModal={t('account.general.theUserYouAreAdding')}
+        createLoading={createLoading}
       >
         <MemberShipSelect
           valueMemberSelect={memberField.wallet}

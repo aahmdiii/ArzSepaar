@@ -1,4 +1,4 @@
-import {FC, useState} from 'react';
+import {FC} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import {currencyInfo, MainContainer, ZionSwitch} from '@new-zion/theme-ui';

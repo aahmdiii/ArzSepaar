@@ -1,19 +1,21 @@
 import {ZionModal} from '@new-zion/theme-ui';
-import {FC} from 'react';
+import React, {FC} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import {useTranslation} from 'react-i18next';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IModalCreateIP {
   isOpen:boolean,
   setIsOpen: (event:boolean) => void,
   submitAction: () => void,
   setAddress: (event: string) => void,
+  createIpLoading: boolean
 }
 
-const ModalNewWallet:FC<IModalCreateIP> = ({ isOpen, setIsOpen, submitAction, setAddress }) => {
+const ModalNewWallet:FC<IModalCreateIP> = ({ isOpen, setIsOpen, submitAction, setAddress, createIpLoading }) => {
   const {t} = useTranslation();
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
@@ -24,7 +26,13 @@ const ModalNewWallet:FC<IModalCreateIP> = ({ isOpen, setIsOpen, submitAction, se
       </Box>
       <TextField placeholder={t('account.security.pleaseEnterAddress')} onChange={(event) => setAddress(event.target.value)} />
       <Button variant="contained" onClick={submitAction}>
-        {t('global.submit')}
+        {
+          createIpLoading ? (
+            <CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />
+          ) : (
+            t('global.submit')
+          )
+        }
       </Button>
     </ZionModal>
   )

@@ -61,15 +61,20 @@ const ActiveShopModal: FC<IActiveShopModal> = ({
         gap={1}
         px={2}
       >
-        {allShops.map((item, index) => (
-          <WidgetSelectShop
-            isLoading={item.id === targetShop && isLoadingUpdateDefaultShop}
-            isDefault={item.id === currentShop?.id}
-            shopInfo={item}
-            setDefaultID={(shop) => changeDefault(shop)}
-            key={index}
-          />
-        ))}
+        <Box height="400px" sx={{ overflowY: 'scroll',
+          '&::-webkit-scrollbar': {
+            display: 'none',
+          }}}>
+          {allShops.map((item, index) => (
+            <WidgetSelectShop
+              isLoading={item.id === targetShop && isLoadingUpdateDefaultShop}
+              isDefault={item.id === currentShop?.id}
+              shopInfo={item}
+              setDefaultID={(shop) => changeDefault(shop)}
+              key={index}
+            />
+          ))}
+        </Box>
         <Box>
           <Button variant="outlined" onClick={setIsCreateNewShop}>
             Add new shop

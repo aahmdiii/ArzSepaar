@@ -84,7 +84,7 @@ const DonationLink = () => {
     data,
     isLoading,
   } = useMutation(donationLink.useDonationLink);
-  const { mutate: createDonation } = useMutation(
+  const { mutate: createDonation, isLoading: createLoading } = useMutation(
     donationLink.useCreateDonationLink
   );
   useEffect(() => {
@@ -169,7 +169,7 @@ const DonationLink = () => {
       phoneNumber: checkValue(event.require_phone, event.show_phone),
     }));
   };
-  const { mutate: updateDonation } = useMutation(
+  const { mutate: updateDonation, isLoading: updateLoading } = useMutation(
     donationLink.useUpdateDonationLink
   );
   const editDonation = () => {
@@ -272,6 +272,8 @@ const DonationLink = () => {
         submitCallBack={editMode ? editDonation : createDonationLink}
         isEditMode={editMode}
         slugValue={createField.slug}
+        createLoading={createLoading}
+        updateLoading={updateLoading}
       >
         <RadioDonation
           value={createField.email}

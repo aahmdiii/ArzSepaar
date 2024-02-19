@@ -9,6 +9,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import { IModalMember } from '@merchant/app/modules/account/core/model';
 import {useTranslation} from 'react-i18next';
+import CircularProgress from '@mui/material/CircularProgress';
 
 const ModalMember: FC<IModalMember> = ({
   isOpen,
@@ -22,6 +23,7 @@ const ModalMember: FC<IModalMember> = ({
   emailValue,
   isEditMode,
   deleteUserCallback,
+  createLoading
 }) => {
   const {t} = useTranslation();
   return (
@@ -66,7 +68,11 @@ const ModalMember: FC<IModalMember> = ({
         <Box mt={2}>{children}</Box>
         <Box mt={2}>
           <Button onClick={submitModalAction} variant="contained" size="large">
-            {submitModalTitle}
+            {
+              createLoading ? (
+                <CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />
+              ) : submitModalTitle
+            }
           </Button>
           {isEditMode && (
             <Button

@@ -123,10 +123,11 @@ const LastSection: FC<ILastSection> = ({
                 onClick={callbackGenerate}
                 disabled={isLoadingGenerate || isDisableButton}
               >
-                {isLoadingGenerate && (
-                  <CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />
-                )}
-                {t('settings.general.createApiKey')}
+                {isLoadingGenerate ?
+                  (<CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />)
+                  : (
+                    t('settings.general.createApiKey')
+                  )}
               </Button>
             </Box>
           </Box>

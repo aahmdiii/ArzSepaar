@@ -25,8 +25,8 @@ const Shops: FC = () => {
   const { mutate: updateDefault } = useMutation(
     accountService.useUpdateDefaultShop
   );
-  const { mutate: createShop } = useMutation(accountService.useCreateShop);
-  const { mutate: updateShop } = useMutation(accountService.useUpdateShop);
+  const { mutate: createShop, isLoading: createShopLoading } = useMutation(accountService.useCreateShop);
+  const { mutate: updateShop, isLoading: updateShopLoading } = useMutation(accountService.useUpdateShop);
   const getAllShops = () => {
     getShops(undefined, {
       onSuccess: ({ data }) => {
@@ -170,6 +170,7 @@ const Shops: FC = () => {
           }
           isOpen={openNewShopModal}
           setIsOpen={() => setOpenNewShopModal(!openNewShopModal)}
+          isLoading={editModeForModal ? updateShopLoading : createShopLoading}
         />
       </Box>
     </Box>

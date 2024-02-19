@@ -23,6 +23,7 @@ import {toast} from 'react-toastify';
 import Question from '@new-zion/assets/svg/question.svg';
 import Tooltip from '@mui/material/Tooltip';
 import {ZionColor} from '@mui/material/styles/createPalette';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IFieldSubscription {
   title: string;
@@ -88,7 +89,7 @@ const CreateSubscription = () => {
     order_description: '',
     customers: [] as ICustomer[],
   });
-  const {mutate: createNewSubscriptions} = useMutation(
+  const {mutate: createNewSubscriptions, isLoading} = useMutation(
     subscriptionService.useCreateSubscription
   );
 
@@ -363,7 +364,11 @@ const CreateSubscription = () => {
             </Box>
             <Box display="flex" gap={2}>
               <Button variant="contained" onClick={() => createSubscription()}>
-                {t('subscription.create.createSubscription')}
+                {isLoading ? (
+                  <CircularProgress size={20} color="inherit" />
+                ) : (
+                  t('subscription.create.createSubscription')
+                )}
               </Button>
               <Button
                 variant="text"

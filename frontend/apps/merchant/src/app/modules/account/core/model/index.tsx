@@ -55,6 +55,7 @@ export interface IModalMember {
   deleteUserCallback: () => void;
   emailValue: string;
   isEditMode: boolean;
+  createLoading: boolean;
 }
 
 export interface DonationItem {

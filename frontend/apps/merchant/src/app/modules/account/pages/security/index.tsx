@@ -27,7 +27,7 @@ const Security: FC = () => {
     data: payoutWalletsList,
     isLoading: isLoadingGEtPayoutWallet,
   } = useMutation(apiSecurity.useGetPayoutWallet);
-  const { mutate: createPayoutWallet } = useMutation(
+  const { mutate: createPayoutWallet, isLoading: createWalletLoading } = useMutation(
     apiSecurity.useCreatePayoutWallet
   );
   const { mutate: getCurrencyList } = useMutation(
@@ -60,7 +60,7 @@ const Security: FC = () => {
   const [openModalIp, setOpenModalIp] = useState(false);
   const [addressShop, setAddressShop] = useState('');
   const [otpIp, setOtpIp] = useState(false);
-  const { mutate: createIp } = useMutation(apiSecurity.useCreateIps);
+  const { mutate: createIp , isLoading: createIpLoading} = useMutation(apiSecurity.useCreateIps);
   const { mutate: deleteWithdrawalsWallets } = useMutation(
     apiSecurity.useDeleteWithdrawalWallet
   );
@@ -243,6 +243,7 @@ const Security: FC = () => {
           }))
         }
         currencyList={currencyList}
+        createWalletLoading={createWalletLoading}
       />
       <OTP
         sendOtp={(event) => sendPayoutWallet(event)}
@@ -277,6 +278,7 @@ const Security: FC = () => {
         setIsOpen={setOpenModalIp}
         submitAction={() => setOtpIp(true)}
         setAddress={(event) => setAddressShop(event)}
+        createIpLoading={createIpLoading}
       />
       <OTP
         sendOtp={(event) => createIpShop(event)}

@@ -213,11 +213,10 @@ const Payments: FC = () => {
               onClick={createInvoice}
               disabled={isLoadingGenerate}
             >
-              {t('invoiceTools.createInvoiceLink')}
-              &nbsp;
-              {isLoadingGenerate && (
+              {isLoadingGenerate ? (
                 <CircularProgress size={20} color="inherit" />
-              )}
+              ) : t('invoiceTools.createInvoiceLink')}
+              &nbsp;
             </Button>
             <Button
               variant="text"

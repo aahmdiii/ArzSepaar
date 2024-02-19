@@ -11,6 +11,7 @@ import Button from '@mui/material/Button';
 import {ModalDonation} from '@merchant/app/modules/invoice/core/style';
 import DonationLink from '@merchant/app/modules/invoice/pages/donation/components/DonationLink';
 import {useTranslation} from 'react-i18next';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IDonationModal {
   isOpenModal: boolean;
@@ -23,6 +24,8 @@ export interface IDonationModal {
   submitCallBack: () => void;
   isEditMode: boolean;
   slugValue: string;
+  createLoading: boolean;
+  updateLoading: boolean
 }
 
 const DonationModal: FC<IDonationModal> = ({
@@ -36,6 +39,8 @@ const DonationModal: FC<IDonationModal> = ({
   submitCallBack,
   slugValue,
   isEditMode,
+  createLoading,
+  updateLoading
 }) => {
   const {t} = useTranslation();
   return (
@@ -93,7 +98,11 @@ const DonationModal: FC<IDonationModal> = ({
         {isEditMode && <DonationLink slug={slugValue}/>}
         <Box display="flex" alignItems="center">
           <Button variant="contained" onClick={submitCallBack}>
-            {isEditMode ? t('donation.save') : t('global.createLink')}
+            {createLoading || updateLoading ? (
+              <CircularProgress size={20} color="inherit" />
+            ) : (
+              isEditMode ? t('donation.save') : t('global.createLink')
+            )}
           </Button>
           <Button sx={{ml: 2}} onClick={cancelCallback}>
             <Typography color="error" onClick={() => setIsOpenModal(false)}>

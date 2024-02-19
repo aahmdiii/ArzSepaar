@@ -6,6 +6,7 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IAddNewShopModal {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export interface IAddNewShopModal {
   createShop: (name: string) => void;
   editModal: (name: string) => void;
   isEditModal: boolean;
+  isLoading: boolean
 }
 
 const AddNewShopModal: FC<IAddNewShopModal> = ({
@@ -21,6 +23,7 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
   createShop,
   isEditModal,
   editModal,
+  isLoading
 }) => {
   const { t } = useTranslation();
   const [name, setName] = useState('');
@@ -54,7 +57,13 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
             isEditModal ? editModal(name) : createShop(name)
           }
         >
-          {isEditModal ? t('account.shops.submitEdit') : t('account.shops.createShop')}
+          {
+            isLoading ? (
+              <CircularProgress size={20} sx={{ color: 'white', mr: 1 }} />
+            ) : (
+              isEditModal ? t('account.shops.submitEdit') : t('account.shops.createShop')
+            )
+          }
         </Button>
       </Box>
     </ZionModal>

@@ -22,6 +22,7 @@ import {
 import TableCreateSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/TableCreateSubscription';
 import * as XLSX from 'xlsx';
 import { toast } from 'react-toastify';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IFieldSubscription {
   title: string;
@@ -74,7 +75,7 @@ const EditSubscription = () => {
     subscriptionService.useGetCurrencies
   );
 
-  const { mutate: UpdateSubscription } = useMutation(
+  const { mutate: UpdateSubscription, isLoading } = useMutation(
     subscriptionService.useUpdateSubscription
   );
 
@@ -339,7 +340,11 @@ const EditSubscription = () => {
             </Box>
             <Box display="flex" gap={2}>
               <Button variant="contained" onClick={() => updateSubscription()}>
-                {t('subscription.SaveSubscription')}
+                {isLoading ? (
+                  <CircularProgress size={20} color="inherit" />
+                ) : (
+                  t('subscription.SaveSubscription')
+                )}
               </Button>
               <Button
                 variant="text"
