@@ -221,7 +221,7 @@ const Payments: FC = () => {
             <Button
               variant="text"
               type="button"
-              onClick={() => navigate('/payment-tools/invoices')}
+              onClick={() => navigate('/payment-tools')}
             >
               <Typography variant="smallMedium">
                 {t('global.cancel')}
