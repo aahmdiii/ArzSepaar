@@ -126,12 +126,12 @@
     </div>
     <div class="footer-of-mobile">
         <div class="footer-items-mobile">
-            <div class="words-in-footer">
+            <a class="words-in-footer" href="{{ first_page }}policy">
                 Privacy policy
-            </div>
-            <div class="words-in-footer">
+            </a>
+            <a class="words-in-footer" href="{{ first_page }}agreement">
                 Terms of use
-            </div>
+            </a>
         </div>
         <div class="icon">
             <a class="f-icon" href="https://t.me/ZionTechSupportBot" target="_blank">
@@ -172,6 +172,6 @@
         dataLayer.push({'event': 'lk_create_BTN_CLICK_ZP'})
     }
 </script>
-
+{% block scripts %}{% endblock %}
 </body>
 </html>

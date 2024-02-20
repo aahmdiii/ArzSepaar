@@ -126,6 +126,17 @@
                     </div>
                 </div>
                 {% endif %}
+                <label class="user-agreement-wrapper" for="user-agreement-status">
+                    I agree with
+                    <a href="{{ first_page }}policy" target="_blank">
+                        Privacy policy
+                    </a> and
+                    <a href="{{ first_page }}agreement" target="_blank">
+                        Terms of use
+                    </a>
+                    <input type="checkbox" id="user-agreement-status" onchange="UserAgreementCheck()" />
+                    <span class="ua-checkmark"></span>
+                </label>
                 <div class="recaptcha_wrapper">
                     {{ form.captcha }}
                 </div>
