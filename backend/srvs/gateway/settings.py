@@ -27,8 +27,6 @@ ALLOWED_HOSTS = [
     *ALLOWED_HOSTS_LIST,
 ]
 
-# security
-
 # CSRF
 DISABLE_CSRF = env.bool("DISABLE_CSRF", default=False)
 CSRF_COOKIE_DOMAIN = env.str("CSRF_COOKIE_DOMAIN", default="localhost")
@@ -241,6 +239,7 @@ with open(
 ) as f:
     description = f.read()
 
+# OpenAPI/Swagger
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
     "DESCRIPTION": description,
@@ -265,8 +264,6 @@ SPECTACULAR_SETTINGS = {
 
 # Authentication
 AUTH_USER_MODEL = "core.User"
-
-SITE_ID = env.int("SITE_ID", 1)
 ACCOUNT_AUTHENTICATION_METHOD = "email"
 ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_UNIQUE_EMAIL = True
@@ -297,7 +294,6 @@ SOCIALACCOUNT_PROVIDERS = {
         },
     },
 }
-
 LOGIN_URL = env.str("LOGIN_URL", "/login/")
 SIGNUP_URL = env.str("SIGNUP_URL", "/signup/")
 WEBSITE_FIRST_PAGE = env.str("WEBSITE_FIRST_PAGE", "/")
@@ -333,7 +329,7 @@ else:
     RECAPTCHA_PRIVATE_KEY = env.str("RECAPTCHA_PRIVATE_KEY")
 SESSION_COOKIE_DOMAIN = env.str("SESSION_COOKIE_DOMAIN", "localhost")
 
-#  refer to https://docs.djangoproject.com/en/4.1/topics/email/#smtp-backend
+# Email
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_USE_TLS = True
 EMAIL_HOST = env.str("EMAIL_HOST")
