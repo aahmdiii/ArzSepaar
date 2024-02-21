@@ -126,6 +126,9 @@ class ShopSerializer(BaseSerializer):
             "auto_convert",
             "hmac_secret",
             "membership",
+            "popular_enabled",
+            "stable_enabled",
+            "other_enabled",
         ]
 
     def get_membership(self: Self, obj: Shop) -> dict | None:

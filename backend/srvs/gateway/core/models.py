@@ -1013,6 +1013,9 @@ class Shop(BaseAbstractModel):
         max_length=32,
     )
     mock: BooleanField = BooleanField(null=False, default=False)
+    popular_enabled: BooleanField = BooleanField(null=False, default=True)
+    stable_enabled: BooleanField = BooleanField(null=False, default=True)
+    other_enabled: BooleanField = BooleanField(null=False, default=True)
 
     objects = ShopManager()
 
@@ -1172,6 +1175,21 @@ class Shop(BaseAbstractModel):
                     slug=str(uuid4()),
                 )
             return
+        else:
+            old: Shop = self.__class__.objects.get(pk=self.pk)
+            # apply coin groups
+            if old.popular_enabled != self.popular_enabled:
+                ShopCurrency.objects.filter(currency__popular=True).update(
+                    active=self.popular_enabled
+                )
+            if old.stable_enabled != self.stable_enabled:
+                ShopCurrency.objects.filter(currency__stable=True).update(
+                    active=self.stable_enabled
+                )
+            if old.other_enabled != self.other_enabled:
+                ShopCurrency.objects.filter(
+                    Q(currency__stable=False) and Q(currency__popular=False),
+                ).update(active=self.other_enabled)
 
         super().save(*args, **kwargs)
 
