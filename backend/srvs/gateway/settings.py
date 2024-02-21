@@ -285,8 +285,8 @@ SOCIALACCOUNT_PROVIDERS = {
             "email",
         ],
         "APP": {
-            "client_id": env.str("CLIENT_ID", ""),
-            "secret": env.str("CLIENT_SECRET", ""),
+            "client_id": env.str("GOOGLE_OAUTH_CLIENT_ID", ""),
+            "secret": env.str("GOOGLE_OAUTH_CLIENT_SECRET", ""),
             "key": "",
         },
         "AUTH_PARAMS": {
