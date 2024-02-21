@@ -170,6 +170,15 @@ const components = (theme: Theme) => {
           },
         },
         {
+          props: { variant: 'contained', color: 'error' },
+          style: {
+            padding: '5px!important',
+            '&:hover': {
+              backgroundColor: colors.error['main'],
+            },
+          },
+        },
+        {
           props: { variant: 'text', size: 'large' },
           style: {
             color: `${colors.primary['contrastText']}!important`,

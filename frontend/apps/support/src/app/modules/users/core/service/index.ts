@@ -14,4 +14,11 @@ export const usersApi = {
 
   useUsersApiWithId: ({id}: UsersParams) =>
     apiService.get(GET_USERS + id + '/'),
+
+  usePostApprove: ({id}: UsersParams) =>
+    apiService.post(GET_USERS + id + '/approve-kyc/'),
+  usePostDisapprove: ({id}: UsersParams) =>
+    apiService.post(GET_USERS + id + '/disapprove-kyc/'),
+  useUpdateKyc: ({id}: UsersParams) =>
+    apiService.post(GET_USERS + id + '/update-kyc/'),
 };

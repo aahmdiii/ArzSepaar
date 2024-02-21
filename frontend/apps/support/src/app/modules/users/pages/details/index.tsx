@@ -6,6 +6,10 @@ import { usersApi } from '../../core/service';
 import { useLocation } from 'react-router-dom';
 import moment from 'moment';
 import { useMutation } from '@tanstack/react-query';
+import {toast} from 'react-toastify';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import Typography from '@mui/material/Typography';
 
 const Details = () => {
   const location = useLocation();
@@ -19,6 +23,9 @@ const Details = () => {
     date_joined: '',
   });
   const { mutate: getUser } = useMutation(usersApi.useUsersApiWithId);
+  const { mutate: postApprove, isLoading: approveLoading } = useMutation(usersApi.usePostApprove);
+  const { mutate: postDisapprove, isLoading: disapproveLoading } = useMutation(usersApi.usePostDisapprove);
+  const { mutate: updateKyc, isLoading: updateLoading } = useMutation(usersApi.useUpdateKyc);
   const id = location.pathname.split('/')[2];
   useEffect(() => {
     getUser(
@@ -60,6 +67,28 @@ const Details = () => {
     date_joined: 'date joined',
   };
 
+  const approve = () => {
+    postApprove({id}, {
+      onSuccess: ({data}) => {
+        toast.success('User KYC has been successfully approved')
+      }
+    });
+  }
+  const Disapprove = () => {
+    postDisapprove({id}, {
+      onSuccess: ({data}) => {
+        toast.success('User KYC has been successfully disapproved')
+      }
+    });
+  }
+  const update = () => {
+    updateKyc({id}, {
+      onSuccess: ({data}) => {
+        toast.success('User KYC has been successfully updated')
+      }
+    });
+  }
+
   return (
     <Box>
       <Back link={-1} />
@@ -74,6 +103,29 @@ const Details = () => {
               />
             );
           })}
+        </Box>
+        <Box padding="0 20px 20px 20px" display='flex' gap={2}>
+          <Button onClick={() => approve()} variant="contained">
+            {
+              approveLoading ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : <Typography variant="xxSmallMedium"> Approve KYC </Typography>
+            }
+          </Button>
+          <Button variant="contained" color="error" onClick={() => Disapprove()}>
+            {
+              disapproveLoading ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : <Typography variant="xxSmallMedium"> Disapprove KYC </Typography>
+            }
+          </Button>
+          <Button variant="contained" onClick={() => update()}>
+            {
+              updateLoading ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : <Typography variant="xxSmallMedium"> Update KYC </Typography>
+            }
+          </Button>
         </Box>
       </ZionBaseCard>
     </Box>
