@@ -1180,11 +1180,11 @@ class Shop(BaseAbstractModel):
             # apply coin groups
             if old.popular_enabled != self.popular_enabled:
                 ShopCurrency.objects.filter(currency__popular=True).update(
-                    active=self.popular_enabled
+                    active=self.popular_enabled,
                 )
             if old.stable_enabled != self.stable_enabled:
                 ShopCurrency.objects.filter(currency__stable=True).update(
-                    active=self.stable_enabled
+                    active=self.stable_enabled,
                 )
             if old.other_enabled != self.other_enabled:
                 ShopCurrency.objects.filter(
