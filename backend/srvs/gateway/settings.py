@@ -204,7 +204,10 @@ USE_TZ = True
 
 # Django Rest Framework
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "django.contrib.auth.backends.ModelBackend",
+        "allauth.account.auth_backends.AuthenticationBackend",
+    ],
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
@@ -231,8 +234,6 @@ if DISABLE_CSRF and DEBUG:
     ]
 else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-        "django.contrib.auth.backends.ModelBackend",
-        "allauth.account.auth_backends.AuthenticationBackend",
         "rest_framework.authentication.SessionAuthentication",
     ]
 with open(
