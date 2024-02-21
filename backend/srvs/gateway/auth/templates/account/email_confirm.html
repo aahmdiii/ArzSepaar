@@ -5,44 +5,44 @@
 {% block title %} Confirm E-mail {% endblock %}
 
 {% block styles %}
-<link href="{% static 'registration/style/password_change_form.css' %}" rel="stylesheet">
+    <link href="{% static 'registration/style/password_change_form.css' %}" rel="stylesheet">
 {% endblock %}
 
 {% block content %}
 
-<div class="main-content-container">
-    <div class="password-change-container">
-        <div class="dialog-container">
-            <h1>Confirm E-mail</h1>
+    <div class="main-content-container">
+        <div class="password-change-container">
+            <div class="dialog-container">
+                <h1>Confirm E-mail</h1>
 
-            {% if confirmation %}
-            {% user_display confirmation.email_address.user as user_display %}
-            <form method="POST" action="{% url 'account_confirm_email' confirmation.key %}">
+                {% if confirmation %}
+                    {% user_display confirmation.email_address.user as user_display %}
+                    <form method="POST" action="{% url 'account_confirm_email' confirmation.key %}">
                 <span class="password-change-form-extra">
                     Please confirm that {{ confirmation.email_address.email }} is yours and then Login again.
                 </span>
-                {% csrf_token %}
-                <button type="submit">Confirm E-mail</button>
-            </form>
+                        {% csrf_token %}
+                        <button type="submit">Confirm E-mail</button>
+                    </form>
 
-            {% else %}
-            {% url 'account_email' as email_url %}
-            <span class="password-change-form-extra">
+                {% else %}
+                    {% url 'account_email' as email_url %}
+                    <span class="password-change-form-extra">
                 This e-mail confirmation link expired or is invalid.
             </span>
-            {% endif %}
+                {% endif %}
 
-        </div>
-        <div class="redirect-section-wrapper">
-            <div class="redirect-tip">
-                Don't want to confirm?
             </div>
-            <a class="redirect-link" href="{% url 'account_signup' %}">
-                Sign up
-            </a>
-        </div>
+            <div class="redirect-section-wrapper">
+                <div class="redirect-tip">
+                    Don't want to confirm?
+                </div>
+                <a class="redirect-link" href="{% url 'account_signup' %}">
+                    Sign up
+                </a>
+            </div>
 
+        </div>
     </div>
-</div>
 
 {% endblock %}
