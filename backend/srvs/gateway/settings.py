@@ -119,6 +119,8 @@ INSTALLED_APPS = [
     "view_table",
     "allauth",
     "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
     "allauth_2fa",
     "django_otp",
     "django_otp.plugins.otp_totp",
@@ -222,7 +224,6 @@ REST_FRAMEWORK = {
 if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         "rest_framework.authentication.BasicAuthentication",
-        "allauth.account.auth_backends.AuthenticationBackend",
     ]
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
@@ -230,9 +231,10 @@ if DISABLE_CSRF and DEBUG:
     ]
 else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
+        "django.contrib.auth.backends.ModelBackend",
+        "allauth.account.auth_backends.AuthenticationBackend",
         "rest_framework.authentication.SessionAuthentication",
     ]
-
 with open(
     BASE_DIR / "core" / "templates" / "swagger" / "description.html",
 ) as f:
@@ -276,6 +278,23 @@ ACCOUNT_ADAPTER = "backend.srvs.gateway.auth.adapter.AccountAdapter"
 ACCOUNT_FORMS = {
     "login": "backend.srvs.gateway.auth.forms.UserLoginForm",
     "reset_password": "backend.srvs.gateway.auth.forms.UserResetPasswordForm",
+}
+SOCIALACCOUNT_LOGIN_ON_GET = True
+SOCIALACCOUNT_PROVIDERS = {
+    "google": {
+        "SCOPE": [
+            "profile",
+            "email",
+        ],
+        "APP": {
+            "client_id": env.str("CLIENT_ID", ""),
+            "secret": env.str("CLIENT_SECRET", ""),
+            "key": "",
+        },
+        "AUTH_PARAMS": {
+            "access_type": "online",
+        },
+    },
 }
 
 LOGIN_URL = env.str("LOGIN_URL", "/login/")

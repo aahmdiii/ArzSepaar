@@ -150,6 +150,7 @@ if GATEWAY_TYPE == "AUTH":
         path("", include("backend.srvs.gateway.auth.urls")),
         path("", include("allauth.urls")),
         path("", include("allauth_2fa.urls")),
+        path("", include("allauth.socialaccount.urls")),
     ]
 if GATEWAY_TYPE == "TEST":
     urlpatterns += [

@@ -1,5 +1,6 @@
 {% extends "account/base.html" %}
 {% load static %}
+{% load socialaccount %}
 
 {% block title %}Signup{% endblock %}
 
@@ -150,6 +151,8 @@
                         </div>
                     {% endif %}
                     <input type="submit" class="login-button" value="Sign Up" onclick="signup();"/>
+                    <p>Or</p>
+                    <a href="{% provider_login_url 'google' %}">Sign up with Google</a>
                 </form>
             </div>
         </div>
