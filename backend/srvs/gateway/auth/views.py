@@ -95,18 +95,6 @@ def referral_view(request: HttpRequest, referral_slug: str) -> HttpResponse:
     return response
 
 
-def en_index(request):
-    return render(request, "landing/en/index.html")
-
-
-def ru_index(request):
-    return render(request, "landing/ru/index.html")
-
-
-def moon(request):
-    return render(request, "moon/index.html")
-
-
 @require_GET
 def kyc_view(request: HttpRequest) -> HttpResponse:
     user = request.user
