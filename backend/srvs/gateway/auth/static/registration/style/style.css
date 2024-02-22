@@ -157,6 +157,10 @@ body {
     font-family: 'montserrat', sans-serif;
 }
 
+.login-button[disabled] {
+    background: #777;
+}
+
 .login-button:hover {
     cursor: pointer;
 }
@@ -264,11 +268,13 @@ li {
     line-height: 20px;
 }
 
+
 .user-agreement-wrapper {
     text-align: left;
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     position: relative;
-    padding-left: 35px;
     margin-bottom: 12px;
     cursor: pointer;
     font-size: 13px;
@@ -281,52 +287,91 @@ li {
 }
 
 .user-agreement-wrapper > input {
-    position: absolute;
-    opacity: 0;
-    cursor: pointer;
-    height: 0;
-    width: 0;
-}
-
-.ua-checkmark {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 25px;
-    width: 25px;
-    border-radius: 4px;
+    -webkit-appearance: none;
+    appearance: none;
     background-color: #fff;
-    border: 2px solid #eee;
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    width: 1.55em;
+    height: 1.55em;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    transform: translateY(-0.075em);
+    place-content: center;
+    margin-right: 10px;
+    display: grid;
 }
 
-.user-agreement-wrapper:hover input ~ .ua-checkmark {
-  background-color: #ccc;
+.user-agreement-wrapper > input::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    transform: scale(0);
+    transition: 50ms transform ease-in-out;
+    box-shadow: inset 1em 1em var(--form-control-color);
+    transform-origin: bottom left;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    background-color: #65b567;
+
 }
 
-.user-agreement-wrapper input:checked ~ .ua-checkmark {
-  background-color: #65b567;
+.user-agreement-wrapper > input:checked::before {
+  transform: scale(1);
 }
 
-.ua-checkmark:after {
-  content: "";
-  position: absolute;
-  display: none;
+.user-agreement-wrapper > input:focus {
+  outline: max(2px, 0.15em) solid #eee;
+  outline-offset: max(2px, 0.15em);
 }
 
-.user-agreement-wrapper input:checked ~ .ua-checkmark:after {
-  display: block;
+.or-separator-g-acc {
+    width: 100%;
+    height: 20px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
 }
 
-.user-agreement-wrapper .ua-checkmark:after {
-  left: 9px;
-  top: 5px;
-  width: 5px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 3px 3px 0;
-  -webkit-transform: rotate(45deg);
-  -ms-transform: rotate(45deg);
-  transform: rotate(45deg);
+.or-separator-g-acc > #or {
+    width: 25px;
+    background: white;
+    margin: auto;
+    z-index: 100;
+    position: absolute;
+    user-select: none;
+}
+
+.or-separator-g-acc > #hr {
+    width: 80%;
+    background: #ccc;
+    height: 1px;
+}
+
+.signup-g-acc-wrapper {
+    display: flex;
+    width: 100%;
+    flex: row nowrap;
+    justify-content: center;
+    padding: 15px 0;
+}
+
+.signup-g-acc-wrapper > a {
+    display: flex;
+    flex: row nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 70%;
+    padding: 10px 15px;
+    background: white;
+    color: black;
+    border: #aaa 1px solid;
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
 }
 
 .footer {
@@ -452,6 +497,8 @@ li {
         white-space: wrap;
         margin: 0 18px;
         line-height: 15px;
+        white-space: nowrap;
+        font-size: 9px;
     }
 
     .recaptcha_wrapper {

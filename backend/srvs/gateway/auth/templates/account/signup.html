@@ -11,150 +11,157 @@
 {% endblock %}
 
 {% block content %}
-    <div class="main-content-container">
-        <div class="login-main-wrapper">
-            <div class="login">
-                <div class="word-login">
-                    Signup
+<div class="main-content-container">
+    <div class="login-main-wrapper">
+        <div class="login">
+            <div class="word-login">
+                Signup
+            </div>
+            <form class="login-form-wrapper" method="post">
+                {% csrf_token %}
+                <input
+                        type="hidden"
+                        name="referral"
+                        value="{{ form.initial.referral }}"
+                >
+                {% if form.initial.referral %}
+                <input
+                        id="id_referral"
+                        class="arrival"
+                        type="text"
+                        title="Referral Code"
+                        value="{{ form.initial.referral_slug }}"
+                        disabled
+                >
+                <input
+                        id="id_referral_mail"
+                        class="arrival"
+                        type="text"
+                        title="Referral User Email"
+                        value="{{ form.initial.referral_email }}"
+                        disabled
+                >
+                {% if form.errors.referral %}
+                <div class="validation-container">
+                    <div class="validation"
+                         style="margin-left: auto; margin-right: auto ">
+                        {{ form.errors.referral }}
+                    </div>
                 </div>
-                <form class="login-form-wrapper" method="post">
-                    {% csrf_token %}
-                    <input
-                            type="hidden"
-                            name="referral"
-                            value="{{ form.initial.referral }}"
-                    >
-                    {% if form.initial.referral %}
-                        <input
-                                id="id_referral"
-                                class="arrival"
-                                type="text"
-                                title="Referral Code"
-                                value="{{ form.initial.referral_slug }}"
-                                disabled
-                        >
-                        <input
-                                id="id_referral_mail"
-                                class="arrival"
-                                type="text"
-                                title="Referral User Email"
-                                value="{{ form.initial.referral_email }}"
-                                disabled
-                        >
-                        {% if form.errors.referral %}
-                            <div class="validation-container">
-                                <div class="validation"
-                                     style="margin-left: auto; margin-right: auto ">
-                                    {{ form.errors.referral }}
-                                </div>
-                            </div>
+                {% endif %}
+                {% endif %}
+                <input
+                        id="id_email"
+                        name="email"
+                        class="arrival"
+                        type="email"
+                        placeholder="Email"
+                        {% if form.errors.email %}
+                        style="border: 2px solid lightcoral"
+                        {% else %}
+                        style="border: none"
+                        {% if form.email.value %}
+                        value="{{ form.email.value }}"
                         {% endif %}
-                    {% endif %}
+                        {% endif %}
+                />
+                {% if form.errors.email %}
+                <div class="validation-container">
+                    <div class="validation"
+                         style="margin-left: auto; margin-right: auto ">
+                        {{ form.errors.email }}
+                    </div>
+                </div>
+                {% endif %}
+                <div class="login-form-pass-wrapper" id="pass1">
                     <input
-                            id="id_email"
-                            name="email"
+                            id="id_password1"
+                            name="password1"
                             class="arrival"
-                            type="email"
-                            placeholder="Email"
-                            {% if form.errors.email %}
+                            type="password"
+                            placeholder="Password"
+                            {% if form.errors.password1 %}
                             style="border: 2px solid lightcoral"
                             {% else %}
                             style="border: none"
-                                {% if form.email.value %}
-                            value="{{ form.email.value }}"
-                                {% endif %}
                             {% endif %}
                     />
-                    {% if form.errors.email %}
-                        <div class="validation-container">
-                            <div class="validation"
-                                 style="margin-left: auto; margin-right: auto ">
-                                {{ form.errors.email }}
-                            </div>
-                        </div>
-                    {% endif %}
-                    <div class="login-form-pass-wrapper" id="pass1">
-                        <input
-                                id="id_password1"
-                                name="password1"
-                                class="arrival"
-                                type="password"
-                                placeholder="Password"
-                                {% if form.errors.password1 %}
-                                style="border: 2px solid lightcoral"
-                                {% else %}
-                                style="border: none"
-                                {% endif %}
-                        />
-                        <div class="eyes-icon">
-                            <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                            <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
-                                 style="display: none"/>
-                        </div>
+                    <div class="eyes-icon">
+                        <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
+                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
+                             style="display: none"/>
                     </div>
-                    {% if form.errors.password1 %}
-                        <div class="validation-container">
-                            <div class="validation"
-                                 style="margin-left: auto; margin-right: auto ">
-                                {{ form.errors.password1 }}
-                            </div>
-                        </div>
-                    {% endif %}
-                    <div class="login-form-pass-wrapper" id="pass2">
-                        <input
-                                id="id_password2"
-                                name="password2"
-                                class="arrival"
-                                type="password"
-                                placeholder="Repeat Password"
-                                {% if form.errors.password2 %}
-                                style="border: 2px solid lightcoral"
-                                {% else %}
-                                style="border: none"
-                                {% endif %}
-                        />
-                        <div class="eyes-icon">
-                            <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
-                            <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
-                                 style="display: none"/>
-                        </div>
+                </div>
+                {% if form.errors.password1 %}
+                <div class="validation-container">
+                    <div class="validation"
+                         style="margin-left: auto; margin-right: auto ">
+                        {{ form.errors.password1 }}
                     </div>
-                    {% if form.errors %}
-                        <div class="validation-container">
-                            <div class="validation"
-                                 style="margin-left: auto; margin-right: auto ">
-                                {{ form.errors.password2 }}
-                            </div>
-                        </div>
-                    {% endif %}
-                    <label class="user-agreement-wrapper" for="user-agreement-status">
-                        I agree with
-                        <a href="{{ first_page }}policy" target="_blank">
-                            Privacy policy
-                        </a> and
-                        <a href="{{ first_page }}agreement" target="_blank">
-                            Terms of use
-                        </a>
-                        <input type="checkbox" id="user-agreement-status" onchange="UserAgreementCheck()"/>
-                        <span class="ua-checkmark"></span>
-                    </label>
-                    <div class="recaptcha_wrapper">
-                        {{ form.captcha }}
+                </div>
+                {% endif %}
+                <div class="login-form-pass-wrapper" id="pass2">
+                    <input
+                            id="id_password2"
+                            name="password2"
+                            class="arrival"
+                            type="password"
+                            placeholder="Repeat Password"
+                            {% if form.errors.password2 %}
+                            style="border: 2px solid lightcoral"
+                            {% else %}
+                            style="border: none"
+                            {% endif %}
+                    />
+                    <div class="eyes-icon">
+                        <img class="closed-eye" src="{% static '/registration/eyeClosed.svg' %}" width="20"/>
+                        <img class="opened-eye" src="{% static '/registration/eyeOpened.svg' %}" width="20"
+                             style="display: none"/>
                     </div>
-                    {% if form.errors.captcha and form.errors.referral %}
-                        <div class="validation-container">
-                            <div class="validation"
-                                 style="margin-left: auto; margin-right: auto ">
-                                {{ form.errors.captcha }}
-                                {{ form.errors.referral }}
-                            </div>
-                        </div>
-                    {% endif %}
-                    <input type="submit" class="login-button" value="Sign Up" onclick="signup();"/>
-                    <p>Or</p>
-                    <a href="{% provider_login_url 'google' %}">Sign up with Google</a>
-                </form>
-            </div>
+                </div>
+                {% if form.errors %}
+                <div class="validation-container">
+                    <div class="validation"
+                         style="margin-left: auto; margin-right: auto ">
+                        {{ form.errors.password2 }}
+                    </div>
+                </div>
+                {% endif %}
+                <label class="user-agreement-wrapper" for="user-agreement-status">
+                    <input type="checkbox" name="user-agreement-status" id="user-agreement-status"/>
+                    I agree with&nbsp;
+                    <a href="{{ first_page }}policy" target="_blank">
+                        Privacy policy
+                    </a>&nbsp;and&nbsp;
+                    <a href="{{ first_page }}agreement" target="_blank">
+                        Terms of use
+                    </a>
+                </label>
+                <div class="recaptcha_wrapper">
+                    {{ form.captcha }}
+                </div>
+                {% if form.errors.captcha and form.errors.referral %}
+                <div class="validation-container">
+                    <div class="validation"
+                         style="margin-left: auto; margin-right: auto ">
+                        {{ form.errors.captcha }}
+                        {{ form.errors.referral }}
+                    </div>
+                </div>
+                {% endif %}
+                <input type="submit" id="signup-button" class="login-button" value="Sign Up" onclick="signup();" disabled />
+                <div class="or-separator-g-acc">
+                    <div id="or">Or</div>
+                    <div id="hr"></div>
+                </div>
+                <div class="signup-g-acc-wrapper">
+                    <a href="{% provider_login_url 'google' %}">
+                        Sign up with Google
+                        <img src="{% static 'registration/g-logo.svg' %}" width="24" height="24" alt="g-auth" />
+                    </a>
+                </div>
+            </form>
         </div>
     </div>
+</div>
 {% endblock content %}
