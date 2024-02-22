@@ -18,6 +18,9 @@ const Details = () => {
     owner_email: '',
     created_at: '',
     active: '',
+    webhook_url: '',
+    commission_rate: '',
+    balance: ''
   });
   const [dataPayment, setDataPayment] = useState({
     underpaid_threshold: '',
@@ -27,7 +30,7 @@ const Details = () => {
   const { mutate: getShop } = useMutation(shopsApi.useShopsApiWithId);
 
   const id = location.pathname.split('/')[2];
-  useEffect(() => {
+  const shopData = () => {
     getShop(
       { id },
       {
@@ -38,6 +41,9 @@ const Details = () => {
             created_at: '',
             active: '',
             owner_email: '',
+            webhook_url: '',
+            commission_rate: '',
+            balance: ''
           };
           const listPayment = {
             underpaid_threshold: '',
@@ -50,6 +56,9 @@ const Details = () => {
           listShop.name = data.name;
           listShop.owner_email = data.owner_email;
           listShop.created_at = data.created_at;
+          listShop.webhook_url = data.webhook_url ? data.webhook_url : '-';
+          listShop.commission_rate = data.commission_rate;
+          listShop.balance = data.balance;
           listShop.active = data.active ? 'active' : 'inactive';
           setDataShops(listShop);
           listPayment.underpaid_threshold = data.underpaid_threshold;
@@ -58,6 +67,9 @@ const Details = () => {
         },
       }
     );
+  }
+  useEffect(() => {
+    shopData();
   }, []);
 
   const [dataCurrencies, setDataCurrencies] = useState<
@@ -88,9 +100,9 @@ const Details = () => {
     <Box>
       <Back link={-1} />
       <Divider sx={{ marginBottom: '20px' }} />
-      <Shop dataShop={dataShops} />
+      <Shop dataShop={dataShops} id={id} shopData={shopData} />
       <Box marginTop="20px">
-        <PaymentsSetting dataPayment={dataPayment} />
+        <PaymentsSetting dataPayment={dataPayment} shopData={shopData} id={id} />
       </Box>
       <Box marginTop="20px">
         <Currencies dataCurrencies={dataCurrencies} />

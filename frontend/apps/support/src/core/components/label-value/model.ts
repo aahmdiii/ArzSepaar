@@ -3,4 +3,6 @@ export interface ILabelValue {
   value: string | number | boolean,
   color?: () => void,
   fontSize?: string,
+  isEdit?: boolean,
+  setOpen?: (value: boolean) => void,
 }

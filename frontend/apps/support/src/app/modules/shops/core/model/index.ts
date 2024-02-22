@@ -17,11 +17,23 @@ export interface IShopsList {
   active: string;
   id: string;
   owner_email: string;
+  webhook_url: string;
+  balance: string;
+  commission_rate: string;
 }
 
 export interface IPaymentList {
   underpaid_threshold: string;
   overpaid_threshold: string;
+}
+
+export interface IParamsShop {
+  id: string,
+  payload: {
+    name__icontains?: string;
+    webhook_url?: string;
+    commission_rate?: string;
+  }
 }
 
 export type ShopsApiRequestOptions = {

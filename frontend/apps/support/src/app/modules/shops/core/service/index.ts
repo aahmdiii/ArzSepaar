@@ -4,6 +4,7 @@ import {
   ShopsApiRequestOptions,
   Payload,
   ParamsWalletAndIP,
+  IParamsShop,
 } from '../model';
 
 export const GET_SHOPS = 'shops/';
@@ -21,6 +22,8 @@ export const shopsApi = {
     }),
 
   useShopsApiWithId: ({ id }: Params) => apiService.get(GET_SHOPS + id + '/'),
+
+  useUpdateShop: ({id, payload}: IParamsShop) => apiService.patch(GET_SHOPS + id + '/', payload),
 
   usePostWallets: (payload: Payload) =>
     apiService.post(`${CREATE_SHOP_WALLETS}`, payload),
