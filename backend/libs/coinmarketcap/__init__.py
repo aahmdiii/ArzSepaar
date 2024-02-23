@@ -36,14 +36,7 @@ class CoinMarketCapAdapter:
                 "convert": "USDT",
             },
         )
-
-        price_ = None
-        for data in currency_with_price["data"]:
-            if data["symbol"] == currency:
-                currency_ = data["quote"]["USDT"]
-                price_ = currency_["price"]
-
-        if not price_:
-            raise PriceNotFoundError("Price not found")
+        currency_ = currency_with_price["data"][0]["quote"]["USDT"]
+        price_ = currency_["price"]
 
         return int(price_ * (10**self.price_decimals))
