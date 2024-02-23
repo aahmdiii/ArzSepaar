@@ -69,6 +69,11 @@ if not DISABLE_CSP:
     CSP_IMG_SRC = (*CSP_CONFIG,)
     CSP_SCRIPT_SRC_ELEM = (*CSP_CONFIG,)
 
+# Clickjacking
+DISABLE_FRAME = env.bool("DISABLE_FRAME", default=False)
+if not DISABLE_FRAME:
+    X_FRAME_OPTIONS = "DENY"
+
 # Referrer Policy
 DISABLE_REFERRER = env.bool("DISABLE_REFERRER", default=False)
 SECURE_REFERRER_POLICY = None if DISABLE_REFERRER else "same-origin"
@@ -135,6 +140,8 @@ MIDDLEWARE = [
 ]
 if not DISABLE_CSP:
     MIDDLEWARE += ["csp.middleware.CSPMiddleware"]
+if not DISABLE_FRAME:
+    MIDDLEWARE += ["django.middleware.clickjacking.XFrameOptionsMiddleware"]
 
 TEMPLATES = [
     {
