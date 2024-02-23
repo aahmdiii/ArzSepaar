@@ -15,3 +15,9 @@ class AccountAdapter(OTPAdapter):
             return SUPPORT_LOGIN_REDIRECT_URL
 
         return MERCHANT_LOGIN_REDIRECT_URL
+
+    def get_signup_redirect_url(self, request):
+        if request.user.groups.filter(name__in=SUPPORT_GROUPS).exists():
+            return SUPPORT_LOGIN_REDIRECT_URL
+
+        return MERCHANT_LOGIN_REDIRECT_URL
