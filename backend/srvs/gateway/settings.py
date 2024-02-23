@@ -277,6 +277,7 @@ ACCOUNT_FORMS = {
     "login": "backend.srvs.gateway.auth.forms.UserLoginForm",
     "reset_password": "backend.srvs.gateway.auth.forms.UserResetPasswordForm",
 }
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
 SOCIALACCOUNT_LOGIN_ON_GET = True
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
