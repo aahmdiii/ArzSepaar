@@ -74,7 +74,6 @@ from backend.srvs.gateway.core.models import (
 from backend.srvs.gateway.core.permissions import (
     IsIPValidPermission,
     IsOwnerOrMemberPermission,
-    IsWalletValidPermission,
     WithKYCPermission,
     WithOTPPermission,
 )
@@ -723,7 +722,6 @@ class ShopViewSet(
                     WithKYCPermission,
                     WithOTPPermission,
                     IsIPValidPermission,
-                    IsWalletValidPermission,
                 ]
 
             return [permission() for permission in permission_classes]
@@ -843,7 +841,6 @@ class ShopViewSet(
         filter_backends = [DjangoFilterBackend]
         filterset_fields = {
             "address": ["icontains"],
-            "status": ["exact"],
             "currency__name": ["exact"],
             "created_at": ["gt", "lt"],
         }

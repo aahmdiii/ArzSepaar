@@ -201,10 +201,7 @@ USE_TZ = True
 
 # Django Rest Framework
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": [
-        "django.contrib.auth.backends.ModelBackend",
-        "allauth.account.auth_backends.AuthenticationBackend",
-    ],
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
@@ -233,6 +230,10 @@ else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         "rest_framework.authentication.SessionAuthentication",
     ]
+REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
+    "django.contrib.auth.backends.ModelBackend",
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
 with open(
     BASE_DIR / "core" / "templates" / "swagger" / "description.html",
 ) as f:

@@ -428,44 +428,9 @@ class ShopWalletViewSet(ModelViewSet):
     filterset_fields = {
         "shop": ["exact"],
         "currency__name": ["exact"],
-        "status": ["exact"],
         "address": ["icontains"],
     }
     ordering_fields = ["created_at"]
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="approve",
-    )
-    def approve(self: Self, request: Request, pk=None) -> Response:
-        shop_wallet: ShopWallet = self.get_object()
-        shop_wallet.approve()
-
-        shop_wallet.moderator = get_object_or_404(User, pk=request.user.id)
-        shop_wallet.moderated_at = timezone.now()
-        shop_wallet.save()
-
-        serializer = self.serializer_class(instance=shop_wallet)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="disapprove",
-    )
-    def disapprove(self: Self, request: Request, pk=None) -> Response:
-        shop_wallet: ShopWallet = self.get_object()
-        shop_wallet.disapprove()
-
-        shop_wallet.moderator = get_object_or_404(User, pk=request.user.id)
-        shop_wallet.moderated_at = timezone.now()
-        shop_wallet.save()
-
-        serializer = self.serializer_class(instance=shop_wallet)
-        return Response(serializer.data)
 
 
 class InvoiceViewSet(ReadOnlyModelViewSet):

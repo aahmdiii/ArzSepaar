@@ -1075,7 +1075,6 @@ class ShopWalletAdmin(admin.ModelAdmin):
         "shop",
         "address",
         "currency",
-        "status",
     )
     list_filter = ("shop",)
     search_fields = ("address", "shop")
@@ -1085,18 +1084,6 @@ class ShopWalletAdmin(admin.ModelAdmin):
         "approve",
         "disapprove",
     ]
-
-    @admin.action(description="approve")
-    def approve(self: Self, request, queryset: QuerySet):
-        shop_wallet: ShopWallet
-        for shop_wallet in queryset:
-            shop_wallet.approve()
-
-    @admin.action(description="disapprove")
-    def disapprove(self: Self, request, queryset: QuerySet):
-        shop_wallet: ShopWallet
-        for shop_wallet in queryset:
-            shop_wallet.disapprove()
 
 
 @admin.register(Wallet)

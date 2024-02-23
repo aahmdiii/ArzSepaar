@@ -1533,13 +1533,6 @@ class Shop(BaseAbstractModel):
         ).exists()
         return ip_exists
 
-    def verify_wallet(self: Self, address: str, currency: str) -> bool:
-        return self.wallets.filter(
-            address=address,
-            currency__name=currency,
-            status=ShopWallet.Status.APPROVED,
-        ).exists()
-
 
 class ShopToken(BaseToken):
     user = ForeignKey(
@@ -1673,11 +1666,6 @@ class ShopIP(BaseAbstractModel):
 
 
 class ShopWallet(BaseAbstractModel):
-    class Status(TextChoices):
-        APPROVING: str = "APPROVING"
-        APPROVED: str = "APPROVED"
-        DISAPPROVED: str = "DISAPPROVED"
-
     shop: ForeignKey = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -1691,12 +1679,6 @@ class ShopWallet(BaseAbstractModel):
         db_index=True,
     )
     address: TextField[str] = TextField()
-    status: CharField[str] = CharField(
-        max_length=25,
-        choices=Status.choices,
-        default=Status.APPROVING,
-        db_index=True,
-    )
     moderator: ForeignKey[User] = ForeignKey(
         to=User,
         on_delete=RESTRICT,
@@ -1718,14 +1700,6 @@ class ShopWallet(BaseAbstractModel):
                 "selected currency is disable please select another coin",
             )
         super().save(*args, **kwargs)
-
-    def approve(self: Self):
-        self.status = self.Status.APPROVED
-        self.save()
-
-    def disapprove(self: Self):
-        self.status = self.Status.DISAPPROVED
-        self.save()
 
 
 class ShopCurrency(BaseAbstractModel):

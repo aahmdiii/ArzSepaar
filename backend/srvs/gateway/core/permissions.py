@@ -22,7 +22,6 @@ from typing_extensions import (
 
 from backend.srvs.gateway.core.exceptions import (
     InvalidIPException,
-    InvalidWalletException,
 )
 from backend.srvs.gateway.core.models import (
     AffiliateDepositsViewTable,
@@ -257,26 +256,6 @@ class IsIPValidPermission(BasePermission):
         client_ip, _ = get_client_ip(request)
         if (not client_ip) or (not shop.verify_ip(client_ip)):
             raise InvalidIPException
-
-        return True
-
-
-class IsWalletValidPermission(BasePermission):
-    message = "This action needs a valid wallet address. Invalid Wallet."
-
-    def has_permission(self: Self, request: Request, view: APIView) -> bool:
-        shop_id = view.kwargs.get("shop_pk")
-        shop: Shop = get_object_or_404(Shop, pk=shop_id)
-
-        address = request.data.get("address")
-        currency = request.data.get("currency")
-
-        if not shop.verify_wallet(address=address, currency=currency):
-            raise InvalidWalletException(
-                "This withdrawal address is not authorized for your account. "
-                "Please add it to your approved withdrawal addresses in your "
-                "security settings.",
-            )
 
         return True
 

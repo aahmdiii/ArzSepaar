@@ -962,7 +962,6 @@ class AffiliateDepositSerializer(Serializer):
 class ShopWalletSerializer(WithOTPSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     currency: CharField = CharField(source="currency.name", required=True)
-    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = ShopWallet
@@ -972,7 +971,6 @@ class ShopWalletSerializer(WithOTPSerializer):
             "shop",
             "currency",
             "address",
-            "status",
         ]
         read_only_fields = [
             "shop",

@@ -229,7 +229,6 @@ class ShopIPSerializer(BaseSerializer):
 
 class ShopWalletSerializer(BaseSerializer):
     currency: CharField = CharField(source="currency.name", required=True)
-    status: CharField = CharField(read_only=True)
 
     class Meta:
         model = ShopWallet
@@ -238,7 +237,6 @@ class ShopWalletSerializer(BaseSerializer):
             "shop",
             "currency",
             "address",
-            "status",
         ]
 
     def create(self: Self, validated_data):
