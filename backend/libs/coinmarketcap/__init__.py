@@ -1,3 +1,7 @@
+from time import (
+    sleep,
+)
+
 from typing_extensions import (
     Self,
 )
@@ -38,5 +42,6 @@ class CoinMarketCapAdapter:
         )
         currency_ = currency_with_price["data"][0]["quote"]["USDT"]
         price_ = currency_["price"]
+        sleep(1)
 
         return int(price_ * (10**self.price_decimals))
