@@ -81,14 +81,22 @@
                     </div>
                 {% endif %}
                 <input type="submit" class="login-button" value="Login"/>
-                <p>Or</p>
-                <a href="{% provider_login_url 'google' %}">Sign in with Google</a>
+                <div class="redirect-section-wrapper">
+                    <a class="forget-password" href="{% url 'account_reset_password' %}">
+                        Forgot your password?
+                    </a>
+                </div>
+                <div class="or-separator-g-acc">
+                    <div id="or">Or</div>
+                    <div id="hr"></div>
+                </div>
+                <div class="signup-g-acc-wrapper">
+                    <a href="{% provider_login_url 'google' %}">
+                        Sign up with Google
+                        <img src="{% static 'registration/g-logo.svg' %}" width="24" height="24" alt="g-auth" />
+                    </a>
+                </div>
             </form>
-            <div class="redirect-section-wrapper">
-                <a class="forget-password" href="{% url 'account_reset_password' %}">
-                    Forgot your password?
-                </a>
-            </div>
         </div>
     </div>
 {% endblock content %}
