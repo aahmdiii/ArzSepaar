@@ -10,12 +10,12 @@ export const headerPayoutWallet = [
   {
     id: '2',
     label: 'tables.address',
-    textAlign: 'left',
+    textAlign: 'center',
   },
   {
     id: '3',
-    label: 'global.status',
-    textAlign: 'left',
+    label: 'global.createdAt',
+    textAlign: 'center',
   },
   {
     id: '4',
@@ -33,7 +33,12 @@ export const headerTableIpsOfSecurity = [
   {
     id: 'status',
     label: 'global.status',
-    textAlign: 'left'
+    textAlign: 'center'
+  },
+  {
+    id: 'created_at',
+    label: 'global.createdAt',
+    textAlign: 'center'
   },
   {
     id: 'action',
@@ -69,7 +74,7 @@ export interface ITablePayoutWallets {
   payoutWalletsList: IShopWallets[],
   count: number,
   isLoading: boolean,
-  deleteAction: (id:string) => void
+  deleteAction: (id:string) => void;
 }
 
 export interface IIpsItem {

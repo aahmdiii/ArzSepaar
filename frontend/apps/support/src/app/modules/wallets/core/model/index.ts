@@ -1,8 +1,8 @@
 export interface IListWallet {
   address: string,
-  status: string,
   created_at: string,
   id: number,
+  currency: string;
 }
 
 export interface IFilterSession {
@@ -15,12 +15,10 @@ export interface IFilterSession {
 
 export interface IFilter {
   setInputValues: (values: {
-    status: string,
     address__icontains: string,
     shop: string | null,
   }) => void,
   inputValues: {
-    status: string,
     address__icontains: string,
     shop: string | null,
   }

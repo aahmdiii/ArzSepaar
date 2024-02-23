@@ -14,6 +14,7 @@ import { TableList } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import moment from 'moment/moment';
 
 const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading, deletedIps }) => {
   const { t } = useTranslation();
@@ -37,13 +38,20 @@ const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading, deletedIps }) => {
               {ipsList?.map((row) => (
                 <TableRow key={row.address}>
                   <TableCell align="left">{row.address}</TableCell>
-                  <TableCell align="left">
+                  <TableCell align="center">
                     <Typography
                       color={colorStatus[row.status?.toLowerCase() as string]}
                       variant="xxSmallMedium"
                     >
                       {row.status}
                     </Typography>
+                  </TableCell>
+                  <TableCell align="center" size="small">
+                    <Box>
+                      {moment(new Date(row.created_at).toISOString()).format(
+                        'D MMM YYYY, hh:mma'
+                      )}
+                    </Box>
                   </TableCell>
                   <TableCell align="right">
                     <Typography color="error">

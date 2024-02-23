@@ -10,10 +10,10 @@ import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security
 import React, { FC } from 'react';
 import TrashCan from '@new-zion/assets/svg/trashcan.svg';
 import SvgIcon from '@mui/material/SvgIcon';
-import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
 import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
+import moment from 'moment';
 
 const TablePayoutWallets: FC<ITablePayoutWallets> = ({
   payoutWalletsList,
@@ -42,14 +42,13 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
               {payoutWalletsList?.map((row) => (
                 <TableRow key={row.currency}>
                   <TableCell align="left">{row.currency}</TableCell>
-                  <TableCell align="left">{row.address}</TableCell>
-                  <TableCell align="left">
-                    <Typography
-                      color={colorStatus[row.status?.toLowerCase() as string]}
-                      variant="xxSmallMedium"
-                    >
-                      {row.status}
-                    </Typography>
+                  <TableCell align="center">{row.address}</TableCell>
+                  <TableCell align="center" size="small">
+                    <Box>
+                      {row.created_at && moment(new Date(row.created_at).toISOString()).format(
+                        'D MMM YYYY, hh:mma'
+                      )}
+                    </Box>
                   </TableCell>
                   <TableCell align="right">
                     <Typography color="error">

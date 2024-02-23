@@ -21,6 +21,4 @@ export const walletApi = {
       },
     });
   },
-  useAccept: ({ id }: Id) => apiService.post(`${GET_WALLETS}${id}/approve/`),
-  useReject: ({ id }: Id) => apiService.post(`${GET_WALLETS}${id}/disapprove/`),
 };

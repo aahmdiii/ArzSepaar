@@ -8,12 +8,6 @@ import { headerTableWallet } from '../constant';
 import { IListWallet } from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import { useMutation } from '@tanstack/react-query';
-import { toast } from 'react-toastify';
-import { walletApi } from '../service';
-import {colorStatus} from '@support/core/constant/color';
 
 type WalletProps = {
   listWallet?: IListWallet[];
@@ -33,48 +27,6 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
     return headerTableWallet;
   };
 
-  const { mutate: postAccept } = useMutation(walletApi.useAccept);
-  const { mutate: postReject } = useMutation(walletApi.useReject);
-  const { mutate: getIps } = useMutation(walletApi.useWalletsApi);
-
-  const accept = (id: string | number) => {
-    postAccept(
-      { id },
-      {
-        onSuccess: ({ data }) => {
-          toast.success('Approve wallet successfully');
-          getIps(
-            { limit: 10, offset: 0 },
-            {
-              onSuccess: ({ data }) => {
-                setWalletsData(data?.results);
-              },
-            }
-          );
-        },
-      }
-    );
-  };
-
-  const reject = (id: string | number) => {
-    postReject(
-      { id },
-      {
-        onSuccess: ({ data }) => {
-          toast.success('Disapprove wallet successfully');
-          getIps(
-            { limit: 10, offset: 0 },
-            {
-              onSuccess: ({ data }) => {
-                setWalletsData(data?.results);
-              },
-            }
-          );
-        },
-      }
-    );
-  };
-
   return (
     <TableList headerCells={dataTableLabel()}>
       {listWallet ? (
@@ -84,12 +36,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
               {validateString(item.address)}
             </TableCell>
             <TableCell align="center" size="small">
-              <Typography
-                variant="xxSmallMedium"
-                color={colorStatus[item.status.toLowerCase()]}
-              >
-                {item.status}
-              </Typography>
+              {item.currency}
             </TableCell>
             <TableCell align="center" size="small">
               <Box>
@@ -98,36 +45,12 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
                 )}
               </Box>
             </TableCell>
-            <TableCell align="center" size="small">
-              <Box>
-                <Button
-                  variant="text"
-                  size="small"
-                  onClick={() => accept(item.id)}
-                >
-                  <Typography variant="xxSmallSemiBold">Approve</Typography>
-                </Button>
-                <Button
-                  variant="text"
-                  size="small"
-                  onClick={() => reject(item.id)}
-                  sx={{ marginLeft: '5px' }}
-                >
-                  <Typography
-                    variant="xxSmallSemiBold"
-                    color={(theme) => theme.palette.error.main}
-                  >
-                    Disapprove
-                  </Typography>
-                </Button>
-              </Box>
-            </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={3} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={3} />
       )}
     </TableList>
   );

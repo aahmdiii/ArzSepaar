@@ -35,7 +35,7 @@ export interface IShopWallets {
   shop?: string,
   currency: string,
   address: string,
-  status?: string,
+  created_at?: string,
   token?: string,
   id?: string
 }
