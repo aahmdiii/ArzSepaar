@@ -6,9 +6,9 @@ ENV PORT 80
 WORKDIR /code
 
 # Copying and install packages
-COPY package.json ./
+COPY backend/srvs/address_api/package.json ./
 RUN npm install
-COPY app.js ./
+COPY backend/srvs/address_api/app.js ./
 
 # Starting our application
 CMD [ "npm", "start"]

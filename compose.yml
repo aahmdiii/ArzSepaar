@@ -109,6 +109,11 @@ services:
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
     ports:
       - "127.0.0.1:8000:80"
+  address-api:
+    <<: *common
+    image: ${REGISTRY_URL}/address-api:${DEV_IMAGE_TAG}
+    ports:
+      - "127.0.0.1:8001:80"
   binance-api:
     <<: *common
     image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
