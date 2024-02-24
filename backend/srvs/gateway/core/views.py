@@ -63,6 +63,7 @@ from backend.srvs.gateway.core.serializers import (
     NetworkSerializer,
     PaymentSerializer,
     TransactionSerializer,
+    UserUpdateChatIdSerializer,
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
@@ -524,6 +525,23 @@ class UsersViewSet(GenericViewSet):
             email=validated_data["externalUserId"],
         )
         user.update_kyc_status(validated_data)
+
+        return Response(status=HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="update-user-chatid",
+        serializer_class=UserUpdateChatIdSerializer,
+    )
+    def update_user_chatid(self: Self, request: Request, pk=None) -> Response:
+        serializer = UserUpdateChatIdSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        user: User = get_object_or_404(User, pk=pk)
+        user.telegram_chat_id = validated_data["chat_id"]
+        user.save()
 
         return Response(status=HTTP_204_NO_CONTENT)
 

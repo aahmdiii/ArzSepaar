@@ -195,6 +195,12 @@ def callback(request: Request):
             details = request["payload"]
             gateway.update_kyc_state(details)
             log.info(f"update kyc state {details}")
+        case "update_user_chat_id":
+            details: dict = request["payload"]
+            user_id = details["user_id"]
+            chat_id = details["chat_id"]
+            gateway.update_user_chat_id(user_id, chat_id)
+            log.info(f"update user: {user_id} - chat_id: {chat_id}")
         case "create_hook":
             details = request["payload"]
             gateway.create_hook(details)

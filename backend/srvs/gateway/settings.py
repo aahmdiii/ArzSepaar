@@ -376,6 +376,8 @@ API = {
     ),
     "PAYMENT_EXPIRATION": env.int("PAYMENT_EXPIRATION", 1200),
     "MAX_ESTIMATED_AMOUNT": env.int("MAX_ESTIMATED_AMOUNT", 1000),
+    "TELEGRAM_BOT_TOKEN": env.str("TELEGRAM_BOT_TOKEN"),
+    "NOTIFY_GROUP": env.str("NOTIFY_GROUP", "support"),
 }
 
 AUTH = {

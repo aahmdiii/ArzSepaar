@@ -22,6 +22,8 @@ python_sources(
         "//:poetry#drf-nested-routers",
         "//:poetry#django-csp",
         "//:poetry#django-permissions-policy",
+        "//:poetry#python-telegram-bot",
+        "//:poetry#emoji",
 
         "backend/clients/binance",
         "backend/libs/cipher",

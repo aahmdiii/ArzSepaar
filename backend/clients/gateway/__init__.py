@@ -314,6 +314,12 @@ class GatewayClient:
     def update_kyc_state(self: Self, details: dict) -> None:
         self.rest.post(url="users/update-kyc-state/", data=details)
 
+    def update_user_chat_id(self: Self, user_id: str, chat_id: str) -> None:
+        details = {
+            "chat_id": chat_id,
+        }
+        self.rest.post(url=f"users/{user_id}/update-user-chatid/", data=details)
+
     def create_hook(self: Self, details: dict) -> None:
         self.rest.post(url="hooks/", data=details)
 
@@ -512,6 +518,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "update_kyc_state",
+                "payload": details,
+            },
+        )
+
+    def update_user_chat_id(self: Self, details: dict) -> None:
+        self.rabbit.publish(
+            {
+                "function": "update_user_chat_id",
                 "payload": details,
             },
         )

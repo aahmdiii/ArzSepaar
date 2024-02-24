@@ -56,22 +56,22 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - /tmp/postgres:/var/lib/postgresql/data
-#  scheduler:
-#    <<: *common
-#    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-#    environment:
-#      - GATEWAY_URL=http://gateway-private
-#      - BROKER_URL=redis://redis:6379/0
-#    depends_on:
-#      - redis
-#      - gateway-private
-#  hooker:
-#    <<: *common
-#    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
-#    environment:
-#      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-#      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-#      - QUEUE=hooks
+  #  scheduler:
+  #    <<: *common
+  #    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
+  #    environment:
+  #      - GATEWAY_URL=http://gateway-private
+  #      - BROKER_URL=redis://redis:6379/0
+  #    depends_on:
+  #      - redis
+  #      - gateway-private
+  #  hooker:
+  #    <<: *common
+  #    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
+  #    environment:
+  #      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+  #      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+  #      - QUEUE=hooks
   merchant-frontend:
     <<: *common
     image: ${REGISTRY_URL}/merchant-frontend:${DEV_IMAGE_TAG}
@@ -315,6 +315,8 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - NOTIFY_GROUP=support
   gateway-support:
     <<: *gateway
     ports:
@@ -1074,5 +1076,16 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - SUMSUB_WEBHOOK_SECRET=${SUMSUB_WEBHOOK_SECRET}
+  telegram-bot:
+    <<: *common
+    image: ${REGISTRY_URL}/telegram-bot:${DEV_IMAGE_TAG}
+    environment:
+      - DEBUG=${DEBUG:-false}
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+    depends_on:
+      - rabbit
+      - gateway-requestor
 networks:
   zion-overlay:

@@ -45,6 +45,8 @@ CHECKOUT_SUBSCRIPTION_URL = settings.API.get(
 )
 REGEX_VALIDATOR_STRING = settings.API.get("REGEX_VALIDATOR_STRING")
 MAX_ESTIMATED_AMOUNT = settings.API.get("MAX_ESTIMATED_AMOUNT")
+TELEGRAM_BOT_TOKEN = settings.API.get("TELEGRAM_BOT_TOKEN")
+NOTIFY_GROUP = settings.API.get("NOTIFY_GROUP")
 
 if not hasattr(settings, "SHARED"):
     settings.SHARED = {}

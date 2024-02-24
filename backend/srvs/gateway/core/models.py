@@ -133,6 +133,9 @@ from backend.libs.kyc import (
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
+from backend.libs.telegram import (
+    Bot,
+)
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     AlreadyDisapproved,
@@ -176,6 +179,7 @@ from backend.srvs.gateway.core.settings import (
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
     MOCK_TRANSACTION_DELAYED_RATE,
+    NOTIFY_GROUP,
     PAYMENT_EXPIRATION,
     PERCENTAGE_DECIMAL_PLACES,
     PERCENTAGE_MAX_DIGITS,
@@ -188,6 +192,7 @@ from backend.srvs.gateway.core.settings import (
     SUMSUB_BASE_URL,
     SUMSUB_LEVEL_NAME,
     SUMSUB_SECRET_KEY,
+    TELEGRAM_BOT_TOKEN,
 )
 from backend.srvs.gateway.core.utils import (
     random_hmac_secret,
@@ -223,6 +228,7 @@ kyc = KYC(
     base_url=SUMSUB_BASE_URL,
     level_name=SUMSUB_LEVEL_NAME,
 )
+bot = Bot(token=TELEGRAM_BOT_TOKEN)
 
 
 # endregion
@@ -451,6 +457,11 @@ class User(AbstractUser):
         db_index=True,
     )
     kyc_applicant_id: CharField[str] = CharField(
+        max_length=24,
+        null=True,
+        blank=True,
+    )
+    telegram_chat_id: CharField[str] = CharField(
         max_length=24,
         null=True,
         blank=True,
@@ -3243,6 +3254,22 @@ class Withdrawal(TransactionRequest):
                 transaction_request=self,
                 amount=self.amount,
             )
+
+            # notify support users
+            users = User.objects.filter(groups__name=NOTIFY_GROUP)
+            user: User
+            for user in users:
+                if not user.telegram_chat_id:
+                    continue
+                bot.send_withdrawal_notification(
+                    reference=self.reference,
+                    user_email=self.preliminary_transaction.shop.owner.email,
+                    shop=self.preliminary_transaction.shop.name,
+                    amount=self.standard_amount,
+                    currency=self.standard_currency,
+                    address=self.address,
+                    chat_id=user.telegram_chat_id,
+                )
 
     def approve(self: Self, hot_wallet_address: str, hot_wallet_pk: str):
         if self.disapproved_at is not None:

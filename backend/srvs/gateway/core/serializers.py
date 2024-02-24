@@ -278,6 +278,10 @@ class UserUpdateKYCStateSerializer(Serializer):
         return "".join(value.split("_")[:-1])
 
 
+class UserUpdateChatIdSerializer(Serializer):
+    chat_id: CharField = CharField(required=True)
+
+
 class WithdrawalUpdateTransactionHashSerializer(Serializer):
     transaction_hash: CharField = CharField(required=True)
 
