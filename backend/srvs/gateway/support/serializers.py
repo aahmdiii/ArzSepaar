@@ -216,6 +216,14 @@ class ReferralLinkSerializer(ShopSubResourceSerializer):
 
 class ShopIPSerializer(BaseSerializer):
     status: CharField = CharField(read_only=True)
+    shop_name: CharField = CharField(
+        source="shop.name",
+        read_only=True,
+    )
+    owner_email: CharField = CharField(
+        source="shop.owner.email",
+        read_only=True,
+    )
 
     class Meta:
         model = ShopIP
@@ -224,11 +232,21 @@ class ShopIPSerializer(BaseSerializer):
             "shop",
             "address",
             "status",
+            "shop_name",
+            "owner_email",
         ]
 
 
 class ShopWalletSerializer(BaseSerializer):
     currency: CharField = CharField(source="currency.name", required=True)
+    shop_name: CharField = CharField(
+        source="shop.name",
+        read_only=True,
+    )
+    owner_email: CharField = CharField(
+        source="shop.owner.email",
+        read_only=True,
+    )
 
     class Meta:
         model = ShopWallet
@@ -237,6 +255,8 @@ class ShopWalletSerializer(BaseSerializer):
             "shop",
             "currency",
             "address",
+            "shop_name",
+            "owner_email",
         ]
 
     def create(self: Self, validated_data):
