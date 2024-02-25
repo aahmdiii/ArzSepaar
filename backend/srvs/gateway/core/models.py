@@ -2376,6 +2376,7 @@ class Payment(TransactionRequest):
     multiple_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     delayed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     resolved_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    hot_wallet: TextField[str] = TextField()
 
     objects = PaymentManager()
 
@@ -2822,6 +2823,7 @@ class Payment(TransactionRequest):
     def save(self: Self, *args, **kwargs):
         if self._state.adding:
             currency: Currency = self.currency
+            self.hot_wallet = self.currency.network.hot_wallet
 
             if currency.disable:
                 raise DisabledCoin(
@@ -3958,8 +3960,7 @@ class Block(BaseAbstractModel):
                         and tx["receiver"].lower() == payment.wallet.address.lower()
                     ) or (
                         transaction_.type == Transaction.Type.MANUAL_COLLECT
-                        and tx["receiver"].lower()
-                        == payment.currency.network.hot_wallet.lower()
+                        and tx["receiver"].lower() == payment.hot_wallet.lower()
                     ):
                         completed = False
                         if payment.currency.native:
