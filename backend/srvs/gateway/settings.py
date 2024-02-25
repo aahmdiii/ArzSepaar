@@ -137,6 +137,7 @@ MIDDLEWARE = [
     "django_otp.middleware.OTPMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "allauth_2fa.middleware.AllauthTwoFactorMiddleware",
+    "backend.srvs.gateway.core.middleware.ExceptionLoggerMiddleware",
 ]
 if not DISABLE_CSP:
     MIDDLEWARE += ["csp.middleware.CSPMiddleware"]
