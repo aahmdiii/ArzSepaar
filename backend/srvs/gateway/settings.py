@@ -369,6 +369,10 @@ API = {
         "https://api.livecoinwatch.com/",
     ),
     "LIVE_COIN_WATCH_API_KEY": env.str("LIVE_COIN_WATCH_API_KEY"),
+    "ADDRESS_API_URL": env.str(
+        "ADDRESS_API_URL",
+        "address-api",
+    ),
     "CHECKOUT_SUBSCRIPTION_URL": env.str("CHECKOUT_SUBSCRIPTION_URL"),
     "REGEX_VALIDATOR_STRING": env.str(
         "REGEX_VALIDATOR_STRING",

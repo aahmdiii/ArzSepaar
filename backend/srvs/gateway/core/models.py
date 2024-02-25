@@ -115,6 +115,9 @@ from view_table.models import (
     ViewTable,
 )
 
+from backend.clients.address import (
+    AddressClient,
+)
 from backend.clients.binance import (
     AsyncBinanceClient,
     BinanceClient,
@@ -167,6 +170,7 @@ from backend.srvs.gateway.core.exceptions import (
     UnderMinimumAcceptedAmount,
 )
 from backend.srvs.gateway.core.settings import (
+    ADDRESS_API_URL,
     BINANCE_API_URL,
     BINANCE_QUEUE,
     CHECKOUT_SUBSCRIPTION_URL,
@@ -205,6 +209,9 @@ from backend.types import (
     HeightTransaction,
     WithdrawTransaction,
 )
+from backend.types.exceptions import (
+    InvalidAddress,
+)
 
 # region declarations
 
@@ -216,6 +223,9 @@ AFFILIATION_REWARD_RATE = {
     2: Decimal(0.09),
     3: Decimal(0.01),
 }
+address_validator = AddressClient(
+    api_url=ADDRESS_API_URL,
+)
 live_coin_watch = LiveCoinWatchAdapter(
     api_url=LIVE_COIN_WATCH_API_URL,
     api_key=LIVE_COIN_WATCH_API_KEY,
@@ -1710,6 +1720,12 @@ class ShopWallet(BaseAbstractModel):
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
+        if not address_validator.validate(
+            self.address,
+            self.currency.network.native_coin.code,
+        ):
+            raise InvalidAddress("Your address is invalid")
+
         super().save(*args, **kwargs)
 
 

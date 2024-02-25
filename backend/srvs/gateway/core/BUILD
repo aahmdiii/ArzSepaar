@@ -7,6 +7,7 @@ python_sources(
         "backend/libs/rabbit",
         "backend/libs/livecoinwatch",
         "backend/clients/binance",
+        "backend/clients/address",
         "backend/clients/extractor",
     ],
 )

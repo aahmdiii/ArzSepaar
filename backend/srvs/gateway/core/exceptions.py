@@ -288,6 +288,12 @@ class InvalidPaymentStatus(APIException):
     default_code = "invalid_payment_status"
 
 
+class InvalidAddress(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "invalid address"
+    default_code = "invalid_address"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,
