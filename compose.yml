@@ -331,6 +331,7 @@ services:
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - NOTIFY_GROUP=support
+      - ADDRESS_API_URL=http://address-api/
   gateway-support:
     <<: *gateway
     ports:
@@ -391,6 +392,7 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - ADDRESS_API_URL=http://address-api/
       - LOG_CRUD=${LOG_CRUD:-true}
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
@@ -452,6 +454,7 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - ADDRESS_API_URL=http://address-api/
       - LOG_CRUD=${LOG_CRUD:-true}
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
