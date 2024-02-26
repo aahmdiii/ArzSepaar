@@ -153,6 +153,7 @@ from backend.srvs.gateway.core.exceptions import (
     GeneratePreliminaryForDeactivatedShop,
     InsufficientBalance,
     InsufficientNativeCurrency,
+    InvalidAddress,
     InvalidCurrency,
     InvalidDecimals,
     InvalidInvoice,
@@ -208,9 +209,6 @@ from backend.srvs.gateway.settings import (
 from backend.types import (
     HeightTransaction,
     WithdrawTransaction,
-)
-from backend.types.exceptions import (
-    InvalidAddress,
 )
 
 # region declarations

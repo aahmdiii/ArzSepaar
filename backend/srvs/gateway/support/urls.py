@@ -10,11 +10,11 @@ from backend.srvs.gateway import (
 )
 from backend.srvs.gateway.support.views import (
     ConversionViewSet,
-    EventsViewSet,
     CurrencyViewSet,
     DailyTotalDepositStatsViewSet,
     DailyTotalNetworkStatsViewSet,
     DonationLinkViewSet,
+    EventsViewSet,
     HookViewSet,
     InvoiceViewSet,
     MonthlyTotalBalanceStatsViewSet,
