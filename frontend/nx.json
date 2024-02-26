@@ -72,14 +72,15 @@
         "linter": "eslint",
         "unitTestRunner": "none"
       }
-    },
-    "plugins": [
-      {
-        "plugin": "@nx/playwright/plugin",
-        "options": {
-          "targetName": "e2e"
-        }
+    }
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/playwright/plugin",
+      "options": {
+        "ciTargetName": "e2e-ci",
+        "targetName": "e2e"
       }
-    ]
-  }
+    }
+  ]
 }

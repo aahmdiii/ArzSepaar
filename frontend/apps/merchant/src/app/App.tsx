@@ -12,12 +12,13 @@ import { useMutation } from '@tanstack/react-query';
 import { getShops } from '@merchant/core/services/shopApi';
 import { toast } from 'react-toastify';
 import { footerText } from '@merchant/core/constant/footer';
-import {INavItem} from '@merchant/core/models';
+import { INavItem } from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
-import {useAllShopContext} from '@merchant/core/context/AllShopProvider';
+import { useAllShopContext } from '@merchant/core/context/AllShopProvider';
 import OutletIcon from '@new-zion/assets/svg/api_icon.svg?url';
+
 function App () {
-  const { currentShop, setCurrentShop } = useShopContext();
+  const { currentShop, setCurrentShop, setProfile } = useShopContext();
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState(false);
   const [isOpenModalPassword, setIsOpenModalPassword] =
@@ -35,9 +36,19 @@ function App () {
       },
     });
   };
+  const { mutate: getProfile } = useMutation(getShops.useGetProfile);
 
-  const [ sidebarTopItems, setSidebarTopItems ] = useState<INavItem[]>([]);
-  const [ sidebarBottomItems, setSidebarBottomItems ] = useState<INavItem[]>([]);
+  useEffect(() => {
+    getProfile(undefined, {
+      onSuccess: ({ data }) => {
+        setCurrentShop(data.results[0].default_shop);
+        setProfile(data.results[0])
+      },
+    });
+  }, []);
+
+  const [sidebarTopItems, setSidebarTopItems] = useState<INavItem[]>([]);
+  const [sidebarBottomItems, setSidebarBottomItems] = useState<INavItem[]>([]);
 
   useEffect(() => {
     let updatedSidebarTop = [...sidebarTop];
@@ -81,52 +92,55 @@ function App () {
     );
   };
 
-  if (!currentShop) {
-    return <Loading open={true} />
-  }
-
   return (
-    <Box sx={{ backgroundColor: colors.secondary['50'] }}>
-      <Sidebar
-        sidebarBottom={sidebarBottomItems}
-        sidebarTop={sidebarTopItems}
-        isShowWidget={allShops.length > 1}
-        onActionWidget={(event) => setOpenModalCreateShop(true)}
-        shopName={currentShop?.name}
-        onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
-        isTopScroll={true}
-        logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
-        linkDoc={import.meta.env.VITE_SWAGGER}
-        imageDoc={OutletIcon}
-        logoutAction={() => setCurrentShop(undefined)}
-      />
-      <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
-        <Container sx={{ maxWidth: 'unset !important' }}>
-          <Box
-            display="flex"
-            flexDirection="column"
-            gap={4}
-            sx={{ margin: { md: '0', xs: '90px 0 0 0' } }}
-          >
-            <Outlet />
-          </Box>
-        </Container>
-        <Footer footerText={footerText} />
-      </ZionMain>
-      <ActiveShopModal
-        allShops={allShops}
-        setIsCreateNewShop={() => {
-          setIsOpenModalPassword(true);
-        }}
-        isOpenModalCreate={openModalCreateShop}
-        setIsOpenModalCreate={setOpenModalCreateShop}
-      />
-      <CreateNewShop
-        createShop={(name) => createNewShop(name)}
-        setIsOpenModal={() => setIsOpenModalPassword(!isOpenModalPassword)}
-        isOpenModal={isOpenModalPassword}
-      />
-    </Box>
+    <>
+      {currentShop ? (
+        <Box sx={{ backgroundColor: colors.secondary['50'] }}>
+          <Sidebar
+            sidebarBottom={sidebarBottomItems}
+            sidebarTop={sidebarTopItems}
+            isShowWidget={allShops.length > 1}
+            onActionWidget={(event) => setOpenModalCreateShop(true)}
+            shopName={currentShop?.name}
+            onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
+            isTopScroll={true}
+            logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
+            linkDoc={import.meta.env.VITE_SWAGGER}
+            imageDoc={OutletIcon}
+            logoutAction={() => setCurrentShop(undefined)}
+          />
+          <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
+            <Container sx={{ maxWidth: 'unset !important' }}>
+              <Box
+                display="flex"
+                flexDirection="column"
+                gap={4}
+                sx={{ margin: { md: '0', xs: '90px 0 0 0' } }}
+              >
+                <Outlet/>
+              </Box>
+            </Container>
+            <Footer footerText={footerText}/>
+          </ZionMain>
+          <ActiveShopModal
+            allShops={allShops}
+            setIsCreateNewShop={() => {
+              setIsOpenModalPassword(true);
+            }}
+            isOpenModalCreate={openModalCreateShop}
+            setIsOpenModalCreate={setOpenModalCreateShop}
+          />
+          <CreateNewShop
+            createShop={(name) => createNewShop(name)}
+            setIsOpenModal={() => setIsOpenModalPassword(!isOpenModalPassword)}
+            isOpenModal={isOpenModalPassword}
+          />
+        </Box>
+      ) : (
+        <Loading open={true} />
+      )
+      }
+    </>
   );
 }
 
