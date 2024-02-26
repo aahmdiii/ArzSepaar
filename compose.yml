@@ -202,6 +202,9 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - LOG_CRUD=${LOG_CRUD:-true}
+      - LOG_AUTH=${LOG_AUTH:-false}
+      - LOG_REQUESTS=${LOG_REQUESTS:-false}
   gateway-public:
     <<: *gateway
     ports:
@@ -260,6 +263,9 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - LOG_CRUD=${LOG_CRUD:-true}
+      - LOG_AUTH=${LOG_AUTH:-false}
+      - LOG_REQUESTS=${LOG_REQUESTS:-false}
   gateway-merchant:
     <<: *gateway
     ports:
@@ -320,6 +326,9 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - LOG_CRUD=${LOG_CRUD:-true}
+      - LOG_AUTH=${LOG_AUTH:-false}
+      - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - NOTIFY_GROUP=support
   gateway-support:
@@ -382,6 +391,9 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - LOG_CRUD=${LOG_CRUD:-true}
+      - LOG_AUTH=${LOG_AUTH:-false}
+      - LOG_REQUESTS=${LOG_REQUESTS:-false}
   gateway-admin:
     <<: *gateway
     ports:
@@ -440,6 +452,9 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - LOG_CRUD=${LOG_CRUD:-true}
+      - LOG_AUTH=${LOG_AUTH:-false}
+      - LOG_REQUESTS=${LOG_REQUESTS:-false}
   gateway-auth:
     <<: *gateway
     ports:
@@ -500,6 +515,9 @@ services:
       - SUMSUB_SECRET_KEY=${SUMSUB_SECRET_KEY}
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
+      - LOG_CRUD=${LOG_CRUD:-true}
+      - LOG_AUTH=${LOG_AUTH:-false}
+      - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}
       - GOOGLE_OAUTH_CLIENT_SECRET=${GOOGLE_OAUTH_CLIENT_SECRET}
   gateway-doc:

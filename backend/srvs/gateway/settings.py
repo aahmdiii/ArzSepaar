@@ -124,6 +124,7 @@ INSTALLED_APPS = [
     "django_otp.plugins.otp_static",
     "phonenumber_field",
     "backend.srvs.gateway.core",
+    "easyaudit",
 ]
 
 MIDDLEWARE = [
@@ -137,6 +138,7 @@ MIDDLEWARE = [
     "django_otp.middleware.OTPMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "allauth_2fa.middleware.AllauthTwoFactorMiddleware",
+    "easyaudit.middleware.easyaudit.EasyAuditMiddleware",
     "backend.srvs.gateway.core.middleware.ExceptionLoggerMiddleware",
 ]
 if not DISABLE_CSP:
@@ -341,6 +343,22 @@ EMAIL_PORT = env.int("EMAIL_PORT")
 # Analytics
 FACEBOOK_PIXEL_ID = env.str("FACEBOOK_PIXEL_ID", "")
 GOOGLE_ANALYTICS_GTAG_PROPERTY_ID = env.str("GOOGLE_ANALYTICS_GTAG_PROPERTY_ID", "")
+
+# Audit logs
+DJANGO_EASY_AUDIT_WATCH_MODEL_EVENTS = env.bool("LOG_CRUD", True)
+DJANGO_EASY_AUDIT_WATCH_AUTH_EVENTS = env.bool("LOG_AUTH", False)
+DJANGO_EASY_AUDIT_WATCH_REQUEST_EVENTS = env.bool("LOG_REQUESTS", False)
+DJANGO_EASY_AUDIT_REGISTERED_CLASSES = [
+    "core.Shop",
+    "core.ShopWallet",
+    "core.ShopIP",
+    "core.TransactionRequest",
+    "core.PreliminaryTransaction",
+]
+
+DJANGO_EASY_AUDIT_CRUD_DIFFERENCE_CALLBACKS = [
+    "backend.srvs.gateway.callbacks.disable_create_logging",
+]
 
 # Apps
 ALLOWED_IP_LIST = env.list("ALLOWED_IP_LIST", default=[])

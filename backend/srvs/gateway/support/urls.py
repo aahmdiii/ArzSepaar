@@ -10,6 +10,7 @@ from backend.srvs.gateway import (
 )
 from backend.srvs.gateway.support.views import (
     ConversionViewSet,
+    EventsViewSet,
     CurrencyViewSet,
     DailyTotalDepositStatsViewSet,
     DailyTotalNetworkStatsViewSet,
@@ -125,6 +126,11 @@ support_router.register(
     r"wallets",
     WalletViewSet,
     basename="support_wallets",
+)
+support_router.register(
+    r"events",
+    EventsViewSet,
+    basename="support_events",
 )
 support_router.register(
     r"daily-deposit-stats",

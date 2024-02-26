@@ -22,6 +22,7 @@ python_sources(
         "//:poetry#drf-nested-routers",
         "//:poetry#django-csp",
         "//:poetry#django-permissions-policy",
+        "//:poetry#django-easy-audit",
         "//:poetry#python-telegram-bot",
         "//:poetry#emoji",
 
