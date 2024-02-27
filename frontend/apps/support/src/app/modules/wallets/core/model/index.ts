@@ -3,6 +3,8 @@ export interface IListWallet {
   created_at: string,
   id: number,
   currency: string;
+  shop_name: string;
+  owner_email: string;
 }
 
 export interface IFilterSession {

@@ -92,6 +92,9 @@ const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
               </Typography>
             </TableCell>
             <TableCell align="center" size="small">
+              {item.shop_name} ({item.owner_email})
+            </TableCell>
+            <TableCell align="center" size="small">
               <Box>
                 {moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
@@ -127,7 +130,7 @@ const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
   );

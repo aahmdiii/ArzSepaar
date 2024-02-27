@@ -3,6 +3,8 @@ export interface IListIPs {
   created_at: string,
   status: string,
   id: number | string,
+  shop_name: string,
+  owner_email: string,
 }
 
 export interface IFilterSession {

@@ -61,7 +61,7 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {validateString(item.shop_name)}({item.owner_email})
+              {validateString(item.shop_name)} ({item.owner_email})
             </TableCell>
             <TableCell
               align="center"
