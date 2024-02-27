@@ -332,6 +332,7 @@ services:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - NOTIFY_GROUP=support
       - ADDRESS_API_URL=http://address-api/
+      - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
   gateway-support:
     <<: *gateway
     ports:
@@ -396,6 +397,7 @@ services:
       - LOG_CRUD=${LOG_CRUD:-true}
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
+      - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
   gateway-admin:
     <<: *gateway
     ports:
@@ -458,6 +460,7 @@ services:
       - LOG_CRUD=${LOG_CRUD:-true}
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
+      - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
   gateway-auth:
     <<: *gateway
     ports:

@@ -67,6 +67,9 @@ from backend.srvs.gateway.core.models import (
     Wallet,
     Withdrawal,
 )
+from backend.srvs.gateway.core.settings import (
+    TELEGRAM_BOT_URL,
+)
 from backend.srvs.gateway.core.utils import (
     random_hmac_secret,
 )
@@ -93,6 +96,7 @@ class UserAdmin(BaseUserAdmin):
         "approve_kyc",
         "disapprove_kyc",
         "get_user_info",
+        "get_telegram_register_link",
     ]
 
     @admin.action(description="get otp secret")
@@ -139,6 +143,25 @@ class UserAdmin(BaseUserAdmin):
                 user.update_kyc()
             except Exception as ex:
                 messages.error(request, f"User: {user.username} - {str(ex)}")
+
+    @admin.action(description="get telegram register link")
+    def get_telegram_register_link(self: Self, request, queryset: QuerySet):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return
+
+        user: User
+        for user in queryset:
+            try:
+                messages.info(
+                    request,
+                    f"Link for user:[{user.email}] is [ {TELEGRAM_BOT_URL}?start={user.id} ]",
+                )
+            except Exception as ex:
+                messages.warning(
+                    request,
+                    f"Error for user:[{user.email}] [{str(ex)}]",
+                )
 
 
 @admin.register(ReferralLink)
