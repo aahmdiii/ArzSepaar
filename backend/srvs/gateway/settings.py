@@ -254,6 +254,7 @@ SPECTACULAR_SETTINGS = {
     ],
     "SERVERS": [
         {
+            "url": "{protocol}:/",
             "variables": {
                 "protocol": {
                     "enum": ["http", "https"],
