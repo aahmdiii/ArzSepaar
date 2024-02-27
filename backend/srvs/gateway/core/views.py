@@ -29,6 +29,11 @@ from typing_extensions import (
 
 from backend.libs.coinmarketcap import (
     CoinMarketCapAdapter,
+    CoinMarketCapError,
+)
+from backend.libs.livecoinwatch import (
+    LiveCoinWatchAdapter,
+    LiveCoinWatchError,
 )
 from backend.libs.rabbit import (
     RabbitAdapter,
@@ -71,6 +76,8 @@ from backend.srvs.gateway.core.serializers import (
 from backend.srvs.gateway.core.settings import (
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
+    LIVE_COIN_WATCH_API_KEY,
+    LIVE_COIN_WATCH_API_URL,
     PRICE_DECIMALS,
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
@@ -87,6 +94,11 @@ withdraw_queue = RabbitAdapter(
 coin_market_cap = CoinMarketCapAdapter(
     api_url=COIN_MARKET_CAP_API_URL,
     secret_key=COIN_MARKET_CAP_SECRET_KEY,
+    price_decimals=PRICE_DECIMALS,
+)
+live_coin_watch = LiveCoinWatchAdapter(
+    api_url=LIVE_COIN_WATCH_API_URL,
+    api_key=LIVE_COIN_WATCH_API_KEY,
     price_decimals=PRICE_DECIMALS,
 )
 
@@ -145,9 +157,25 @@ class CoinViewSet(ModelViewSet):
         for coin in coins:
             if not Currency.objects.filter(coin=coin, disable=False).exists():
                 continue
-            price: int = coin_market_cap.get_currency_price(coin.code)
-            coin.price = price
-            coin.save()
+
+            price: int | None = None
+            try:
+                price: int = coin_market_cap.get_currency_price(coin.code)
+            except CoinMarketCapError:
+                pass
+
+            # if CoinMarketCap couldn't handle price retrieval we will get it from LiveCoinWatch
+            if price is None:
+                try:
+                    price: int = live_coin_watch.get_currency_price(coin.code)
+                except LiveCoinWatchError:
+                    pass
+
+            # if price is still None, it couldn't get it from LiveCoinWatch neither
+            # so we don't save it
+            if price is not None:
+                coin.price = price
+                coin.save()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 

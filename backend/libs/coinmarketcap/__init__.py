@@ -6,12 +6,15 @@ from typing_extensions import (
     Self,
 )
 
+from backend.libs.networks.http import (
+    HTTPError,
+)
 from backend.libs.networks.rest import (
     Rest,
 )
 
 
-class PriceNotFoundError(Exception):
+class CoinMarketCapError(Exception):
     pass
 
 
@@ -32,14 +35,18 @@ class CoinMarketCapAdapter:
         if currency == "USDT":
             return 1 * (10**self.price_decimals)
 
-        currency_with_price = self.rest.get(
-            url="/v2/tools/price-conversion",
-            query_params={
-                "symbol": currency,
-                "amount": 1,
-                "convert": "USDT",
-            },
-        )
+        try:
+            currency_with_price = self.rest.get(
+                url="/v2/tools/price-conversion",
+                query_params={
+                    "symbol": currency,
+                    "amount": 1,
+                    "convert": "USDT",
+                },
+            )
+        except HTTPError as e:
+            raise CoinMarketCapError(str(e)) from e
+
         currency_ = currency_with_price["data"][0]["quote"]["USDT"]
         price_ = currency_["price"]
         sleep(1)
