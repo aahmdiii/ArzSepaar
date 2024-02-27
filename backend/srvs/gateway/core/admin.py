@@ -346,7 +346,7 @@ class PaymentAdmin(admin.ModelAdmin):
             if self.value() == "false":
                 return queryset.filter(transactions__isnull=True)
             if self.value() == "true":
-                return queryset.filter(transactions__isnull=False)
+                return queryset.filter(transactions__isnull=False).distinct()
             return None
 
     list_display = (
