@@ -31,6 +31,11 @@ export type ParamsId = {
   id: string | undefined;
 };
 
+export type ParamsUpdateCoinCategory = {
+  id: string | undefined;
+  data: object
+};
+
 export type ParamsResolve = {
   params: {
     id: string | undefined;

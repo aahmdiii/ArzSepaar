@@ -1,11 +1,11 @@
 import apiService from '@merchant/core/services';
-import {IUpdateShop} from '@merchant/app/modules/settings/core/model';
-import {ParamsId} from '@merchant/core/models';
+import { IUpdateShop } from '@merchant/app/modules/settings/core/model';
+import { ParamsId, ParamsUpdateCoinCategory } from '@merchant/core/models';
 
 
 const SHOP_URL = '/shops/'
 
-export interface IUpdateCurrencies extends ParamsId{
+export interface IUpdateCurrencies extends ParamsId {
   currenciesId: string,
   payload: {
     commission_paid_by_user?: boolean,
@@ -18,8 +18,9 @@ export interface IUpdateCurrencies extends ParamsId{
 export const settingPaymentService = {
   useUpdateShop: ({ id, payload }: IUpdateShop) =>
     apiService.patch(SHOP_URL + `${id}/`, payload),
-  useGetCurrenciesShop: ({id}: ParamsId) =>
+  useGetCurrenciesShop: ({ id }: ParamsId) =>
     apiService.get(SHOP_URL + id + '/currencies/?ordering=-created_at&limit=99'),
-  useUpdateShopCurrencies: ({id, currenciesId, payload}: IUpdateCurrencies) =>
-    apiService.patch(SHOP_URL + id + '/currencies/' + `${currenciesId}/`, payload)
+  useUpdateShopCurrencies: ({ id, currenciesId, payload }: IUpdateCurrencies) =>
+    apiService.patch(SHOP_URL + id + '/currencies/' + `${currenciesId}/`, payload),
+
 }

@@ -4,14 +4,19 @@ import {ICurrenciesItem} from '@merchant/core/models';
 import {BoxProps} from '@mui/material/Box';
 import {ButtonProps} from '@mui/material';
 
+
+export interface IPayloadUpdateShop {
+  underpaid_threshold?: string,
+  overpaid_threshold?: string,
+  auto_convert_currency?: string,
+  auto_convert?: boolean,
+  popular_enabled?: boolean,
+  stable_enabled?: boolean,
+  other_enabled?: boolean
+}
 export interface IUpdateShop {
   id: string,
-  payload: {
-    underpaid_threshold?: string,
-    overpaid_threshold?: string,
-    auto_convert_currency?: string,
-    auto_convert?: boolean,
-  }
+  payload: IPayloadUpdateShop
 }
 
 export interface ITableCommission {

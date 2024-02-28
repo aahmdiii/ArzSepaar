@@ -41,5 +41,8 @@ export interface IProfile {
   overpaid_threshold: string,
   auto_convert_currency_name: null | string,
   auto_convert_currency: null | string,
-  auto_convert: boolean
+  auto_convert: boolean,
+  popular_enabled: boolean,
+  stable_enabled: boolean,
+  other_enabled: boolean
 }

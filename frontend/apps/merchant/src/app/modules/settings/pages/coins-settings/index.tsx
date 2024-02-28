@@ -1,4 +1,4 @@
-import {FC, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {ZionBaseCard} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import WidgetCoinSetting from '@merchant/app/modules/settings/pages/coins-settings/components/WidgetCoinSetting';
@@ -8,19 +8,21 @@ import {useMutation} from '@tanstack/react-query';
 import {ICurrenciesItem} from '@merchant/core/models';
 import {toast} from 'react-toastify';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { IPayloadUpdateShop } from '@merchant/app/modules/settings/core/model';
 
 const CoinsSettings:FC = ()  => {
-  const { currentShop } = useShopContext();
+  const { currentShop, setCurrentShop } = useShopContext();
   const { t } = useTranslation();
   const { mutate: getCurrencies, isLoading: isLoadingCurrencies } = useMutation(settingPaymentService.useGetCurrenciesShop);
   const { mutate: updateCurrencies } = useMutation(settingPaymentService.useUpdateShopCurrencies);
+  const { mutate: updateShop } = useMutation(settingPaymentService.useUpdateShop);
   const [ currencies, setCurrencies ] = useState<ICurrenciesItem[]>([])
   const [ popularCoin, setPopularCoin ] = useState<ICurrenciesItem[]>([]);
   const [ stableCoin, setStableCoin ] = useState<ICurrenciesItem[]>([]);
   const [ otherCoin, setOtherCoin ] = useState<ICurrenciesItem[]>([]);
-  const [isPopular, setIsPopular] = useState<boolean>(true);
-  const [isStableCoins, setIsStableCoins] = useState<boolean>(true);
-  const [isOtherCoins, setIsOtherCoins] = useState<boolean>(true);
+  const [isPopular, setIsPopular] = useState<boolean>(currentShop?.popular_enabled as boolean);
+  const [isStableCoins, setIsStableCoins] = useState<boolean>(currentShop?.stable_enabled as boolean);
+  const [isOtherCoins, setIsOtherCoins] = useState<boolean>(currentShop?.other_enabled as boolean);
   const updateCurrenciesActive = (currencyItem: ICurrenciesItem) => {
     updateCurrencies({
       id: currentShop?.id as string,
@@ -41,6 +43,10 @@ const CoinsSettings:FC = ()  => {
   }
 
   useEffect(() => {
+    setStableCoin([]);
+    setOtherCoin([]);
+    setPopularCoin([]);
+    setCurrencies([]);
     getCurrencies({
       id: currentShop?.id
     }, {
@@ -53,7 +59,7 @@ const CoinsSettings:FC = ()  => {
         })
       }
     })
-  }, []);
+  }, [isPopular, isStableCoins, isOtherCoins]);
 
   useEffect(() => {
     currencies.forEach((item) => {
@@ -77,6 +83,20 @@ const CoinsSettings:FC = ()  => {
     })
   }, [currencies]);
 
+  const chaneCoinCategoryStatus = (event: boolean, payload:IPayloadUpdateShop, changeStatusCategory: React.Dispatch<boolean>) => {
+    updateShop({
+      id: currentShop?.id as string,
+      payload: payload
+    }, {
+      onSuccess: ({data}) => {
+        setCurrentShop(data);
+        changeStatusCategory(event as boolean)
+        toast.success('Change status success!')
+      }
+    })
+  }
+
+
   return (
     <>
       <ZionBaseCard
@@ -89,7 +109,9 @@ const CoinsSettings:FC = ()  => {
           isLoading={isLoadingCurrencies}
           callbackCoin={(event) => updateCurrenciesActive(event)}
           activeCoinCategory={isPopular}
-          setActiveCoinCategory={setIsPopular}
+          setActiveCoinCategory={(event) => {
+            chaneCoinCategoryStatus(event, {popular_enabled: event as boolean}, setIsPopular);
+          }}
           currencyList={popularCoin}
           title={t('settings.coinSetting.popular')}
           disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
@@ -98,7 +120,9 @@ const CoinsSettings:FC = ()  => {
           isLoading={isLoadingCurrencies}
           callbackCoin={(event) => updateCurrenciesActive(event)}
           activeCoinCategory={isStableCoins}
-          setActiveCoinCategory={setIsStableCoins}
+          setActiveCoinCategory={(event) => {
+            chaneCoinCategoryStatus(event, {stable_enabled: event as boolean}, setIsStableCoins);
+          }}
           currencyList={stableCoin}
           title={t('settings.coinSetting.stable')}
           disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
@@ -107,7 +131,9 @@ const CoinsSettings:FC = ()  => {
           isLoading={isLoadingCurrencies}
           callbackCoin={(event) => updateCurrenciesActive(event)}
           activeCoinCategory={isOtherCoins}
-          setActiveCoinCategory={setIsOtherCoins}
+          setActiveCoinCategory={(event) => {
+            chaneCoinCategoryStatus(event, {other_enabled: event as boolean}, setIsOtherCoins);
+          }}
           currencyList={otherCoin}
           title={t('settings.coinSetting.other')}
           disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}

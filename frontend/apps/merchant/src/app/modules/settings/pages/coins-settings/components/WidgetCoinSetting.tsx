@@ -34,7 +34,12 @@ const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeC
           <Typography variant="xLarge">
             { title }
           </Typography>
-          <ZionSwitch label={activeCoinCategory ? 'On' : 'Off'} callback={() => setActiveCoinCategory(!activeCoinCategory)} isChecked={activeCoinCategory} isDisabled={false} />
+          <ZionSwitch
+            label={activeCoinCategory ? 'On' : 'Off'}
+            callback={(event) => setActiveCoinCategory(event)}
+            isChecked={activeCoinCategory}
+            isDisabled={false}
+          />
         </Box>
         <Divider />
         <WidgetCardCurrency activeCoinCategory={activeCoinCategory} display="flex" gap={2} py={2} px={3}  alignItems="center" flexWrap="wrap">
