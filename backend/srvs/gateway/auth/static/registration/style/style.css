@@ -491,7 +491,9 @@ li {
 }
 
 .recaptcha_wrapper {
+    width: 85%;
     transform: scale(.955);
+    margin: 0 auto;
 }
 
 @media screen and (max-width: 800px) {
