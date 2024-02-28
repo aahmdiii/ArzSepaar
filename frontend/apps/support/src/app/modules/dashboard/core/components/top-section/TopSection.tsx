@@ -31,7 +31,7 @@ const TopSection: FC<Top> = ({
             <Box padding="15px" display="flex">
               <Box width="50%" display="flex" flexDirection="column">
                 <Typography variant="xxSmallSemiBold">
-                  Welcome Back, {profile?.email}!
+                  Welcome Back {profile?.first_name ? profile?.first_name : ''}
                 </Typography>
                 <Typography sx={{ marginTop: '10px' }} variant="smallMedium">
                   Zion Support

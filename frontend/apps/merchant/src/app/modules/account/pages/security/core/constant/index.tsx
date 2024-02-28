@@ -70,6 +70,24 @@ export const headerTableSecurity:IHeaderCell[] = [
   },
 ];
 
+export const headerTableMobile:IHeaderCell[] = [
+  {
+    id: '1',
+    label: 'global.date',
+    textAlign: 'center',
+  },
+  {
+    id: '2',
+    label: 'account.security.ip',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'global.status',
+    textAlign: 'center',
+  },
+];
+
 export interface ITablePayoutWallets {
   payoutWalletsList: IShopWallets[],
   count: number,

@@ -92,7 +92,7 @@ const Details = () => {
   return (
     <Box>
       <Back link={-1} />
-      <ZionBaseCard title="Payments" titleSize="largeBold">
+      <ZionBaseCard title="Details" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (

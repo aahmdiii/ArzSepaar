@@ -2,16 +2,26 @@ import React, { FC } from 'react';
 import { TableList } from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { headerTableSecurity } from '@merchant/app/modules/account/pages/security/core/constant';
+import { headerTableSecurity, headerTableMobile } from '@merchant/app/modules/account/pages/security/core/constant';
 import Typography from '@mui/material/Typography';
 import { ILatestSessionTable } from '@merchant/app/modules/account/pages/security/core/model';
 import moment from 'moment';
 import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {useTheme} from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 const LatestSessionTable: FC<ILatestSessionTable> = ({ latestSessions }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const dataTableLabel = () => {
+    if (isMobile) {
+      return headerTableMobile;
+    }
+    return headerTableSecurity;
+  };
   return (
-    <TableList headerCells={headerTableSecurity}>
+    <TableList headerCells={dataTableLabel()}>
       {latestSessions.length > 0 ? (
         <>
           {latestSessions.map((row) => (
@@ -20,7 +30,7 @@ const LatestSessionTable: FC<ILatestSessionTable> = ({ latestSessions }) => {
                 {moment(row.created_at).format('MM/DD/YYYY hh:mm')}
               </TableCell>
               <TableCell align="center">{row.ip_address}</TableCell>
-              <TableCell align="center">unknown</TableCell>
+              <TableCell align="center" sx={{display: isMobile ? 'none' : 'flex'}}>unknown</TableCell>
               <TableCell align="center">
                 <Typography
                   color={(theme) => (theme.palette.success as ZionColor)['200']}
