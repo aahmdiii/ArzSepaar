@@ -31,7 +31,7 @@ jobs:
           gha-cache-key: cache0-py${{ matrix.python-version }}
           named-caches-hash: ${{ hashFiles('/3rdparty/requirements.txt') }}
           cache-lmdb-store: 'true'
-          base-branch: master
+          base-branch: production
       - name: Bootstrap Pants
         run: pants --version
       - name: Package backend
