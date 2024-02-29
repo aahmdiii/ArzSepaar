@@ -106,3 +106,7 @@ def kyc_view(request: HttpRequest) -> HttpResponse:
         "account/kyc.html",
         context={"access_token": token},
     )
+
+
+def google_tags_view(request: HttpRequest) -> HttpResponse:
+    return render(request, "google_tags.html")
