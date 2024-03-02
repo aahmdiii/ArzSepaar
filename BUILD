@@ -7,5 +7,6 @@ files(
     sources=[
       "package.json",
       "nx.json",
+      "tsconfig.base.json",
     ],
 )

@@ -9,6 +9,7 @@ RUN npm i
 # copy codes
 COPY frontend /code
 COPY nx.json /code
+COPY tsconfig.base.json /code
 
 # set environment variables
 ARG PUBLIC_URL
