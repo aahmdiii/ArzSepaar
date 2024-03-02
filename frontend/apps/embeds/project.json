@@ -9,7 +9,7 @@
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/apps/embeds"
+        "outputPath": "dist/frontend/apps/embeds"
       },
       "configurations": {
         "development": {
@@ -61,8 +61,7 @@
       }
     },
     "lint": {
-      "executor": "@nx/linter:eslint",
-      "outputs": ["{options.outputFile}"],
+      "executor": "@nx/eslint:lint",
       "options": {
         "lintFilePatterns": ["apps/embeds/**/*.{ts,tsx,js,jsx}"]
       }

@@ -6,6 +6,14 @@ import ViteTsConfigPathsPlugin from 'vite-tsconfig-paths';
 import svgx from '@svgx/vite-plugin-react';
 
 export default defineConfig({
+  root: __dirname,
+  build: {
+    outDir: '../../../dist/apps/embeds',
+    reportCompressedSize: true,
+    commonjsOptions: {
+      transformMixedEsModules: true,
+    },
+  },
   cacheDir: '../../node_modules/.vite/embeds',
 
   server: {
@@ -45,6 +53,11 @@ export default defineConfig({
   // },
 
   test: {
+    reporters: ['default'],
+    coverage: {
+      reportsDirectory: '../../coverage/apps/embeds',
+      provider: 'v8',
+    },
     globals: true,
     cache: { dir: '../../node_modules/.vitest' },
     environment: 'jsdom',
