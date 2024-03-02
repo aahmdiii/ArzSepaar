@@ -3,11 +3,12 @@ FROM node:20.10-alpine3.18 as BUILD
 
 # install dependencies
 WORKDIR /code
-COPY frontend/package.json /code/
+COPY package.json /code
 RUN npm i
 
 # copy codes
 COPY frontend /code
+COPY nx.json /code
 
 # set environment variables
 ARG PUBLIC_URL

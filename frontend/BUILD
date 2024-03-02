@@ -22,6 +22,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -45,6 +46,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -68,6 +70,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -89,6 +92,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -109,6 +113,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -129,6 +134,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -149,6 +155,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -168,6 +175,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -187,6 +195,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -204,6 +213,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -221,6 +231,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
@@ -238,6 +249,7 @@ docker_image(
     ],
     dependencies=[
         "//nginx",
+        "//:nx",
         ":files",
     ],
 )
