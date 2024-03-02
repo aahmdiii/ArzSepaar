@@ -86,6 +86,26 @@
           "currency"
         ],
         [
+          "view_dailycurrencydepositviewtable",
+          "core",
+          "dailycurrencydepositviewtable"
+        ],
+        [
+          "view_dailydepositviewtable",
+          "core",
+          "dailydepositviewtable"
+        ],
+        [
+          "view_dailytotaldepositstatsviewtable",
+          "core",
+          "dailytotaldepositstatsviewtable"
+        ],
+        [
+          "view_dailytotalnetworkstatsviewtable",
+          "core",
+          "dailytotalnetworkstatsviewtable"
+        ],
+        [
           "add_donationlink",
           "core",
           "donationlink"
@@ -204,6 +224,16 @@
           "view_member",
           "core",
           "member"
+        ],
+        [
+          "view_monthlydepositviewtable",
+          "core",
+          "monthlydepositviewtable"
+        ],
+        [
+          "view_monthlytotalbalanceviewtable",
+          "core",
+          "monthlytotalbalanceviewtable"
         ],
         [
           "add_network",
