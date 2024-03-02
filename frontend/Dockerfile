@@ -7,8 +7,8 @@ COPY package.json /code
 RUN yarn install
 
 # copy codes
-COPY frontend /code
-COPY nx.json /code
+COPY frontend /code/frontend/
+COPY nx.json /code/frontend/
 COPY tsconfig.base.json /code
 
 # set environment variables
