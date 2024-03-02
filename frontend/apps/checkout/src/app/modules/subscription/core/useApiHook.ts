@@ -5,7 +5,7 @@ import { initialInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
 import { LoadingContext } from '@checkout/core/context/Loading';
 import { useMutation } from '@tanstack/react-query';
 import { subscriptionApi } from './service';
-import _ from 'lodash';
+// import _ from 'lodash';
 
 type Props = {
   setUrl: React.Dispatch<React.SetStateAction<string>>;
@@ -90,14 +90,15 @@ const useApiHook = ({
         { id },
         {
           onSuccess: ({ data }) => {
-            const subscriptionData = _.pick(data, [
-              'id',
-              'amount',
-              'currency',
-              'shop_name',
-              'shop_active',
-              'shop_currencies',
-            ]);
+            const subscriptionData = data;
+            // const subscriptionData = _.pick(data, [
+            //   'id',
+            //   'amount',
+            //   'currency',
+            //   'shop_name',
+            //   'shop_active',
+            //   'shop_currencies',
+            // ]);
             setLoading(false);
             subscriptionData.shop_currencies =
               subscriptionData.shop_currencies.filter(

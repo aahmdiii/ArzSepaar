@@ -5,7 +5,7 @@ import {useMutation} from '@tanstack/react-query';
 import {useNavigate, useParams} from 'react-router-dom';
 import {initialInvoice, TYPE_CURRENCIES} from '@checkout/core/constant';
 import {invoiceApi} from '@checkout/app/modules/invoice/core/service';
-import _ from 'lodash';
+// import _ from 'lodash';
 
 type Props = {
   setUrl: React.Dispatch<React.SetStateAction<string>>;
@@ -60,14 +60,15 @@ const useApiHook = ({setUrl, setCurrencies, invoice, setInvoice, setLoadingGener
         {id},
         {
           onSuccess: ({data}) => {
-            const invoiceData = _.pick(data, [
-              'id',
-              'amount',
-              'currency',
-              'shop_name',
-              'shop_active',
-              'shop_currencies',
-            ]);
+            const invoiceData = data;
+            // const invoiceData = _.pick(data, [
+            //   'id',
+            //   'amount',
+            //   'currency',
+            //   'shop_name',
+            //   'shop_active',
+            //   'shop_currencies',
+            // ]);
             setLoading(false);
             if (invoiceData.shop_active) {
               invoiceData.shop_currencies = invoiceData.shop_currencies.filter(
