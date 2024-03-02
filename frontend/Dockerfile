@@ -4,7 +4,7 @@ FROM node:20.10-alpine3.18 as BUILD
 # install dependencies
 WORKDIR /code
 COPY package.json /code
-RUN yarn i
+RUN yarn install
 
 # copy codes
 COPY frontend /code
