@@ -1,6 +1,6 @@
 FROM python:3.11-slim-bullseye
 
-COPY backend.srvs.hooker/run.pex /bin
+COPY backend.srvs.telegram_bot/run.pex /bin
 
 EXPOSE 80
 
