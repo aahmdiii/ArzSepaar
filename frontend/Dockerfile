@@ -37,4 +37,4 @@ COPY nginx/nginx.conf.template /etc/nginx/templates/nginx.conf.template
 
 # copy build files from previous stage
 ARG APP_NAME
-COPY --from=BUILD /code/dist/apps/$APP_NAME /usr/share/nginx/html
+COPY --from=BUILD /code/frontend/dist/apps/$APP_NAME /usr/share/nginx/html
