@@ -10,7 +10,6 @@ import {useMutation} from '@tanstack/react-query';
 import {contactUs} from '@merchant/app/modules/start/core/service';
 import { useEffect, useState } from 'react';
 import {toast} from 'react-toastify';
-import ReactGA from 'react-ga';
 declare const dataLayer:any;
 const MasterStart = () => {
   const {mutate: postContactUs, isLoading} = useMutation(
@@ -21,22 +20,12 @@ const MasterStart = () => {
     phone: '',
   });
 
-  useEffect(() => {
-    ReactGA.initialize('GTM-WF6Z9BG4');
-  }, []);
-
   const contact = () => {
     postContactUs(
       {inputValue},
       {
         onSuccess: ({data}) => {
           toast.success('Information was sent successfully');
-          ReactGA.event({
-            category: 'event',
-            action: 'lk_contact_us_FORM_SENT_ZP'
-          });
-          inputValue.name = '';
-          inputValue.phone = '';
 
           dataLayer.push({'event':'lk_contact_us_FORM_SENT_ZP'})
         },
@@ -44,11 +33,6 @@ const MasterStart = () => {
     );
   };
   const actionConnectWallet = () => {
-    ReactGA.event({
-      category: 'event',
-      action: 'lk_create_BTN_CLICK_ZP'
-    });
-
     dataLayer.push({'event':'lk_create_BTN_CLICK_ZP'})
   }
   const {t} = useTranslation();
