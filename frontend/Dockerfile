@@ -4,7 +4,7 @@ FROM node:20.10-alpine3.18 as BUILD
 # install dependencies
 WORKDIR /code
 COPY package.json /code
-RUN npm i
+RUN yarn i
 
 # copy codes
 COPY frontend /code
@@ -24,7 +24,7 @@ ARG VITE_SWAGGER
 ARG VITE_EMBEDS
 
 # build the project
-RUN npm run build-$APP_NAME
+RUN yarn run build-$APP_NAME
 
 
 FROM nginx:1.25-alpine3.18
