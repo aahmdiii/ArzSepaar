@@ -276,6 +276,7 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_PREVENT_ENUMERATION = False
 ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1 / 12  # 2 hour
 ACCOUNT_ADAPTER = "backend.srvs.gateway.auth.adapter.AccountAdapter"
+SOCIALACCOUNT_ADAPTER = "backend.srvs.gateway.auth.adapter.SocialAccountAdapter"
 ACCOUNT_FORMS = {
     "login": "backend.srvs.gateway.auth.forms.UserLoginForm",
     "reset_password": "backend.srvs.gateway.auth.forms.UserResetPasswordForm",

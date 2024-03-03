@@ -13,9 +13,9 @@ from django.views.generic import (
 
 from backend.srvs.gateway.auth.views import (
     SignUpView,
+    google_tags_view,
     kyc_view,
     referral_view,
-    google_tags_view,
 )
 
 urlpatterns = [
