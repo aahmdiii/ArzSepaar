@@ -65,6 +65,13 @@
       "options": {
         "lintFilePatterns": ["apps/merchant/**/*.{ts,tsx,js,jsx}"]
       }
+    },
+    "e2e": {
+      "executor": "@nx/playwright:playwright",
+      "outputs": ["{workspaceRoot}/dist/.playwright/frontend/apps/merchant"],
+      "options": {
+        "config": "frontend/apps/merchant/playwright.config.ts"
+      }
     }
   },
   "tags": []

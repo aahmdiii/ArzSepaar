@@ -76,6 +76,7 @@ const ContactUs:FC<ContactUs> = ({title, description, callback, inputValue, setI
               <Button
                 variant={'contained'}
                 onClick={() => callback()}
+                id={'send'}
               >
                 {isLoading ? (
                   <CircularProgress color="inherit" size={25} />

@@ -5,7 +5,7 @@ function ContactUs (name: string, number: string, alertText: string, testName: s
     await page.goto('/');
     await page.fill('input[placeholder="Your name"]', name);
     await page.fill('input[placeholder="Phone number"]', number);
-    // await page.click('#send');
+    await page.click('#send');
     await expect(page.locator('role=alert')).toContainText(alertText, { timeout: 50000 });
   });
 }
