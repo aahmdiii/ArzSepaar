@@ -192,6 +192,12 @@ class TooManyShops(APIException):
     default_code = "too_many_shops"
 
 
+class TooManyReferralLinksException(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "too many referral links created"
+    default_code = "too_many_referral_links"
+
+
 class InvalidIPException(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "invalid ip to perform this operation"

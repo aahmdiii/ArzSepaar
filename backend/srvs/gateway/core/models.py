@@ -165,6 +165,7 @@ from backend.srvs.gateway.core.exceptions import (
     PaymentNotConverted,
     ServiceUnavailable,
     SubscriptionInactiveError,
+    TooManyReferralLinksException,
     TooManyShops,
     TransferToBinanceNotFound,
     UnavailableNetwork,
@@ -180,6 +181,7 @@ from backend.srvs.gateway.core.settings import (
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
     MAX_ESTIMATED_AMOUNT,
+    MAX_NUM_REFERRAL_LINKS,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
     MIN_CONVERTABLE_AMOUNT,
@@ -663,6 +665,18 @@ class ReferralLink(BaseAbstractModel):
 
     def __str__(self: Self):
         return self.slug
+
+    def save(self: Self, *args, **kwargs) -> None:
+        adding = self._state.adding
+
+        if adding:
+            referral_links_count = self.shop.referral_links.count()
+            if referral_links_count + 1 > MAX_NUM_REFERRAL_LINKS:
+                raise TooManyReferralLinksException(
+                    detail=f"You have created {referral_links_count} referral links."
+                    f" Can not create more.",
+                )
+        super().save(*args, **kwargs)
 
 
 class Session(BaseAbstractModel):

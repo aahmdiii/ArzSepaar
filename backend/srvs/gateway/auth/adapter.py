@@ -54,7 +54,8 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         # an existing user's account
         try:
             existing_email = EmailAddress.objects.get(
-                email__iexact=email.email, verified=True
+                email__iexact=email.email,
+                verified=True,
             )
         except EmailAddress.DoesNotExist:
             return
