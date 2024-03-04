@@ -110,3 +110,7 @@ def kyc_view(request: HttpRequest) -> HttpResponse:
 
 def google_tags_view(request: HttpRequest) -> HttpResponse:
     return render(request, "google_tags.html")
+
+
+def google_analytics_view(request: HttpRequest) -> HttpResponse:
+    return render(request, "google_analytics.html")
