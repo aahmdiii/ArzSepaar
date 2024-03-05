@@ -15,6 +15,7 @@ from rest_framework.fields import (
     FloatField,
     IntegerField,
     ReadOnlyField,
+    SerializerMethodField,
     UUIDField,
 )
 from rest_framework.relations import (
@@ -60,6 +61,9 @@ from backend.srvs.gateway.core.settings import (
     PRICE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
+from backend.srvs.gateway.support.settings import (
+    TELEGRAM_BOT_URL,
+)
 
 
 class GroupSerializer(Serializer):
@@ -75,6 +79,8 @@ class UserGroupSerializer(ModelSerializer):
 
 
 class ProfileSerializer(ModelSerializer):
+    telegram_link: SerializerMethodField = SerializerMethodField()
+
     class Meta:
         model = User
         fields = [
@@ -83,6 +89,7 @@ class ProfileSerializer(ModelSerializer):
             "last_name",
             "email",
             "phone",
+            "telegram_link",
         ]
         read_only_fields = [
             "id",
@@ -91,6 +98,10 @@ class ProfileSerializer(ModelSerializer):
             "email",
             "phone",
         ]
+
+    @staticmethod
+    def get_telegram_link(obj: User):
+        return f"{TELEGRAM_BOT_URL}?start={obj.id}"
 
 
 class UserSerializer(ModelSerializer):

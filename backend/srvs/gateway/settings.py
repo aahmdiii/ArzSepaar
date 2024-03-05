@@ -404,7 +404,6 @@ API = {
     "MAX_ESTIMATED_AMOUNT": env.int("MAX_ESTIMATED_AMOUNT", 1000),
     "TELEGRAM_BOT_TOKEN": env.str("TELEGRAM_BOT_TOKEN", "INVALID_TOKEN"),
     "NOTIFY_GROUP": env.str("NOTIFY_GROUP", "support"),
-    "TELEGRAM_BOT_URL": env.str("TELEGRAM_BOT_URL", "INVALID_URL"),
 }
 
 AUTH = {
@@ -423,4 +422,5 @@ SHARED = {
     "SUMSUB_SECRET_KEY": env.str("SUMSUB_SECRET_KEY", ""),
     "SUMSUB_BASE_URL": env.str("SUMSUB_BASE_URL", "https://api.sumsub.com"),
     "SUMSUB_LEVEL_NAME": env.str("SUMSUB_LEVEL_NAME", "production_1"),
+    "TELEGRAM_BOT_URL": env.str("TELEGRAM_BOT_URL", "INVALID_URL"),
 }
