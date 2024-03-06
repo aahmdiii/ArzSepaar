@@ -14,7 +14,9 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
   isMoreOne,
   isShopWidget,
   linkDoc,
-  imageDoc
+  imageDoc,
+  kycIcon,
+  isKyc
 }) => {
   const { t } = useTranslation();
   return (
@@ -28,7 +30,7 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
     >
       <WidgetIconContent isShopWidget={isShopWidget}>
         <img
-          src={isShopWidget ? ShopIcon : imageDoc}
+          src={isShopWidget ? ShopIcon : isKyc ? kycIcon : imageDoc}
           alt=""
           width={40}
           height={40}
@@ -44,7 +46,13 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
             {t('sidebar.switchShop')}
           </Typography>
         </Box>
-      ) : (
+      ) : isKyc ? (
+        <Box display="flex" flexDirection="column">
+          <Typography variant="smallMediumBold" noWrap={true}>
+            {isKyc && <Typography variant="smallBold" color="error">Not verified</Typography>}
+          </Typography>
+        </Box>
+        ) : (
         <Link color={'unset'} href={linkDoc} target={'_blank'} underline={'none'}>
           <Box display="flex" flexDirection="column">
             <Typography variant="smallMediumBold" noWrap={true}>

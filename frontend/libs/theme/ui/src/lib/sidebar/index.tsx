@@ -18,6 +18,8 @@ import Link from '@mui/material/Link';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
 import SidebarLogo from '@new-zion/assets/svg/logo-sidebar.svg';
+import { ZionModal } from '@new-zion/theme-ui';
+import {ZionColor} from '@mui/material/styles/createPalette';
 
 export interface ISidebar {
   sidebarBottom?: INavItem[];
@@ -30,7 +32,9 @@ export interface ISidebar {
   logoutUrl: string;
   linkDoc?:string;
   imageDoc?: string;
-  logoutAction?: () => void
+  logoutAction?: () => void;
+  kycIcon?: string;
+  profile?: string
 }
 
 const Sidebar: FC<ISidebar> = ({
@@ -44,12 +48,20 @@ const Sidebar: FC<ISidebar> = ({
   logoutUrl,
   logoutAction,
   linkDoc,
-  imageDoc
+  imageDoc,
+  kycIcon,
+  profile
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
   const [isOpenSidebar, setIsOpenSidebar] = useState<boolean>(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState<boolean>(false);
+  const [isKyc, setIsKyc] = useState(true);
+  const [isModalKyc, setIsModalKyc] = useState<boolean>();
+
+  useEffect(() => {
+    setIsKyc(profile !== 'APPROVED');
+  }, [profile]);
   const openNavbar = () => {
     setIsOpenSidebar(!isOpenSidebar);
     setIsMiniSidebar(false);
@@ -147,6 +159,48 @@ const Sidebar: FC<ISidebar> = ({
                   />
                 </Box>
               </Link>
+              {isKyc && (
+                <Box
+                  paddingX={3}
+                  marginBottom={2}
+                  onClick={() => setIsModalKyc(true)}
+                >
+                  <UserShopSelect
+                    shopName={shopName as string}
+                    isShow={isMiniSidebar}
+                    isMoreOne={true}
+                    isShopWidget={false}
+                    kycIcon={kycIcon}
+                    isKyc={isKyc}
+                  />
+                </Box>
+              )}
+              {
+                isModalKyc && (
+                  <ZionModal
+                    setIsOpen={setIsModalKyc}
+                    isOpen={isModalKyc}
+                    maxWidth="350px"
+                    style={{left: '50px',top: '60%', transform: 'translateY(-10%)'}}
+                  >
+                    <Box display="flex" flexDirection="column">
+                      <Typography variant="regularBold">
+                        Not verified
+                      </Typography>
+                      <Typography
+                        variant="xxSmallMedium"
+                        marginTop="10px"
+                        color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+                        sx={{opacity: '0.6'}}
+                      >
+                        To access all the features of the website, you need to undergo the verification process.<br />
+                        <br />
+                        Please follow the link below to complete the verification: https://auth.zionpayment.com/kyc/
+                      </Typography>
+                    </Box>
+                  </ZionModal>
+                )
+              }
               <Divider/>
               <Box paddingLeft={3}>
                 <SidebarMenuItem menuItem={sidebarBottom} />

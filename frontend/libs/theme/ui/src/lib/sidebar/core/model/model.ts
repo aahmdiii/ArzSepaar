@@ -24,7 +24,9 @@ export interface IUserShopSelect {
   isMoreOne: boolean,
   isShopWidget: boolean,
   linkDoc?: string,
-  imageDoc?: string
+  imageDoc?: string,
+  kycIcon?: string,
+  isKyc?: boolean
 }
 
 export interface ILanguageMenu {

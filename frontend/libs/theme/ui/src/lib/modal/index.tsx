@@ -21,6 +21,7 @@ const ZionModal: FC<IModal> = ({
   maxWidth,
   minWidth,
   onClose,
+  style
 }) => {
   const handleClose = () => {
     setIsOpen(false);
@@ -92,7 +93,7 @@ const ZionModal: FC<IModal> = ({
           disableRestoreFocus
           disableAutoFocus
         >
-          <StyledModal sx={{maxWidth, minWidth}}>
+          <StyledModal sx={{maxWidth, minWidth, ...style}}>
             {content()}
           </StyledModal>
         </Modal>

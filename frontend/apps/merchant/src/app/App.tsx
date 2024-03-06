@@ -16,9 +16,10 @@ import { INavItem } from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
 import { useAllShopContext } from '@merchant/core/context/AllShopProvider';
 import OutletIcon from '@new-zion/assets/svg/api_icon.svg?url';
+import kycIcon from '@new-zion/assets/png/kyc-icon.png';
 
 function App () {
-  const { currentShop, setCurrentShop, setProfile } = useShopContext();
+  const { currentShop, setCurrentShop, setProfile, profile } = useShopContext();
   const [openModalCreateShop, setOpenModalCreateShop] = useState(false);
   const [isMiniSidebar, setIsMiniSidebar] = useState(false);
   const [isOpenModalPassword, setIsOpenModalPassword] =
@@ -46,6 +47,7 @@ function App () {
       },
     });
   }, []);
+
 
   const [sidebarTopItems, setSidebarTopItems] = useState<INavItem[]>([]);
   const [sidebarBottomItems, setSidebarBottomItems] = useState<INavItem[]>([]);
@@ -108,6 +110,8 @@ function App () {
             linkDoc={import.meta.env.VITE_SWAGGER}
             imageDoc={OutletIcon}
             logoutAction={() => setCurrentShop(undefined)}
+            kycIcon={kycIcon}
+            profile={profile?.status}
           />
           <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
             <Container sx={{ maxWidth: 'unset !important' }}>

@@ -9,4 +9,5 @@ export interface IModal {
   maxWidth?: string;
   minWidth?: string;
   onClose?: () => void;
+  style?: object
 }
