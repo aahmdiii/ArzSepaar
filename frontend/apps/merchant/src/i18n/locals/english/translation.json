@@ -420,7 +420,7 @@
   "account": {
     "general": {
       "onlyVisible": "This only visible for you",
-      "description": "Here you can change your personal information, it won't be shown to anyone",
+      "description": "Here you can see your personal information, it won't be shown to anyone",
       "profile": "Profile",
       "editTeamMember": "Edit team member",
       "newTeamMember": "New team member",

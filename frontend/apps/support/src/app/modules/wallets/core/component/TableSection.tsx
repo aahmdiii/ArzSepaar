@@ -53,7 +53,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={3} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={3} />
+        <TableRowsLoader rowsNum={10} column={4} />
       )}
     </TableList>
   );

@@ -22,6 +22,9 @@ const PrivateRoutes = () => {
   const DashboardRoutes = lazy(
     () => import('../modules/dashboard/DashboardRoutes')
   );
+  const AccountRoutes = lazy(
+    () => import('../modules/account/accountRoutes')
+  );
 
   return (
     <Routes>
@@ -95,6 +98,14 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <IpRoutes />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path="account/*"
+          element={
+            <SuspensedView>
+              <AccountRoutes />
             </SuspensedView>
           }
         />

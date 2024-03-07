@@ -8,6 +8,7 @@ import Request from '@new-zion/assets/svg/inbox-arrow-down.svg';
 import Wallet from '@new-zion/assets/svg/wallet.svg';
 import Ip from '@new-zion/assets/svg/ips.svg';
 import Dashboard from '@new-zion/assets/svg/dashboard.svg';
+import Account from '@new-zion/assets/svg/user-circle-outline.svg';
 
 export const sidebarTop: Array<INavItem> = [
   {
@@ -55,4 +56,12 @@ export const sidebarTop: Array<INavItem> = [
     icon: <Ip />,
     path: '/ips',
   },
+];
+
+export const sidebarBottom: Array<INavItem> = [
+  {
+    title: 'Account',
+    icon: <Account />,
+    path: '/account',
+  }
 ];

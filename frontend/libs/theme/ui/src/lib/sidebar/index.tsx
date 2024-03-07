@@ -144,22 +144,26 @@ const Sidebar: FC<ISidebar> = ({
                   />
                 </Box>
               )}
-              <Link color={'unset'} href={linkDoc} target={'_blank'} underline={'none'}>
-                <Box
-                  paddingX={3}
-                  mb={2}
-                >
-                  <UserShopSelect
-                    isShopWidget={false}
-                    shopName={shopName as string}
-                    isShow={isMiniSidebar}
-                    isMoreOne={true}
-                    linkDoc={linkDoc}
-                    imageDoc={imageDoc}
-                  />
-                </Box>
-              </Link>
-              {isKyc && (
+              {
+                onActionWidget !== undefined && (
+                  <Link color={'unset'} href={linkDoc} target={'_blank'} underline={'none'}>
+                    <Box
+                      paddingX={3}
+                      mb={2}
+                    >
+                      <UserShopSelect
+                        isShopWidget={false}
+                        shopName={shopName as string}
+                        isShow={isMiniSidebar}
+                        isMoreOne={true}
+                        linkDoc={linkDoc}
+                        imageDoc={imageDoc}
+                      />
+                    </Box>
+                  </Link>
+                )
+              }
+              {isKyc && onActionWidget !== undefined && (
                 <Box
                   paddingX={3}
                   marginBottom={2}
@@ -209,7 +213,7 @@ const Sidebar: FC<ISidebar> = ({
           )}
           <Box>
             <Divider/>
-            {sidebarBottom && <LanguageMenu miniSidebar={isMiniSidebar} />}
+            {sidebarBottom && onActionWidget !== undefined && <LanguageMenu miniSidebar={isMiniSidebar} />}
             <Box
               display="flex"
               justifyContent="space-between"
