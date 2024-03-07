@@ -1,5 +1,4 @@
 import CryptoRush from '@new-zion/assets/png/cryptorush.png';
-import FeeFree from '@new-zion/assets/png/fee_free.png';
 import Acquiring from '@new-zion/assets/png/acquiring_service.png';
 
 export const boundList = [

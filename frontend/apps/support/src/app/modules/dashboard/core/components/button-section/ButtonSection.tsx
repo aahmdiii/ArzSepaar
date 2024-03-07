@@ -112,19 +112,9 @@ const ButtonSection: FC<ButtonSection> = ({
                         margin="10px 0"
                       >
                         <Box display="flex" alignItems="center">
-                          <SvgIcon
-                            sx={{
-                              width: '20px',
-                              height: '20px',
-                              marginRight: '5px',
-                            }}
-                          >
-                            {
-                              currencyInfo[dataCurrencyShares[index]?.currency][
-                                'img'
-                              ]
-                            }
-                          </SvgIcon>
+                          <Box sx={{ width: '20px', height: '20px' }}>
+                            <img src={currencyInfo[dataCurrencyShares[index]?.currency]['img']} alt={dataCurrencyShares[index]?.currency} />
+                          </Box>
                           <Typography variant="xxSmallMedium">
                             {i.currency}
                           </Typography>

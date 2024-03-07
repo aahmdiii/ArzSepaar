@@ -3,7 +3,6 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import {currencyInfo, MainContainer, ZionSwitch} from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import SvgIcon from '@mui/material/SvgIcon';
 import Skeleton from '@mui/material/Skeleton';
 import {ICurrencyCard, IWidgetCoinSetting} from '@merchant/app/modules/settings/core/model';
 import {CoinButton, WidgetCardCurrency} from '@merchant/app/modules/settings/core/style';
@@ -16,9 +15,9 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
       onClick={() => callbackCoin(currencyItem)}
       disabled={disableChange}
     >
-      <SvgIcon sx={{ width: '26px', height: '26px', mr: 1 }}>
-        {currencyInfo[currencyItem.name].img}
-      </SvgIcon>
+      <Box sx={{ width: '26px', height: '26px', mr: .5 }}>
+        <img src={currencyInfo[currencyItem.name].img} alt={currencyItem.name} />
+      </Box>
       <Typography>
         {currencyItem.name}
       </Typography>

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { IToolTip } from './model';
@@ -18,9 +18,9 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
     <Box minWidth="50px">
       <Box display="flex" flexDirection="row" alignItems="center">
         <Box display="flex">
-          <SvgIcon sx={{ width: '24px', height: '24px' }}>
-            {currencyInfo[data[index]?.currency_name]['img']}
-          </SvgIcon>
+          <Box sx={{ width: '24px', height: '24px' }}>
+            <img src={currencyInfo[data[index]?.currency_name].img} alt={data[index]?.currency_name} />
+          </Box>
         </Box>
         <Box textAlign="center">
           <Typography

@@ -8,8 +8,7 @@ import TableCell from '@mui/material/TableCell';
 import Typography from '@mui/material/Typography';
 import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
 import React, { FC } from 'react';
-import TrashCan from '@new-zion/assets/svg/trashcan.svg';
-import SvgIcon from '@mui/material/SvgIcon';
+import TrashCan from '@new-zion/assets/svg/trashcan.svg?url';
 import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
@@ -52,12 +51,11 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
                   </TableCell>
                   <TableCell align="right">
                     <Typography color="error">
-                      <SvgIcon
-                        sx={{ width: '20px', height: ' 20px' }}
+                      <img
                         onClick={() => deleteAction(row.id as string)}
-                      >
-                        <TrashCan />
-                      </SvgIcon>
+                        style={{ width: '20px', height: ' 20px' }}
+                        src={TrashCan} alt="trashcan_icon"
+                      />
                     </Typography>
                   </TableCell>
                 </TableRow>

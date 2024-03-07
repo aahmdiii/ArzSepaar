@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { IStatsData } from '../../../core/model';
 import { toast } from 'react-toastify';
 import Skeleton from '@mui/material/Skeleton';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
+import CopyIcon from '@new-zion/assets/svg/copyMini.svg?url';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import {Separator} from '@new-zion/theme-ui';
 
@@ -47,9 +47,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       >
         {`${import.meta.env.VITE_AUTH.substr(0, 20)}...ref/${statsData?.referral_link}/`}
       </Typography>
-      <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
-        <CopyIcon />
-      </SvgIcon>
+      <img src={CopyIcon} alt="copy_icon" width={'20px'} height={'20px'} style={{ cursor: 'pointer', opacity: '0.6' }}/>
     </Button>
   );
   useEffect(() => {

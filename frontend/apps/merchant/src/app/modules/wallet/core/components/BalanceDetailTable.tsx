@@ -64,12 +64,11 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
               {dataTable.map((row) => (
                 <TableRow>
                   <TableCell>
-                    <Box display="flex" gap={1}>
-                      <SvgIcon>
-                        {currencyInfo[row.currency_name] &&
-                          currencyInfo[row.currency_name].img}
+                    <Box display="flex" alignItems={'center'} gap={2}>
+                      <Box sx={{ width: '20px', height: '20px' }}>
+                        <img src={currencyInfo[row.currency_name].img} alt={row.currency_name} />
                         {row.icon}
-                      </SvgIcon>
+                      </Box>
                       <Typography variant="xxSmallMedium">
                         {row.currency_name}
                       </Typography>

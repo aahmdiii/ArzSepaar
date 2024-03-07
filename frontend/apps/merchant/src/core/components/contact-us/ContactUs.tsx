@@ -5,7 +5,6 @@ import TextField from '@mui/material/TextField';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
-import SvgIcon from '@mui/material/SvgIcon';
 import { colors } from '@new-zion/theme-ui';
 import { contactsList } from '@merchant/core/components/contact-us/constant';
 import {IconContainer} from '@merchant/core/components/contact-us/constant';
@@ -98,14 +97,7 @@ const ContactUs:FC<ContactUs> = ({title, description, callback, inputValue, setI
                 <Box>
                   <Link href={item.link} underline={'none'} target={'_blank'} display={'flex'} alignItems={'center'} gap={'10px'}>
                     <IconContainer>
-                      <SvgIcon
-                        sx={{
-                          width: 20,
-                          height: 'auto',
-                        }}
-                      >
-                        {item.icon}
-                      </SvgIcon>
+                      <img src={item.icon} alt="icon_social" width={'20px'}/>
                     </IconContainer>
                     <Typography
                       variant={'smallMedium'}
