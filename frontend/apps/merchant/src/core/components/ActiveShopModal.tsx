@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { ZionModal } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -37,7 +37,14 @@ const ActiveShopModal: FC<IActiveShopModal> = ({
       }
     );
   };
-
+  const [boxHeight, setBoxHeight] = useState('auto');
+  useEffect(() => {
+    if (allShops.length > 5) {
+      setBoxHeight('300px');
+    } else {
+      setBoxHeight('auto');
+    }
+  }, [allShops]);
   return (
     <ZionModal
       setIsOpen={setIsOpenModalCreate}
@@ -61,7 +68,7 @@ const ActiveShopModal: FC<IActiveShopModal> = ({
         gap={1}
         px={2}
       >
-        <Box height="400px" sx={{ overflowY: 'scroll',
+        <Box height={boxHeight} sx={{ overflowY: 'scroll',
           '&::-webkit-scrollbar': {
             display: 'none',
           }}}>
