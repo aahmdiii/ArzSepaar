@@ -96,23 +96,6 @@ const Users = () => {
       dateJoinedLt,
     });
   };
-  const updateFilter = (value: {
-    first_name__icontains: string;
-    last_name__icontains: string;
-    email__icontains: string;
-    status: string;
-    date_joined__gt: string;
-    date_joined__lt: string;
-  }) => {
-    setInputValues({
-      first_name__icontains: value.first_name__icontains,
-      last_name__icontains: value.last_name__icontains,
-      email__icontains: value.email__icontains,
-      status: value.status,
-      date_joined__gt: value.date_joined__gt,
-      date_joined__lt: value.date_joined__lt,
-    });
-  };
 
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
@@ -160,7 +143,7 @@ const Users = () => {
     <Box>
       <ZionBaseCard title="Users">
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

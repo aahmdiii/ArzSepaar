@@ -103,16 +103,6 @@ const Wallets = () => {
     });
   };
 
-  const updateFilter = (value: {
-    address__icontains: string;
-    shop: string | null;
-  }) => {
-    setInputValues({
-      address__icontains: value.address__icontains,
-      shop: value.shop,
-    });
-  };
-
   const closeFilter = () => {
     setInputValues({
       address__icontains: '',
@@ -128,7 +118,7 @@ const Wallets = () => {
     <Box>
       <ZionBaseCard title="Wallets">
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

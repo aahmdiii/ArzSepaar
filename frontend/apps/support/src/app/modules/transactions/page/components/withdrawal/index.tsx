@@ -103,25 +103,6 @@ const Withdrawal = () => {
       shop
     });
   };
-  const updateFilter = (value: {
-    type: string;
-    status: string;
-    address__icontains: string;
-    reference__icontains: string;
-    created_at__lt: string;
-    created_at__gt: string;
-    preliminary_transaction__shop: string | null
-  }) => {
-    setInputValues({
-      address__icontains: value.address__icontains,
-      reference__icontains: value.reference__icontains,
-      type: value.type,
-      status: value.status,
-      created_at__lt: value.created_at__lt,
-      created_at__gt: value.created_at__gt,
-      preliminary_transaction__shop: value.preliminary_transaction__shop
-    });
-  };
 
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
@@ -175,7 +156,7 @@ const Withdrawal = () => {
     <Box>
       <StyledContainer>
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

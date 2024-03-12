@@ -124,22 +124,6 @@ const Transactions = () => {
   useEffect(() => {
     filterApply('', '', shop, '', '');
   }, [shop]);
-  const updateFilter = (value: {
-    transaction_hash: string;
-    type: string;
-    transaction_request__preliminary_transaction__shop: string | null;
-    created_at__lt: string;
-    created_at__gt: string;
-  }) => {
-    setInputValues({
-      transaction_hash: value.transaction_hash,
-      type: value.type,
-      transaction_request__preliminary_transaction__shop:
-        value.transaction_request__preliminary_transaction__shop,
-      created_at__lt: value.created_at__lt,
-      created_at__gt: value.created_at__gt,
-    });
-  };
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const closeFilter = () => {
@@ -157,7 +141,7 @@ const Transactions = () => {
     <Box>
       <ZionBaseCard title="Blockchain transactions">
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

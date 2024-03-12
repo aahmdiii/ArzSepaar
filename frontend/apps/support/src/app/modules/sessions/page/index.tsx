@@ -96,19 +96,6 @@ const Sessions = () => {
     );
     setPage(newPage);
   };
-  const updateIpAddress = (value: {
-    ip_address__icontains: string;
-    user: string | null;
-    created_at__lt: string;
-    created_at__gt: string;
-  }) => {
-    setInputValues({
-      ip_address__icontains: value.ip_address__icontains,
-      user: value.user,
-      created_at__lt: value.created_at__lt,
-      created_at__gt: value.created_at__gt,
-    });
-  };
 
   const filterApply = (
     ipAddress: string,
@@ -146,7 +133,7 @@ const Sessions = () => {
     <Box>
       <ZionBaseCard title="Sessions">
         <FilterSection
-          setInputValues={updateIpAddress}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

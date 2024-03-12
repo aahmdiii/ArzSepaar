@@ -16,11 +16,11 @@ export interface ICurrencies {
 export interface IFilter {
   setInputValues: (values: {
     name__icontains: string,
-    network: string,
+    network__name__icontains: string,
   }) => void,
   inputValues: {
     name__icontains: string,
-    network: string,
+    network__name__icontains: string,
   }
   apply: () => void,
   isLoading: boolean,

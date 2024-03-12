@@ -128,23 +128,7 @@ const Shops = () => {
   useEffect(() => {
     filterApply('', '', '', owner, '', '');
   }, [owner]);
-  const updateFilter = (value: {
-    name__icontains: string;
-    owner__email__icontains: string;
-    active: string;
-    owner: string | null;
-    created_at__lt: string;
-    created_at__gt: string;
-  }) => {
-    setInputValues({
-      name__icontains: value.name__icontains,
-      owner__email__icontains: value.owner__email__icontains,
-      active: value.active,
-      owner: value.owner,
-      created_at__lt: value.created_at__lt,
-      created_at__gt: value.created_at__gt,
-    });
-  };
+
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
   const closeFilter = () => {
     setDatePickerState([]);
@@ -162,7 +146,7 @@ const Shops = () => {
     <Box>
       <ZionBaseCard title="Shops">
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

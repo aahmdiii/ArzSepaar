@@ -23,7 +23,8 @@ const DetailsWithdrawal = () => {
     status: '',
     created_at: '',
     owner_email: '',
-    shop_name: ''
+    shop_name: '',
+    shop: '',
   });
   const location = useLocation();
   const { mutate: getWithdrawal } = useMutation(requestApi.useWithdrawalWithId);
@@ -51,7 +52,8 @@ const DetailsWithdrawal = () => {
             status: '',
             created_at: '',
             owner_email: '',
-            shop_name: ''
+            shop_name: '',
+            shop: '',
           };
           data.created_at = moment(
             new Date(data.created_at).toISOString()
@@ -67,6 +69,7 @@ const DetailsWithdrawal = () => {
           listWithdrawal.created_at = data.created_at;
           listWithdrawal.shop_name = data.shop_name;
           listWithdrawal.owner_email = data.owner_email;
+          listWithdrawal.shop = data.shop;
           setDataWithdrawal(listWithdrawal);
         },
       }
@@ -80,6 +83,7 @@ const DetailsWithdrawal = () => {
     fee: 'Fee',
     shop_name: 'Shop name',
     owner_email: 'Owner email',
+    shop: 'Shop id',
     address: 'Address',
     commission: 'Commission',
     type: 'Type',

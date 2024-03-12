@@ -5,7 +5,7 @@ export const GET_CURRENCIES = 'currencies/';
 type ApiRequestOptions = {
   limit?: number,
   offset?: number,
-  network?: string,
+  network__name__icontains?: string,
   name__icontains?: string,
 };
 

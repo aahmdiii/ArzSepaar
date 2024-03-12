@@ -90,17 +90,6 @@ const Ips = () => {
   useEffect(() => {
     filterApply('', '', shop);
   }, [shop]);
-  const updateFilter = (value: {
-    address__icontains: string;
-    status: string;
-    shop: string | null;
-  }) => {
-    setInputValues({
-      address__icontains: value.address__icontains,
-      status: value.status,
-      shop: value.shop,
-    });
-  };
 
   const closeFilter = () => {
     setInputValues({
@@ -137,7 +126,7 @@ const Ips = () => {
     <Box>
       <ZionBaseCard title="IPs">
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

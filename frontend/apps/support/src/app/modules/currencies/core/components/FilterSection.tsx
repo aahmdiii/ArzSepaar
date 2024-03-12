@@ -41,8 +41,8 @@ const FilterSection: FC<IFilter> = ({
         <GridSection>
           <TextField
             placeholder="network"
-            value={inputValues.network}
-            onChange={(e) => handleInputChange('network', e.target.value)}
+            value={inputValues.network__name__icontains}
+            onChange={(e) => handleInputChange('network__name__icontains', e.target.value)}
           />
         </GridSection>
       </Grid>

@@ -153,32 +153,7 @@ const Payments = () => {
       shop
     });
   };
-  const updateFilter = (value: {
-    fee_paid_by_user: string;
-    fixed_rate: string;
-    status: string;
-    order_id__icontains: string;
-    reference__icontains: string;
-    type: string;
-    transactions__transaction_hash__icontains: string;
-    created_at__lt: string;
-    created_at__gt: string;
-    preliminary_transaction__shop: string | null
-  }) => {
-    setInputValues({
-      type: value.type,
-      status: value.status,
-      fee_paid_by_user: value.fee_paid_by_user,
-      fixed_rate: value.fixed_rate,
-      order_id__icontains: value.order_id__icontains,
-      reference__icontains: value.reference__icontains,
-      transactions__transaction_hash__icontains:
-        value.transactions__transaction_hash__icontains,
-      created_at__lt: value.created_at__lt,
-      created_at__gt: value.created_at__gt,
-      preliminary_transaction__shop: value.preliminary_transaction__shop
-    });
-  };
+
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const closeFilter = () => {
@@ -204,7 +179,7 @@ const Payments = () => {
     <Box>
       <StyledContainer>
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
             filterApply(

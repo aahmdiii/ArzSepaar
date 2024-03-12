@@ -29,7 +29,8 @@ const DetailsPayment = () => {
     invoice_amount: '',
     deposit_hash: '',
     owner_email: '',
-    shop_name: ''
+    shop_name: '',
+    shop: '',
   });
   const location = useLocation();
   const { mutate: getPayment } = useMutation(requestApi.usePaymentWithId);
@@ -62,7 +63,8 @@ const DetailsPayment = () => {
             deposit_hash: '',
             created_at: '',
             owner_email: '',
-            shop_name: ''
+            shop_name: '',
+            shop: '',
           };
           data.created_at = moment(
             new Date(data.created_at).toISOString()
@@ -78,6 +80,7 @@ const DetailsPayment = () => {
           listPayment.owner_email = data.owner_email ? data.owner_email : '-';
           listPayment.type = data.type;
           listPayment.status = data.status;
+          listPayment.shop = data.shop;
           listPayment.address = data.address ? data.address : '-';
           listPayment.received_amount = data.received_amount
             ? Separator(data.received_amount)
@@ -119,6 +122,7 @@ const DetailsPayment = () => {
     order_description: 'Order description',
     shop_name: 'Shop name',
     owner_email: 'Owner email',
+    shop: 'Shop id',
     type: 'Type',
     status: 'Status',
     address: 'Address',

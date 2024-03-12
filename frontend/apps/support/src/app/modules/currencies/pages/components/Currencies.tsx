@@ -15,7 +15,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 const Currencies = () => {
   const [inputValues, setInputValues] = useState({
     name__icontains: '',
-    network: '',
+    network__name__icontains: '',
   });
   const [totalCount, setTotalCount] = useState(0);
   const [currenciesData, setCurrenciesData] = useState<
@@ -50,7 +50,7 @@ const Currencies = () => {
     network,
   }: IFilterSession) => {
     getCurrencies(
-      { limit, offset, name__icontains: name, network: network },
+      { limit, offset, name__icontains: name, network__name__icontains: network },
       {
         onSuccess: ({ data }) => {
           setCurrenciesData(data?.results);
@@ -82,7 +82,7 @@ const Currencies = () => {
         limit,
         offset,
         name__icontains: inputValues.name__icontains,
-        network: inputValues.network,
+        network__name__icontains: inputValues.network__name__icontains,
       },
       {
         onSuccess: ({ data }) => {
@@ -92,19 +92,10 @@ const Currencies = () => {
     );
     setPage(newPage);
   };
-  const updateFilter = (value: {
-    name__icontains: string;
-    network: string;
-  }) => {
-    setInputValues({
-      name__icontains: value.name__icontains,
-      network: value.network,
-    });
-  };
   const closeFilter = () => {
     setInputValues({
       name__icontains: '',
-      network: '',
+      network__name__icontains: '',
     });
     filterApply('', '');
   };
@@ -112,10 +103,10 @@ const Currencies = () => {
     <Box>
       <ZionBaseCard title="Currencies">
         <FilterSection
-          setInputValues={updateFilter}
+          setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>
-            filterApply(inputValues.name__icontains, inputValues.network)
+            filterApply(inputValues.name__icontains, inputValues.network__name__icontains)
           }
           isLoading={loading}
           closeFilter={() => {
