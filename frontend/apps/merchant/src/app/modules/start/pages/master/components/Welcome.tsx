@@ -13,7 +13,6 @@ import {
   shapes,
   welcomeList,
 } from '@merchant/app/modules/start/core/constant/welcome';
-import SvgIcon from '@mui/material/SvgIcon';
 import {useTranslation} from 'react-i18next';
 import {ZionColor} from '@mui/material/styles/createPalette';
 

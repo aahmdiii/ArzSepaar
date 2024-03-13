@@ -111,9 +111,9 @@ const ButtonSection: FC<ButtonSection> = ({
                         justifyContent="space-between"
                         margin="10px 0"
                       >
-                        <Box display="flex" alignItems="center">
-                          <Box sx={{ width: '20px', height: '20px' }}>
-                            <img src={currencyInfo[dataCurrencyShares[index]?.currency]['img']} alt={dataCurrencyShares[index]?.currency} />
+                        <Box display="flex" alignItems="center" gap={1}>
+                          <Box display="flex" alignItems="center">
+                            <img style={{ width: '20px', height: '20px' }} src={currencyInfo[dataCurrencyShares[index]?.currency]['img']} alt={dataCurrencyShares[index]?.currency} />
                           </Box>
                           <Typography variant="xxSmallMedium">
                             {i.currency}

@@ -1,9 +1,9 @@
 import {styled} from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import TelegramIcon from '@new-zion/assets/svg/telegram-icon.svg?url';
-import WhatsAppIcon from '@new-zion/assets/svg/whatsapp.svg?url';
-import EmailIcon from '@new-zion/assets/svg/letter.svg?url';
+import TelegramIcon from '@new-zion/assets/png/telegram.png';
+import WhatsAppIcon from '@new-zion/assets/png/whatsapp.png';
+import EmailIcon from '@new-zion/assets/png/letter.png';
 
 export const IconContainer = styled(Box)(({ theme }) => ({
   width: 35,

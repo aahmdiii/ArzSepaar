@@ -23,12 +23,11 @@ const TableCurrency: FC<IData> = ({ data, isLoading }) => {
         data?.map((row, index: number) => (
           <TableRow key={row.currency_name}>
             <TableCell align="left">
-              <Box display="flex" alignItems="center">
-                <SvgIcon
-                  sx={{ width: '24px', height: '24px', marginRight: '5px' }}
-                >
-                  {currencyInfo[data[index].currency_name]['img']}
-                </SvgIcon>
+              <Box display="flex" alignItems="center" gap={2}>
+                <Box>
+                  <img style={{ width: '20px', height: '20px' }} src={currencyInfo[data[index].currency_name]['img']}
+                       alt={data[index]?.currency_name} />
+                </Box>
                 <Typography variant="xxSmallMedium">
                   {row.currency_name}
                 </Typography>

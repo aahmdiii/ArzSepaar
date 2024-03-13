@@ -16,7 +16,11 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
       disabled={disableChange}
     >
       <Box sx={{ width: '26px', height: '26px', mr: .5 }}>
-        <img src={currencyInfo[currencyItem.name].img} alt={currencyItem.name} />
+        {
+          currencyInfo[currencyItem.name] && (
+            <img style={{ width: '20px', height: '20px' }} src={currencyInfo[currencyItem.name].img} alt={currencyItem.name} />
+          )
+        }
       </Box>
       <Typography>
         {currencyItem.name}
