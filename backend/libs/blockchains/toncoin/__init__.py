@@ -39,7 +39,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         account = await self.client.create_wallet()
         seed = await account.export()
         wallet = Wallet()
-        wallet.address = (account.address,)
+        wallet.address = account.address
         wallet.private_key = seed
         return wallet
 
