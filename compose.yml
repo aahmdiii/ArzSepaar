@@ -667,6 +667,16 @@ services:
       - NETWORK=DOGE
       - REST_URL=https://dogebook.nownodes.io/api/
       - RPC_URL=https://doge.nownodes.io/
+  ton-api:
+    <<: *blockchain-api
+    ports:
+      - "127.0.0.1:3011:80"
+    environment:
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+      - BLOCKCHAIN_NETWORK=toncoin
+      - SYMBOL=TON
+      - NETWORK=TON
+      - REST_URL=https://tonapi.io/v2/
   ltc-api:
     <<: *blockchain-api
     ports:
@@ -779,6 +789,16 @@ services:
     depends_on:
       - rabbit
       - doge-api
+  ton-requestor:
+    <<: *blockchain-requestor
+    environment:
+      - BLOCKCHAIN_API_URL=http://ton-api/
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - BLOCKCHAIN_REQUESTS_QUEUE=ton-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+    depends_on:
+      - rabbit
+      - ton-api
   dash-requestor:
     <<: *blockchain-requestor
     environment:
@@ -881,6 +901,19 @@ services:
       - rabbit
       - redis
       - doge-api
+  ton-detector:
+    <<: *detector
+    environment:
+      - BLOCKCHAIN_API_URL=http://ton-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests
+      - NETWORK=TON
+      - BLOCK_TIME=4
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - rabbit
+      - redis
+      - ton-api
   ltc-detector:
     <<: *detector
     environment:
@@ -1017,6 +1050,17 @@ services:
     depends_on:
       - rabbit
       - doge-api
+      - gateway-private
+  ton-extractor:
+    <<: *extractor
+    environment:
+      - BLOCKCHAIN_API_URL=http://ton-api
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_QUEUE=gateway-requests
+      - WALLET_QUEUE=ton-wallets
+    depends_on:
+      - rabbit
+      - ton-api
       - gateway-private
   dash-extractor:
     <<: *extractor

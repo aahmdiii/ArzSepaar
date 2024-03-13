@@ -18,6 +18,9 @@ from backend.libs.blockchains.bitcoin_cash import (
 from backend.libs.blockchains.ethereum import (
     EthereumAdapter,
 )
+from backend.libs.blockchains.toncoin import (
+    TonCoinAdapter,
+)
 from backend.libs.blockchains.tron import (
     TronAdapter,
 )
@@ -88,6 +91,8 @@ match NETWORK:
             api_key=API_KEY,
             network=BLOCKCHAIN_NETWORK,
         )
+    case "TON":
+        blockchain = TonCoinAdapter(api_url=REST_URL)
 
 
 async def get_ping(request: Request) -> Response:

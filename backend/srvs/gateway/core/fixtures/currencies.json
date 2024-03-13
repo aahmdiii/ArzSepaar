@@ -196,6 +196,20 @@
     }
   },
   {
+    "model": "core.coin",
+    "pk": "f7fb80f2-bab2-49a5-b025-c7fc5bb9e950",
+    "fields": {
+      "created_at": "2024-03-11T06:25:28.310Z",
+      "modified_at": "2024-03-11T06:25:28.310Z",
+      "name": "Ton Coin",
+      "code": "TON",
+      "fluctuate": "0.00",
+      "decimals": 9,
+      "price": "45000000000",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
     "model": "core.network",
     "pk": "0dd5a56d-90d6-4f96-8cd6-f131e896f2f9",
     "fields": {
@@ -414,6 +428,27 @@
       "api": "trx-api",
       "explorer_url": "https://tronscan.org/#/address",
       "min_confirmation": 19
+    }
+  },
+  {
+    "model": "core.network",
+    "pk": "f18e3e80-8b2f-4f8f-81c7-7c83f3d47999",
+    "fields": {
+      "created_at": "2024-03-11T06:25:28.349Z",
+      "modified_at": "2024-03-11T06:25:28.349Z",
+      "name": "Ton",
+      "native_coin": [
+        "TON"
+      ],
+      "hot_wallet": "EQCuusmpygCkZI2jr23QcK1R-2gMfcOaLZ1tFoREgo1hWlgP",
+      "bank_wallet": null,
+      "bank_balance": null,
+      "delegate_amount": null,
+      "delegate_energy_amount": null,
+      "token_standard": null,
+      "api": "ton-api",
+      "explorer_url": "https://tonscan.org/address",
+      "min_confirmation": 10
     }
   },
   {
@@ -699,6 +734,25 @@
       "disable": false,
       "popular": true,
       "stable": true
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "ff6c805c-4711-4584-bed9-0e079e30c999",
+    "fields": {
+      "created_at": "2024-03-11T06:25:28.355Z",
+      "modified_at": "2024-03-11T06:25:28.355Z",
+      "name": "TON",
+      "coin": [
+        "TON"
+      ],
+      "network": [
+        "Ton"
+      ],
+      "fee": "50000000",
+      "disable": false,
+      "popular": false,
+      "stable": false
     }
   }
 ]
