@@ -12,6 +12,7 @@ python_sources(
         "backend/libs/blockchains/tron",
         "backend/libs/blockchains/xrp",
         "backend/libs/blockchains/zcash",
+        "backend/libs/blockchains/toncoin",
         "backend/types",
     ],
 )

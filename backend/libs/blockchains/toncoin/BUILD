@@ -1,6 +1,7 @@
 python_sources(
     dependencies=[
-        "//:poetry#bitcoinlib",
+        "//:poetry#ton",
+        "//:poetry#pytoniq_core",
         "//:poetry#typing-extensions",
         "backend/libs/networks/rest",
         "backend/libs/networks/jsonrpc",
