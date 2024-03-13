@@ -69,7 +69,7 @@ if not DISABLE_CSP:
     CSP_IMG_SRC = (*CSP_CONFIG,)
     CSP_SCRIPT_SRC_ELEM = (*CSP_CONFIG,)
     CSP_OBJECT_SRC = (*CSP_CONFIG,)
-    CSP_WORKER_SRC = (*CSP_CONFIG,)
+    CSP_WORKER_SRC = (*CSP_CONFIG, "blob:")
 
 # Clickjacking
 DISABLE_FRAME = env.bool("DISABLE_FRAME", default=False)
