@@ -29,7 +29,7 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
               <TableRowCommission key={row.id}>
                 <TableCell align="left" sx={{ p: 0 }}>
                   <Box display="flex" alignItems="center" gap={2}>
-                    <SvgIcon>
+                    <SvgIcon width="24px" height="24px">
                       {currencyInfo[row.name].img}
                     </SvgIcon>
                     {row.name}

@@ -12,6 +12,7 @@ import Monero from '@new-zion/assets/svg/xmr.svg';
 import XRP from '@new-zion/assets/svg/xrp.svg';
 import USDCoin from '@new-zion/assets/svg/usdc.svg';
 import Zcash from '@new-zion/assets/svg/zec.svg';
+import Ton from '@new-zion/assets/svg/toncoin.svg';
 
 interface CoinInfo {
   color: string;
@@ -78,6 +79,10 @@ const currencyInfo: Record<string, CoinInfo> = {
   ZEC: {
     color: '#E5AB24',
     img: <Zcash />,
+  },
+  TON: {
+    color: '#2675CA',
+    img: <Ton />,
   },
 };
 
