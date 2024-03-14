@@ -1,18 +1,23 @@
-import { Separator, TableList, TableRowsLoader } from '@new-zion/theme-ui';
-import { headerInvoiceTableTable, headerInvoiceTableTableMobile, } from '@merchant/app/modules/invoice/core/constant';
+import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import {
+  headerInvoiceTableTable,
+  headerInvoiceTableTableMobile,
+} from '@merchant/app/modules/invoice/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import EyeIcon from '@new-zion/assets/svg/eye.svg?url';
+import SvgIcon from '@mui/material/SvgIcon';
+import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import { ITableInvoiceLink } from '@merchant/app/modules/invoice/core/model';
-import React, { FC, useCallback, useEffect, useState } from 'react';
+import React, { FC, useCallback, useState, useEffect } from 'react';
 import moment from 'moment';
 import { toast } from 'react-toastify';
 import Typography from '@mui/material/Typography';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg?url';
+import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import {Separator} from '@new-zion/theme-ui';
 
 export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
   invoiceList,
@@ -134,9 +139,9 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     'invoice/' +
                     row.id.substr(0, 10)}
                 </Typography>
-                <Box ml={.5} width={'18px'} height={'18px'} sx={{ opacity: '0.6', cursor: 'pointer' }}>
-                  <img src={CopyIcon} alt="Copy"/>
-                </Box>
+                <SvgIcon width="18px" sx={{ height: '18px', opacity: 0.6 }}>
+                  <CopyIcon />
+                </SvgIcon>
               </Box>
             </TableCell>
             <TableCell
@@ -152,14 +157,16 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                 setInformationModal(row);
               }}
             >
-              <img src={EyeIcon} width={'20px'} height={'20px'} alt="Copy" style={{ opacity: '0.6', cursor: 'pointer' }}/>
+              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
+                <EyeIcon />
+              </SvgIcon>
             </TableCell>
           </TableRow>
         ))
       ) : isMobile ? (
-        <TableRowsLoader rowsNum={10} column={4}/>
+        <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6}/>
+        <TableRowsLoader rowsNum={10} column={6} />
       )}
     </TableList>
   );

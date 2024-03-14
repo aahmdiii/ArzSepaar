@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 import { currencyInfo, MainContainer, ZionSwitch } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import SvgIcon from '@mui/material/SvgIcon';
 import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
 import {
@@ -14,9 +15,9 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle }) => {
   return (
     <CurrencyBox padding={1} borderRadius={2} gap={1}>
-      <Box sx={{cursor: 'pointer'}}>
-        <img src={currencyInfo[currencyTitle].img} alt={currencyTitle} />
-      </Box>
+      <SvgIcon sx={{ cursor: 'default' }}>
+        {currencyInfo[currencyTitle].img}
+      </SvgIcon>
       <Typography variant="smallMedium">{currencyTitle}</Typography>
     </CurrencyBox>
   );

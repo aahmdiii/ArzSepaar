@@ -3,6 +3,7 @@ import Typography from '@mui/material/Typography';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Box from '@mui/material/Box';
+import SvgIcon from '@mui/material/SvgIcon';
 import { currencyInfo } from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
@@ -34,9 +35,9 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
           {donation?.shop_currencies.map((item, index) => (
             <MenuItem value={item.name} key={index}>
               <Box display={'flex'} alignItems={'center'} gap={2}>
-                <Box sx={{ width: '26px', height: '26px', mr: .5 }}>
-                  <img src={currencyInfo[item.name].img} alt={item.name} />
-                </Box>
+                <SvgIcon sx={{ width: '28px', height: '28px', ml: 0.5 }}>
+                  {currencyInfo[item?.name]?.img}
+                </SvgIcon>
                 {item.currency_name}
               </Box>
             </MenuItem>

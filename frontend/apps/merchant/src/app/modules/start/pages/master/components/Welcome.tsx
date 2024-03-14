@@ -49,7 +49,7 @@ const Welcome = () => {
           <List sx={{ display: 'flex', flexWrap: 'wrap' }}>
             {welcomeList.map((item, index) => (
               <WelcomeListItem key={index}>
-                <img src={item.icon} width={'25px'} height={'25px'} alt={item.title}/>
+                <SvgIcon sx={{ width: 25, height: 25 }}>{item.icon}</SvgIcon>
                 <Stack>
                   <Typography variant={'largeBold'} color={'secondary.main'}>
                     {t(item.title)}

@@ -1,7 +1,8 @@
-import React, {FC} from 'react';
+import {FC} from 'react';
 import {currencyInfo, TableList, TableRowsLoader, ZionBaseCard} from '@new-zion/theme-ui';
 import TableCell from '@mui/material/TableCell';
 import {headerTableCommissionsSettings} from '../constant';
+import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
 import {FormControlLabelPaymentTab, TableRowCommission} from '../style';
 import Radio from '@mui/material/Radio';
@@ -28,9 +29,9 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
               <TableRowCommission key={row.id}>
                 <TableCell align="left" sx={{ p: 0 }}>
                   <Box display="flex" alignItems="center" gap={2}>
-                    <Box sx={{ width: '20px', height: '20px' }}>
-                      <img src={currencyInfo[row.name].img} alt={row.name} />
-                    </Box>
+                    <SvgIcon>
+                      {currencyInfo[row.name].img}
+                    </SvgIcon>
                     {row.name}
                   </Box>
                 </TableCell>

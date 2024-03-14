@@ -1,5 +1,5 @@
-import React, { FC, useState } from 'react';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import React, {FC, useState} from 'react';
+import {TableList, TableRowsLoader} from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {
@@ -10,7 +10,7 @@ import {
   paymentsListHeaderTableMobile,
 } from '@merchant/app/modules/transactions/core/constant';
 import SvgIcon from '@mui/material/SvgIcon';
-import EyeIcon from '@new-zion/assets/svg/eye.svg?url';
+import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {
   IPaymentTable,
   IPaymentTableProp,
@@ -20,11 +20,11 @@ import Typography from '@mui/material/Typography';
 import PaymentModal from './PaymentModal';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { Separator } from '@new-zion/theme-ui';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { useMutation } from '@tanstack/react-query';
-import { transactions } from '@merchant/app/modules/transactions/core/services';
-import { toast } from 'react-toastify';
+import {Separator} from '@new-zion/theme-ui';
+import {useShopContext} from '@merchant/core/context/ShopProvider';
+import {useMutation} from '@tanstack/react-query';
+import {transactions} from '@merchant/app/modules/transactions/core/services';
+import {toast} from 'react-toastify';
 
 const TablePayments: FC<IPaymentTableProp> = ({
   paymentsList,
@@ -34,7 +34,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
   filterProps
 }) => {
   const theme = useTheme();
-  const { currentShop } = useShopContext();
+  const {currentShop} = useShopContext();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [information, setInformationModal] = useState<IPaymentTable>({
     amount: '',
@@ -70,12 +70,12 @@ const TablePayments: FC<IPaymentTableProp> = ({
     }
     return paymentsListHeaderTable;
   };
-  const { mutate: postResolve, isLoading: loading } = useMutation(
+  const {mutate: postResolve, isLoading: loading} = useMutation(
     transactions.usePostResolve
   );
   const resolve = () => {
-    postResolve({ params: { shopId: currentShop?.id, id: information.id } }, {
-      onSuccess: ({ data }) => {
+    postResolve({params: {shopId: currentShop?.id, id: information.id}}, {
+      onSuccess: ({data}) => {
         toast.success('Status has resolved successfully');
         setIsOpen(false);
         getPaymentsTransactions(filterProps);
@@ -100,14 +100,14 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     </TableCell>
                     <TableCell
                       align="center"
-                      sx={{ display: isMobile ? 'none' : 'table-cell' }}
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.received_amount)}
                       &nbsp; ({row.currency})
                     </TableCell>
                     <TableCell
                       align="center"
-                      sx={{ display: isMobile ? 'none' : 'table-cell' }}
+                      sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.outcome_amount)}
                       &nbsp; ({row.currency})
@@ -131,7 +131,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     </TableCell>
                     <TableCell
                       align="center"
-                      sx={{ display: isMiniMobile ? 'none' : 'table-cell' }}
+                      sx={{display: isMiniMobile ? 'none' : 'table-cell'}}
                     >
                       {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
                     </TableCell>
@@ -142,7 +142,11 @@ const TablePayments: FC<IPaymentTableProp> = ({
                         setInformationModal(row);
                       }}
                     >
-                      <img src={EyeIcon} alt="eye" style={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}/>
+                      <SvgIcon
+                        sx={{width: '20 px', height: '20px', opacity: '0.6'}}
+                      >
+                        <EyeIcon/>
+                      </SvgIcon>
                     </TableCell>
                   </TableRow>
                 ))}

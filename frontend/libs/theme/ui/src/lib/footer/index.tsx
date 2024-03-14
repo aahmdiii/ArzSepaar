@@ -47,7 +47,7 @@ export const Footer: FC<FooterText> = ({ footerText }) => {
             underline={'none'}
           >
             <IconFooterBox display="flex" alignItems="center">
-              <img src={item.icon} alt=""/>
+              {item.icon}
             </IconFooterBox>
           </Link>
         ))}
