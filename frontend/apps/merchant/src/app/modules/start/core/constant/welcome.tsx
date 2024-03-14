@@ -1,7 +1,7 @@
-import BitcoinConverter from '@new-zion/assets/png/bitcoin-convert.png';
-import Percentage from '@new-zion/assets/png/percentage.png';
-import ShapeMask from '@new-zion/assets/png/shape-mask.png';
-import Headset from '@new-zion/assets/png/headset-one.png';
+import BitcoinConverter from '@new-zion/assets/svg/bitcoin-convert.svg?url';
+import Percentage from '@new-zion/assets/svg/percentage.svg?url';
+import ShapeMask from '@new-zion/assets/svg/shape-mask.svg?url';
+import Headset from '@new-zion/assets/svg/headset-one.svg?url';
 import Box from '@mui/material/Box';
 import Ball from '@new-zion/assets/svg/ball.svg';
 

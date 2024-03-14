@@ -1,31 +1,31 @@
 // @ts-ignore
-import Tether from '@new-zion/assets/png/tether.png';
+import Tether from '@new-zion/assets/svg/usdt.svg?url';
 // @ts-ignore
-import Bitcoin from '@new-zion/assets/png/bitcoin.png';
+import Bitcoin from '@new-zion/assets/svg/btc.svg?url';
 // @ts-ignore
-import Tron from '@new-zion/assets/png/tron.png';
+import Tron from '@new-zion/assets/svg/trx.svg?url';
 // @ts-ignore
-import BitcoinCash from '@new-zion/assets/png/bitcoin_cash.png';
+import BitcoinCash from '@new-zion/assets/svg/bch.svg?url';
 // @ts-ignore
-import BNB from '@new-zion/assets/png/bnb.png';
+import BNB from '@new-zion/assets/svg/bnb.svg?url';
 // @ts-ignore
-import BinanceUSD from '@new-zion/assets/png/busd.png';
+import BinanceUSD from '@new-zion/assets/svg/busd.svg?url';
 // @ts-ignore
-import Dash from '@new-zion/assets/png/dash.png';
+import Dash from '@new-zion/assets/svg/dash.svg?url';
 // @ts-ignore
-import Dogecoin from '@new-zion/assets/png/dogecoin.png';
+import Dogecoin from '@new-zion/assets/svg/doge.svg?url';
 // @ts-ignore
-import Ethereum from '@new-zion/assets/png/ethereum.png';
+import Ethereum from '@new-zion/assets/svg/eth.svg?url';
 // @ts-ignore
-import Litecoin from '@new-zion/assets/png/litecoin.png';
+import Litecoin from '@new-zion/assets/svg/ltc.svg?url';
 // @ts-ignore
-import Monero from '@new-zion/assets/png/monero.png';
+import Monero from '@new-zion/assets/svg/xmr.svg?url';
 // @ts-ignore
-import XRP from '@new-zion/assets/png/xrp.png';
+import XRP from '@new-zion/assets/svg/xrp.svg?url';
 // @ts-ignore
-import USDCoin from '@new-zion/assets/png/usdcoin.png';
+import USDCoin from '@new-zion/assets/svg/usdc.svg?url';
 // @ts-ignore
-import Zcash from '@new-zion/assets/png/zcash.png';
+import Zcash from '@new-zion/assets/svg/zec.svg?url';
 
 interface CoinInfo {
   color: string;

@@ -20,7 +20,7 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
       isLine={true}
     >
       <TableList headerCells={headerTableCommissionsSettings}>
-        {currenciesList?.map((row, index: number) => (
+        {currenciesList.map((row) => (
           <>
             {isLoadingTable ? (
               <TableRowsLoader rowsNum={10} column={3} />
@@ -28,20 +28,14 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
               <TableRowCommission key={row.id}>
                 <TableCell align="left" sx={{ p: 0 }}>
                   <Box display="flex" alignItems="center" gap={2}>
-                    <Box>
-                      {
-                        currencyInfo[currenciesList[index]?.name] && (
-                          <img style={{ width: '20px', height: '20px' }}
-                               src={currencyInfo[currenciesList[index]?.name]['img']}
-                               alt={currenciesList[index]?.name} />
-                        )
-                      }
+                    <Box sx={{ width: '20px', height: '20px' }}>
+                      <img src={currencyInfo[row.name].img} alt={row.name} />
                     </Box>
                     {row.name}
                   </Box>
                 </TableCell>
                 <TableCell align="center">
-                <RadioGroup>
+                  <RadioGroup>
                     <Box display="flex" justifyContent="center">
                       <RadioGroup
                         value={row.commission_paid_by_user}
