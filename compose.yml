@@ -676,7 +676,7 @@ services:
       - BLOCKCHAIN_NETWORK=toncoin
       - SYMBOL=TON
       - NETWORK=TON
-      - REST_URL=https://tonapi.io/v2/
+      - REST_URL=https://toncenter.com/api/v3/
   ltc-api:
     <<: *blockchain-api
     ports:

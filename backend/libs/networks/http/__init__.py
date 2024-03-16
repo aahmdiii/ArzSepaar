@@ -23,6 +23,7 @@ def _request(
     method: str,
     url: str,
     data: str = None,
+    params: dict = None,
     headers: dict = None,
 ) -> Response:
     resp = request(
@@ -31,6 +32,7 @@ def _request(
         data=data,
         headers=headers,
         timeout=TIMEOUT,
+        params=params,
     )
     if not resp.ok:
         err = HTTPError()
@@ -40,18 +42,6 @@ def _request(
         err.response = resp
 
         raise err
-
-    return resp
-
-
-def get(*, url: str, headers: dict) -> Response:
-    resp = _request(method="get", url=url, headers=headers)
-
-    return resp
-
-
-def post(*, url: str, data: str = None, headers: dict) -> Response:
-    resp = _request(method="post", url=url, data=data, headers=headers)
 
     return resp
 
@@ -78,6 +68,7 @@ class BaseHttpClient:
         method: str,
         url: str,
         data: str = None,
+        params: dict = None,
         headers: dict = None,
     ) -> Response:
         _url = urljoin(self.base_url, url) if self.base_url else url
@@ -86,12 +77,24 @@ class BaseHttpClient:
         if headers:
             _headers |= headers
 
-        return _request(method=method, url=_url, data=data, headers=_headers)
+        return _request(
+            method=method,
+            url=_url,
+            data=data,
+            params=params,
+            headers=_headers,
+        )
 
 
 class HttpClient(BaseHttpClient):
-    def get(self: Self, *, url: str, headers: dict = None) -> Response:
-        return self._request(method="get", url=url, headers=headers)
+    def get(
+        self: Self,
+        *,
+        url: str,
+        params: dict = None,
+        headers: dict = None,
+    ) -> Response:
+        return self._request(method="get", url=url, params=params, headers=headers)
 
     def post(
         self: Self,

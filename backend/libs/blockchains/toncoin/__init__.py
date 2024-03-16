@@ -44,13 +44,26 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return wallet
 
     async def get_height(self: Self) -> int:
-        info = self._rest.get(url="liteserver/get_masterchain_info")
-        height = info["last"]["seqno"]
+        params = {
+            "workchain": 0,
+            "limit": 1,
+            "offset": 0,
+            "sort": "desc",
+        }
+        info = self._rest.get(url="blocks", params=params)
+        height = info["blocks"][0]["seqno"]
         return height
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
+        params = {
+            "workchain": 0,
+            "shard": 8000000000000000,
+            "seqno": height,
+            "sort": "desc",
+        }
         block_data = self._rest.get(
-            url=f"blockchain/blocks/%280%2C8000000000000000%2C{height}%29/transactions",
+            url=f"transactions",
+            params=params,
         )
         block = BlockTransaction()
         transactions = []
@@ -62,7 +75,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 transactions += parse_tx
         block.transactions = transactions
         block.height = height
-        block.time = block_data["transactions"][0]["utime"]
+        block.time = block_data["transactions"][0]["now"]
         return block
 
     async def send_tx(
@@ -85,7 +98,16 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return 50000000
 
     async def get_transactions(self: Self, address: str) -> list[TimedTransaction]:
-        account_txs = self._rest.get(url=f"blockchain/accounts/{address}/transactions")
+        params = {
+            "workchain": 0,
+            "shard": 8000000000000000,
+            "account": address,
+            "sort": "desc",
+        }
+        account_txs = self._rest.get(
+            url=f"transactions",
+            params=params,
+        )
         transactions = []
         for tx in account_txs["transactions"]:
             if "in_msg" not in tx or "out_msgs" not in tx:
@@ -96,7 +118,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return transactions
 
     async def get_transaction(self: Self, tx_hash: str) -> list[TimedTransaction]:
-        tx = self._rest.get(url=f"blockchain/transactions/{tx_hash}")
+        params = {
+            "workchain": 0,
+            "shard": 8000000000000000,
+            "hash": tx_hash,
+            "sort": "desc",
+        }
+        tx_data = self._rest.get(url="transactions", params=params)
+        tx = tx_data["transactions"][0]
         transactions = []
         if "in_msg" not in tx or "out_msgs" not in tx:
             return []
@@ -106,8 +135,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return transactions
 
     async def get_simple_block(self: Self) -> Block:
-        info = self._rest.get(url="liteserver/get_masterchain_info")
-        height = info["last"]["seqno"]
+        params = {
+            "workchain": 0,
+            "limit": 1,
+            "offset": 0,
+            "sort": "desc",
+        }
+        info = self._rest.get(url="blocks", params=params)
+        height = info["blocks"][0]["seqno"]
         time = int(datetime.datetime.now().timestamp())
         return Block(
             height=height,
@@ -115,8 +150,11 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         )
 
     async def get_balance(self: Self, address) -> int:
-        account_info = self._rest.get(url=f"blockchain/accounts/{address}")
-        balance = account_info["balance"]
+        params = {
+            "address": address,
+        }
+        account_info = self._rest.get(url=f"account", params=params)
+        balance = int(account_info["balance"])
         return balance
 
     async def get_energy(self, address: str) -> dict:
@@ -124,21 +162,20 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
     def _parse_tx(self, tx) -> list[HeightTransaction]:
         transactions = []
-        block = list(map(int, tx["block"].replace("(", "").replace(")", "").split(",")))
+        height = tx["block_ref"]["seqno"]
         for out in tx["out_msgs"]:
             print(out)
-            if "destination" not in out:
+            if "destination" not in out or not out["destination"]:
                 continue
-            int(tx["utime"])
 
-            raw_source = Address(out["source"]["address"])
+            raw_source = Address(out["source"])
             sender = raw_source.to_str(
                 is_user_friendly=True,
                 is_bounceable=True,
                 is_url_safe=True,
             )
 
-            raw_destination = Address(out["destination"]["address"])
+            raw_destination = Address(out["destination"])
             receiver = raw_destination.to_str(
                 is_user_friendly=True,
                 is_bounceable=True,
@@ -147,13 +184,47 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
             transaction: HeightTransaction = {
                 "hash": tx["hash"],
-                "time": int(tx["utime"]),
+                "time": int(tx["now"]),
                 "fee": int(out["fwd_fee"]),
                 "amount": int(out["value"]),
                 "sender": sender,
                 "receiver": receiver,
                 "currency": "TON",
-                "height": block[2],
+                "height": height,
+                "payment": None,
+            }
+            transactions.append(transaction)
+        if (
+            len(tx["out_msgs"]) == 0
+            and "destination" in tx["in_msg"]
+            and tx["in_msg"]["destination"]
+        ):
+            in_msg = tx["in_msg"]
+            print(in_msg)
+
+            raw_source = Address(in_msg["source"])
+            sender = raw_source.to_str(
+                is_user_friendly=True,
+                is_bounceable=True,
+                is_url_safe=True,
+            )
+
+            raw_destination = Address(in_msg["destination"])
+            receiver = raw_destination.to_str(
+                is_user_friendly=True,
+                is_bounceable=True,
+                is_url_safe=True,
+            )
+
+            transaction: HeightTransaction = {
+                "hash": tx["hash"],
+                "time": int(tx["now"]),
+                "fee": int(in_msg["fwd_fee"]),
+                "amount": int(in_msg["value"]),
+                "sender": sender,
+                "receiver": receiver,
+                "currency": "TON",
+                "height": height,
                 "payment": None,
             }
             transactions.append(transaction)
