@@ -115,7 +115,7 @@ const useApiHook = ({ setStep }: Props) => {
     <Stack alignItems={'center'} gap={'30px'}>
       <Box width={'70%!important'} textAlign={'center'}>
         <Typography variant={'largeBold'} color={'tertiary.600'}>
-          Set the price (USD)
+          Crypto amount
         </Typography>
       </Box>
       <Box width={'70%!important'}>
@@ -138,7 +138,7 @@ const useApiHook = ({ setStep }: Props) => {
           color={'primary.dark'}
           textAlign={'center'}
         >
-          Now Payment
+         Select your coin
         </Typography>
         <Select
           value={formData.currency}

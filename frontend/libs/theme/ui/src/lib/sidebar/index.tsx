@@ -34,7 +34,8 @@ export interface ISidebar {
   imageDoc?: string;
   logoutAction?: () => void;
   kycIcon?: string;
-  profile?: string
+  profile?: string;
+  auth?: string
 }
 
 const Sidebar: FC<ISidebar> = ({
@@ -50,7 +51,8 @@ const Sidebar: FC<ISidebar> = ({
   linkDoc,
   imageDoc,
   kycIcon,
-  profile
+  profile,
+  auth
 }) => {
   const history = useNavigate();
   const { t } = useTranslation();
@@ -199,7 +201,10 @@ const Sidebar: FC<ISidebar> = ({
                       >
                         To access all the features of the website, you need to undergo the verification process.<br />
                         <br />
-                        Please follow the link below to complete the verification: https://auth.zionpayment.com/kyc/
+                        Please follow the link below to complete the verification:
+                        <a href={`${auth}kyc/`}>
+                          &nbsp;https://auth.zionpayment.com/kyc/
+                        </a>
                       </Typography>
                     </Box>
                   </ZionModal>

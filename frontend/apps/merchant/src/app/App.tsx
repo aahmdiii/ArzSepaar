@@ -112,6 +112,7 @@ function App () {
             logoutAction={() => setCurrentShop(undefined)}
             kycIcon={kycIcon}
             profile={profile?.status}
+            auth={`${import.meta.env.VITE_AUTH}`}
           />
           <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
             <Container sx={{ maxWidth: 'unset !important' }}>
