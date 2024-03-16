@@ -31,11 +31,11 @@ export interface IFilter {
   setDatePickerState:(values: string[]) => void;
 }
 
-export interface IFilterSession {
+export type ApiRequestOptions = {
   limit?: number;
   offset?: number;
-  ipAddress?: string;
+  ip_address__icontains?: string;
   user?: string | null;
-  createdAtGt?: string;
-  createdAtLt?: string;
-}
+  created_at__gt?: string;
+  created_at__lt?: string;
+};

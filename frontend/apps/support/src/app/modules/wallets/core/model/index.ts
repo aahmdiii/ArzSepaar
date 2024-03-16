@@ -15,6 +15,14 @@ export interface IFilterSession {
   shop?: string | null,
 }
 
+export type Params = {
+  limit?: number;
+  offset?: number;
+  address__icontains?: string;
+  status?: string;
+  shop?: string | null;
+};
+
 export interface IFilter {
   setInputValues: (values: {
     address__icontains: string,

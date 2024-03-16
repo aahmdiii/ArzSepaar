@@ -37,19 +37,18 @@ const Payments = () => {
     data,
     isLoading: loading,
   } = useMutation(requestApi.usePayment);
+
+  const payment = (params: any) => {
+    getPayments(params, {
+      onSuccess: ({ data }) => {
+        setPaymentsData(data?.results);
+        setPageCountPayment(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
+      },
+    });
+  };
   useEffect(() => {
-    getPayments(
-      { limit: 10, offset: 0 },
-      {
-        onSuccess: ({ data }) => {
-          setPaymentsData(data?.results);
-          if (data) {
-            setPageCountPayment(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
+    payment({limit: 10, offset: 0});
   }, []);
   const handleChangePagePayment = (
     event: React.ChangeEvent<unknown>,
@@ -57,73 +56,22 @@ const Payments = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getPayments(
-      {
-        limit,
-        offset,
-        type: inputValues.type,
-        status: inputValues.status,
-        fee_paid_by_user: inputValues.fee_paid_by_user,
-        fixed_rate: inputValues.fixed_rate,
-        order_id__icontains: inputValues.order_id__icontains,
-        reference__icontains: inputValues.reference__icontains,
-        transactions__transaction_hash__icontains:
-          inputValues.transactions__transaction_hash__icontains,
-        created_at__lt: inputValues.created_at__lt,
-        created_at__gt: inputValues.created_at__gt,
-        preliminary_transaction__shop: inputValues.preliminary_transaction__shop
-      },
-      {
-        onSuccess: ({data}) => {
-          setPaymentsData(data?.results);
-          if (data) {
-            setPageCountPayment(Math.ceil(data.count / 10));
-          }
-        },
-      }
-    );
+    payment({
+      limit,
+      offset,
+      type: inputValues.type,
+      status: inputValues.status,
+      fee_paid_by_user: inputValues.fee_paid_by_user,
+      fixed_rate: inputValues.fixed_rate,
+      order_id__icontains: inputValues.order_id__icontains,
+      reference__icontains: inputValues.reference__icontains,
+      transactions__transaction_hash__icontains:
+      inputValues.transactions__transaction_hash__icontains,
+      created_at__lt: inputValues.created_at__lt,
+      created_at__gt: inputValues.created_at__gt,
+      preliminary_transaction__shop: inputValues.preliminary_transaction__shop
+    })
     setPagePayment(newPage);
-  };
-
-  const paymentFilter = ({
-    limit,
-    offset,
-    type,
-    status,
-    feePaidByUser,
-    fixesRate,
-    orderId,
-    reference,
-    transactionHash,
-    createdAtLt,
-    createdAtGt,
-    shop,
-  }: IFilterSectionPayment) => {
-    getPayments(
-      {
-        limit,
-        offset,
-        fee_paid_by_user: feePaidByUser,
-        fixed_rate: fixesRate,
-        status,
-        order_id__icontains: orderId,
-        reference__icontains: reference,
-        type,
-        transactions__transaction_hash__icontains: transactionHash,
-        created_at__lt: createdAtLt,
-        created_at__gt: createdAtGt,
-        preliminary_transaction__shop: shop
-      },
-      {
-        onSuccess: ({ data }) => {
-          if (data) {
-            setPaymentsData(data?.results);
-            setPageCountPayment(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
   };
 
   const filterApply = (
@@ -138,19 +86,19 @@ const Payments = () => {
     createdAtGt: string,
     shop: string | null
   ) => {
-    paymentFilter({
+    payment({
       limit: 10,
       offset: 0,
-      type,
+      fee_paid_by_user: feePaidByUser,
+      fixed_rate: fixesRate,
       status,
-      feePaidByUser,
-      fixesRate,
-      orderId,
-      reference,
-      transactionHash,
-      createdAtLt,
-      createdAtGt,
-      shop
+      order_id__icontains: orderId,
+      reference__icontains: reference,
+      type,
+      transactions__transaction_hash__icontains: transactionHash,
+      created_at__lt: createdAtLt,
+      created_at__gt: createdAtGt,
+      preliminary_transaction__shop: shop
     });
   };
 

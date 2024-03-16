@@ -65,17 +65,6 @@ export type Payload = {
   currency?: string;
 };
 
-export interface IFilterSession {
-  limit?: number;
-  offset?: number;
-  name?: string;
-  email?: string;
-  active?: string;
-  owner: string | null;
-  createdAtGt: string;
-  createdAtLt: string;
-}
-
 export interface IFilter {
   setInputValues: (values: {
     name__icontains: string;

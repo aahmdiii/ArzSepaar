@@ -8,7 +8,6 @@ import { ICurrencies } from '../../core/model';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
-import { IFilterSession } from '../../core/model';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 
@@ -28,47 +27,24 @@ const Currencies = () => {
     data,
     isLoading: loading,
   } = useMutation(currencyApi.useCurrenciesApi);
-  useEffect(() => {
-    getCurrencies(
-      {},
-      {
-        onSuccess: ({ data }) => {
-          setCurrenciesData(data?.results);
-          if (data) {
-            setPageCount(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
-  }, []);
-
-  const currenciesFilter = ({
-    limit,
-    offset,
-    name,
-    network,
-  }: IFilterSession) => {
-    getCurrencies(
-      { limit, offset, name__icontains: name, network__name__icontains: network },
-      {
-        onSuccess: ({ data }) => {
-          setCurrenciesData(data?.results);
-          if (data) {
-            setPageCount(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
+  const currencies = (params: any) => {
+    getCurrencies(params, {
+      onSuccess: ({ data }) => {
+        setCurrenciesData(data?.results);
+        setPageCount(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
+      },
+    });
   };
-
+  useEffect(() => {
+    currencies({});
+  }, []);
   const filterApply = (name: string, network: string) => {
-    currenciesFilter({
+    currencies({
       limit: 10,
       offset: 0,
-      name,
-      network,
+      name__icontains: name,
+      network__name__icontains: network
     });
   };
   const handleChangePage = (
@@ -77,19 +53,12 @@ const Currencies = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getCurrencies(
-      {
-        limit,
-        offset,
-        name__icontains: inputValues.name__icontains,
-        network__name__icontains: inputValues.network__name__icontains,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setCurrenciesData(data?.results);
-        },
-      }
-    );
+    currencies({
+      limit,
+      offset,
+      name__icontains: inputValues.name__icontains,
+      network__name__icontains: inputValues.network__name__icontains,
+    });
     setPage(newPage);
   };
   const closeFilter = () => {

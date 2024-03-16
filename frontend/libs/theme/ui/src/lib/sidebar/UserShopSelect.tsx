@@ -56,7 +56,7 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
         <Link color={'unset'} href={linkDoc} target={'_blank'} underline={'none'}>
           <Box display="flex" flexDirection="column">
             <Typography variant="smallMediumBold" noWrap={true}>
-              API Documentation
+              API documentation
             </Typography>
           </Box>
         </Link>

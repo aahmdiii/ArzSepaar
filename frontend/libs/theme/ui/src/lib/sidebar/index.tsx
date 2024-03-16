@@ -225,7 +225,7 @@ const Sidebar: FC<ISidebar> = ({
               <Box>
                 {!isMiniSidebar && (
                   <Typography noWrap={true}>
-                    Zion Payment
+                    Zion payment
                   </Typography>
                 )}
               </Box>

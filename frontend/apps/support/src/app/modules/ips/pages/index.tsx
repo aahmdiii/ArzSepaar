@@ -8,10 +8,8 @@ import { useMutation } from '@tanstack/react-query';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import { ipsApi } from '../core/service';
-import { IFilterSession } from '../core/model';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
-
 const Ips = () => {
   const [ipsData, setIpsData] = useState<IListIPs[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
@@ -30,58 +28,31 @@ const Ips = () => {
     isLoading: loading,
   } = useMutation(ipsApi.useIpApi);
 
-  useEffect(() => {
-    getIps(
-      {
-        limit: 10,
-        offset: 0,
+  const ips = (params: any) => {
+    getIps(params, {
+      onSuccess: ({ data }) => {
+        setIpsData(data?.results);
+        setPageCount(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
       },
-      {
-        onSuccess: ({ data }) => {
-          setIpsData(data?.results);
-          if (data) {
-            setPageCount(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
-  }, []);
-
-  const ipFilter = ({
-    limit,
-    offset,
-    address,
-    status,
-    shop,
-  }: IFilterSession) => {
-    getIps(
-      {
-        limit,
-        offset,
-        address__icontains: address,
-        status,
-        shop,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setIpsData(data?.results);
-          setPageCount(Math.ceil(data.count / 10));
-          setTotalCount(data.count);
-        },
-      }
-    );
+    });
   };
+  useEffect(() => {
+    ips({
+      limit: 10,
+      offset: 0,
+    })
+  }, []);
 
   const filterApply = (
     address: string,
     status: string,
     shop: string | null
   ) => {
-    ipFilter({
+    ips({
       limit: 10,
       offset: 0,
-      address,
+      address__icontains: address,
       status,
       shop,
     });
@@ -105,20 +76,13 @@ const Ips = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getIps(
-      {
-        limit: limit,
-        offset: offset,
-        address__icontains: inputValues.address__icontains,
-        status: inputValues.status,
-        shop: inputValues.shop,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setIpsData(data?.results);
-        },
-      }
-    );
+    ips({
+      limit: limit,
+      offset: offset,
+      address__icontains: inputValues.address__icontains,
+      status: inputValues.status,
+      shop: inputValues.shop,
+    })
     setPage(newPage);
   };
 

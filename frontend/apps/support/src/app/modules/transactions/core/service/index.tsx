@@ -3,21 +3,14 @@ import {
   APIPayment,
   APIWithdrawal,
   IApiConversion,
-  IFilterSectionConversion,
+  Params,
+  Payload
 } from '../model';
 
 export const GET_CONVERSION = 'conversions/';
 export const GET_WITHDRAWAL = 'withdrawals/';
 export const GET_PAYMENT = 'payments/';
 
-type Params = {
-  id: string;
-};
-
-type Payload = {
-  id: string;
-  body: object;
-};
 export const requestApi = {
   useConversionApi: (params: IApiConversion) =>
     apiService.get(GET_CONVERSION, {

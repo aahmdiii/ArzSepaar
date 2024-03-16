@@ -36,13 +36,7 @@ export const shopsApi = {
   },
 
   useApiKeys: (params: ParamsWalletAndIP) => {
-    const queryParameters = {
-      params: {
-        limit: params.params.limit,
-        offset: params.params.offset,
-      },
-    };
-    return apiService.get(`shops/${params.id}/${GET_API_KEY}`, queryParameters);
+    return apiService.get(`shops/${params.id}/${GET_API_KEY}`, params);
   },
 
   useCurrencies: ({ id }: Params) => {

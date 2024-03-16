@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import FilterSection from './components/FilterSection';
 import TableSection from './components/TableSection';
-import { IConversion, IFilterSectionConversion } from '../../../core/model';
+import { IConversion } from '../../../core/model';
 import { requestApi } from '../../../core/service';
 import { useMutation } from '@tanstack/react-query';
 import StyledContainer from '../../../core/styled/bottom-components';
@@ -33,49 +33,19 @@ const Conversion = () => {
     isLoading: loading,
   } = useMutation(requestApi.useConversionApi);
 
-  useEffect(() => {
-    getConversions(
-      {},
-      {
-        onSuccess: ({ data }) => {
-          setConversionsData(data?.results);
-          if (data) {
-            setPageCountConversion(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
-  }, []);
-
-  const conversionFilter = ({
-    limit,
-    offset,
-    type,
-    status,
-    createdAtLt,
-    createdAtGt,
-    shop,
-  }: IFilterSectionConversion) => {
-    getConversions(
-      {
-        limit,
-        offset,
-        type,
-        status,
-        created_at__lt: createdAtLt,
-        created_at__gt: createdAtGt,
-        preliminary_transaction__shop: shop,
+  const conversion = (params: any) => {
+    getConversions(params, {
+      onSuccess: ({ data }) => {
+        setConversionsData(data?.results);
+        setPageCountConversion(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
       },
-      {
-        onSuccess: ({ data }) => {
-          setConversionsData(data?.results);
-          setPageCountConversion(Math.ceil(data.count / 10));
-          setTotalCount(data.count);
-        },
-      }
-    );
+    });
   };
+
+  useEffect(() => {
+    conversion({})
+  }, []);
 
   const filterApply = (
     type: string,
@@ -84,14 +54,14 @@ const Conversion = () => {
     createdAtGt: string,
     shop: string | null
   ) => {
-    conversionFilter({
+    conversion({
       limit: 10,
       offset: 0,
       type,
       status,
-      createdAtLt,
-      createdAtGt,
-      shop,
+      created_at__lt: createdAtLt,
+      created_at__gt: createdAtGt,
+      preliminary_transaction__shop: shop,
     });
   };
 
@@ -117,22 +87,15 @@ const Conversion = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getConversions(
-      {
-        limit,
-        offset,
-        type: inputValues.type,
-        status: inputValues.status,
-        created_at__lt: inputValues.created_at__lt,
-        created_at__gt: inputValues.created_at__gt,
-        preliminary_transaction__shop: inputValues.preliminary_transaction__shop
-      },
-      {
-        onSuccess: ({ data }) => {
-          setConversionsData(data?.results);
-        },
-      }
-    );
+    conversion({
+      limit,
+      offset,
+      type: inputValues.type,
+      status: inputValues.status,
+      created_at__lt: inputValues.created_at__lt,
+      created_at__gt: inputValues.created_at__gt,
+      preliminary_transaction__shop: inputValues.preliminary_transaction__shop
+    })
     setPageConversion(newPage);
   };
 

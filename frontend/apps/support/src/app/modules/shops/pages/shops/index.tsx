@@ -8,10 +8,8 @@ import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
 import { useMutation } from '@tanstack/react-query';
-import { IFilterSession } from '../../core/model';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
-
 const Shops = () => {
   const urlParams = new URLSearchParams(window.location.search);
   const owner = urlParams.get('owner');
@@ -33,19 +31,18 @@ const Shops = () => {
     isLoading: loading,
   } = useMutation(shopsApi.useShopsApi);
 
+  const shop = (params: any) => {
+    getShops(params, {
+      onSuccess: ({ data }) => {
+        setShopsData(data?.results);
+        setPageCount(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
+      },
+    });
+  };
+
   useEffect(() => {
-    getShops(
-      {},
-      {
-        onSuccess: ({ data }) => {
-          setShopsData(data?.results);
-          if (data) {
-            setPageCount(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
+    shop({})
   }, [owner]);
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
@@ -53,56 +50,17 @@ const Shops = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getShops(
-      {
-        limit,
-        offset,
-        name__icontains: inputValues.name__icontains,
-        owner__email__icontains: inputValues.owner__email__icontains,
-        active: inputValues.active,
-        owner: inputValues.owner,
-        created_at__lt: inputValues.created_at__lt,
-        created_at__gt: inputValues.created_at__gt,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setShopsData(data?.results);
-          setTotalCount(data.count);
-        },
-      }
-    );
+    shop({
+      limit,
+      offset,
+      name__icontains: inputValues.name__icontains,
+      owner__email__icontains: inputValues.owner__email__icontains,
+      active: inputValues.active,
+      owner: inputValues.owner,
+      created_at__lt: inputValues.created_at__lt,
+      created_at__gt: inputValues.created_at__gt,
+    })
     setPage(newPage);
-  };
-
-  const shopsFilter = ({
-    limit,
-    offset,
-    name,
-    email,
-    active,
-    owner,
-    createdAtLt,
-    createdAtGt,
-  }: IFilterSession) => {
-    getShops(
-      {
-        limit,
-        offset,
-        name__icontains: name,
-        owner__email__icontains: email,
-        active: active,
-        owner: owner,
-        created_at__lt: createdAtLt,
-        created_at__gt: createdAtGt,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setShopsData(data?.results);
-          setTotalCount(data.count);
-          setPageCount(Math.ceil(data.count / 10));
-        },
-      }
-    );
   };
 
   const filterApply = (
@@ -113,15 +71,15 @@ const Shops = () => {
     createdAtLt: string,
     createdAtGt: string
   ) => {
-    shopsFilter({
+    shop({
       limit: 10,
       offset: 0,
-      name,
-      email,
-      active,
-      owner,
-      createdAtLt,
-      createdAtGt,
+      name__icontains: name,
+      owner__email__icontains: email,
+      active: active,
+      owner: owner,
+      created_at__lt: createdAtLt,
+      created_at__gt: createdAtGt,
     });
   };
 

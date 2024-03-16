@@ -29,22 +29,17 @@ const Wallets = () => {
     isLoading: loading,
   } = useMutation(walletApi.useWalletsApi);
 
-  useEffect(() => {
-    getWallets(
-      {
-        limit: 10,
-        offset: 0,
+  const wallet = (params: any) => {
+    getWallets(params, {
+      onSuccess: ({ data }) => {
+        setWalletsData(data?.results);
+        setPageCount(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
       },
-      {
-        onSuccess: ({ data }) => {
-          setWalletsData(data?.results);
-          if (data) {
-            setPageCount(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
+    });
+  };
+  useEffect(() => {
+    wallet({ limit: 10, offset: 0, });
   }, []);
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
@@ -52,53 +47,23 @@ const Wallets = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getWallets(
-      {
-        limit: limit,
-        offset: offset,
-        address__icontains: inputValues.address__icontains,
-        shop: inputValues.shop,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setWalletsData(data?.results);
-        },
-      }
-    );
+    wallet({
+      limit: limit,
+      offset: offset,
+      address__icontains: inputValues.address__icontains,
+      shop: inputValues.shop,
+    })
     setPage(newPage);
-  };
-
-  const walletFilter = ({
-    limit,
-    offset,
-    address,
-    shop,
-  }: IFilterSession) => {
-    getWallets(
-      {
-        limit,
-        offset,
-        address__icontains: address,
-        shop,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setWalletsData(data?.results);
-          setPageCount(Math.ceil(data.count / 10));
-          setTotalCount(data.count);
-        },
-      }
-    );
   };
 
   const filterApply = (
     address: string,
     shop: string | null
   ) => {
-    walletFilter({
+    wallet({
       limit: 10,
       offset: 0,
-      address,
+      address__icontains: address,
       shop,
     });
   };

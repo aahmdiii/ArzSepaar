@@ -1,16 +1,6 @@
 import apiService from '../../../../../core/services';
+import { Params } from '@support/app/modules/wallets/core/model';
 
-type Params = {
-  limit?: number;
-  offset?: number;
-  address__icontains?: string;
-  status?: string;
-  shop?: string | null;
-};
-
-type Id = {
-  id?: string | number;
-};
 export const GET_WALLETS = 'shop-wallets/';
 export const walletApi = {
   useWalletsApi: (params: Params) => {

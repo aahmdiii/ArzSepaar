@@ -6,10 +6,6 @@ export interface IListTabsItem {
   isDisable: boolean;
 }
 
-export interface IGridSection {
-  children: ReactNode;
-}
-
 export interface IConversion {
   reference: string;
   amount: number;
@@ -60,16 +56,6 @@ export interface IApiConversion {
   created_at__gt?: string;
   created_at__lt?: string;
   preliminary_transaction__shop?: string | null;
-}
-
-export interface IFilterSectionConversion {
-  limit?: number;
-  offset?: number;
-  type?: string;
-  status?: string;
-  createdAtGt?: string;
-  createdAtLt?: string;
-  shop?: string | null;
 }
 
 export interface IFilterSectionPayment {
@@ -208,3 +194,12 @@ export interface IFilterWithdrawal {
   datePickerState: any;
   setDatePickerState:(values: string[]) => void;
 }
+
+export type Params = {
+  id: string;
+};
+
+export type Payload = {
+  id: string;
+  body: object;
+};

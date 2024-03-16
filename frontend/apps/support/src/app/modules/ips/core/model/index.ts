@@ -7,14 +7,6 @@ export interface IListIPs {
   owner_email: string,
 }
 
-export interface IFilterSession {
-  limit?: number,
-  offset?: number,
-  address?: string,
-  status?: string,
-  shop?: string | null,
-}
-
 export interface IFilter {
   setInputValues: (values: {
     status: string,
@@ -32,3 +24,14 @@ export interface IFilter {
   closeFilter: () => void,
 }
 
+export type Params = {
+  limit?: number;
+  offset?: number;
+  address__icontains?: string;
+  status?: string;
+  shop?: string | null;
+};
+
+export type Id = {
+  id?: string | number;
+};

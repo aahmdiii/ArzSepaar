@@ -28,10 +28,14 @@ export interface IFilter {
   closeFilter: () => void,
 }
 
-export interface IFilterSession {
+export type ApiRequestOptions = {
   limit?: number,
   offset?: number,
-  name?: string,
-  network?: string,
-}
+  network__name__icontains?: string,
+  name__icontains?: string,
+};
+
+export type Params = {
+  id: string;
+};
 

@@ -1,16 +1,6 @@
 import apiService from '../../../../../core/services';
+import {Params, Id} from '@support/app/modules/ips/core/model';
 
-type Params = {
-  limit?: number;
-  offset?: number;
-  address__icontains?: string;
-  status?: string;
-  shop?: string | null;
-};
-
-type Id = {
-  id?: string | number;
-};
 export const GET_IPS = 'shop-ips/';
 export const ipsApi = {
   useIpApi: (params: Params) => {

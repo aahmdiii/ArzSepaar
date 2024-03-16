@@ -8,7 +8,6 @@ import React, { useEffect, useState } from 'react';
 import { IListTransaction } from '../../core/model';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
-import { IFilterSession } from '../../core/model';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 
@@ -33,19 +32,17 @@ const Transactions = () => {
     data,
     isLoading: loading,
   } = useMutation(transactionApi.useTransactionApi);
+  const transactions = (params: any) => {
+    getTransactions(params, {
+      onSuccess: ({ data }) => {
+        setTransactionData(data?.results);
+        setPageCount(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
+      },
+    });
+  };
   useEffect(() => {
-    getTransactions(
-      {},
-      {
-        onSuccess: ({ data }) => {
-          setTransactionData(data?.results);
-          if (data) {
-            setPageCount(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
+    transactions({});
   }, []);
   const handleChangePage = (
     event: React.ChangeEvent<unknown>,
@@ -53,54 +50,17 @@ const Transactions = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getTransactions(
-      {
-        limit: limit,
-        offset: offset,
-        transaction_hash: inputValues.transaction_hash,
-        type: inputValues.type,
-        transaction_request__preliminary_transaction__shop:
-          inputValues.transaction_request__preliminary_transaction__shop,
-        created_at__lt: inputValues.created_at__lt,
-        created_at__gt: inputValues.created_at__gt,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setTransactionData(data?.results);
-          setTotalCount(data.count);
-        },
-      }
-    );
+    transactions({
+      limit: limit,
+      offset: offset,
+      transaction_hash: inputValues.transaction_hash,
+      type: inputValues.type,
+      transaction_request__preliminary_transaction__shop:
+      inputValues.transaction_request__preliminary_transaction__shop,
+      created_at__lt: inputValues.created_at__lt,
+      created_at__gt: inputValues.created_at__gt,
+    });
     setPage(newPage);
-  };
-
-  const transactionsFilter = ({
-    limit,
-    offset,
-    transactionHash,
-    type,
-    shop,
-    createdAtLt,
-    createdAtGt,
-  }: IFilterSession) => {
-    getTransactions(
-      {
-        limit,
-        offset,
-        transaction_hash: transactionHash,
-        type,
-        transaction_request__preliminary_transaction__shop: shop,
-        created_at__lt: createdAtLt,
-        created_at__gt: createdAtGt,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setTransactionData(data?.results);
-          setPageCount(Math.ceil(data.count / 10));
-          setTotalCount(data.count);
-        },
-      }
-    );
   };
 
   const filterApply = (
@@ -110,14 +70,14 @@ const Transactions = () => {
     createdAtLt: string,
     createdAtGt: string
   ) => {
-    transactionsFilter({
+    transactions({
       limit: 10,
       offset: 0,
-      transactionHash,
+      transaction_hash: transactionHash,
       type,
-      shop,
-      createdAtLt,
-      createdAtGt,
+      transaction_request__preliminary_transaction__shop: shop,
+      created_at__lt: createdAtLt,
+      created_at__gt: createdAtGt,
     });
   };
 

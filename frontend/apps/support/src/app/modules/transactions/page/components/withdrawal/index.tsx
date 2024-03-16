@@ -34,53 +34,18 @@ const Withdrawal = () => {
     data,
     isLoading: loading,
   } = useMutation(requestApi.useWithdrawalApi);
-  useEffect(() => {
-    getWithdrawal(
-      {},
-      {
-        onSuccess: ({ data }) => {
-          setWithdrawalData(data?.results);
-          if (data) {
-            setPageCountWithdrawals(Math.ceil(data.count / 10));
-            setTotalCount(data.count);
-          }
-        },
-      }
-    );
-  }, []);
-
-  const withdrawalFilter = ({
-    limit,
-    offset,
-    address,
-    reference,
-    type,
-    status,
-    createdAtLt,
-    createdAtGt,
-    shop,
-  }: IFilterSectionWithdrawal) => {
-    getWithdrawal(
-      {
-        limit,
-        offset,
-        address__icontains: address,
-        reference__icontains: reference,
-        type,
-        status,
-        created_at__lt: createdAtLt,
-        created_at__gt: createdAtGt,
-        preliminary_transaction__shop: shop,
+  const withdrawal = (params: any) => {
+    getWithdrawal(params, {
+      onSuccess: ({ data }) => {
+        setWithdrawalData(data?.results);
+        setPageCountWithdrawals(Math.ceil(data.count / 10));
+        setTotalCount(data.count);
       },
-      {
-        onSuccess: ({ data }) => {
-          setWithdrawalData(data?.results);
-          setPageCountWithdrawals(Math.ceil(data.count / 10));
-          setTotalCount(data.count);
-        },
-      }
-    );
+    });
   };
+  useEffect(() => {
+    withdrawal({});
+  }, []);
 
   const filterApply = (
     address: string,
@@ -91,16 +56,16 @@ const Withdrawal = () => {
     createdAtGt: string,
     shop: string | null
   ) => {
-    withdrawalFilter({
+    withdrawal({
       limit: 10,
       offset: 0,
-      address,
-      reference,
+      address__icontains: address,
+      reference__icontains: reference,
       type,
       status,
-      createdAtLt,
-      createdAtGt,
-      shop
+      created_at__lt: createdAtLt,
+      created_at__gt: createdAtGt,
+      preliminary_transaction__shop: shop,
     });
   };
 
@@ -129,27 +94,17 @@ const Withdrawal = () => {
   ) => {
     const limit = 10;
     const offset = (newPage - 1) * limit;
-    getWithdrawal(
-      {
-        limit,
-        offset,
-        address__icontains: inputValues.address__icontains,
-        reference__icontains: inputValues.reference__icontains,
-        type: inputValues.type,
-        status: inputValues.status,
-        created_at__lt: inputValues.created_at__lt,
-        created_at__gt: inputValues.created_at__gt,
-        preliminary_transaction__shop: inputValues.preliminary_transaction__shop
-      },
-      {
-        onSuccess: ({ data }) => {
-          setWithdrawalData(data?.results);
-          if (data) {
-            setPageCountWithdrawals(Math.ceil(data.count / 10));
-          }
-        },
-      }
-    );
+    withdrawal({
+      limit,
+      offset,
+      address__icontains: inputValues.address__icontains,
+      reference__icontains: inputValues.reference__icontains,
+      type: inputValues.type,
+      status: inputValues.status,
+      created_at__lt: inputValues.created_at__lt,
+      created_at__gt: inputValues.created_at__gt,
+      preliminary_transaction__shop: inputValues.preliminary_transaction__shop
+    })
     setPageWithdrawals(newPage);
   };
   return (

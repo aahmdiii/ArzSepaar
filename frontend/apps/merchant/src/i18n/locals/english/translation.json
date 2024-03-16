@@ -68,8 +68,8 @@
     "settings": "Settings",
     "account": "Account",
     "logout": "Logout",
-    "switchShop": "Switch Shop",
-    "paymentTools": "Payment Tools"
+    "switchShop": "Switch shop",
+    "paymentTools": "Payment tools"
   },
   "start": {
     "welcome": "Welcome to",

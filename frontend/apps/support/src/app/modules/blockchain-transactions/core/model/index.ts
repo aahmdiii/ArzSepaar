@@ -17,6 +17,16 @@ export type Params = {
   id: string;
 };
 
+export type ApiRequestOptions = {
+  limit?: number;
+  offset?: number;
+  transaction_hash?: string;
+  type?: string;
+  transaction_request__preliminary_transaction__shop?: string | null;
+  created_at__gt?: string;
+  created_at__lt?: string;
+};
+
 export interface IDataTransaction {
   id: string;
   payment: string;
@@ -27,16 +37,6 @@ export interface IDataTransaction {
   fee: string;
   created_at__gt?: string;
   created_at__lt?: string;
-}
-
-export interface IFilterSession {
-  limit?: number;
-  offset?: number;
-  transactionHash?: string;
-  type?: string;
-  shop?: string | null;
-  createdAtLt?: string;
-  createdAtGt?: string;
 }
 
 export interface IFilter {
