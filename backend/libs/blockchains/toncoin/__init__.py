@@ -62,7 +62,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "sort": "desc",
         }
         block_data = self._rest.get(
-            url=f"transactions",
+            url="transactions",
             params=params,
         )
         block = BlockTransaction()
@@ -105,7 +105,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "sort": "desc",
         }
         account_txs = self._rest.get(
-            url=f"transactions",
+            url="transactions",
             params=params,
         )
         transactions = []
@@ -153,7 +153,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         params = {
             "address": address,
         }
-        account_info = self._rest.get(url=f"account", params=params)
+        account_info = self._rest.get(url="account", params=params)
         balance = int(account_info["balance"])
         return balance
 
