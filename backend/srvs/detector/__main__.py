@@ -4,6 +4,7 @@ from time import (
 
 from backend.clients.blockchain import (
     BlockchainClient,
+    BlockNotFoundError,
 )
 from backend.clients.gateway import (
     AsyncGatewayClient,
@@ -41,7 +42,13 @@ def main():
         last_height = last["last_height"]
         last_time = last["last_time"]
     while True:
-        block_info = blockchain.get_simple_block()
+        sleep(INTERVAL)
+        try:
+            block_info = blockchain.get_simple_block()
+        except BlockNotFoundError:
+            log.info("Block not found, sleep!")
+            continue
+
         height = block_info["height"]
         time = block_info["time"]
 
@@ -72,7 +79,6 @@ def main():
             },
         )
         log.info("Blocks have been sent to rabbit.")
-        sleep(INTERVAL)
 
 
 if __name__ == "__main__":
