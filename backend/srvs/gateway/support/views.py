@@ -571,42 +571,6 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="extract",
-    )
-    def extract(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment = self.get_object()
-
-        payment.extract_transactions()
-        serializer = self.get_serializer(payment)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="extract-internal-transaction",
-    )
-    def extract_internal_transaction(
-        self: Self,
-        request: Request,
-        pk=None,
-    ) -> Response:
-        _ = request
-        del request
-
-        payment = self.get_object()
-
-        payment.extract_internal_transactions()
-        serializer = self.get_serializer(payment)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -619,44 +583,8 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         del request
 
         payment: Payment = self.get_object()
-
+        payment.extract_transactions()
         payment.collect()
-        serializer = self.get_serializer(payment)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        permission_classes=[
-            IsAuthenticated,
-            CustomDjangoModelPermission,
-            AllowedIpList,
-        ],
-        url_path="delegate",
-    )
-    def delegate(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment: Payment = self.get_object()
-
-        payment.delegate()
-        serializer = self.get_serializer(payment)
-        return Response(serializer.data)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="update-status",
-    )
-    def update_status(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment = get_object_or_404(Payment, pk=pk)
-        payment.save()
         serializer = self.get_serializer(payment)
         return Response(serializer.data)
 
