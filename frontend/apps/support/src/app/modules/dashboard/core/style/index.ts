@@ -1,7 +1,7 @@
 import styled from '@mui/material/styles/styled';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Box, { BoxProps } from '@mui/material/Box';
-import { currencyInfo } from '@new-zion/theme-ui';
+// import { currencyInfo } from '@new-zion/theme-ui';
 
 const StyledWidget = styled(Box)(({ theme }) => ({
   backgroundColor: (theme.palette.success as ZionColor)['100A'],

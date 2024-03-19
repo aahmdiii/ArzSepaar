@@ -18,9 +18,7 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
     <Box minWidth="50px">
       <Box display="flex" flexDirection="row" alignItems="center">
         <Box display="flex">
-          <SvgIcon sx={{ width: '24px', height: '24px' }}>
-            {currencyInfo[data[index]?.currency_name]['img']}
-          </SvgIcon>
+          <img src={currencyInfo[data[index]?.currency_name]['img']} alt="" style={{  width: '24px', height: '24px'  }}/>
         </Box>
         <Box textAlign="center">
           <Typography

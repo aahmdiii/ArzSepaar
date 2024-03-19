@@ -1,11 +1,10 @@
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import React, {FC, useState} from 'react';
-import {CoinCardItem} from '@embeds/core/style';
-import SvgIcon from '@mui/material/SvgIcon';
-import {currencyInfo} from '@new-zion/theme-ui';
-import {IShopCurrency} from '@embeds/core/models';
+import React, { FC, useState } from 'react';
+import { CoinCardItem } from '@embeds/core/style';
+import { currencyInfo } from '@new-zion/theme-ui';
+import { IShopCurrency } from '@embeds/core/models';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress/CircularProgress';
 
@@ -30,9 +29,7 @@ const CoinCardList: FC<Props> = ({currencies, onSelect, isLoadingGenerate}) => {
             disabled={isLoadingGenerate}
           >
             <Box display={'flex'} gap={'14px'}>
-              <SvgIcon sx={{width: '60px', height: '60px'}}>
-                {currencyInfo[item?.name]?.img}
-              </SvgIcon>
+              <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '60px', height: '60px' }}/>
               <Stack>
                 <Typography variant={'largeBold'} color={'tertiary.600'}>
                   {item.coin_name}

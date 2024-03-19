@@ -16,9 +16,7 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
       onClick={() => callbackCoin(currencyItem)}
       disabled={disableChange}
     >
-      <SvgIcon sx={{ width: '26px', height: '26px', mr: 1 }}>
-        {currencyInfo[currencyItem.name].img}
-      </SvgIcon>
+      <img src={currencyInfo[currencyItem.name].img} alt="" style={{  width: '26px', height: '26px', marginRight: '25px' }}/>
       <Typography>
         {currencyItem.name}
       </Typography>

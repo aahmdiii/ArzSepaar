@@ -1,17 +1,24 @@
-import {FC} from 'react';
-import {currencyInfo, TableList, TableRowsLoader, ZionBaseCard} from '@new-zion/theme-ui';
+import { FC } from 'react';
+import { currencyInfo, TableList, TableRowsLoader, ZionBaseCard } from '@new-zion/theme-ui';
 import TableCell from '@mui/material/TableCell';
-import {headerTableCommissionsSettings} from '../constant';
-import SvgIcon from '@mui/material/SvgIcon';
+import { headerTableCommissionsSettings } from '../constant';
 import Box from '@mui/material/Box';
-import {FormControlLabelPaymentTab, TableRowCommission} from '../style';
+import { FormControlLabelPaymentTab, TableRowCommission } from '../style';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
-import {useTranslation} from 'react-i18next';
-import {ITableCommission} from '@merchant/app/modules/settings/core/model';
+import { useTranslation } from 'react-i18next';
+import { ITableCommission } from '@merchant/app/modules/settings/core/model';
 
 
-const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceVal, currenciesList, isServiceLoading, isNetworkLoading, isLoadingTable, disableChange }) => {
+const TableCommission: FC<ITableCommission> = ({
+                                                 changeNetworkVal,
+                                                 changeServiceVal,
+                                                 currenciesList,
+                                                 isServiceLoading,
+                                                 isNetworkLoading,
+                                                 isLoadingTable,
+                                                 disableChange
+                                               }) => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard
@@ -24,14 +31,12 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
         {currenciesList.map((row) => (
           <>
             {isLoadingTable ? (
-              <TableRowsLoader rowsNum={10} column={3} />
+              <TableRowsLoader rowsNum={10} column={3}/>
             ) : (
               <TableRowCommission key={row.id}>
                 <TableCell align="left" sx={{ p: 0 }}>
                   <Box display="flex" alignItems="center" gap={2}>
-                    <SvgIcon width="24px" height="24px">
-                      {currencyInfo[row.name].img}
-                    </SvgIcon>
+                    <img src={currencyInfo[row.name].img} alt="" style={{ width: '24px', height: '24px' }}/>
                     {row.name}
                   </Box>
                 </TableCell>
@@ -45,12 +50,12 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
                         <Box display="flex" justifyContent="center">
                           <FormControlLabelPaymentTab
                             value={false}
-                            control={<Radio disabled={isServiceLoading || disableChange} />}
+                            control={<Radio disabled={isServiceLoading || disableChange}/>}
                             label="Shop"
                           />
                           <FormControlLabelPaymentTab
                             value={true}
-                            control={<Radio disabled={isServiceLoading || disableChange} />}
+                            control={<Radio disabled={isServiceLoading || disableChange}/>}
                             label="Client"
                           />
                         </Box>
@@ -64,8 +69,12 @@ const TableCommission:FC<ITableCommission> = ({ changeNetworkVal, changeServiceV
                     onChange={(event) => changeNetworkVal(row, event.target.value)}
                   >
                     <Box display="flex" justifyContent="end">
-                      <FormControlLabelPaymentTab value={false} control={<Radio disabled={isNetworkLoading || disableChange} />} label="Shop" />
-                      <FormControlLabelPaymentTab value={true} control={<Radio disabled={isNetworkLoading || disableChange} />} label="Client" />
+                      <FormControlLabelPaymentTab value={false}
+                                                  control={<Radio disabled={isNetworkLoading || disableChange}/>}
+                                                  label="Shop"/>
+                      <FormControlLabelPaymentTab value={true}
+                                                  control={<Radio disabled={isNetworkLoading || disableChange}/>}
+                                                  label="Client"/>
                     </Box>
                   </RadioGroup>
                 </TableCell>

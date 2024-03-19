@@ -149,9 +149,7 @@ const useApiHook = ({ setStep }: Props) => {
           {pos?.shop_currencies.map((item, index) => (
             <MenuItem value={item.name} key={index}>
               <Box display={'flex'} alignItems={'center'} gap={2}>
-                <SvgIcon sx={{ width: '28px', height: '28px', ml: 0.5 }}>
-                  {currencyInfo[item?.name]?.img}
-                </SvgIcon>
+                <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '28px', height: '28px', marginLeft: 0.5  }}/>
                 {item.currency_name}
               </Box>
             </MenuItem>

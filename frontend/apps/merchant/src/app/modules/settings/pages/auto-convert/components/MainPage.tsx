@@ -15,9 +15,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle }) => {
   return (
     <CurrencyBox padding={1} borderRadius={2} gap={1}>
-      <SvgIcon sx={{ cursor: 'default' }}>
-        {currencyInfo[currencyTitle].img}
-      </SvgIcon>
+      <img src={currencyInfo[currencyTitle].img} alt="" />
       <Typography variant="smallMedium">{currencyTitle}</Typography>
     </CurrencyBox>
   );

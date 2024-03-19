@@ -30,9 +30,7 @@ const CoinCardList: FC<Props> = ({currencies, onSelect, isLoadingGenerate}) => {
             disabled={isLoadingGenerate}
           >
             <Box display={'flex'} gap={'14px'}>
-              <SvgIcon sx={{width: '60px', height: '60px'}}>
-                {currencyInfo[item?.name]?.img}
-              </SvgIcon>
+              <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '60px', height: '60px' }}/>
               <Stack>
                 <Typography variant={'largeBold'} color={'tertiary.600'}>
                   {item.coin_name}
