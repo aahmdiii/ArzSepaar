@@ -1,9 +1,3 @@
-import { ReactNode } from 'react';
-
-export interface IGridSection {
-  children: ReactNode;
-}
-
 export interface IListAPIKey {
   key: string;
   user_email: string;

@@ -2,15 +2,10 @@ import {FC} from 'react';
 import {FilterContainer} from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {IGridSection, IFilter} from '../model';
+import {IFilter} from '../model';
+import HandleInputChange from '@support/core/components/handle-input-change/HandleInputChange';
+import { GridSection } from '@support/core/components/grid-section-filter/GridSectionFilter';
 
-export const GridSection: FC<IGridSection> = ({children}) => {
-  return (
-    <Grid item xs={12} xl={4}>
-      {children}
-    </Grid>
-  );
-};
 const FilterSection: FC<IFilter> = ({
   inputValues,
   setInputValues,
@@ -19,9 +14,6 @@ const FilterSection: FC<IFilter> = ({
   isLoading,
   apply,
 }) => {
-  const handleInputChange = (field: string, value: string) => {
-    setInputValues({...inputValues, [field]: value});
-  };
   return (
     <FilterContainer
       isExport={false}
@@ -35,14 +27,20 @@ const FilterSection: FC<IFilter> = ({
           <TextField
             placeholder="name"
             value={inputValues.name__icontains}
-            onChange={(e) => handleInputChange('name__icontains', e.target.value)}
+            onChange={(e) => HandleInputChange({ field: 'name__icontains', value: e.target.value, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
           <TextField
             placeholder="network"
             value={inputValues.network__name__icontains}
-            onChange={(e) => handleInputChange('network__name__icontains', e.target.value)}
+            onChange={(e) => HandleInputChange({
+             field: 'network__name__icontains',
+              value: e
+              .target.value,
+              setInputValues,
+              inputValues
+            })}
           />
         </GridSection>
       </Grid>

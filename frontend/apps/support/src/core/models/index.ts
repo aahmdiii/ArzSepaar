@@ -1,5 +1,4 @@
 import {ReactNode} from 'react';
-import {IMembership} from '@merchant/core/models/dto';
 
 export type WithChildren = {
     children?: ReactNode

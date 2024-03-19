@@ -6,17 +6,12 @@ import {
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { IFilterWithdrawal, IGridSection } from '../../../../core/model';
+import { IFilterWithdrawal } from '../../../../core/model';
 import { typeWithdrawal, statusWithdrawal } from '../../../../core/constant';
-import moment from 'moment';
-
-export const GridSection: FC<IGridSection> = ({ children }) => {
-  return (
-    <Grid item xs={12} lg={5} xl={3.5}>
-      {children}
-    </Grid>
-  );
-};
+import HandleInputChange from '@support/core/components/handle-input-change/HandleInputChange';
+import AcceptedDatePicker from '@support/core/components/accepted-date-picker/AcceptedDatePicker';
+import ResetDatePicker from '@support/core/components/reset-date-picker/ResetDatePicker';
+import { GridSection } from '@support/core/components/grid-section-filter/GridSectionFilter';
 
 const FilterSection: FC<IFilterWithdrawal> = ({
   inputValues,
@@ -28,28 +23,6 @@ const FilterSection: FC<IFilterWithdrawal> = ({
   datePickerState,
   setDatePickerState
 }) => {
-  const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({ ...inputValues, [field]: value });
-  };
-
-  const acceptedDatePicker = () => {
-    setInputValues({
-      ...inputValues,
-      created_at__gt: moment(datePickerState[0]?.toString())
-        .startOf('day')
-        .format(),
-      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
-    });
-  };
-
-  const resetDatePicker = () => {
-    setDatePickerState([]);
-    setInputValues({
-      ...inputValues,
-      created_at__gt: '',
-      created_at__lt: '',
-    });
-  };
   return (
     <FilterContainer
       isExport={false}
@@ -64,7 +37,7 @@ const FilterSection: FC<IFilterWithdrawal> = ({
             placeholder="Reference"
             value={inputValues.reference__icontains}
             onChange={(e) =>
-              handleInputChange('reference__icontains', e.target.value)
+              HandleInputChange({ field: 'reference__icontains', value: e.target.value, setInputValues, inputValues })
             }
           />
         </GridSection>
@@ -73,7 +46,7 @@ const FilterSection: FC<IFilterWithdrawal> = ({
             placeholder="Address"
             value={inputValues.address__icontains}
             onChange={(e) =>
-              handleInputChange('address__icontains', e.target.value)
+              HandleInputChange({ field: 'address__icontains', value: e.target.value, setInputValues, inputValues })
             }
           />
         </GridSection>
@@ -84,9 +57,13 @@ const FilterSection: FC<IFilterWithdrawal> = ({
               inputValues.preliminary_transaction__shop
             }
             onChange={(e) =>
-              handleInputChange(
-                'preliminary_transaction__shop',
-                e.target.value
+              HandleInputChange(
+                {
+                  field: 'preliminary_transaction__shop',
+                  value: e.target.value,
+                  setInputValues,
+                  inputValues
+                }
               )
             }
           />
@@ -95,24 +72,24 @@ const FilterSection: FC<IFilterWithdrawal> = ({
           <ZionSelect
             options={statusWithdrawal}
             value={inputValues.status}
-            callback={(e) => handleInputChange('status', e)}
+            callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
           <ZionSelect
             options={typeWithdrawal}
             value={inputValues.type}
-            callback={(e) => handleInputChange('type', e)}
+            callback={(e) => HandleInputChange({ field: 'type', value: e, setInputValues, inputValues })}
           />
         </GridSection>
-        <Grid item xs={12} lg={5} xl={3.5}>
+        <GridSection>
           <DateSelect
-            applySelectDatePicker={acceptedDatePicker}
-            resetSelectDatePicker={resetDatePicker}
+            applySelectDatePicker={() => AcceptedDatePicker(setInputValues, datePickerState, inputValues)}
+            resetSelectDatePicker={() => ResetDatePicker(setInputValues, datePickerState, inputValues)}
             setDatePicker={setDatePickerState}
             datePickerVal={datePickerState}
           />
-        </Grid>
+        </GridSection>
       </Grid>
     </FilterContainer>
   );

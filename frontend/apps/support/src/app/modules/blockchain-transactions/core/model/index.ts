@@ -1,9 +1,3 @@
-import { ReactNode } from 'react';
-
-export interface IGridSection {
-  children: ReactNode;
-}
-
 export interface IListTransaction {
   currency: string;
   created_at: string;

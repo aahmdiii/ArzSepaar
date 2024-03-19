@@ -1,5 +1,3 @@
-import { ReactNode } from 'react';
-
 export interface IListTabsItem {
   label: string;
   value: string;
@@ -31,10 +29,6 @@ export interface IListWithdrawal {
   currency: string;
   shop_name: string;
   owner_email: string
-}
-
-export interface IGridSection {
-  children: ReactNode;
 }
 
 export interface IListPayment {

@@ -6,17 +6,11 @@ import {
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {IFilter, IGridSection} from '../model';
+import {IFilter} from '../model';
 import {status} from '../constant';
 import moment from 'moment/moment';
-
-export const GridSection: FC<IGridSection> = ({children}) => {
-  return (
-    <Grid item xs={12} lg={5} xl={3.5}>
-      {children}
-    </Grid>
-  );
-};
+import HandleInputChange from '@support/core/components/handle-input-change/HandleInputChange';
+import { GridSection } from '@support/core/components/grid-section-filter/GridSectionFilter';
 
 const FilterSection: FC<IFilter> = ({
   setInputValues,
@@ -28,10 +22,6 @@ const FilterSection: FC<IFilter> = ({
   datePickerState,
   setDatePickerState
 }) => {
-  const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({...inputValues, [field]: value});
-  };
-
   const acceptedDatePicker = () => {
     setInputValues({
       ...inputValues,
@@ -64,7 +54,7 @@ const FilterSection: FC<IFilter> = ({
             placeholder="Email"
             value={inputValues.email__icontains}
             onChange={(e) =>
-              handleInputChange('email__icontains', e.target.value)
+              HandleInputChange({ field: 'email__icontains', value: e.target.value, setInputValues, inputValues })
             }
           />
         </GridSection>
@@ -73,7 +63,7 @@ const FilterSection: FC<IFilter> = ({
             placeholder="Fisrt name"
             value={inputValues.first_name__icontains}
             onChange={(e) =>
-              handleInputChange('first_name__icontains', e.target.value)
+              HandleInputChange({ field: 'first_name__icontains', value: e.target.value, setInputValues, inputValues })
             }
           />
         </GridSection>
@@ -82,7 +72,7 @@ const FilterSection: FC<IFilter> = ({
             placeholder="Last name"
             value={inputValues.last_name__icontains}
             onChange={(e) =>
-              handleInputChange('last_name__icontains', e.target.value)
+              HandleInputChange({ field: 'last_name__icontains', value: e.target.value, setInputValues, inputValues })
             }
           />
         </GridSection>
@@ -90,17 +80,17 @@ const FilterSection: FC<IFilter> = ({
           <ZionSelect
             options={status}
             value={inputValues.status}
-            callback={(e) => handleInputChange('status', e)}
+            callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}
           />
         </GridSection>
-        <Grid item xs={12} lg={5} xl={3.5}>
+        <GridSection>
           <DateSelect
             applySelectDatePicker={acceptedDatePicker}
             resetSelectDatePicker={resetDatePicker}
             setDatePicker={setDatePickerState}
             datePickerVal={datePickerState}
           />
-        </Grid>
+        </GridSection>
       </Grid>
     </FilterContainer>
   );

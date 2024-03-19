@@ -4,6 +4,8 @@ import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
 import {FC} from 'react';
 import {IFilter} from '../model';
+import HandleInputChange from '@support/core/components/handle-input-change/HandleInputChange';
+import { GridSection } from '@support/core/components/grid-section-filter/GridSectionFilter';
 
 const FilterSection: FC<IFilter> = ({
   setInputValues,
@@ -13,9 +15,6 @@ const FilterSection: FC<IFilter> = ({
   closeFilter,
   totalCount,
 }) => {
-  const handleInputChange = (field: string, value: string | number) => {
-    setInputValues({...inputValues, [field]: value});
-  };
   return (
     <FilterContainer
       isExport={false}
@@ -25,27 +24,27 @@ const FilterSection: FC<IFilter> = ({
       totalCount={totalCount}
     >
       <Grid container gap={1}>
-        <Grid item xs={12} xl={3}>
+        <GridSection>
           <ZionSelect
             options={status}
             value={inputValues.status}
-            callback={(e) => handleInputChange('status', e)}
+            callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}
           />
-        </Grid>
-        <Grid item xs={12} xl={3}>
+        </GridSection>
+        <GridSection>
           <TextField
             placeholder="address"
             value={inputValues.address__icontains}
-            onChange={(e) => handleInputChange('address__icontains', e.target.value)}
+            onChange={(e) => HandleInputChange({ field: 'address__icontains', value: e.target.value, setInputValues, inputValues })}
           />
-        </Grid>
-        <Grid item xs={12} xl={3}>
+        </GridSection>
+        <GridSection>
           <TextField
             placeholder="Shop"
             value={inputValues.shop}
-            onChange={(e) => handleInputChange('shop', e.target.value)}
+            onChange={(e) => HandleInputChange({ field: 'shop', value: e.target.value, setInputValues, inputValues })}
           />
-        </Grid>
+        </GridSection>
       </Grid>
     </FilterContainer>
   );
