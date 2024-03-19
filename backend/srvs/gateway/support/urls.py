@@ -110,7 +110,7 @@ support_router.register(
 support_router.register(
     r"transactions",
     TransactionViewSet,
-    basename="support_conversion",
+    basename="support_transactions",
 )
 support_router.register(
     r"networks",
