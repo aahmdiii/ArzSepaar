@@ -90,7 +90,16 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     ) -> str:
         await self.client.init_tonlib()
         wallet = await self.client.import_wallet(priv_key)
-        await wallet.transfer(receiver, amount, allow_send_to_uninited=True)
+        balance = await wallet.get_balance()
+        if balance == amount:
+            await wallet.transfer(
+                receiver,
+                amount=0,
+                send_mode=128,
+                allow_send_to_uninited=True,
+            )
+        else:
+            await wallet.transfer(receiver, amount=amount, allow_send_to_uninited=True)
         receipt = await wallet.get_state()
         return receipt.last_transaction_id.to_json()["hash"]
 
