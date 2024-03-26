@@ -6,6 +6,10 @@ import moment from 'moment';
 import Box from '@mui/material/Box';
 import { Back, ZionBaseCard, Separator } from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
+import Button from '@mui/material/Button';
+import { toast } from 'react-toastify';
+import { CircularProgress } from '@mui/material';
+import Typography from '@mui/material/Typography';
 
 const DetailsPayment = () => {
   const [dataPayment, setDataPayment] = useState({
@@ -34,8 +38,16 @@ const DetailsPayment = () => {
   });
   const location = useLocation();
   const { mutate: getPayment } = useMutation(requestApi.usePaymentWithId);
-
+  const { mutate: postCollect, isLoading } = useMutation(requestApi.useCollect);
   const id = location.pathname.split('/')[3];
+  const collect = () => {
+    postCollect({id},{
+      onSuccess: ({data}) => {
+        toast.success('Collect request has sent')
+      }
+    });
+  }
+
   useEffect(() => {
     getPayment(
       { id },
@@ -153,6 +165,15 @@ const DetailsPayment = () => {
               />
             );
           })}
+        </Box>
+        <Box padding="0 20px 20px 20px">
+          <Button sx={{marginTop: 0}} onClick={()=>collect()} variant="contained">
+            {
+              isLoading ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : <Typography variant="xxSmallMedium"> Collect </Typography>
+            }
+          </Button>
         </Box>
       </ZionBaseCard>
     </Box>

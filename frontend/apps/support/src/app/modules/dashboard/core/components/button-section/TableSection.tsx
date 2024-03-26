@@ -39,7 +39,7 @@ const TableSection: FC<TableProps> = ({ listShops }) => {
               {validateString(item.balance)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.active ? 'active' : 'Inactive'}
+              {item.active ? 'Active' : 'Inactive'}
             </TableCell>
             <TableCell align="center" size="small">
               <Box>

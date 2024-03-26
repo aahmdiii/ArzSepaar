@@ -49,6 +49,10 @@ export const requestApi = {
     return apiService.get(`${GET_PAYMENT}${id}/`);
   },
 
+  useCollect: ({ id }: Params) => {
+    return apiService.post(`${GET_PAYMENT}${id}/collect/`);
+  },
+
   useAcceptConversion: (params: Payload) =>
     apiService.post(`${GET_CONVERSION}${params.id}/approve/`, params.body),
   useDisapproveConversion: ({ id }: Params) =>

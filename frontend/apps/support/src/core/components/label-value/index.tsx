@@ -20,6 +20,7 @@ const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen}) => {
         <Typography
           variant="mediumSemiBold"
           color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+          sx={{wordBreak: 'break-all'}}
         >
           {value ? value : <Skeleton width='100px'/>}
         </Typography>
