@@ -7,7 +7,6 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { headerList } from '../constant';
 import { IDataPercentage } from '../../../../core/model';
-import SvgIcon from '@mui/material/SvgIcon';
 import { currencyInfo } from '@new-zion/theme-ui';
 import {Separator} from '@new-zion/theme-ui';
 
