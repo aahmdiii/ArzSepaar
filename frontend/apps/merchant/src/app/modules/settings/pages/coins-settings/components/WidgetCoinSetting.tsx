@@ -1,12 +1,12 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {currencyInfo, MainContainer, ZionSwitch} from '@new-zion/theme-ui';
+import { MainContainer, ZionSwitch } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import SvgIcon from '@mui/material/SvgIcon';
 import Skeleton from '@mui/material/Skeleton';
-import {ICurrencyCard, IWidgetCoinSetting} from '@merchant/app/modules/settings/core/model';
-import {CoinButton, WidgetCardCurrency} from '@merchant/app/modules/settings/core/style';
+import { ICurrencyCard, IWidgetCoinSetting } from '@merchant/app/modules/settings/core/model';
+import { CoinButton, WidgetCardCurrency } from '@merchant/app/modules/settings/core/style';
+import currencyInfo from '@merchant/core/constant/curency-info';
 
 const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableChange }) => {
   return (

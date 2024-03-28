@@ -5,8 +5,7 @@ import TableCell from '@mui/material/TableCell';
 import { headerList } from '../core/constant';
 import { ISubscriptionInfoTable } from '@merchant/app/modules/invoice/core/model';
 import { toast } from 'react-toastify';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
-import SvgIcon from '@mui/material/SvgIcon';
+import CopyIcon from '/assets/copyMini.svg?url';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
@@ -60,9 +59,7 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
                 row.id.substr(0, 10) +
                 '...'}
             </Typography>
-            <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
-              <CopyIcon />
-            </SvgIcon>
+            <img src={CopyIcon} alt="icon" style={{ width: '20 px', height: '20px', opacity: '0.6' }}/>
           </TableCell>
         </TableRow>
       ))}

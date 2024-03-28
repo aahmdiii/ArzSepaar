@@ -1,5 +1,6 @@
 import Box from '@mui/material/Box';
-import {currencyInfo, MainContainer, TableList,} from '@new-zion/theme-ui';
+import {MainContainer, TableList,} from '@new-zion/theme-ui';
+import currencyInfo from '@merchant/core/constant/curency-info';
 import {headerTable, IIDetailTable,} from '@merchant/app/modules/wallet/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';

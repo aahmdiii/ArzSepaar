@@ -22,7 +22,6 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
   };
   const closeListLanguage = (e: string) => {
     setOpenMenuLang(null);
-    console.log(e, 'target lang');
   };
   return (
     <Box>

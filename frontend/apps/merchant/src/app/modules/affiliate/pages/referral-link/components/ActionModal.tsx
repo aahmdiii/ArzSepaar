@@ -4,10 +4,8 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { fieldOrderReferral } from '@merchant/app/modules/affiliate/core/constant';
 import Button from '@mui/material/Button';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
-import SvgIcon from '@mui/material/SvgIcon';
+import CopyIcon from '/assets/copyMini.svg?url';
 import { toast } from 'react-toastify';
-import CircularProgress from '@mui/material/CircularProgress';
 import { IActionModal } from '@merchant/app/modules/affiliate/core/model';
 import {useTranslation} from 'react-i18next';
 
@@ -59,11 +57,7 @@ const ActionModal: FC<IActionModal> = ({
                   >
                     {`${referralItem[item.value]}/`.substr(0, 45)}
                     ...
-                    <SvgIcon
-                      sx={{ width: '18px', height: '18px', opacity: '0.6' }}
-                    >
-                      <CopyIcon />
-                    </SvgIcon>
+                    <img src={CopyIcon} alt={''}  style={{  width: '18px', height: '18px', opacity: '0.6'  }}/>
                   </Typography>
                 ) : (
                   <Typography variant="xxSmallSemiBold">

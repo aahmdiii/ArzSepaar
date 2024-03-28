@@ -3,8 +3,7 @@ import ShopIcon from '@new-zion/assets/png/shop_icon.png';
 import Typography from '@mui/material/Typography';
 import React, {FC} from 'react';
 import {UserShopContainer} from '@merchant/core/styles';
-import ArrowRightSvg from '@new-zion/assets/svg/chevron.svg';
-import SvgIcon from '@mui/material/SvgIcon';
+import ArrowRightSvg from '/assets/chevron.svg';
 import {IProfile, IShopInformation} from '@merchant/core/models/dto';
 import CircularProgress from '@mui/material/CircularProgress';
 
@@ -39,9 +38,7 @@ const WidgetSelectShop:FC<IWidgetSelectShop> = ({ shopInfo, isDefault, setDefaul
         {isLoading && <CircularProgress size={20} color="primary" />}
         {!isDefault && !isLoading &&
           <Box>
-            <SvgIcon sx={{ width: '25px', height: '25px' }}>
-              <ArrowRightSvg />
-            </SvgIcon>
+            <img src={ArrowRightSvg} alt="#" style={{ width: '25px', height: '25px'}} />
           </Box>
         }
       </Box>

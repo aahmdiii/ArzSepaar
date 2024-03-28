@@ -13,7 +13,7 @@ import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
-import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
+import EditIcon from '/assets/EditIcon.svg';
 import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
 import {Separator} from '@new-zion/theme-ui';
@@ -116,19 +116,19 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
                 >
                   <EyeIcon />
                 </SvgIcon>
-                <SvgIcon
-                  sx={{
+                  <img
+                    onClick={() =>
+                      navigate(`/payment-tools/subscriptions/edit/${row.id}`)
+                    }
+                    src={EditIcon}
+                    alt=""
+                    style={{
                     width: '18px',
                     height: '18px',
                     opacity: '0.6',
                     marginLeft: '5px',
-                  }}
-                  onClick={() =>
-                    navigate(`/payment-tools/subscriptions/edit/${row.id}`)
-                  }
-                >
-                  <EditIcon />
-                </SvgIcon>
+                    cursor: 'pointer'
+                  }}/>
               </Box>
             </TableCell>
           </TableRow>

@@ -2,8 +2,7 @@ import React, { FC, useCallback } from 'react';
 import { ZionBaseCard } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
-import SvgIcon from '@mui/material/SvgIcon';
+import CopyIcon from '/assets/copyMini.svg?url';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
@@ -63,9 +62,7 @@ const LastSection: FC<ILastSection> = ({
             <Typography variant="xLarge" color="success.main">
               {shopId != undefined ? shopId : <Skeleton />}
             </Typography>
-            <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>
-              <CopyIcon />
-            </SvgIcon>
+            <img src={CopyIcon} alt="" style={{ width: '20px', opacity: '0.6' }}/>
           </Box>
         </Box>
         <Box paddingX={3} mt={2}>
@@ -79,9 +76,7 @@ const LastSection: FC<ILastSection> = ({
             <Typography variant="xLarge" color="success.main" sx={{wordBreak: 'break-all'}}>
               {hmacSecret == null ? 'Not Found' : hmacSecret}
             </Typography>
-            <SvgIcon sx={{ width: '20px', opacity: '0.6' }}>
-              <CopyIcon />
-            </SvgIcon>
+            <img src={CopyIcon} alt="" style={{ width: '20px', opacity: '0.6' }}/>
           </Box>
         </Box>
         <Divider />

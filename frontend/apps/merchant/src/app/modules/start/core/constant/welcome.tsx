@@ -1,9 +1,9 @@
-import bitcoinConverter from '@new-zion/assets/svg/bitcoin-convert.svg?url';
-import percentage from '@new-zion/assets/svg/percentage.svg?url';
-import shapeMask from '@new-zion/assets/svg/shape-mask.svg?url';
-import headset from '@new-zion/assets/svg/headset-one.svg?url';
+import bitcoinConverter from '/assets/bitcoin-convert.svg?url';
+import percentage from '/assets/percentage.svg?url';
+import shapeMask from '/assets/shape-mask.svg?url';
+import headset from '/assets/headset-one.svg?url';
 import Box from '@mui/material/Box';
-import Ball from '@new-zion/assets/svg/ball.svg';
+import ball from '/assets/ball.svg?url';
 
 export const welcomeList = [
   {
@@ -45,7 +45,7 @@ export const shapes = {
         transform: "scale(6)"
       }}
     >
-      <Ball />
+      <img src={ball} alt=""/>
     </Box>
   ),
   rightTop: (
@@ -58,7 +58,7 @@ export const shapes = {
         transform: "scale(1)"
       }}
     >
-      <Ball />
+      <img src={ball} alt=""/>
     </Box>
   ),
   left: (
@@ -73,7 +73,7 @@ export const shapes = {
         transform: "scale(.4)"
       }}
     >
-      <Ball />
+      <img src={ball} alt=""/>
     </Box>
   ),
   rightBottom: (
@@ -86,7 +86,7 @@ export const shapes = {
         transform: "scale(1.5)"
       }}
     >
-      <Ball />
+      <img src={ball} alt=""/>
     </Box>
   ),
 };

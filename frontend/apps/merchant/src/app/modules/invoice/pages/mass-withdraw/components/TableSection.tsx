@@ -4,8 +4,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { headerMassWithdrawalTableTable } from '../../../core/constant';
 import { IMassWithdrawal } from '../../../core/model';
-import SvgIcon from '@mui/material/SvgIcon';
-import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import EyeIcon from '/assets/eye.svg';
 import Typography from '@mui/material/Typography';
 import moment from 'moment/moment';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
@@ -69,9 +68,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
                 setInformationModal(row);
               }}
             >
-              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
-                <EyeIcon />
-              </SvgIcon>
+              <img src={EyeIcon} alt="#" style={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}/>
             </TableCell>
           </TableRow>
         ))

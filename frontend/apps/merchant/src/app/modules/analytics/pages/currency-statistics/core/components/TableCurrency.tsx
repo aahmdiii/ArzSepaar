@@ -1,14 +1,13 @@
 import { FC } from 'react';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { Separator, TableList, TableRowsLoader } from '@new-zion/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {PercentBox, ZionWrapper} from '@merchant/core/styles';
+import { PercentBox, ZionWrapper } from '@merchant/core/styles';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { headerList } from '../constant';
 import { IDataPercentage } from '../../../../core/model';
-import { currencyInfo } from '@new-zion/theme-ui';
-import {Separator} from '@new-zion/theme-ui';
+import currencyInfo from '@merchant/core/constant/curency-info';
 
 type IData = {
   data?: IDataPercentage[];

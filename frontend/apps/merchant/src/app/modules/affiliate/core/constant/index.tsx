@@ -1,7 +1,7 @@
 import { IListTabsItem } from '@merchant/core/models';
 import { IHeaderCell } from '@merchant/core/models/TableModel';
 import Box from '@mui/material/Box';
-import Ball from '@new-zion/assets/svg/ball.svg';
+import Ball from '../../../../../../public/assets/ball.svg';
 import Coin from '@new-zion/assets/png/coin.png';
 import BlackRightTop from '@new-zion/assets/svg/black_top_right.svg?url';
 import WalletB from '@new-zion/assets/png/walletB.png';

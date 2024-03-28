@@ -1,5 +1,6 @@
 import { FC } from 'react';
-import { currencyInfo, TableList, TableRowsLoader, ZionBaseCard } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader, ZionBaseCard } from '@new-zion/theme-ui';
+import currencyInfo from '@merchant/core/constant/curency-info';
 import TableCell from '@mui/material/TableCell';
 import { headerTableCommissionsSettings } from '../constant';
 import Box from '@mui/material/Box';
@@ -11,14 +12,14 @@ import { ITableCommission } from '@merchant/app/modules/settings/core/model';
 
 
 const TableCommission: FC<ITableCommission> = ({
-                                                 changeNetworkVal,
-                                                 changeServiceVal,
-                                                 currenciesList,
-                                                 isServiceLoading,
-                                                 isNetworkLoading,
-                                                 isLoadingTable,
-                                                 disableChange
-                                               }) => {
+changeNetworkVal,
+changeServiceVal,
+currenciesList,
+isServiceLoading,
+isNetworkLoading,
+isLoadingTable,
+disableChange
+ }) => {
   const { t } = useTranslation();
   return (
     <ZionBaseCard
@@ -70,11 +71,11 @@ const TableCommission: FC<ITableCommission> = ({
                   >
                     <Box display="flex" justifyContent="end">
                       <FormControlLabelPaymentTab value={false}
-                                                  control={<Radio disabled={isNetworkLoading || disableChange}/>}
-                                                  label="Shop"/>
+                       control={<Radio disabled={isNetworkLoading || disableChange}/>}
+                       label="Shop"/>
                       <FormControlLabelPaymentTab value={true}
-                                                  control={<Radio disabled={isNetworkLoading || disableChange}/>}
-                                                  label="Client"/>
+                         control={<Radio disabled={isNetworkLoading || disableChange}/>}
+                         label="Client"/>
                     </Box>
                   </RadioGroup>
                 </TableCell>

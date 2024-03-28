@@ -1,18 +1,10 @@
-import React, {FC} from 'react';
-import {ZionModal} from '@new-zion/theme-ui';
+import React, { FC, useState } from 'react';
+import { ZionModal } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
-import FormControl from '@mui/material/FormControl';
-import InputBase from '@mui/material/InputBase';
-import InputAdornment from '@mui/material/InputAdornment';
-import IconButton from '@mui/material/IconButton';
-import SvgIcon from '@mui/material/SvgIcon';
-import VisibilityOff from '@new-zion/assets/svg/eye-black.svg';
-import Visibility from '@new-zion/assets/svg/eye-slash.svg';
 import Button from '@mui/material/Button';
-import {useState} from 'react';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 

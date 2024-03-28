@@ -6,10 +6,9 @@ import {
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
-import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
-import SvgIcon from '@mui/material/SvgIcon';
+import EditIcon from '/assets/EditIcon.svg';
 import { toast } from 'react-toastify';
-import MiniCopy from '@new-zion/assets/svg/copyMini.svg';
+import MiniCopy from '/assets/copyMini.svg?url';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { IPosDto } from '@merchant/app/modules/invoice/core/model';
@@ -81,16 +80,12 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
                     'pos/' +
                     row.slug}
                 </Typography>
-                <SvgIcon
-                  sx={{
-                    width: '18 px',
-                    height: '18px',
-                    opacity: '0.6',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <MiniCopy />
-                </SvgIcon>
+                <img src={MiniCopy} alt="" style={{
+                  width: '18 px',
+                  height: '18px',
+                  opacity: '0.6',
+                  cursor: 'pointer',
+                }}/>
               </Box>
             </TableCell>
             <TableCell
@@ -107,9 +102,7 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
               align="center"
               sx={{ padding: '10px !important' }}
             >
-              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
-                <EditIcon />
-              </SvgIcon>
+              <img src={EditIcon} alt="" style={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }} />
             </TableCell>
           </TableRow>
         ))

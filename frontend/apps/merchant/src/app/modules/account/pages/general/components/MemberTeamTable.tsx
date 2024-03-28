@@ -2,8 +2,7 @@ import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import SvgIcon from '@mui/material/SvgIcon';
-import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
+import EditIcon from '/assets/EditIcon.svg';
 import React, { FC } from 'react';
 import { headerTableMemberShip } from '@merchant/app/modules/account/core/constant';
 import moment from 'moment';
@@ -53,11 +52,7 @@ const MemberTeamTable: FC<IMemberTeamTable> = ({
                     }}
                   >
                     <Typography color="error">
-                      <SvgIcon
-                        sx={{ width: '18px', height: ' 18px', opacity: '0.6' }}
-                      >
-                        <EditIcon />
-                      </SvgIcon>
+                      <img src={EditIcon} alt="" style={{ width: '18px', height: ' 18px', opacity: '0.6', cursor: 'pointer' }} />
                     </Typography>
                   </TableCell>
                 </TableRow>

@@ -12,7 +12,7 @@ import React, { FC, useCallback, useState, useEffect } from 'react';
 import moment from 'moment';
 import { toast } from 'react-toastify';
 import Typography from '@mui/material/Typography';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
+import CopyIcon from '/assets/copyMini.svg?url';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
@@ -139,9 +139,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     'invoice/' +
                     row.id.substr(0, 10)}
                 </Typography>
-                <SvgIcon width="18px" sx={{ height: '18px', opacity: 0.6 }}>
-                  <CopyIcon />
-                </SvgIcon>
+                <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6 }}/>
               </Box>
             </TableCell>
             <TableCell

@@ -9,7 +9,7 @@ import {
   headerTableReferralMobile,
 } from '@merchant/app/modules/affiliate/core/constant';
 import { toast } from 'react-toastify';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
+import CopyIcon from '/assets/copyMini.svg';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import useTheme from '@mui/material/styles/useTheme';
@@ -89,11 +89,7 @@ const TableReferral: FC<ITableReferral> = ({
                   >
                     {`${row.slug}/`}
                   </Typography>
-                  <SvgIcon
-                    sx={{ width: '20 px', height: '20px', opacity: '0.6' }}
-                  >
-                    <CopyIcon />
-                  </SvgIcon>
+                  <img src={CopyIcon} alt="icon" style={{ width: '20 px', height: '20px', opacity: '0.6' }}/>
                 </Box>
               </TableCell>
               <TableCell

@@ -15,7 +15,7 @@ import { footerText } from '@merchant/core/constant/footer';
 import { INavItem } from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
 import { useAllShopContext } from '@merchant/core/context/AllShopProvider';
-import OutletIcon from '@new-zion/assets/svg/api_icon.svg?url';
+import OutletIcon from '/assets/api_icon.svg?url';
 import kycIcon from '@new-zion/assets/png/kyc-icon.png';
 
 function App () {

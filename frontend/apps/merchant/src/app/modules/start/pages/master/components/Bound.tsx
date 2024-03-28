@@ -1,7 +1,7 @@
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import CircleStyle from '@new-zion/assets/svg/circles_style.svg?url';
+import CircleStyle from '/assets/circles_style.svg?url';
 import { boundList } from '@merchant/app/modules/start/core/constant/bound';
 import { BoundCard } from '@merchant/app/modules/start/core/style/master';
 import Grid from '@mui/material/Grid';

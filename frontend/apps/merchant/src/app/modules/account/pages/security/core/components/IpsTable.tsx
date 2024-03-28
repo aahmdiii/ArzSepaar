@@ -7,8 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import Typography from '@mui/material/Typography';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
-import SvgIcon from '@mui/material/SvgIcon';
-import TrashCan from '@new-zion/assets/svg/trashcan.svg';
+import TrashCan from '/assets/trashcan.svg';
 import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
 import { TableList } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
@@ -54,14 +53,12 @@ const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading, deletedIps }) => {
                     </Box>
                   </TableCell>
                   <TableCell align="right">
-                    <Typography color="error">
-                      <SvgIcon
-                        sx={{ width: '20px', height: ' 20px' }}
+                      <img
                         onClick={() => deletedIps(row.id)}
-                      >
-                        <TrashCan />
-                      </SvgIcon>
-                    </Typography>
+                        src={TrashCan}
+                        alt="trashcan"
+                        style={{ width: '20px', height: ' 20px', cursor: 'pointer' }}
+                      />
                   </TableCell>
                 </TableRow>
               ))}

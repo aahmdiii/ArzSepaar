@@ -1,8 +1,8 @@
 import React, { FC } from 'react';
-import { currencyInfo, MainContainer, ZionSwitch } from '@new-zion/theme-ui';
+import { MainContainer, ZionSwitch } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import SvgIcon from '@mui/material/SvgIcon';
+import currencyInfo from '@merchant/core/constant/curency-info';
 import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
 import {

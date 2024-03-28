@@ -3,14 +3,13 @@ import Box from '@mui/material/Box';
 import { WidgetCard } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
-import SvgIcon from '@mui/material/SvgIcon';
-import ArrowRight from '@new-zion/assets/svg/arrow-right.svg';
+import ArrowRight from '/assets/arrow-right.svg';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { IStatsData } from '../../../core/model';
 import { toast } from 'react-toastify';
 import Skeleton from '@mui/material/Skeleton';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
+import CopyIcon from '/assets/copyMini.svg';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import {Separator} from '@new-zion/theme-ui';
 
@@ -47,9 +46,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       >
         {`${import.meta.env.VITE_AUTH.substr(0, 20)}...ref/${statsData?.referral_link}/`}
       </Typography>
-      <SvgIcon width="20px" sx={{ height: '20px', opacity: 0.6 }}>
-        <CopyIcon />
-      </SvgIcon>
+      <img src={CopyIcon} alt="" style={{ width: '20px',  height: '20px', opacity: 0.6 }}/>
     </Button>
   );
   useEffect(() => {
@@ -82,9 +79,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
                 onClick={() => navigate('/affiliate/withdrawal')}
               >
                 {t('global.withdrawal')}
-                <SvgIcon sx={{ width: '15px', height: '18px', ml: '4px' }}>
-                  <ArrowRight />
-                </SvgIcon>
+                <img src={ArrowRight} alt="#" style={{ width: '15px', height: '18px', marginLeft: '4px' }} />
               </Button>
             </Box>
           </Box>
@@ -103,9 +98,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
                 onClick={() => navigate('/affiliate/referral-links')}
               >
                 {t('affiliate.dashboard.tools')}
-                <SvgIcon sx={{ width: '15px', height: '18px', ml: '4px' }}>
-                  <ArrowRight />
-                </SvgIcon>
+                <img src={ArrowRight} alt="#" style={{ width: '15px', height: '18px', marginLeft: '4px' }} />
               </Button>
             </Box>
           </Box>

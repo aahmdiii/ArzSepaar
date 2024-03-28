@@ -1,9 +1,9 @@
 import {styled} from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import TelegramIcon from '@new-zion/assets/svg/telegram-icon.svg';
-import WhatsAppIcon from '@new-zion/assets/svg/whatsapp.svg';
-import EmailIcon from '@new-zion/assets/svg/letter.svg';
+import telegramIcon from '/assets/telegram-icon.svg';
+import whatsAppIcon from '/assets/whatsapp.svg';
+import emailIcon from '/assets/letter.svg';
 
 export const IconContainer = styled(Box)(({ theme }) => ({
   width: 35,
@@ -18,17 +18,17 @@ export const IconContainer = styled(Box)(({ theme }) => ({
 export const contactsList = [
   {
     title: 'Telegram',
-    icon: <TelegramIcon />,
+    icon: telegramIcon,
     link: 'https://t.me/ZionTechSupportBot'
   },
   {
     title: 'Whatsapp',
-    icon: <WhatsAppIcon />,
+    icon: whatsAppIcon,
     link: 'https://wa.me/message/54XA4NXTRNCZK1'
   },
   {
     title: 'support@zionpayment.com',
-    icon: <EmailIcon />,
+    icon: emailIcon,
     link: 'mailto:support@zionpayment.com'
   },
 ];

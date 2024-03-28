@@ -1,8 +1,7 @@
 import {styled} from '@mui/material/styles';
 import Box, {BoxProps} from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import {currencyInfo} from '@new-zion/theme-ui';
-
+import currencyInfo from '@merchant/core/constant/curency-info';
 
 export interface IUserShopContainer extends BoxProps{
   isDefault: string

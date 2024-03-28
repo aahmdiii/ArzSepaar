@@ -9,10 +9,10 @@ import {
   headerTableDonationLinkMiniMobile,
 } from '../../../core/constant';
 import {IListDonationLink} from '../../../core/model';
-import EditIcon from '@new-zion/assets/svg/EditIcon.svg';
+import EditIcon from '/assets/EditIcon.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
+import CopyIcon from '/assets/copyMini.svg?url';
 import Box from '@mui/material/Box';
 import {toast} from 'react-toastify';
 import moment from 'moment/moment';
@@ -92,9 +92,7 @@ const TableSection: FC<DonationLinkProps> = ({
                     'donation/' +
                     item.slug}
                 </Typography>
-                <SvgIcon width="18px" sx={{height: '18px', opacity: 0.6}}>
-                  <CopyIcon/>
-                </SvgIcon>
+                <img src={CopyIcon} alt="icon" style={{ width: '18px', height: '18px', opacity: 0.6 }} />
               </Box>
             </TableCell>
             <TableCell
@@ -122,9 +120,7 @@ const TableSection: FC<DonationLinkProps> = ({
               size="small"
               onClick={() => callBackEdit(item)}
             >
-              <SvgIcon sx={{width: '20px', height: '20px', opacity: '0.6'}}>
-                <EditIcon/>
-              </SvgIcon>
+              <img src={EditIcon} alt="#" style={{width: '20px', height: '20px', opacity: '0.6', cursor: 'pointer'}}/>
             </TableCell>
           </TableRow>
         ))

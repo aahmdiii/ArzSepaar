@@ -7,8 +7,7 @@ import SkeletonTokenTable from '@merchant/app/modules/settings/pages/general/cor
 import Typography from '@mui/material/Typography';
 import { ITokenTable } from '@merchant/app/modules/settings/pages/general/core/model';
 import moment from 'moment';
-import CopyIcon from '@new-zion/assets/svg/copyMini.svg';
-import SvgIcon from '@mui/material/SvgIcon';
+import CopyIcon from '/assets/copyMini.svg?url';
 import Box from '@mui/material/Box';
 import { toast } from 'react-toastify';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
@@ -38,12 +37,7 @@ const TokenTable: FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
                       sx={{ whiteSpace: 'nowrap', cursor: 'pointer' }}
                     >
                       {row.token}
-                      <SvgIcon
-                        width="18px"
-                        sx={{ height: '18px', opacity: 0.6 }}
-                      >
-                        <CopyIcon />
-                      </SvgIcon>
+                      <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6 }} />
                     </Box>
                   </TableCell>
                   <TableCell align="left">
