@@ -4,7 +4,7 @@ import {LogoSidebar} from '../style/styled';
 
 export interface INavItem {
   path: string,
-  icon: ReactNode,
+  icon: string,
   title: string
 }
 

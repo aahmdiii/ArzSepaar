@@ -1,15 +1,15 @@
-import React, {FC} from 'react';
+import React, { FC } from 'react';
 import Box from '@mui/material/Box';
-import LineChart from '@new-zion/assets/svg/areaChart.svg';
-import BarChart from '@new-zion/assets/svg/chartBar.svg';
-import {ChartTypeTabBox, SvgContainer} from '../style';
+import LineChart from '/assets/areaChart.svg';
+import BarChart from '/assets/chartBar.svg';
+import { ChartTypeTabBox, ImgContainer } from '../style';
 
 export interface IChartTypeTab {
   chartType?: string,
   setChartType?: React.Dispatch<React.SetStateAction<string>>
 }
 
-const ChartTypeTab: FC<IChartTypeTab> = ({setChartType, chartType}) => {
+const ChartTypeTab: FC<IChartTypeTab> = ({ setChartType, chartType }) => {
   return (
     <Box display="flex" gap={1}>
       {setChartType &&
@@ -20,9 +20,9 @@ const ChartTypeTab: FC<IChartTypeTab> = ({setChartType, chartType}) => {
             chartStatus={(chartType === 'line').toString()}
             onClick={() => setChartType('line')}
           >
-            <SvgContainer>
-              <BarChart/>
-            </SvgContainer>
+            <ImgContainer chartStatus={chartType === 'line'}>
+              <img src={BarChart} alt=""/>
+            </ImgContainer>
           </ChartTypeTabBox>
           <ChartTypeTabBox
             display="flex"
@@ -30,9 +30,9 @@ const ChartTypeTab: FC<IChartTypeTab> = ({setChartType, chartType}) => {
             chartStatus={(chartType === 'bar').toString()}
             onClick={() => setChartType('bar')}
           >
-            <SvgContainer>
-              <LineChart/>
-            </SvgContainer>
+            <ImgContainer chartStatus={chartType === 'bar'}>
+              <img src={LineChart} alt=""/>
+            </ImgContainer>
           </ChartTypeTabBox>
         </>
       }

@@ -300,6 +300,9 @@ const components = (theme: Theme) => {
           padding: '14px 0',
           '&.active': {
             color: colors.success[400],
+            img: {
+              filter: 'invert(40%) sepia(87%) saturate(1586%) hue-rotate(125deg) brightness(103%) contrast(93%)',
+            },
             fontWeight: '600',
             '&.active::after': {
               content: '\'\'',

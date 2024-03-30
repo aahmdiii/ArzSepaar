@@ -57,7 +57,7 @@ const ActionModal: FC<IActionModal> = ({
                   >
                     {`${referralItem[item.value]}/`.substr(0, 45)}
                     ...
-                    <img src={CopyIcon} alt={''}  style={{  width: '18px', height: '18px', opacity: '0.6'  }}/>
+                    <img src={CopyIcon} alt={''}  style={{  width: '18px', height: '18px', opacity: '0.6', cursor: 'pointer'  }}/>
                   </Typography>
                 ) : (
                   <Typography variant="xxSmallSemiBold">

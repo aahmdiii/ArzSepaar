@@ -89,7 +89,7 @@ const TableReferral: FC<ITableReferral> = ({
                   >
                     {`${row.slug}/`}
                   </Typography>
-                  <img src={CopyIcon} alt="icon" style={{ width: '20 px', height: '20px', opacity: '0.6' }}/>
+                  <img src={CopyIcon} alt="icon" style={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}/>
                 </Box>
               </TableCell>
               <TableCell

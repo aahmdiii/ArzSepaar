@@ -10,7 +10,6 @@ import {
 } from '../../../core/constant';
 import {IListDonationLink} from '../../../core/model';
 import EditIcon from '/assets/EditIcon.svg';
-import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import CopyIcon from '/assets/copyMini.svg?url';
 import Box from '@mui/material/Box';
@@ -92,7 +91,7 @@ const TableSection: FC<DonationLinkProps> = ({
                     'donation/' +
                     item.slug}
                 </Typography>
-                <img src={CopyIcon} alt="icon" style={{ width: '18px', height: '18px', opacity: 0.6 }} />
+                <img src={CopyIcon} alt="icon" style={{ width: '18px', height: '18px', opacity: 0.6, cursor: 'pointer' }} />
               </Box>
             </TableCell>
             <TableCell

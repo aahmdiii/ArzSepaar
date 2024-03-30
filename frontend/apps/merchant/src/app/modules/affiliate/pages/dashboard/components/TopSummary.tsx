@@ -46,7 +46,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       >
         {`${import.meta.env.VITE_AUTH.substr(0, 20)}...ref/${statsData?.referral_link}/`}
       </Typography>
-      <img src={CopyIcon} alt="" style={{ width: '20px',  height: '20px', opacity: 0.6 }}/>
+      <img src={CopyIcon} alt="" style={{ width: '20px',  height: '20px', opacity: 0.6, cursor: 'pointer' }}/>
     </Button>
   );
   useEffect(() => {

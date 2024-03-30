@@ -1,59 +1,59 @@
 import { INavItem } from '../../../../../libs/theme/ui/src/lib/sidebar/core/model/model';
-import Transaction from '@new-zion/assets/svg/QueueList.svg';
-import ShopSvg from '@new-zion/assets/svg/shop.svg';
-import Currencies from '@new-zion/assets/svg/BankNotes.svg';
-import User from '@new-zion/assets/svg/group.svg';
-import Session from '@new-zion/assets/svg/black-clock.svg';
-import Request from '@new-zion/assets/svg/inbox-arrow-down.svg';
-import Wallet from '@new-zion/assets/svg/wallet.svg';
-import Ip from '@new-zion/assets/svg/ips.svg';
-import Dashboard from '@new-zion/assets/svg/dashboard.svg';
-import Account from '@new-zion/assets/svg/user-circle-outline.svg';
+import Transaction from '/assets/QueueList.svg';
+import ShopSvg from '/assets/shop.svg';
+import Currencies from '/assets/BankNotes.svg';
+import User from '/assets/group.svg';
+import Session from '/assets/black-clock.svg';
+import Request from '/assets/inbox-arrow-down.svg';
+import wallet from '/assets/wallet.svg';
+import Ip from '/assets/ips.svg';
+import dashboard from '/assets/dashboard.svg';
+import Account from '/assets/user-circle-outline.svg';
 
 export const sidebarTop: Array<INavItem> = [
   {
     title: 'Dashboard',
-    icon: <Dashboard />,
+    icon: dashboard,
     path: '/',
   },
   {
     title: 'Users',
-    icon: <User />,
+    icon: User,
     path: '/users',
   },
   {
     title: 'Shops',
-    icon: <ShopSvg />,
+    icon: ShopSvg,
     path: '/shops',
   },
   {
     title: 'Blockchain transactions',
-    icon: <Transaction />,
+    icon: Transaction,
     path: '/blockchain-transactions',
   },
   {
     title: 'Transactions',
-    icon: <Request />,
+    icon: Request,
     path: '/transactions',
   },
   {
     title: 'Currencies',
-    icon: <Currencies />,
+    icon: Currencies,
     path: '/currencies',
   },
   {
     title: 'Sessions',
-    icon: <Session />,
+    icon: Session,
     path: '/sessions',
   },
   {
     title: 'Wallets',
-    icon: <Wallet />,
+    icon: wallet,
     path: '/wallets',
   },
   {
     title: 'Ips',
-    icon: <Ip />,
+    icon: Ip,
     path: '/ips',
   },
 ];
@@ -61,7 +61,7 @@ export const sidebarTop: Array<INavItem> = [
 export const sidebarBottom: Array<INavItem> = [
   {
     title: 'Account',
-    icon: <Account />,
+    icon: Account,
     path: '/account',
   }
 ];

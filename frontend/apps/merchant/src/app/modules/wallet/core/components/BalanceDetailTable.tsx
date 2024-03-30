@@ -1,10 +1,9 @@
 import Box from '@mui/material/Box';
 import {MainContainer, TableList,} from '@new-zion/theme-ui';
 import currencyInfo from '@merchant/core/constant/curency-info';
-import {headerTable, IIDetailTable,} from '@merchant/app/modules/wallet/core/constant';
+import {headerTable, IIDetailTable} from '@merchant/app/modules/wallet/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import SvgIcon from '@mui/material/SvgIcon';
 import Typography from '@mui/material/Typography';
 import SkeletonTable from '@merchant/app/modules/wallet/core/components/SkeletonTable';
 import {useTranslation} from 'react-i18next';

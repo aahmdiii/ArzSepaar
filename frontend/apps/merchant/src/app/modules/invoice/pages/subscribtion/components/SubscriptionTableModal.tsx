@@ -59,7 +59,7 @@ const SubscriptionTableModal: FC<ListProps> = ({ subscriptionList }) => {
                 row.id.substr(0, 10) +
                 '...'}
             </Typography>
-            <img src={CopyIcon} alt="icon" style={{ width: '20 px', height: '20px', opacity: '0.6' }}/>
+            <img src={CopyIcon} alt="icon" style={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}/>
           </TableCell>
         </TableRow>
       ))}

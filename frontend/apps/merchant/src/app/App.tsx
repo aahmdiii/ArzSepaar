@@ -16,7 +16,7 @@ import { INavItem } from '@merchant/core/models';
 import Loading from '@merchant/core/components/Loading';
 import { useAllShopContext } from '@merchant/core/context/AllShopProvider';
 import OutletIcon from '/assets/api_icon.svg?url';
-import kycIcon from '@new-zion/assets/png/kyc-icon.png';
+import kycIcon from '/assets/kyc-icon.png';
 
 function App () {
   const { currentShop, setCurrentShop, setProfile, profile } = useShopContext();

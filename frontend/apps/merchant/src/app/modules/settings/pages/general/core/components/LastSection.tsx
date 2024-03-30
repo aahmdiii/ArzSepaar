@@ -62,7 +62,7 @@ const LastSection: FC<ILastSection> = ({
             <Typography variant="xLarge" color="success.main">
               {shopId != undefined ? shopId : <Skeleton />}
             </Typography>
-            <img src={CopyIcon} alt="" style={{ width: '20px', opacity: '0.6' }}/>
+            <img src={CopyIcon} alt="" style={{ width: '20px', opacity: '0.6', cursor: 'pointer' }}/>
           </Box>
         </Box>
         <Box paddingX={3} mt={2}>

@@ -2,13 +2,11 @@ import {styled} from '@mui/material/styles';
 import Box, {BoxProps} from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import SvgIcon from '@mui/material/SvgIcon';
-
-export interface IBoxFilterDate extends BoxProps {
-  active: string;
-}
-
 export interface IChartTypeTabBox extends BoxProps {
   chartStatus: string;
+}
+export interface IChartTypeImageBox extends BoxProps {
+  chartStatus: boolean;
 }
 
 export const ChartTypeTabBox = styled(Box)<IChartTypeTabBox>(
@@ -31,8 +29,13 @@ export const ChartTypeTabBox = styled(Box)<IChartTypeTabBox>(
   })
 );
 
-export const SvgContainer = styled(SvgIcon)(() => ({
+export const ImgContainer = styled(Box)<IChartTypeImageBox>(({ chartStatus }) => ({
   width: '35px',
   height: '35px',
   padding: '5px',
+  cursor: 'pointer',
+  img: {
+    transition: '0.3s all ease-in-out',
+    filter: chartStatus ? 'invert(40%) sepia(87%) saturate(1586%) hue-rotate(125deg) brightness(103%) contrast(93%)' : 'unset',
+  }
 }));

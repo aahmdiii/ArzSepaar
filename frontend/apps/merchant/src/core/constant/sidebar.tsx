@@ -1,45 +1,45 @@
-import CashOutlineSvg from '@new-zion/assets/svg/BankNotes.svg';
-import CogOutlineSvg from '@new-zion/assets/svg/cog-outline.svg';
-import QueueListSvg from '@new-zion/assets/svg/QueueList.svg';
-import BriefcaseSvg from '@new-zion/assets/svg/Briefcase.svg';
-import ChartBarSvg from '@new-zion/assets/svg/chartBar.svg';
-import Account from '@new-zion/assets/svg/user-circle-outline.svg';
-import Start from '@new-zion/assets/svg/StartLinear.svg';
-import Affiliate from '@new-zion/assets/svg/group.svg';
-import Russia from '@new-zion/assets/svg/ru.svg';
-import UnitedKingdom from '@new-zion/assets/svg/gb.svg';
-import HelpIcon from '@new-zion/assets/svg/help.svg';
+import cashOutlineSvg from '/assets/BankNotes.svg';
+import cogOutlineSvg from '/assets/cog-outline.svg';
+import queueListSvg from '/assets/QueueList.svg';
+import briefcaseSvg from '/assets/Briefcase.svg';
+import chartBarSvg from '/assets/chartBar.svg';
+import account from '/assets/user-circle-outline.svg';
+import affiliate from '/assets/group.svg';
+import russia from '/assets/ru.svg';
+import unitedKingdom from '/assets/gb.svg';
+import helpIcon from '/assets/help.svg';
+import startIconActive from '/assets/StartLinear.svg';
 import { ILanguageSelect, INavItem } from '@merchant/core/models';
 
 export const sidebarTop: Array<INavItem> = [
   {
     title: 'sidebar.start',
-    icon: <Start />,
+    icon: startIconActive,
     path: '/',
   },
   {
     title: 'sidebar.wallet',
-    icon: <CashOutlineSvg />,
+    icon: cashOutlineSvg,
     path: '/wallet',
   },
   {
     title: 'sidebar.paymentTools',
-    icon: <BriefcaseSvg />,
+    icon: briefcaseSvg,
     path: '/payment-tools',
   },
   {
     title: 'sidebar.transactions',
-    icon: <QueueListSvg />,
+    icon: queueListSvg,
     path: '/transactions',
   },
   {
     title: 'sidebar.analytics',
-    icon: <ChartBarSvg />,
+    icon: chartBarSvg,
     path: '/analytics',
   },
   {
     title: 'sidebar.affiliate',
-    icon: <Affiliate />,
+    icon: affiliate,
     path: '/affiliate',
   },
 ];
@@ -47,17 +47,17 @@ export const sidebarTop: Array<INavItem> = [
 export const sidebarBottom: Array<INavItem> = [
   {
     title: 'sidebar.settings',
-    icon: <CogOutlineSvg />,
+    icon: cogOutlineSvg,
     path: '/settings',
   },
   {
     title: 'sidebar.account',
-    icon: <Account />,
+    icon: account,
     path: '/account',
   },
   {
     title: 'Help',
-    icon: <HelpIcon />,
+    icon: helpIcon,
     path: '/help',
   },
 ];
@@ -66,11 +66,11 @@ export const language: Array<ILanguageSelect> = [
   {
     title: 'English',
     value: 'en',
-    icon: <UnitedKingdom />,
+    icon:  unitedKingdom,
   },
   {
     title: 'Russia',
     value: 'ru',
-    icon: <Russia />,
+    icon: russia,
   },
 ];

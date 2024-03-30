@@ -9,7 +9,6 @@ import {
   paymentsListHeaderTableMiniMobile,
   paymentsListHeaderTableMobile,
 } from '@merchant/app/modules/transactions/core/constant';
-import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '/assets/eye.svg';
 import {
   IPaymentTable,
@@ -142,7 +141,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                         setInformationModal(row);
                       }}
                     >
-                      <img src={EyeIcon} alt="#" style={{ width: '20 px', height: '20px', opacity: '0.6' }}/>
+                      <img src={EyeIcon} alt="#" style={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}/>
                     </TableCell>
                   </TableRow>
                 ))}

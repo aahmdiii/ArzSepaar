@@ -37,7 +37,7 @@ const TokenTable: FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
                       sx={{ whiteSpace: 'nowrap', cursor: 'pointer' }}
                     >
                       {row.token}
-                      <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6 }} />
+                      <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6, cursor: 'pointer' }} />
                     </Box>
                   </TableCell>
                   <TableCell align="left">

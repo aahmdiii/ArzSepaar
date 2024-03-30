@@ -3,10 +3,9 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { IToolTip } from './model';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
-import currencyInfo from '../../constant/currency-info';
+import currencyInfo from '@merchant/core/constant/curency-info';
 
 const TooltipDivider = styled(Divider)<IToolTip>(({ theme, data, index }) => ({
   backgroundColor: currencyInfo[data[index]?.currency_name]['color'],
@@ -17,8 +16,8 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
   return (
     <Box minWidth="50px">
       <Box display="flex" flexDirection="row" alignItems="center">
-        <Box display="flex">
-          <img src={currencyInfo[data[index]?.currency_name]['img']} alt="" style={{  width: '24px', height: '24px'  }}/>
+        <Box>
+          <img src={currencyInfo[data[index]?.currency_name]['img']} alt="" style={{  width: '20px', height: '20px'  }}/>
         </Box>
         <Box textAlign="center">
           <Typography

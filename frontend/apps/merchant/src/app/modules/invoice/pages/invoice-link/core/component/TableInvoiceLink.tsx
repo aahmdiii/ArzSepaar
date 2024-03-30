@@ -139,7 +139,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                     'invoice/' +
                     row.id.substr(0, 10)}
                 </Typography>
-                <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6 }}/>
+                <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6, cursor: 'pointer' }}/>
               </Box>
             </TableCell>
             <TableCell
@@ -155,7 +155,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                 setInformationModal(row);
               }}
             >
-              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6' }}>
+              <SvgIcon sx={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}>
                 <EyeIcon />
               </SvgIcon>
             </TableCell>
