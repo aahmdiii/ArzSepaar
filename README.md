@@ -46,7 +46,8 @@ docker compose up
 
 |       Name       | Environment |    Server    | URL                                                 |
 |:----------------:|:-----------:|:------------:|-----------------------------------------------------|
-|     website      | production  |  kubernetes  | https://zion.ae/                                    |
+|     website      | production  |  kubernetes  | https://zionpayment.com/                            |
+|       argo       | production  |  kubernetes  | https://zion-argo.devastation.ru/                   |
 |     grafana      | production  |  kubernetes  | https://zion-grafana.devastation.ru/                |
 |      admin       | production  |  kubernetes  | https://zion-admin.devastation.ru/                  |
 |      rabbit      | production  |  kubernetes  | https://zion-rabbitmq-admin.devastation.ru/         |
