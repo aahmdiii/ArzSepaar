@@ -1,10 +1,12 @@
 // @ts-ignore
 import ErrorImage from '@new-zion/assets/svg/error_img.svg?url';
 import Box from '@mui/material/Box';
-import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { FC } from 'react';
+export interface IError404 {
+  profile?: any
+}
 
-const Error404 = ()=> {
-  const { profile } = useShopContext();
+const Error404:FC<IError404> = ({ profile }) => {
   return (
     <Box display="flex" justifyContent="center" flexDirection="column" alignItems="center" height="77vh">
       <img

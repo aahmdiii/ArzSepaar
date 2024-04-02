@@ -7,16 +7,17 @@ import Error401 from './components/Error401';
 import {FC} from 'react';
 
 type Auth = {
-  auth: string
+  auth: string,
+  profile?: any
 }
-const AuthError:FC<Auth> = ({auth})=> {
+const AuthError:FC<Auth> = ({auth, profile})=> {
   return (
     <Routes>
       <Route element={<ErrorsLayout />}>
         <Route path="500" element={<Error500 auth={auth} />} />
         <Route path="403" element={<Error500 auth={auth} />} />
         <Route path="401" element={<Error401 auth={auth} />} />
-        <Route index element={<Error404 />} />
+        <Route index element={<Error404  />} />
       </Route>
     </Routes>
   );
