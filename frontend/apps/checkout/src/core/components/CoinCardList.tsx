@@ -3,11 +3,10 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import React, {FC, useState} from 'react';
 import {CoinCardItem} from '@checkout/core/style';
-import SvgIcon from '@mui/material/SvgIcon';
-import {currencyInfo} from '@new-zion/theme-ui';
 import {IShopCurrency} from '@checkout/core/models';
 import CircularProgress from '@mui/material/CircularProgress/CircularProgress';
 import Box from '@mui/material/Box';
+import currencyInfo from '@checkout/core/constant/curency-info';
 
 type Props = {
   currencies: IShopCurrency[];
@@ -30,7 +29,7 @@ const CoinCardList: FC<Props> = ({currencies, onSelect, isLoadingGenerate}) => {
             disabled={isLoadingGenerate}
           >
             <Box display={'flex'} gap={'14px'}>
-              <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '60px', height: '60px' }}/>
+              <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '40px', height: '40px', margin: 'auto' }}/>
               <Stack>
                 <Typography variant={'largeBold'} color={'tertiary.600'}>
                   {item.coin_name}

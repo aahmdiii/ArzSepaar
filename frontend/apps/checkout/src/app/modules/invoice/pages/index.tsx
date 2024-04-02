@@ -1,6 +1,6 @@
 import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext, useState} from 'react';
 import {
   footerText,
   initialInvoice,

@@ -4,12 +4,12 @@ import TooltipNetwork from '../tooltip-network';
 import { IMultiPercentage, IData } from './model';
 import { Percent, ZionWrapper } from './styled';
 
-const MultiPercentage: FC<IMultiPercentage> = ({ data }) => {
+const MultiPercentage: FC<IMultiPercentage> = ({ data, currencyList }) => {
   return (
     <ZionWrapper>
       {data?.map((item: IData, index: number) => (
         <Tooltip
-          title={<TooltipNetwork index={index} data={data} />}
+          title={<TooltipNetwork index={index} data={data} currencyList={currencyList} />}
           arrow
           key={index}
         >

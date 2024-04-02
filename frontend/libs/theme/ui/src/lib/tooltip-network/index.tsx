@@ -1,23 +1,23 @@
 import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { IToolTip } from './model';
+import { IToolTip, ITooltipDivider } from './model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
-import currencyInfo from '@merchant/core/constant/curency-info';
+import { currencyInfo } from '@new-zion/theme-ui';
 
-const TooltipDivider = styled(Divider)<IToolTip>(({ theme, data, index }) => ({
+const TooltipDivider = styled(Divider)<ITooltipDivider>(({ theme, data, index }) => ({
   backgroundColor: currencyInfo[data[index]?.currency_name]['color'],
   width: '100%',
   marginTop: '5px',
 }));
-const TooltipNetwork: FC<IToolTip> = ({ data, index }) => {
+const TooltipNetwork: FC<IToolTip> = ({ data, index, currencyList }) => {
   return (
     <Box minWidth="50px">
       <Box display="flex" flexDirection="row" alignItems="center">
         <Box>
-          <img src={currencyInfo[data[index]?.currency_name]['img']} alt="" style={{  width: '20px', height: '20px'  }}/>
+          <img src={currencyList[data[index]?.currency_name]['img']} alt="" style={{  width: '20px', height: '20px'  }}/>
         </Box>
         <Box textAlign="center">
           <Typography

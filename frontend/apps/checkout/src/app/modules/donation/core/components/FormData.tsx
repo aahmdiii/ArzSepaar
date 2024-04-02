@@ -3,8 +3,6 @@ import Typography from '@mui/material/Typography';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Box from '@mui/material/Box';
-import SvgIcon from '@mui/material/SvgIcon';
-import { currencyInfo } from '@new-zion/theme-ui';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import React, { FC } from 'react';
@@ -12,6 +10,7 @@ import {
   IDonation,
   IDonationDtoOut,
 } from '@checkout/app/modules/donation/core/model';
+import currencyInfo from '@checkout/core/constant/curency-info';
 
 type Props = {
   donation: IDonation;
@@ -34,9 +33,11 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
         >
           {donation?.shop_currencies.map((item, index) => (
             <MenuItem value={item.name} key={index}>
-              <Box display={'flex'} alignItems={'center'} gap={2}>
-                  <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '28px', height: '28px', marginLeft: 0.5  }}/>
-                {item.currency_name}
+              <Box display={'flex'} alignItems={'center'}>
+                  <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '28px', height: '28px', margin: 'auto' }}/>
+                <Typography>
+                  {item.currency_name}
+                </Typography>
               </Box>
             </MenuItem>
           ))}

@@ -5,7 +5,6 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 
 const Error404 = ()=> {
   const { profile } = useShopContext();
-  console.log(profile)
   return (
     <Box display="flex" justifyContent="center" flexDirection="column" alignItems="center" height="77vh">
       <img

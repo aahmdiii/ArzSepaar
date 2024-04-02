@@ -10,6 +10,7 @@ import {useTranslation} from 'react-i18next';
 import Divider from '@mui/material/Divider';
 import FilterTab from '@merchant/app/modules/analytics/core/component/FilterTab';
 import moment from 'moment';
+import currencyInfo from '@merchant/core/constant/curency-info';
 
 const CurrencyStatistics: FC = () => {
   const [dailyCurrenciesList, setDailyCurrenciesList] = useState<
@@ -86,7 +87,7 @@ const CurrencyStatistics: FC = () => {
           setIsShowAllTime={setIsShowAllTime}
           setTypeUnit={() => null}
         />
-        <MultiPercentage data={dailyCurrenciesList}/>
+        <MultiPercentage data={dailyCurrenciesList} currencyList={currencyInfo}/>
       </Box>
       <Divider/>
       <TableCurrency data={dailyCurrenciesList} isLoading={isLoading}/>

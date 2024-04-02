@@ -1,3 +1,4 @@
+
 export interface IData {
   currency_name: string;
   amount: number;
@@ -9,6 +10,17 @@ export interface IPercent {
   percentage?: number;
 }
 
-export interface IMultiPercentage {
+export interface CoinInfo {
+  color: string;
+  img: string;
+}
+
+
+export interface ICurrencyList{
+  currencyList: Record<string, CoinInfo>
+}
+
+
+export interface IMultiPercentage extends ICurrencyList{
   data?: IData[];
 }
