@@ -67,3 +67,17 @@ docker compose up
 |      static      | development | 158.160.5.44 | https://dev-zion-static.devastation.ru/             |
 |  provider panel  | development | 158.160.5.44 | https://dev-zion-provider-panel.devastation.ru/     |
 |   provider api   | development | 158.160.5.44 | https://dev-zion-provider-api.devastation.ru/       |
+
+# Encrypt and decrypt
+
+Generate a new private key:
+
+```shell
+ssh-keygen -t rsa -b 4096 -C "keymaster@zionpayment.com"
+```
+
+encode to base64:
+
+```shell
+base64 -w 0 ~/.ssh/id_rsa
+```
