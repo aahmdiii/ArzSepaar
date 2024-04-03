@@ -5,14 +5,14 @@ import MasterStart from '@merchant/app/modules/start/pages/master';
 import Faq from '@merchant/app/modules/faq/pages';
 import { ShopProvider, useShopContext } from '@merchant/core/context/ShopProvider';
 import {AllShopProvider} from '@merchant/core/context/AllShopProvider';
-import {AuthError, ErrorsPage} from '@new-zion/theme-ui'
+import {ErrorsPage} from '@new-zion/theme-ui'
+import AuthError from '@merchant/app/modules/auth-error/AuthError';
 
 function AppRoutes () {
-  const { profile } = useShopContext();
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="auth/error/*" element={<AuthError auth={import.meta.env.VITE_AUTH} profile={profile}/>}/>
+        <Route path="auth/error/*" element={<AuthError auth={import.meta.env.VITE_AUTH} />}/>
         <Route element={<ShopProvider/>}>
           <Route element={<AllShopProvider/>}>
             <Route element={<App/>}>
