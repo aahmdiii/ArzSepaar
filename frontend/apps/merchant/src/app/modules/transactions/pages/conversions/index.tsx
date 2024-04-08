@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {DateSelect, FilterContainer, ZionSelect,} from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ZionSelect, } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import {conversionsTransactionStatus} from '@merchant/app/modules/transactions/core/constant';
@@ -15,6 +15,7 @@ import {useTranslation} from 'react-i18next';
 import {IGridSection} from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment/moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
+import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -27,6 +28,8 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
 const Conversions: FC = () => {
   const { currentShop } = useShopContext();
   const [isShowDatePickerAllTime, setShowDatePickerAllTime] = useState(true);
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [fieldInput, setFieldInput] = useState({
     status: '',
     currency__name: '',
@@ -54,6 +57,10 @@ const Conversions: FC = () => {
       { id: currentShop?.id, params: filterParams },
       {
         onSuccess: ({ data }) => {
+          setColumnExcel([]);
+          if (data.count > 0) {
+            createColumn(data.results[0]);
+          }
           setConversionsList(data.results);
           setCountPage(data.count);
         },
@@ -174,19 +181,19 @@ const Conversions: FC = () => {
     );
   };
 
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const acceptedDatePicker = () => {
-    setShowDatePickerAllTime(false);
-    setFieldInput((prevState) => ({
-      ...prevState,
-      created_at__gt: moment(datePickerState[0]?.toString())
-        .startOf('day')
-        .format(),
-      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
-    }));
-    setIsDatePickerOpen(false);
+    if (datePickerState.length > 0) {
+      setShowDatePickerAllTime(false);
+      setFieldInput((prevState) => ({
+        ...prevState,
+        created_at__gt: moment(datePickerState[0]?.toString())
+          .startOf('day')
+          .format(),
+        created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
+      }));
+    }
   };
 
   const resetDatePicker = () => {
@@ -209,12 +216,13 @@ const Conversions: FC = () => {
           isLoading={isLoadingData}
           isLoadingPdf={isLoadingPdf}
           isLoadingExcel={isLoadingExcel}
-          dataForDownload={excelData}
+          dataForDownloadExcel={excelData}
+          setDataForDownloadExcel={setExcelData}
+          columnsExcel={columnExcel}
           dataForDownloadPdf={dataDownloadPdf}
-          dataExportExcel={() => downloadExcel()}
+          dataExportExcel={downloadExcel}
           dataExportPdf={() => downloadDataPdf()}
           applyPdf={() => downloadDataPdf()}
-          applyExcel={() => downloadExcel()}
         >
           <Grid container gap={1}>
             <GridSection>

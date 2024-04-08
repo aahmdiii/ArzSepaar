@@ -27,7 +27,7 @@ export const CurrencyBox = styled(Box)(({ theme }) => ({
 export const CoinButton = styled(Button)<ICurrencyButton>(
   ({ theme, activeCurrency }) => ({
     display: 'flex',
-    gap: 1,
+    gap: 2,
     padding: '7px 12px',
     margin: 0,
     color: (theme.palette.tertiary as ZionColor)['600'],

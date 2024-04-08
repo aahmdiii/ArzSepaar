@@ -20,7 +20,7 @@ import {
   IOptionSelect,
 } from '@merchant/app/modules/invoice/core/model';
 import TableCreateSubscription from '@merchant/app/modules/invoice/pages/subscribtion/components/TableCreateSubscription';
-import * as XLSX from 'xlsx';
+import readXlsxFile from 'read-excel-file';
 import { toast } from 'react-toastify';
 import CircularProgress from '@mui/material/CircularProgress';
 
@@ -185,26 +185,19 @@ const EditSubscription = () => {
 
   const handleFileChange = (event: any) => {
     const file = event.target.files[0];
-    const reader = new FileReader();
-
-    reader.onload = function (e: any) {
-      const data = new Uint8Array(e.target.result);
-      const workbook = XLSX.read(data, { type: 'array' });
-      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
-      jsonData.slice(1).map((item: any) =>
-        setSubscription((prevState) => ({
-          ...prevState,
-          customers: [
-            ...prevState.customers,
-            {
-              email: item.toString(),
-            },
-          ],
-        }))
-      );
-    };
-    reader.readAsArrayBuffer(file);
+    readXlsxFile(file).then((rows) => {
+      rows.slice(1).map((item: any) => {
+          setSubscription((prevState) => ({
+              ...prevState,
+              customers: [
+                  ...prevState.customers,
+                  {
+                      email: item.toString(),
+                  },
+              ],
+          }))
+      });
+    })
   };
 
   return (

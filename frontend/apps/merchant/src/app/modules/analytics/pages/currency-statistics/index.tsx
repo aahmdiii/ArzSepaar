@@ -23,6 +23,7 @@ const CurrencyStatistics: FC = () => {
   const [createdAtGt, setCreatedAtGt] = useState('');
   const [createdAtLt, setCreatedAtLt] = useState('');
   const [isShowAllTime, setIsShowAllTime] = useState(true);
+  const [timeUnit, setTimeUnit] = useState('year');
 
   useEffect(() => {
     getDailyCurrenciesDeposit(
@@ -59,14 +60,20 @@ const CurrencyStatistics: FC = () => {
 
   const [datePickerField, setDatePickerField] = useState<string[]>([]);
   const acceptedDatePicker = () => {
-    setIsShowAllTime(false);
-    const start = moment(datePickerField[0].toString()).startOf('day').format();
-    setCreatedAtGt(start);
-    const end = moment(datePickerField[1].toString()).endOf('day').format();
-    setCreatedAtLt(end);
+    if (datePickerField.length > 0) {
+      setIsShowAllTime(false);
+      const start = moment(datePickerField[0].toString()).startOf('day').format();
+      setCreatedAtGt(start);
+      const end = moment(datePickerField[1].toString()).endOf('day').format();
+      setCreatedAtLt(end);
+    } else {
+      resetDatePicker();
+    }
   };
 
   const resetDatePicker = () => {
+    setTimeUnit('years');
+    setIsShowAllTime(true);
     setDatePickerField([]);
     setCreatedAtGt('');
     setCreatedAtGt('');
@@ -86,6 +93,8 @@ const CurrencyStatistics: FC = () => {
           isShowAllTime={isShowAllTime}
           setIsShowAllTime={setIsShowAllTime}
           setTypeUnit={() => null}
+          timeUnit={timeUnit}
+          setTimeUnit={setTimeUnit}
         />
         <MultiPercentage data={dailyCurrenciesList} currencyList={currencyInfo}/>
       </Box>

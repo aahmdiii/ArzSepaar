@@ -1,4 +1,4 @@
-import React, {FC, useState} from 'react';
+import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import FilterDateCard from '../component/FilterDateCard';
 import ChartTypeTab from '../component/ChartTypeTab';
@@ -30,6 +30,8 @@ export interface IFilterTab {
   acceptDatePicker: () => void;
   isShowAllTime: boolean;
   setIsShowAllTime: (event: boolean) => void;
+  setTimeUnit: React.Dispatch<React.SetStateAction<string>>
+  timeUnit: string
 }
 
 const FilterTab: FC<IFilterTab> = ({
@@ -44,9 +46,11 @@ const FilterTab: FC<IFilterTab> = ({
   isShowAllTime = false,
   setIsShowAllTime,
   setChartType,
-  chartType
+  chartType,
+  timeUnit,
+  setTimeUnit
 }) => {
-  const [timeUnit, setTimeUnit] = useState('year');
+  // const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
   const month = () => {
     setCreatedAtLt(moment(date).format());

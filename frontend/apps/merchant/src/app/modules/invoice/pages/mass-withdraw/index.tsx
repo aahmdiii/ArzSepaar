@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {DateSelect, FilterContainer, ZionBaseCard,} from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ZionBaseCard, } from '@new-zion/theme-ui';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import TableSection from './components/TableSection';
@@ -21,6 +21,7 @@ import {ZionColor} from '@mui/material/styles/createPalette';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import moment from 'moment/moment';
+import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -48,6 +49,8 @@ const MassPayouts: FC = () => {
     created_at__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
+  const [ columnExcel, setColumnExcel ] = useState<object[]>([]);
+  const { createColumn } = createColumnExcel({ setColumnExcel } );
   const {
     mutate: getMassWithdrawal,
     isLoading,
@@ -60,6 +63,9 @@ const MassPayouts: FC = () => {
       {
         onSuccess: ({ data }) => {
           setMassWithdrawalList(data.results);
+          if (data.count > 0) {
+            createColumn(data.results[0]);
+          }
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
             setTotalCount(data.count);
@@ -190,19 +196,19 @@ const MassPayouts: FC = () => {
     );
   };
 
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const acceptedDatePicker = () => {
-    setShowDatePickerAllTime(false);
-    setInputValues((prevState) => ({
-      ...prevState,
-      created_at__gt: moment(datePickerState[0]?.toString())
-        .startOf('day')
-        .format(),
-      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
-    }));
-    setIsDatePickerOpen(false);
+    if (datePickerState.length > 0) {
+      setShowDatePickerAllTime(false);
+      setInputValues((prevState) => ({
+        ...prevState,
+        created_at__gt: moment(datePickerState[0]?.toString())
+          .startOf('day')
+          .format(),
+        created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
+      }));
+    }
   };
 
   const resetDatePicker = () => {
@@ -238,22 +244,14 @@ const MassPayouts: FC = () => {
           totalCount={totalCount}
           isLoadingPdf={isLoadingPdf}
           isLoadingExcel={isLoadingExcel}
-          dataForDownload={excelData}
+          dataForDownloadExcel={excelData}
+          setDataForDownloadExcel={setExcelData}
+          columnsExcel={columnExcel}
           dataForDownloadPdf={dataDownloadPdf}
           dataExportExcel={() => downloadExcel()}
           dataExportPdf={() => downloadDataPdf()}
           applyPdf={() => {
             getMassWithdrawalForExportPdf({
-              id: currentShop?.id,
-              params: {
-                reference__icontains: inputValues.reference__icontains,
-                created_at__gt: inputValues.created_at__gt,
-                created_at__lt: inputValues.created_at__lt,
-              },
-            });
-          }}
-          applyExcel={() => {
-            getMassWithdrawalForExportExcel({
               id: currentShop?.id,
               params: {
                 reference__icontains: inputValues.reference__icontains,

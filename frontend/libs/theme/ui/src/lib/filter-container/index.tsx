@@ -20,15 +20,16 @@ import Divider from '@mui/material/Divider';
 const FilterContainer: FC<IFilterContainer> = ({
   children,
   apply,
-  applyExcel,
+  columnsExcel,
   fileName,
   dataExportExcel,
   dataExportPdf,
   closeFilter,
   totalCount,
   isLoadingExcel,
-  dataForDownload,
   dataForDownloadPdf,
+  dataForDownloadExcel,
+  setDataForDownloadExcel,
   isLoadingPdf,
   isLoading,
   isExport = true,
@@ -110,9 +111,10 @@ const FilterContainer: FC<IFilterContainer> = ({
                         <ExportExcel
                           fileName={fileName}
                           clickForDownload={dataExportExcel}
-                          dataForDownload={dataForDownload}
                           isLoading={isLoadingExcel}
-                          apply={applyExcel}
+                          columnsExcel={columnsExcel as object[]}
+                          dataForDownload={dataForDownloadExcel}
+                          setDataForDownloadExcel={setDataForDownloadExcel}
                         />
                       </MenuItem>
                     </Menu>

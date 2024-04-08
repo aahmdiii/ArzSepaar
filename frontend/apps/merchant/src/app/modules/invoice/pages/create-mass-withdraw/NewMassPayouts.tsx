@@ -9,18 +9,29 @@ import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
-import * as XLSX from 'xlsx';
+import readXlsxFile from 'read-excel-file';
+import { useExcelJS } from "react-use-exceljs";
 import TextField from '@mui/material/TextField';
 import TableMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-withdraw/component/TableMassPayouts';
 import { useMutation } from '@tanstack/react-query';
 import { massWithdrawals } from '@merchant/app/modules/invoice/core/service';
 import { IReadExcel } from '@merchant/app/modules/invoice/core/model';
 import OTP from '@merchant/app/modules/invoice/core/components/OTP';
-import { excelTemplate } from '@merchant/app/modules/invoice/core/constant';
+import { columnsExcel, excelTemplate } from '@merchant/app/modules/invoice/core/constant';
 import { toast } from 'react-toastify';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 
 const NewMassPayouts: FC = () => {
+  const excel = useExcelJS({
+    filename: "template.xlsx",
+    worksheets: [
+      {
+        name: "Sheet 1",
+        columns: columnsExcel,
+      },
+    ],
+  })
+
   const { currentShop } = useShopContext();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -30,22 +41,12 @@ const NewMassPayouts: FC = () => {
     massWithdrawals.usePostMassPayoutCreate
   );
   const handleExport = () => {
-    const worksheet = XLSX.utils.aoa_to_sheet(excelTemplate);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet 1');
-    XLSX.writeFile(workbook, 'template-mass-withdraw.xlsx');
+    excel.download(excelTemplate)
   };
   const handleFileChange = (event: any) => {
     setReaderCsv([]);
-    const file = event.target.files[0];
-    const reader = new FileReader();
-
-    reader.onload = function (e: any) {
-      const data = new Uint8Array(e.target.result);
-      const workbook = XLSX.read(data, { type: 'array' });
-      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
-      jsonData.slice(1).map((item: any) => {
+    readXlsxFile(event.target.files[0]).then((rows) => {
+      rows.slice(1).map((item: any) => {
         setReaderCsv((prevState) => [
           ...prevState,
           {
@@ -56,8 +57,7 @@ const NewMassPayouts: FC = () => {
           },
         ]);
       });
-    };
-    reader.readAsArrayBuffer(file);
+    })
   };
 
   const createMassPayouts = (event: string) => {

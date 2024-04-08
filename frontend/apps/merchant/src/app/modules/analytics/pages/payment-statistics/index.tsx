@@ -18,6 +18,7 @@ const PaymentStatistics: FC = () => {
   const { currentShop } = useShopContext();
   const [chartType, setChartType] = useState('line');
   const [chartList, setChartList] = useState<IChart[]>([]);
+  const [timeUnit, setTimeUnit] = useState('year');
   const date = moment.now();
   const [createdAtGt, setCreatedAtGt] = useState('');
   const [createdAtLt, setCreatedAtLt] = useState('');
@@ -94,14 +95,21 @@ const PaymentStatistics: FC = () => {
   chartList?.map((i) => TotalAmount(i));
   const [datePickerField, setDatePickerField] = useState<string[]>([]);
   const acceptedDatePicker = () => {
-    setIsShowAllTime(false);
-    const start = moment(datePickerField[0].toString()).startOf('day').format();
-    setCreatedAtGt(start);
-    const end = moment(datePickerField[1].toString()).endOf('day').format();
-    setCreatedAtLt(end);
+    debugger
+    if (datePickerField.length > 0) {
+      setIsShowAllTime(false);
+      const start = moment(datePickerField[0].toString()).startOf('day').format();
+      setCreatedAtGt(start);
+      const end = moment(datePickerField[1].toString()).endOf('day').format();
+      setCreatedAtLt(end);
+    } else {
+     resetDatePicker();
+    }
   };
 
   const resetDatePicker = () => {
+    setTimeUnit('years');
+    setIsShowAllTime(true);
     setDatePickerField([]);
     setCreatedAtGt('');
     setCreatedAtGt('');
@@ -122,6 +130,8 @@ const PaymentStatistics: FC = () => {
         setIsShowAllTime={setIsShowAllTime}
         setChartType={setChartType}
         chartType={chartType}
+        setTimeUnit={setTimeUnit}
+        timeUnit={timeUnit}
       />
       {chartType === 'bar' ? (
         <Box

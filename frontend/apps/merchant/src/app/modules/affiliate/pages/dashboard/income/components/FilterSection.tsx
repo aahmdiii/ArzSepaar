@@ -32,6 +32,7 @@ const FilterSection: FC<IFilterIncomesSection> = ({
   closeFilter,
   totalCount,
   datePickerState,
+  columnExcel,
   setDatePickerState
 }) => {
   const { currentShop } = useShopContext();
@@ -95,13 +96,15 @@ const FilterSection: FC<IFilterIncomesSection> = ({
   };
 
   const acceptedDatePicker = () => {
-    setInputValues({
-      ...inputValues,
-      created_at__gt: moment(datePickerState[0]?.toString())
-        .startOf('day')
-        .format(),
-      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
-    });
+    if (datePickerState.length > 0) {
+      setInputValues({
+        ...inputValues,
+        created_at__gt: moment(datePickerState[0]?.toString())
+          .startOf('day')
+          .format(),
+        created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
+      });
+    }
   };
 
   const handleInputChange = (field: string, value: string | number) => {
@@ -117,12 +120,13 @@ const FilterSection: FC<IFilterIncomesSection> = ({
       totalCount={totalCount}
       isLoadingPdf={isLoadingPdf}
       isLoadingExcel={isLoadingExcel}
-      dataForDownload={excelData}
+      dataForDownloadExcel={excelData}
+      setDataForDownloadExcel={setExcelData}
+      columnsExcel={columnExcel}
       dataForDownloadPdf={dataDownloadPdf}
       dataExportExcel={() => downloadExcel()}
       dataExportPdf={() => downloadDataPdf()}
       applyPdf={() => downloadDataPdf()}
-      applyExcel={() => downloadExcel()}
     >
       <Box display="flex" gap={2} flexWrap="wrap">
         <Grid container spacing={2}>

@@ -11,7 +11,7 @@ import React, {FC, useEffect, useState} from 'react';
 import TextField from '@mui/material/TextField';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
-import * as XLSX from 'xlsx';
+import readXlsxFile from 'read-excel-file';
 import {useMutation} from '@tanstack/react-query';
 import {subscriptionService} from '@merchant/app/modules/invoice/core/service';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
@@ -20,9 +20,6 @@ import TableCreateSubscription
   from '@merchant/app/modules/invoice/pages/subscribtion/components/TableCreateSubscription';
 import {IOptionSelect} from '@merchant/app/modules/settings/core/model';
 import {toast} from 'react-toastify';
-import Question from '@new-zion/assets/svg/question.svg';
-import Tooltip from '@mui/material/Tooltip';
-import {ZionColor} from '@mui/material/styles/createPalette';
 import CircularProgress from '@mui/material/CircularProgress';
 
 export interface IFieldSubscription {
@@ -95,14 +92,8 @@ const CreateSubscription = () => {
 
   const handleFileChange = (event: any) => {
     const file = event.target.files[0];
-    const reader = new FileReader();
-
-    reader.onload = function (e: any) {
-      const data = new Uint8Array(e.target.result);
-      const workbook = XLSX.read(data, {type: 'array'});
-      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-      const jsonData = XLSX.utils.sheet_to_json(worksheet, {header: 1});
-      jsonData.slice(1).map((item: any) => {
+    readXlsxFile(file).then((rows) => {
+      rows.slice(1).map((item: any) => {
         setCreateNewSubscriptionField((prevState) => ({
           ...prevState,
           customers: [
@@ -111,10 +102,9 @@ const CreateSubscription = () => {
               email: item.toString(),
             },
           ],
-        }));
+        }))
       });
-    };
-    reader.readAsArrayBuffer(file);
+    });
   };
 
   const createSubscription = () => {

@@ -11,10 +11,13 @@ import baggage from '@new-zion/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 import TableSection from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history/components/TableSection';
 import FilterSection from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history/components/FilterSection';
+import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 
 const WithdrawalHistory: FC = () => {
   const { currentShop } = useShopContext();
   const [withdrawalData, setWithdrawalData] = useState<IWithdrawalHistory[]>();
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
   const [inputValues, setInputValues] = useState({
@@ -36,6 +39,10 @@ const WithdrawalHistory: FC = () => {
       {
         onSuccess: ({ data }) => {
           setWithdrawalData(data?.results);
+          setColumnExcel([]);
+          if (data.count > 0) {
+            createColumn(data.results[0]);
+          }
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
             setTotalCount(data.count);
@@ -139,6 +146,7 @@ const WithdrawalHistory: FC = () => {
     <Box>
       <StyledContainer>
         <FilterSection
+          excelColumns={columnExcel}
           setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>

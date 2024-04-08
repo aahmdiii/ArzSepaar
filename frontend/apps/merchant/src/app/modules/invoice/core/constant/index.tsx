@@ -125,8 +125,35 @@ export const titles: ITitles = {
 };
 
 export const excelTemplate = [
-  ['Currency', 'Address', 'Memo', 'Amount'],
-  ['USDTTRC20', 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4', '715270187', '2728.02'],
+  {
+    currency:'USDTTRC20',
+    address: 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4',
+    memo: '715270187',
+    amount: '2728.02',
+  },
+];
+
+export const columnsExcel= [
+  {
+    header: "Currency",
+    key: "currency",
+    width: 20,
+  },
+  {
+    header: "Address",
+    key: "address",
+    width: 100,
+  },
+  {
+    header: "Memo",
+    key: "memo",
+    width: 40,
+  },
+  {
+    header: "Amount",
+    key: "amount",
+    width: 20,
+  },
 ];
 
 

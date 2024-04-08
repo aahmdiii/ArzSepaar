@@ -1,8 +1,7 @@
 import React, {FC, ReactNode, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import {
-  DateInput,
-  DatePicker, DateSelect,
+  DateSelect,
   FilterContainer,
   ZionBaseCard,
 } from '@new-zion/theme-ui';
@@ -23,6 +22,7 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import moment from 'moment';
+import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -65,7 +65,9 @@ const InvoiceLink: FC = () => {
   });
   const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
   const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
-
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const { createColumn } = createColumnExcel({ setColumnExcel } );
+  const [datePickerState, setDatePickerState] = useState<string[]>([]);
   const {
     mutate: getInvoiceLink,
     isLoading: isLoadingGetInformation,
@@ -82,6 +84,9 @@ const InvoiceLink: FC = () => {
     data.results.map((item: IInvoiceListDto) => {
       invoiceList.push(item);
     });
+    if (count > 0) {
+      createColumn(data.results[0]);
+    }
     setInvoiceList(invoiceList);
     setCountInvoice(count);
   };
@@ -157,17 +162,17 @@ const InvoiceLink: FC = () => {
     );
   };
 
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
-  const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
   const acceptedDatePicker = () => {
-    setFilterField((prevState) => ({
-      ...prevState,
-      created_at__gt: moment(datePickerState[0]?.toString())
-        .startOf('day')
-        .format(),
-      created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
-    }));
+    if (datePickerState.length > 0) {
+      setFilterField((prevState) => ({
+        ...prevState,
+        created_at__gt: moment(datePickerState[0]?.toString())
+          .startOf('day')
+          .format(),
+        created_at__lt: moment(datePickerState[1]?.toString()).endOf('day').format(),
+      }));
+    }
   };
 
   const resetDatePicker = () => {
@@ -197,23 +202,14 @@ const InvoiceLink: FC = () => {
             totalCount={countInvoice}
             closeFilter={() => clearFilter()}
             isLoadingExcel={isLoadingExcel}
-            dataForDownload={excelData}
             dataForDownloadPdf={dataDownloadPdf}
-            dataExportExcel={() => downloadExcel()}
+            dataExportExcel={downloadExcel}
+            dataForDownloadExcel={excelData}
+            setDataForDownloadExcel={setExcelData}
+            columnsExcel={columnExcel}
             dataExportPdf={() => downloadDataPdf()}
             applyPdf={() => {
               getInvoiceLinkForExportPdf({
-                id: currentShop?.id,
-                params: {
-                  reference__icontains: filterField.reference__icontains,
-                  order_id__icontains: filterField.order_id__icontains,
-                  created_at__gt: filterField.created_at__gt,
-                  created_at__lt: filterField.created_at__lt,
-                },
-              });
-            }}
-            applyExcel={() => {
-              getInvoiceLinkForExportExcel({
                 id: currentShop?.id,
                 params: {
                   reference__icontains: filterField.reference__icontains,

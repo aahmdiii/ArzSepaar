@@ -192,6 +192,7 @@ export interface IFilterIncomesSection {
   totalCount: number;
   datePickerState: any;
   setDatePickerState:(values: string[]) => void;
+  columnExcel: object[]
 }
 
 export interface IFilterReferralsSection {
@@ -207,6 +208,7 @@ export interface IFilterReferralsSection {
   isLoading: boolean;
   closeFilter: () => void;
   totalCount: number;
+  columnExcel: object[]
 }
 
 export interface IFilterWithdrawalHistorySection {
@@ -230,4 +232,5 @@ export interface IFilterWithdrawalHistorySection {
   totalCount: number;
   datePickerState: any;
   setDatePickerState:(values: string[]) => void;
+  excelColumns: object[]
 }

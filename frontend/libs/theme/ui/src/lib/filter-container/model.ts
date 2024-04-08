@@ -1,9 +1,9 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 
 export interface IFilterContainer {
+  setDataForDownloadExcel?: React.Dispatch<React.SetStateAction<any>>;
   children?: ReactNode;
   apply?: () => void;
-  applyExcel?: () => void;
   applyPdf?: () => void;
   fileName?: string;
   dataExportExcel?: () => void;
@@ -11,9 +11,10 @@ export interface IFilterContainer {
   closeFilter?: () => void;
   totalCount?: number;
   isLoadingExcel?: boolean;
-  dataForDownload?: any;
   dataForDownloadPdf?: any;
   isLoadingPdf?: boolean;
   isLoading?: boolean;
   isExport?: boolean;
+  columnsExcel?: object[],
+  dataForDownloadExcel?: any,
 }

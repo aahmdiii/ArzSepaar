@@ -30,6 +30,7 @@ const FilterSection: FC<IFilterReferralsSection> = ({
   isLoading,
   closeFilter,
   totalCount,
+  columnExcel
 }) => {
   const { currentShop } = useShopContext();
   const { t } = useTranslation();
@@ -91,12 +92,13 @@ const FilterSection: FC<IFilterReferralsSection> = ({
       isLoading={isLoading}
       isLoadingPdf={isLoadingPdf}
       isLoadingExcel={isLoadingExcel}
-      dataForDownload={excelData}
+      columnsExcel={columnExcel}
+      dataForDownloadExcel={excelData}
+      setDataForDownloadExcel={setExcelData}
       dataForDownloadPdf={dataDownloadPdf}
       dataExportExcel={() => downloadExcel()}
       dataExportPdf={() => downloadDataPdf()}
       applyPdf={() => downloadDataPdf()}
-      applyExcel={() => downloadExcel()}
     >
       <Box display="flex" gap={2} flexWrap="wrap">
         <Grid container spacing={2}>

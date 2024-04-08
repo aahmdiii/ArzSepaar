@@ -11,6 +11,7 @@ import baggage from '@new-zion/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 import FilterSection from '@merchant/app/modules/affiliate/pages/dashboard/income/components/FilterSection';
 import TableSection from '@merchant/app/modules/affiliate/pages/dashboard/income/components/TableSection';
+import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 
 const Income: FC = () => {
   const [inputValues, setInputValues] = useState({
@@ -23,6 +24,8 @@ const Income: FC = () => {
 
   const [incomesData, setIncomesData] = useState<IIncomes[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [page, setPage] = useState(1);
   const { currentShop } = useShopContext();
   const {
@@ -36,6 +39,10 @@ const Income: FC = () => {
       {
         onSuccess: ({ data }) => {
           setIncomesData(data?.results);
+          setColumnExcel([]);
+          if (data.count > 0) {
+            createColumn(data.results[0]);
+          }
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
             setTotalCount(data.count);
@@ -138,6 +145,7 @@ const Income: FC = () => {
         <FilterSection
           setInputValues={setInputValues}
           inputValues={inputValues}
+          columnExcel={columnExcel}
           apply={() =>
             filterApply(
               inputValues.reference__icontains,

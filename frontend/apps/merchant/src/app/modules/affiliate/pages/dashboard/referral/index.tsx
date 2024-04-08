@@ -12,10 +12,13 @@ import baggage from '@new-zion/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 import TableSection from '@merchant/app/modules/affiliate/pages/dashboard/referral/components/TableSection';
 import FilterSection from '@merchant/app/modules/affiliate/pages/dashboard/referral/components/FilterSection';
+import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 
 const ReferralTable: FC = () => {
   const { currentShop } = useShopContext();
   const [referralData, setReferralData] = useState<IReferralTable[]>();
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);
   const [inputValues, setInputValues] = useState({
@@ -34,6 +37,10 @@ const ReferralTable: FC = () => {
       {
         onSuccess: ({ data }) => {
           setReferralData(data?.results);
+          setColumnExcel([]);
+          if (data.count > 0) {
+            createColumn(data.results[0]);
+          }
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
             setTotalCount(data.count);
@@ -112,6 +119,7 @@ const ReferralTable: FC = () => {
     <Box>
       <StyledContainer>
         <FilterSection
+          columnExcel={columnExcel}
           setInputValues={setInputValues}
           inputValues={inputValues}
           apply={() =>

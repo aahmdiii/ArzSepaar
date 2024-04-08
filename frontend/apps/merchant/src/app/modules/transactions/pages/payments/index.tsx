@@ -1,5 +1,5 @@
 import React, {FC, ReactNode, useEffect, useState} from 'react';
-import { DateSelect, FilterContainer, ZionSelect,} from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ZionSelect, } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -25,6 +25,7 @@ import {ZionColor} from '@mui/material/styles/createPalette';
 import {IGridSection} from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
+import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -41,6 +42,8 @@ const Payments: FC = () => {
   const { t } = useTranslation();
   const { currentShop } = useShopContext();
   const [paymentList, setPaymentList] = useState<IPaymentTable[]>([]);
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [fieldInput, setFieldInput] = useState<IFieldInput>({
     reference__icontains: '',
     transactions__transaction_hash__icontains: '',
@@ -56,8 +59,6 @@ const Payments: FC = () => {
   });
   const [countPage, setCountPage] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
-  const [isShowAllTime, setIsShowAllTime] = useState(true);
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
   const {
     mutate: getTransactions,
@@ -76,6 +77,10 @@ const Payments: FC = () => {
       { id: currentShop?.id, params: filterParams },
       {
         onSuccess: ({ data }) => {
+          setColumnExcel([]);
+          if (data.count > 0) {
+            createColumn(data.results[0]);
+          }
           setPaymentList(data.results);
           setCountPage(data.count);
         },
@@ -98,8 +103,6 @@ const Payments: FC = () => {
 
   const clearFilter = () => {
     setDatePickerState([]);
-    setIsShowAllTime(true)
-    setIsShowAllTime(true)
     setFieldInput({
       reference__icontains: '',
       transactions__transaction_hash__icontains: '',
@@ -171,6 +174,7 @@ const Payments: FC = () => {
         },
       }
     );
+    return data?.data.results;
   };
   const [dataDownloadPdf, setDataDownloadPdf] = useState();
 
@@ -203,19 +207,19 @@ const Payments: FC = () => {
 
 
   const acceptedDatePicker = () => {
-    setIsShowAllTime(false);
-    setFieldInput((prevState) => ({
-      ...prevState,
-      created_at__gt: moment
-      (datePickerState[0]?.toString())
-        .startOf('day')
-        .format(),
-      created_at__lt: moment
-      (datePickerState[1]?.toString())
-        .endOf('day')
-        .format(),
-    }));
-    setIsDatePickerOpen(false);
+    if (datePickerState.length > 0) {
+      setFieldInput((prevState) => ({
+        ...prevState,
+        created_at__gt: moment
+        (datePickerState[0]?.toString())
+          .startOf('day')
+          .format(),
+        created_at__lt: moment
+        (datePickerState[1]?.toString())
+          .endOf('day')
+          .format(),
+      }));
+    }
   };
 
   const resetDatePicker = () => {
@@ -238,12 +242,13 @@ const Payments: FC = () => {
           isLoading={loadingData}
           isLoadingPdf={isLoadingPdf}
           isLoadingExcel={isLoadingExcel}
-          dataForDownload={excelData}
+          dataForDownloadExcel={excelData}
+          setDataForDownloadExcel={setExcelData}
           dataForDownloadPdf={dataDownloadPdf}
-          dataExportExcel={() => downloadExcel()}
+          columnsExcel={columnExcel}
+          dataExportExcel={downloadExcel}
           dataExportPdf={() => downloadDataPdf()}
           applyPdf={() => downloadDataPdf()}
-          applyExcel={() => downloadExcel()}
         >
           <Grid container gap={1}>
             <GridSection>
