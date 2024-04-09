@@ -243,6 +243,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         "owner": ["exact"],
         "owner__email": ["icontains"],
         "active": ["exact"],
+        "mock": ["exact"],
         "auto_convert": ["exact"],
         "created_at": ["gt", "lt"],
     }
@@ -293,6 +294,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             "analytics": ["exact"],
             "affiliate_programs": ["exact"],
             "shop_settings": ["exact"],
+            "shop__mock": ["exact"],
         }
 
         def get_queryset(self: Self) -> QuerySet:
@@ -309,6 +311,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         filterset_fields = {
             "user": ["exact"],
             "user__email": ["icontains"],
+            "shop__mock": ["exact"],
             "created": ["gt", "lt"],
         }
         ordering_fields = ["created"]
@@ -332,6 +335,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             "auto_convert": ["exact"],
             "fee_paid_by_user": ["exact"],
             "commission_paid_by_user": ["exact"],
+            "shop__mock": ["exact"],
         }
         ordering_fields = ["created_at"]
 
@@ -351,6 +355,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             "name": ["icontains"],
             "page": ["exact"],
             "visited_count": ["gt", "lt"],
+            "shop__mock": ["exact"],
         }
         ordering_fields = ["created_at"]
 
@@ -383,6 +388,7 @@ class ShopIPViewSet(ModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
+        "shop__mock": ["exact"],
         "status": ["exact"],
         "address": ["icontains"],
     }
@@ -431,6 +437,7 @@ class ShopWalletViewSet(ModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
+        "shop__mock": ["exact"],
         "currency__name": ["exact"],
         "address": ["icontains"],
     }
@@ -446,6 +453,7 @@ class InvoiceViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "created_at": ["gt", "lt"],
         "shop": ["exact"],
+        "shop__mock": ["exact"],
         "reference": ["icontains"],
         "order_id": ["icontains"],
     }
@@ -509,6 +517,7 @@ class DonationLinkViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "created_at": ["gt", "lt"],
         "shop": ["exact"],
+        "shop__mock": ["exact"],
         "reference": ["icontains"],
         "slug": ["exact"],
     }
@@ -524,6 +533,7 @@ class PosLinkViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "created_at": ["gt", "lt"],
         "shop": ["exact"],
+        "shop__mock": ["exact"],
         "reference": ["icontains"],
         "slug": ["exact"],
     }
@@ -539,6 +549,7 @@ class SubscriptionViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "created_at": ["gt", "lt"],
         "shop": ["exact"],
+        "shop__mock": ["exact"],
         "currency__name": ["exact"],
         "reference": ["icontains"],
         "order_id": ["exact"],
@@ -555,6 +566,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "preliminary_transaction": ["exact"],
         "preliminary_transaction__shop": ["exact"],
+        "preliminary_transaction__shop__mock": ["exact"],
         "reference": ["icontains"],
         "order_id": ["icontains"],
         "transactions__transaction_hash": ["icontains"],
@@ -599,6 +611,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         "currency__name": ["exact"],
         "preliminary_transaction": ["exact"],
         "preliminary_transaction__shop": ["exact"],
+        "preliminary_transaction__shop__mock": ["exact"],
         "reference": ["icontains"],
         "address": ["icontains"],
         "status": ["exact"],
@@ -750,6 +763,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "preliminary_transaction": ["exact"],
         "preliminary_transaction__shop": ["exact"],
+        "preliminary_transaction__shop__mock": ["exact"],
         "status": ["exact"],
         "type": ["exact"],
         "currency__name": ["exact"],
@@ -892,6 +906,7 @@ class TransactionViewSet(ReadOnlyModelViewSet):
         "created_at": ["gt", "lt"],
         "block_date": ["gt", "lt"],
         "transaction_request__preliminary_transaction__shop": ["exact"],
+        "transaction_request__preliminary_transaction__shop__mock": ["exact"],
         "transaction_hash": ["exact"],
         "type": ["exact"],
     }
@@ -969,6 +984,7 @@ class HookViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "shop": ["exact"],
+        "shop__mock": ["exact"],
         "status": ["exact"],
     }
     ordering_fields = ["created_at"]
