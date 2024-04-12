@@ -9,8 +9,10 @@ import {ILanguageMenu} from './core/model/model';
 import Box from '@mui/material/Box';
 import {language} from './core/constant';
 import ListItemText from '@mui/material/ListItemText';
+import { useTranslation } from 'react-i18next'
 
 export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
+  const { i18n } = useTranslation();
   const [openMenuLang, setOpenMenuLang] = useState<null | HTMLElement>(null);
   const openLanguageMenu = Boolean(openMenuLang);
   const openListLanguage = (
@@ -22,6 +24,8 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
   };
   const closeListLanguage = (e: string) => {
     setOpenMenuLang(null);
+    i18n.changeLanguage(e);
+    localStorage.setItem('i18n', e)
   };
   return (
     <Box>

@@ -8,9 +8,9 @@ export const language: Array<ILanguageSelect> = [
     value: 'en',
     icon: <UnitedKingdom/>
   },
-  // {
-  //   title: 'Russia',
-  //   value: 'ru',
-  //   icon: <Russia/>
-  // }
+  {
+    title: 'Russia',
+    value: 'ru',
+    icon: <Russia/>
+  }
 ]
