@@ -126,6 +126,7 @@ from backend.clients.blockchain import (
     AsyncBlockchainClient,
     BlockchainClient,
 )
+from backend.clients.crystal_intelligence import AsyncCrystalIntelligenceClient
 from backend.clients.extractor import (
     AsyncExtractorClient,
 )
@@ -178,6 +179,8 @@ from backend.srvs.gateway.core.settings import (
     CHECKOUT_SUBSCRIPTION_URL,
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
+    CRYSTAL_QUEUE,
+    KYT_MAX_ACCEPTABLE_RISK_SCORE,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
     MAX_ESTIMATED_AMOUNT,
@@ -209,14 +212,17 @@ from backend.srvs.gateway.settings import (
     EMAIL_HOST_USER,
 )
 from backend.types import (
+    CrystalTransaction,
     HeightTransaction,
     WithdrawTransaction,
+    TransactionType,
 )
 
 # region declarations
 
 
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
+async_crystal = AsyncCrystalIntelligenceClient(rabbit_url=RABBIT_URL, queue=CRYSTAL_QUEUE)
 binance = BinanceClient(BINANCE_API_URL)
 AFFILIATION_REWARD_RATE = {
     1: Decimal(0.4),
@@ -1478,7 +1484,7 @@ class Shop(BaseAbstractModel):
         )
         internal_txs = internal_txs.annotate(
             reference=F(
-                "transaction_request__payment__preliminary_" "transaction__reference",
+                "transaction_request__payment__preliminary_transaction__reference",
             ),
         )
 
@@ -2472,17 +2478,16 @@ class Payment(TransactionRequest):
         return None
 
     @property
+    def deposit_transaction(self: Self) -> Transaction | None:
+        return self.transactions.filter(type=Transaction.Type.DEPOSIT).first()
+
+    @property
     def deposit_hash(self: Self) -> str | None:
-        if not self.transactions.filter(type=Transaction.Type.DEPOSIT).exists():
+        deposit_tx: Transaction | None = self.deposit_transaction
+        if not deposit_tx:
             return None
 
-        return (
-            self.transactions.filter(
-                type=Transaction.Type.DEPOSIT,
-            )
-            .first()
-            .transaction_hash
-        )
+        return deposit_tx.transaction_hash
 
     @property
     def deposit_block_date(self: Self) -> DateTimeField | None:
@@ -3775,6 +3780,20 @@ class Transaction(BaseAbstractModel):
         max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
         decimal_places=0,
     )
+    kyt_rejected_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
+    )
+    kyt_verified_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
+    )
+    kyt_risk_score: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        null=True,
+        blank=True,
+    )
 
     @property
     def dust(self: Self) -> bool:
@@ -3819,6 +3838,24 @@ class Transaction(BaseAbstractModel):
             return current_block.height - self.height
         return 0
 
+    def send_deposit_for_kyt(self: Self):
+        if (
+            self.type != Transaction.Type.DEPOSIT or
+            self.kyt_rejected_at or
+            self.kyt_verified_at
+        ):
+            return
+
+        transaction: CrystalTransaction = {
+            "tx_id": str(self.id),
+            "currency": self.currency.name,
+            "address": self.receiver,
+            "name": self.sender,
+            "direction": TransactionType.DEPOSIT,
+            "tx_hash": self.transaction_hash,
+        }
+        async_crystal.add_transaction(transaction)
+
     def save(self: Self, *args, **kwargs):
         if self._state.adding:
             self.price = self.currency.coin.price
@@ -3844,9 +3881,31 @@ class Transaction(BaseAbstractModel):
                 super().save(*args, **kwargs)
 
                 self.transaction_request.save()
+
+                # send deposit transaction for kyt
+                self.send_deposit_for_kyt()
             else:
                 super().save(*args, **kwargs)
         else:
+            # update kyt status
+            payment: Payment = Payment.objects.filter(
+                pk=self.transaction_request_id,
+            ).first()
+
+            if self.type == Transaction.Type.DEPOSIT and payment:
+                if self.kyt_rejected_at:
+                    payment.rejected_at = self.kyt_rejected_at
+
+                elif self.kyt_risk_score and not self.kyt_verified_at:
+                    if self.kyt_risk_score < KYT_MAX_ACCEPTABLE_RISK_SCORE:
+                        self.kyt_verified_at = timezone.now()
+                        payment.collect_or_delegate()
+                    else:
+                        self.kyt_rejected_at = timezone.now()
+                        payment.rejected_at = self.kyt_rejected_at
+
+                payment.save()
+
             super().save(*args, **kwargs)
 
     @staticmethod
@@ -3961,9 +4020,7 @@ class Block(BaseAbstractModel):
                 if condition:
                     continue
 
-                txs: list[
-                    HeightTransaction
-                ] = payment.blockchain_client.get_transaction(
+                txs: list[HeightTransaction] = payment.blockchain_client.get_transaction(
                     transaction_.transaction_hash,
                 )
                 for tx in txs:
@@ -3978,15 +4035,14 @@ class Block(BaseAbstractModel):
                         if payment.currency.native:
                             if payment.transaction_collect:
                                 completed = True
-                        else:
-                            if (
-                                (
-                                    payment.transaction_collect
-                                    and payment.transaction_reclaim
-                                )
-                                or transaction_.type == Transaction.Type.MANUAL_COLLECT
-                            ):
-                                completed = True
+                        elif (
+                            (
+                                payment.transaction_collect
+                                and payment.transaction_reclaim
+                            )
+                            or transaction_.type == Transaction.Type.MANUAL_COLLECT
+                        ):
+                            completed = True
                         if completed:
                             if tx["height"] == transaction_.height:
                                 if not payment.fixed_rate:
@@ -3999,7 +4055,6 @@ class Block(BaseAbstractModel):
                                     )
 
                                 payment.extract_internal_transactions()
-
                             else:
                                 payment.rejected_at = timezone.now()
                                 payment.save()
@@ -4542,7 +4597,7 @@ class AffiliateReferralViewTable(ViewTable):
             type=InternalTransaction.Type.Affiliate,
         ).annotate(
             reference=Lower(
-                "transaction_request__payment__" "preliminary_transaction__reference",
+                "transaction_request__payment__preliminary_transaction__reference",
             ),
             estimated_amount=InternalTransaction.estimated_value_calculator(),
             email=Lower(

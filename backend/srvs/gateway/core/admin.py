@@ -536,7 +536,7 @@ class PaymentAdmin(admin.ModelAdmin):
     def manual_collect(self: Self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
-            return
+            return None
 
         payment: Payment = queryset.first()
         if payment.type not in (
@@ -544,7 +544,7 @@ class PaymentAdmin(admin.ModelAdmin):
             Payment.Type.PAYMENT,
         ):
             messages.error(request, "Invalid type")
-            return
+            return None
 
         if "apply" in request.POST:
             transaction = payment.manual_collect(
@@ -732,12 +732,12 @@ class WithdrawalAdmin(admin.ModelAdmin):
     def manual_withdraw(self: Self, request, queryset):
         if queryset.count() > 1:
             messages.error(request, "Please just select one item")
-            return
+            return None
 
         withdraw: Withdrawal = queryset.first()
         if withdraw.type != Withdrawal.Type.WITHDRAW:
             messages.error(request, "Invalid type")
-            return
+            return None
 
         if "apply" in request.POST:
             transaction = withdraw.manual_withdraw(request.POST["tx_id"])
@@ -879,7 +879,7 @@ class NetworkAdmin(admin.ModelAdmin):
                 )
                 self.message_user(
                     request,
-                    f"Withdraw to Bank Request for " f"[{network.name}] Submitted",
+                    f"Withdraw to Bank Request for [{network.name}] Submitted",
                 )
                 return HttpResponseRedirect(request.get_full_path())
             except Exception as e:
@@ -904,7 +904,7 @@ class NetworkAdmin(admin.ModelAdmin):
                 network.generate_wallet(int(request.POST["count"]))
                 self.message_user(
                     request,
-                    f"{request.POST['count']}" f" Wallets generated",
+                    f"{request.POST['count']} Wallets generated",
                 )
                 return HttpResponseRedirect(request.get_full_path())
             except Exception as e:

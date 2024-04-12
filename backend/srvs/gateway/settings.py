@@ -229,7 +229,7 @@ if DEBUG:
     ]
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
-        ("backend.srvs.gateway.core.authentication." "CsrfExemptSessionAuthentication"),
+        ("backend.srvs.gateway.core.authentication.CsrfExemptSessionAuthentication"),
     ]
 else:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
@@ -315,17 +315,17 @@ if not DEBUG:
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation." "MinimumLengthValidator"
+                "django.contrib.auth.password_validation.MinimumLengthValidator"
             ),
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation." "CommonPasswordValidator"
+                "django.contrib.auth.password_validation.CommonPasswordValidator"
             ),
         },
         {
             "NAME": (
-                "django.contrib.auth.password_validation." "NumericPasswordValidator"
+                "django.contrib.auth.password_validation.NumericPasswordValidator"
             ),
         },
     ]
@@ -407,6 +407,11 @@ API = {
     "MAX_ESTIMATED_AMOUNT": env.int("MAX_ESTIMATED_AMOUNT", 1000),
     "TELEGRAM_BOT_TOKEN": env.str("TELEGRAM_BOT_TOKEN", "INVALID_TOKEN"),
     "NOTIFY_GROUP": env.str("NOTIFY_GROUP", "support"),
+    "CRYSTAL_QUEUE": env.str("CRYSTAL_QUEUE", "crystal_intelligence"),
+    "KYT_MAX_ACCEPTABLE_RISK_SCORE": env.float(
+        "KYT_MAX_ACCEPTABLE_RISK_SCORE",
+        0.3,
+    ),
 }
 
 AUTH = {

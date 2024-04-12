@@ -72,7 +72,7 @@ async def post_order(request: Request) -> Response:
     body = await request.json()
     validated = OrderValidator(**body)
     params = {
-        "symbol": f"{validated.origin_coin_code}" f"{validated.destination_coin_code}",
+        "symbol": f"{validated.origin_coin_code}{validated.destination_coin_code}",
         "side": validated.side,
         "type": "MARKET",
     }

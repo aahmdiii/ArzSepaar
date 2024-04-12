@@ -32,6 +32,7 @@ python_sources(
 
         "backend/srvs/gateway/core",
         "backend/srvs/gateway/auth",
+        "backend/types",
     ],
 )
 

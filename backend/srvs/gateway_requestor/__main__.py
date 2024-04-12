@@ -34,13 +34,11 @@ def callback(request: Request):
     # TODO: deposit with this transaction hash already exists
     transaction: HeightTransaction = request["payload"]
     match request["function"]:
-        case "create_deposit_and_collect_or_delegate":
+        case "create_deposit":
             try:
                 deposit = gateway.create_deposit(transaction)
                 log.info(f"create deposit f{deposit}")
 
-                gateway.collect_or_delegate(deposit["payment"])
-                log.info(f"collect or delegate payment {deposit['payment']}")
                 log.info(f"{request['function']}: hash={transaction['hash']}")
             except HTTPError as e:
                 if "transaction hash already exists" in e.strerror:
@@ -225,6 +223,11 @@ def callback(request: Request):
             conversion_id = details["conversion_id"]
             gateway.mark_conversion_pending(conversion_id=conversion_id)
             log.info(f"marked conversion: {details} as pending")
+        case "update_transaction_kyt":
+            details: dict = request["payload"]
+            tx_id = details["tx_id"]
+            gateway.update_transaction_kyt(tx_id=tx_id, details=details)
+            log.info(f"KYT of transaction id: '{tx_id}' has been updated")
 
 
 def main():

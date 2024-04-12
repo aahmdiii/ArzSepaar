@@ -323,6 +323,9 @@ class GatewayClient:
     def create_hook(self: Self, details: dict) -> None:
         self.rest.post(url="hooks/", data=details)
 
+    def update_transaction_kyt(self: Self, *, tx_id: str, details: dict) -> None:
+        self.rest.post(url=f"transactions/{tx_id}/update_kyt/", data=details)
+
 
 class AsyncGatewayClient:
     def __init__(self: Self, rabbit_url: str, queue: str) -> None:
@@ -331,13 +334,13 @@ class AsyncGatewayClient:
             queue=queue,
         )
 
-    def create_deposit_and_collect_or_delegate(
+    def create_deposit(
         self: Self,
         transaction: HeightTransaction,
     ) -> None:
         self.rabbit.publish(
             {
-                "function": "create_deposit_and_collect_or_delegate",
+                "function": "create_deposit",
                 "payload": transaction,
             },
         )
@@ -534,6 +537,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "create_hook",
+                "payload": details,
+            },
+        )
+
+    def update_transaction_kyt(self: Self, details: dict) -> None:
+        self.rabbit.publish(
+            {
+                "function": "update_transaction_kyt",
                 "payload": details,
             },
         )

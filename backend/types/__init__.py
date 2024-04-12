@@ -2,6 +2,8 @@ from abc import (
     ABC,
     abstractmethod,
 )
+from enum import StrEnum, auto
+from typing import NotRequired
 
 from typing_extensions import (
     Self,
@@ -47,6 +49,30 @@ class PrivateTransaction(Transaction):
 
 class WithdrawTransaction(PrivateTransaction):
     withdrawal_id: str
+
+
+class TransactionType(StrEnum):
+    DEPOSIT = auto()
+    WITHDRAWAL = auto()
+
+
+class CrystalResponseStatus(StrEnum):
+    READY = auto()
+    FAILED = auto()
+    PENDING = auto()
+    UPDATE = auto()
+    MISSED = auto()
+    NEW = auto()
+
+
+class CrystalTransaction(TypedDict):
+    tx_id: str
+    tx_hash: str
+    currency: str
+    address: str
+    name: str
+    direction: TransactionType
+    retried_num: NotRequired[int]
 
 
 class Block(TypedDict):

@@ -1,6 +1,7 @@
 from django.shortcuts import (
     get_object_or_404,
 )
+from django.utils import timezone
 from django_filters.rest_framework import (
     DjangoFilterBackend,
 )
@@ -23,9 +24,11 @@ from rest_framework.viewsets import (
     GenericViewSet,
     ModelViewSet,
 )
+from typing import Optional
 from typing_extensions import (
     Self,
 )
+from uuid import UUID
 
 from backend.libs.coinmarketcap import (
     CoinMarketCapAdapter,
@@ -67,6 +70,7 @@ from backend.srvs.gateway.core.serializers import (
     InvoiceSerializer,
     NetworkSerializer,
     PaymentSerializer,
+    TransactionKYTSerializer,
     TransactionSerializer,
     UserUpdateChatIdSerializer,
     UserUpdateKYCStateSerializer,
@@ -82,6 +86,8 @@ from backend.srvs.gateway.core.settings import (
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
+from backend.types import CrystalResponseStatus
+
 
 # region declarations
 
@@ -205,7 +211,7 @@ class InvoiceViewSet(ModelViewSet):
 
 
 class CurrencyViewSet(ModelViewSet):
-    queryset = Currency.objects.all()
+    queryset = Currency.objects.select_related("network__native_coin")
     serializer_class = CurrencySerializer
 
     @action(
@@ -473,6 +479,35 @@ class ConversionViewSet(ModelViewSet):
 class TransactionViewSet(ModelViewSet):
     queryset = Transaction.objects.all()
     serializer_class = TransactionSerializer
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=TransactionKYTSerializer,
+        url_path="update-kyt",
+    )
+    def update_kyt(self: Self, request: Request, pk: Optional[UUID] = None) -> Response:
+        _ = request
+        del request
+
+        transaction: Transaction = Transaction.objects.get(pk=pk)
+
+        serializer = TransactionKYTSerializer(data=self.request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+
+        kyt_status = data["kyt_status"]
+        kyt_riskscore = data["kyt_riskscore"]
+
+        match kyt_status:
+            case CrystalResponseStatus.READY:
+                transaction.kyt_risk_score = kyt_riskscore
+            case CrystalResponseStatus.FAILED:
+                transaction.kyt_rejected_at = timezone.now()
+
+        transaction.save()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class WithdrawalViewSet(ModelViewSet):

@@ -134,6 +134,29 @@ services:
     depends_on:
       - rabbit
       - binance-api
+  crystal-api:
+    <<: *common
+    image: ${REGISTRY_URL}/crystal-api:${DEV_IMAGE_TAG}
+    environment:
+      - CRYSTAL_API_KEY=${CRYSTAL_API_KEY}
+      - GATEWAY_URL=${GATEWAY_URL}
+      - CRYSTAL_BASE_URL=${CRYSTAL_BASE_URL?}
+    depends_on:
+      - gateway-private
+  crystal-requestor:
+    <<: *common
+    image: ${REGISTRY_URL}/crystal-requestor:${DEV_IMAGE_TAG}
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_URL=http://gateway-private
+      - CRYSTAL_API_URL=http://crystal-api
+      - CRYSTAL_REQUESTS_QUEUE=crystal-requests
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - MAX_KYT_RETRY=${MAX_KYT_RETRY:-5}
+      - MAX_KYT_RETRY=${MAX_KYT_RETRY:-120}
+    depends_on:
+      - rabbit
+      - crystal-api
   gateway-requestor:
     <<: *common
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
@@ -206,6 +229,8 @@ services:
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - EMAIL_TIMEOUT=${EMAIL_TIMEOUT}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-public:
     <<: *gateway
     ports:
@@ -267,6 +292,8 @@ services:
       - LOG_CRUD=${LOG_CRUD:-true}
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-merchant:
     <<: *gateway
     ports:
@@ -334,6 +361,8 @@ services:
       - NOTIFY_GROUP=support
       - ADDRESS_API_URL=http://address-api/
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-support:
     <<: *gateway
     ports:
@@ -399,6 +428,8 @@ services:
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-admin:
     <<: *gateway
     ports:
@@ -462,6 +493,8 @@ services:
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-auth:
     <<: *gateway
     ports:
@@ -527,6 +560,8 @@ services:
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}
       - GOOGLE_OAUTH_CLIENT_SECRET=${GOOGLE_OAUTH_CLIENT_SECRET}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-doc:
     <<: *gateway
     ports:
@@ -585,6 +620,8 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-migrate:
     <<: *gateway
     command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
@@ -642,6 +679,8 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
+      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   btc-api:
     <<: *blockchain-api
     ports:

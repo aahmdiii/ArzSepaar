@@ -133,6 +133,8 @@ class CoinSerializer(BaseSerializer):
 
 class CurrencySerializer(ModelSerializer):
     coin_code: CharField = CharField(source="coin.code")
+    network_name: CharField = CharField(source="network.name")
+    native_coin: CharField = CharField(source="network.native_coin.code")
 
     class Meta:
         model = Currency
@@ -146,6 +148,8 @@ class CurrencySerializer(ModelSerializer):
             "disable",
             "popular",
             "stable",
+            "network_name",
+            "native_coin",
         ]
 
 
@@ -333,6 +337,17 @@ class CreateConversionTransferSerializer(Serializer):
     height: IntegerField = IntegerField(read_only=True)
     type: CharField = CharField(read_only=True)
     block_date: DateTimeField = DateTimeField(read_only=True)
+
+
+class TransactionKYTSerializer(Serializer):
+    tx_hash: CharField = CharField()
+    kyt_status: CharField = CharField()
+    kyt_riskscore: DecimalField = DecimalField(
+        required=False,
+        allow_null=True,
+        max_digits=2,
+        decimal_places=ROUND_DECIMAL,
+    )
 
 
 class HookSerializer(BaseSerializer):

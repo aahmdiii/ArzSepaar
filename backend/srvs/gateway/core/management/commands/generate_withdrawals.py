@@ -86,5 +86,5 @@ class Command(GenerateCommand):
             withdraw_obj.save()
 
         self.stdout.write(
-            f"Added {number} orders for shop: " f"[{shop.name}] with id [{shop.id}]",
+            f"Added {number} orders for shop: [{shop.name}] with id [{shop.id}]",
         )

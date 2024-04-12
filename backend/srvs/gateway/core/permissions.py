@@ -55,7 +55,7 @@ from backend.srvs.gateway.core.settings import (
 
 class WithPasswordPermission(BasePermission):
     message = (
-        "This action needs your valid password to be performed. " "Invalid password."
+        "This action needs your valid password to be performed. Invalid password."
     )
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
@@ -92,7 +92,7 @@ class WithOTPPermission(BasePermission):
 
 class IsOwnerOrMemberPermission(BasePermission):
     message = (
-        "This action needs owner or a valid member permission. " "Permission denied."
+        "This action needs owner or a valid member permission. Permission denied."
     )
     view_models_map = {
         "wallet": [
@@ -198,9 +198,7 @@ class IsOwnerOrMemberPermission(BasePermission):
 
         for category in permission_categories:
             category_permission = getattr(membership, category)
-            if category_permission == Member.PermissionType.CHANGE:
-                return True
-            elif (
+            if category_permission == Member.PermissionType.CHANGE or (
                 category_permission == Member.PermissionType.VIEW
                 and request.method == "GET"
             ):

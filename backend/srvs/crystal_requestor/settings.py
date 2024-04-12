@@ -1,0 +1,12 @@
+from environs import Env
+
+env = Env()
+env.read_env()
+
+RABBIT_URL = env.str("RABBIT_URL")
+GATEWAY_URL = env.str("GATEWAY_URL")
+CRYSTAL_API_URL = env.str("CRYSTAL_API_URL")
+CRYSTAL_REQUESTS_QUEUE = env.str("CRYSTAL_REQUESTS_QUEUE")
+GATEWAY_REQUESTS_QUEUE = env.str("GATEWAY_REQUESTS_QUEUE")
+MAX_KYT_RETRY = env.int("MAX_KYT_RETRY", 5)
+KYT_RETRY_DELAY = env.int("KYT_RETRY_DELAY", 120)
