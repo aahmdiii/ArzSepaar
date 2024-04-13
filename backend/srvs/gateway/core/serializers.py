@@ -278,9 +278,6 @@ class UserUpdateKYCStateSerializer(Serializer):
     levelName: CharField = CharField(required=True)
     reviewResult: DictField = DictField(required=False)
 
-    def validate_externalUserId(self: Self, value: str) -> str:
-        return "".join(value.split("_")[:-1])
-
 
 class UserUpdateChatIdSerializer(Serializer):
     chat_id: CharField = CharField(required=True)

@@ -529,21 +529,23 @@ class User(AbstractUser):
     def tokens(self: Self) -> QuerySet:
         raise NotImplementedError
 
-    def update_kyc_status(self: Self, details: dict) -> None:
+    def update_kyc_state(self: Self, details: dict) -> None:
         match details["type"]:
             case "applicantCreated":
                 self.kyc_created_at = timezone.now()
+                self.status = self.Status.CREATED
             case "applicantPending":
                 self.kyc_pending_at = timezone.now()
+                self.status = self.Status.PENDING
             case "applicantReviewed" | "applicantWorkflowCompleted":
                 if details["reviewResult"]["reviewAnswer"] == "GREEN":
                     self.kyc_applicant_id = details["applicantId"]
                     self.kyc_approved_at = timezone.now()
+                    self.status = self.Status.APPROVED
                     self.update_kyc()
                 else:
                     self.kyc_disapproved_at = timezone.now()
-        self.save()
-        self.update_status()
+                    self.status = self.Status.DISAPPROVED
         self.save()
 
     def update_kyc(self):
@@ -553,28 +555,18 @@ class User(AbstractUser):
             raise InvalidKYC from ex
         match result["review"]["reviewStatus"]:
             case "completed":
-                if result["review"]["reviewResult"] == "GREEN":
+                if result["review"]["reviewResult"]['reviewAnswer'] == "GREEN":
                     self.kyc_approved_at = timezone.now()
+                    self.status = self.Status.APPROVED
                     self.first_name = result["info"]["firstNameEn"]
                     self.last_name = result["info"]["lastNameEn"]
                 else:
                     self.kyc_disapproved_at = timezone.now()
+                    self.status = self.Status.DISAPPROVED
             case "init" | "onHold" | "pending":
                 self.kyc_pending_at = timezone.now()
-
+                self.status = self.Status.PENDING
         self.save()
-        self.update_status()
-        self.save()
-
-    def update_status(self: Self):
-        if self.kyc_created_at:
-            self.status = self.Status.CREATED
-        if self.kyc_pending_at:
-            self.status = self.Status.PENDING
-        if self.kyc_approved_at:
-            self.status = self.Status.APPROVED
-        if self.kyc_disapproved_at:
-            self.status = self.Status.DISAPPROVED
 
     def verify_otp(self: Self, token):
         devices = self._get_otp_devices()

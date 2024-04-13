@@ -587,7 +587,7 @@ class UsersViewSet(GenericViewSet):
             User,
             email=validated_data["externalUserId"],
         )
-        user.update_kyc_status(validated_data)
+        user.update_kyc_state(validated_data)
 
         return Response(status=HTTP_204_NO_CONTENT)
 
