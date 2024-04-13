@@ -110,6 +110,7 @@ class ShopSerializer(BaseSerializer):
     )
     hmac_secret: CharField = CharField(read_only=True)
     membership: SerializerMethodField = SerializerMethodField(read_only=True)
+    tokens: ShopTokenSerializer = ShopTokenSerializer(many=True)
 
     class Meta:
         model = Shop
@@ -139,9 +140,19 @@ class ShopSerializer(BaseSerializer):
         return None
 
 
+class DefaultShopSerializer(ShopSerializer):
+    tokens: ShopTokenSerializer = ShopTokenSerializer(source="all_tokens", many=True)
+
+    class Meta:
+        model = Shop
+        fields = [
+            *ShopSerializer.Meta.fields,
+            "tokens",
+        ]
+
+
 class UserSerializer(ModelSerializer):
-    tokens: ShopTokenSerializer = ShopTokenSerializer(many=True)
-    default_shop: ShopSerializer = ShopSerializer()
+    default_shop: DefaultShopSerializer = DefaultShopSerializer()
     status: CharField = CharField(read_only=True)
 
     class Meta:
@@ -153,7 +164,6 @@ class UserSerializer(ModelSerializer):
             "email",
             "phone",
             "company",
-            "tokens",
             "default_shop",
             "status",
         ]
@@ -162,7 +172,6 @@ class UserSerializer(ModelSerializer):
             "first_name",
             "last_name",
             "email",
-            "tokens",
             "company",
             "phone",
             "default_shop",

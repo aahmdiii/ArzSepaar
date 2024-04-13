@@ -1564,6 +1564,10 @@ class Shop(BaseAbstractModel):
         ).exists()
         return ip_exists
 
+    @property
+    def all_tokens(self: Self) -> QuerySet[ShopToken]:
+        return self.tokens.all()
+
 
 class ShopToken(BaseToken):
     user = ForeignKey(
