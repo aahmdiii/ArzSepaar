@@ -747,6 +747,7 @@ class TransactionSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "payment",
             "transaction_hash",
+            "kyt_risk_score",
             "sender",
             "receiver",
             "amount",

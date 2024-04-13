@@ -3,8 +3,7 @@ python_sources(
     dependencies=[
         "//:poetry#environs",
         "//:poetry#uvicorn",
-        "backend/clients/gateway",
-        "backend/clients/crystal",
+        "backend/libs/crystal_intelligence",
         "backend/libs/rest",
         "backend/types",
     ],

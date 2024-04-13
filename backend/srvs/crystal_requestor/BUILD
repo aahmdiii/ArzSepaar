@@ -4,6 +4,7 @@ python_sources(
         "//:poetry#environs",
         "backend/types",
         "backend/clients/gateway",
+        "backend/clients/crystal_intelligence",
         "backend/libs/rabbit",
         "backend/libs/log",
     ],

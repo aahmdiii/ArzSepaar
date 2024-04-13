@@ -27,6 +27,7 @@ python_sources(
         "//:poetry#emoji",
 
         "backend/clients/binance",
+        "backend/clients/crystal_intelligence",
         "backend/libs/cipher",
         "backend/libs/kyc",
 
