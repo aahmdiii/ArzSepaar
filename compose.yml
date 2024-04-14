@@ -225,7 +225,7 @@ services:
       - LOG_CRUD=${LOG_CRUD:-true}
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
-      - EMAIL_TIMEOUT=${EMAIL_TIMEOUT}
+      - EMAIL_TIMEOUT=${EMAIL_TIMEOUT:-2}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-public:
