@@ -110,7 +110,6 @@ class ShopSerializer(BaseSerializer):
     )
     hmac_secret: CharField = CharField(read_only=True)
     membership: SerializerMethodField = SerializerMethodField(read_only=True)
-    tokens: ShopTokenSerializer = ShopTokenSerializer(many=True)
 
     class Meta:
         model = Shop
