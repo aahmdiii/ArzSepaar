@@ -37,6 +37,10 @@ const currencyInfo: Record<string, CoinInfo> = {
     color: '#F0B90B',
     img: binanceUSD,
   },
+  USDTBEP20: {
+    color: '#26A17B',
+    img: tether,
+  },
   DASH: {
     color: '#008DE4',
     img: dash,

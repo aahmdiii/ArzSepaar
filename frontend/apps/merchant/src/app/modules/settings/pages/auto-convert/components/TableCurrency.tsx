@@ -13,7 +13,7 @@ const TableCurrency:FC<ITableCurrency> = ({ listCurrency, changeAutoConvertStatu
         <TableRowSettingsPage key={row.id}>
           <TableCell align="left" sx={{ p: 0 }}>
             <Box display="flex" alignItems="center" gap={2}>
-              <img src={currencyInfo[row.name].img} alt={row.name}/>
+              <img src={currencyInfo[row.name]?.img} alt={row.name}/>
               {row.name}
             </Box>
           </TableCell>

@@ -66,7 +66,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                   <TableCell>
                     <Box display="flex" alignItems={'center'} gap={2}>
                       <Box sx={{ width: '20px', height: '20px' }}>
-                        <img src={currencyInfo[row.currency_name].img} alt={row.currency_name} />
+                        <img src={currencyInfo[row.currency_name]?.img} alt={row.currency_name} />
                       </Box>
                       <Typography variant="xxSmallMedium">
                         {row.currency_name}

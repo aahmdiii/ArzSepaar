@@ -8,7 +8,7 @@ import { styled } from '@mui/material/styles';
 import { currencyInfo } from '@new-zion/theme-ui';
 
 const TooltipDivider = styled(Divider)<ITooltipDivider>(({ theme, data, index }) => ({
-  backgroundColor: currencyInfo[data[index]?.currency_name]['color'],
+  backgroundColor: currencyInfo[data[index]?.currency_name]?.color,
   width: '100%',
   marginTop: '5px',
 }));
@@ -17,7 +17,7 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index, currencyList }) => {
     <Box minWidth="50px">
       <Box display="flex" flexDirection="row" alignItems="center">
         <Box>
-          <img src={currencyList[data[index]?.currency_name]['img']} alt="" style={{  width: '20px', height: '20px'  }}/>
+          <img src={currencyList[data[index]?.currency_name]?.img} alt="" style={{  width: '20px', height: '20px'  }}/>
         </Box>
         <Box textAlign="center">
           <Typography

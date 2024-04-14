@@ -16,7 +16,7 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
       onClick={() => callbackCoin(currencyItem)}
       disabled={disableChange}
     >
-      <img src={currencyInfo[currencyItem.name].img} alt="" style={{  width: '26px', height: '26px' }}/>
+      <img src={currencyInfo[currencyItem.name]?.img} alt="" style={{  width: '26px', height: '26px' }}/>
       <Typography>
         {currencyItem.name}
       </Typography>

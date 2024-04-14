@@ -22,7 +22,7 @@ const TableCurrency: FC<IData> = ({ data, isLoading }) => {
           <TableRow key={row.currency_name}>
             <TableCell align="left">
               <Box display="flex" alignItems="center">
-                <img src={currencyInfo[data[index].currency_name]['img']} alt="" style={{  width: '24px', height: '24px', marginRight: '5px' }}/>
+                <img src={currencyInfo[data[index]?.currency_name]?.img} alt="" style={{  width: '24px', height: '24px', marginRight: '5px' }}/>
                 <Typography variant="xxSmallMedium">
                   {row.currency_name}
                 </Typography>

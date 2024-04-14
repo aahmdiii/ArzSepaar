@@ -18,7 +18,7 @@ export const Percent = styled(Box)<IPercent>(
   ({theme, percentage, currencyName}) => ({
     width: `${percentage}%`,
     height: '100%',
-    backgroundColor: currencyInfo[currencyName]['color'],
+    backgroundColor: currencyInfo[currencyName] ? currencyInfo[currencyName].color : (theme.palette.tertiary as ZionColor)[900],
     cursor: 'pointer',
   })
 );
