@@ -551,6 +551,20 @@ class User(AbstractUser):
                     self.status = self.Status.DISAPPROVED
         self.save()
 
+    def approve_kyc(self):
+        self.kyc_approved_at = timezone.now()
+        self.kyc_disapproved_at = None
+        self.status = self.Status.APPROVED
+
+        self.save()
+
+    def disapprove_kyc(self):
+        self.kyc_disapproved_at = timezone.now()
+        self.kyc_approved_at = None
+        self.status = self.Status.DISAPPROVED
+
+        self.save()
+
     def update_kyc(self):
         try:
             result = kyc.get_applicant_data(self.email)

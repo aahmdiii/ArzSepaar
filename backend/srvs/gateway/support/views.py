@@ -181,9 +181,9 @@ class UserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     )
     def approve_kyc(self: Self, request: Request, pk=None) -> Response:
         user: User = self.get_object()
-        user.kyc_approved_at = timezone.now()
-        user.kyc_disapproved_at = None
-        user.save()
+
+        user.approve_kyc()
+
         return Response(status=HTTP_204_NO_CONTENT)
 
     @action(
@@ -194,9 +194,9 @@ class UserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     )
     def disapprove_kyc(self: Self, request: Request, pk=None) -> Response:
         user: User = self.get_object()
-        user.kyc_disapproved_at = timezone.now()
-        user.kyc_approved_at = None
-        user.save()
+
+        user.disapprove_kyc()
+
         return Response(status=HTTP_204_NO_CONTENT)
 
     @action(
