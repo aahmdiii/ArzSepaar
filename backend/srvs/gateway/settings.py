@@ -407,7 +407,7 @@ API = {
     "MAX_ESTIMATED_AMOUNT": env.int("MAX_ESTIMATED_AMOUNT", 1000),
     "TELEGRAM_BOT_TOKEN": env.str("TELEGRAM_BOT_TOKEN", "INVALID_TOKEN"),
     "NOTIFY_GROUP": env.str("NOTIFY_GROUP", "support"),
-    "CRYSTAL_QUEUE": env.str("CRYSTAL_QUEUE", "crystal_intelligence"),
+    "CRYSTAL_REQUESTS_QUEUE": env.str("CRYSTAL_REQUESTS_QUEUE", "crystal-requests"),
     "KYT_MAX_ACCEPTABLE_RISK_SCORE": env.float(
         "KYT_MAX_ACCEPTABLE_RISK_SCORE",
         0.3,

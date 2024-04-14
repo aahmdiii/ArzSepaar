@@ -179,7 +179,7 @@ from backend.srvs.gateway.core.settings import (
     CHECKOUT_SUBSCRIPTION_URL,
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
-    CRYSTAL_QUEUE,
+    CRYSTAL_REQUESTS_QUEUE,
     KYT_MAX_ACCEPTABLE_RISK_SCORE,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
@@ -222,7 +222,10 @@ from backend.types import (
 
 
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
-async_crystal = AsyncCrystalIntelligenceClient(rabbit_url=RABBIT_URL, queue=CRYSTAL_QUEUE)
+async_crystal = AsyncCrystalIntelligenceClient(
+    rabbit_url=RABBIT_URL,
+    queue=CRYSTAL_REQUESTS_QUEUE,
+)
 binance = BinanceClient(BINANCE_API_URL)
 AFFILIATION_REWARD_RATE = {
     1: Decimal(0.4),

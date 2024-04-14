@@ -226,7 +226,7 @@ services:
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - EMAIL_TIMEOUT=${EMAIL_TIMEOUT}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-public:
     <<: *gateway
@@ -289,7 +289,7 @@ services:
       - LOG_CRUD=${LOG_CRUD:-true}
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-merchant:
     <<: *gateway
@@ -358,7 +358,7 @@ services:
       - NOTIFY_GROUP=support
       - ADDRESS_API_URL=http://address-api/
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-support:
     <<: *gateway
@@ -425,7 +425,7 @@ services:
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-admin:
     <<: *gateway
@@ -490,7 +490,7 @@ services:
       - LOG_AUTH=${LOG_AUTH:-false}
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-auth:
     <<: *gateway
@@ -557,7 +557,7 @@ services:
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}
       - GOOGLE_OAUTH_CLIENT_SECRET=${GOOGLE_OAUTH_CLIENT_SECRET}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-doc:
     <<: *gateway
@@ -617,7 +617,7 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   gateway-migrate:
     <<: *gateway
@@ -676,7 +676,7 @@ services:
       - SUMSUB_BASE_URL=${SUMSUB_BASE_URL}
       - FACEBOOK_PIXEL_ID=${FACEBOOK_PIXEL_ID}
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
-      - CRYSTAL_QUEUE=${CRYSTAL_QUEUE:-crystal_intelligence}
+      - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
   btc-api:
     <<: *blockchain-api
