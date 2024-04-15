@@ -35,6 +35,7 @@ from backend.srvs.gateway.core.models import (
     Member,
     MonthlyDepositViewTable,
     Payment,
+    PermissionType,
     PosLink,
     ReferralLink,
     Shop,
@@ -194,8 +195,8 @@ class IsOwnerOrMemberPermission(BasePermission):
 
         for category in permission_categories:
             category_permission = getattr(membership, category)
-            if category_permission == Member.PermissionType.CHANGE or (
-                category_permission == Member.PermissionType.VIEW
+            if category_permission == PermissionType.CHANGE or (
+                category_permission == PermissionType.VIEW
                 and request.method == "GET"
             ):
                 return True

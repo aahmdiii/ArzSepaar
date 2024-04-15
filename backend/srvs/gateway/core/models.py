@@ -33,6 +33,7 @@ from allauth_2fa.utils import (
 )
 from django.contrib.auth.models import (
     AbstractUser,
+    Group,
     UserManager as BaseUserManager,
 )
 from django.core.mail import (
@@ -391,6 +392,18 @@ class SubscriptionCustomerManager(Manager):
 # endregion
 
 
+# region choices
+
+
+class PermissionType(TextChoices):
+    DISABLED: str = "DISABLED"
+    VIEW: str = "VIEW"
+    CHANGE: str = "CHANGE"
+
+
+# endregion
+
+
 # region models
 
 
@@ -606,6 +619,85 @@ class User(AbstractUser):
             raise OTPNotEnabledException
 
         return devices
+
+    @property
+    def support_permissions(self: Self):
+        support_tabs = {
+            "dashboard": [
+                DailyTotalDepositStatsViewTable,
+                DailyTotalNetworkStatsViewTable,
+                MonthlyTotalBalanceViewTable,
+            ],
+            "users": [
+                User,
+            ],
+            "shops": [
+                Shop,
+            ],
+            "blockchain_txs": [
+                Transaction,
+            ],
+            "txs": [
+                Payment,
+                Withdrawal,
+                Conversion,
+            ],
+            "currencies": [
+                Currency,
+            ],
+            "sessions": [
+                Session,
+            ],
+            "wallets": [
+                ShopWallet,
+            ],
+            "ips": [
+                ShopIP,
+            ],
+        }
+
+        self_groups: list = self.groups.values_list("pk", flat=True)
+        groups_permissions = Group.objects.prefetch_related("permissions").filter(
+            id__in=self_groups,
+        ).values_list("permissions__codename", flat=True)
+
+        view_actions = ["view"]
+        change_actions = ["add", "change", "delete"]
+
+        support_privileges = {}
+        for tab, models in support_tabs.items():
+            tab_change_privilege = True
+            for model in models:
+                # checking change privilege
+                for action in change_actions:
+                    model_name = model.__name__.lower()
+                    model_privilege = f"{action}_{model_name}"
+
+                    if model_privilege not in groups_permissions:
+                        tab_change_privilege = False
+                        break
+
+            if tab_change_privilege:
+                support_privileges[tab] = PermissionType.CHANGE
+                continue
+
+            tab_view_privilege = True
+            for model in models:
+                # checking view privilege
+                for action in view_actions:
+                    model_name = model.__name__.lower()
+                    model_privilege = f"{action}_{model_name}"
+                    if model_privilege not in groups_permissions:
+                        tab_view_privilege = False
+                        break
+
+            if tab_view_privilege:
+                support_privileges[tab] = PermissionType.VIEW
+                continue
+
+            support_privileges[tab] = PermissionType.DISABLED
+
+        return support_privileges
 
     @staticmethod
     def contact_us(name: str, phone: str):
@@ -1602,11 +1694,6 @@ class ShopToken(BaseToken):
 
 
 class Member(BaseAbstractModel):
-    class PermissionType(TextChoices):
-        DISABLED: str = "DISABLED"
-        VIEW: str = "VIEW"
-        CHANGE: str = "CHANGE"
-
     user: ForeignKey[User] = ForeignKey(
         to=User,
         on_delete=RESTRICT,

@@ -14,6 +14,7 @@ from rest_framework.fields import (
     DecimalField,
     FloatField,
     IntegerField,
+    JSONField,
     ReadOnlyField,
     SerializerMethodField,
     UUIDField,
@@ -80,6 +81,7 @@ class UserGroupSerializer(ModelSerializer):
 
 class ProfileSerializer(ModelSerializer):
     telegram_link: SerializerMethodField = SerializerMethodField()
+    permissions: JSONField = JSONField(source="support_permissions", read_only=True)
 
     class Meta:
         model = User
@@ -90,6 +92,7 @@ class ProfileSerializer(ModelSerializer):
             "email",
             "phone",
             "telegram_link",
+            "permissions",
         ]
         read_only_fields = [
             "id",
@@ -97,6 +100,8 @@ class ProfileSerializer(ModelSerializer):
             "last_name",
             "email",
             "phone",
+            "telegram_link",
+            "permissions",
         ]
 
     @staticmethod
