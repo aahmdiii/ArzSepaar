@@ -4,7 +4,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import LanguageIcon from '@new-zion/assets/svg/translate.svg';
 import Menu from '@mui/material/Menu';
 import Typography from '@mui/material/Typography';
-import React, {FC, useState} from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import {ILanguageMenu} from './core/model/model';
 import Box from '@mui/material/Box';
 import {language} from './core/constant';
@@ -15,6 +15,18 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
   const { i18n } = useTranslation();
   const [openMenuLang, setOpenMenuLang] = useState<null | HTMLElement>(null);
   const openLanguageMenu = Boolean(openMenuLang);
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('English');
+  useEffect(() => {
+    language.map(item => {
+      if (item.value === localStorage.getItem('i18n')) {
+        setSelectedLanguage(item.title);
+      } else {
+        setSelectedLanguage('English')
+      }
+    });
+
+  }, []);
+
   const openListLanguage = (
     event:
       | React.MouseEvent<HTMLButtonElement>
@@ -22,8 +34,9 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
   ) => {
     setOpenMenuLang(event.currentTarget as HTMLElement);
   };
-  const closeListLanguage = (e: string) => {
+  const closeListLanguage = (e: string, title: string) => {
     setOpenMenuLang(null);
+    setSelectedLanguage(title);
     i18n.changeLanguage(e);
     localStorage.setItem('i18n', e)
   };
@@ -53,7 +66,7 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
             disableTypography
           >
             <Typography variant="largeMedium">
-              English
+              {selectedLanguage}
             </Typography>
           </ListItemText>
         </Box>
@@ -65,7 +78,7 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
       >
         {language.map((item, index) => (
           <LanguageItem
-            onClick={() => closeListLanguage(item.value)}
+            onClick={() => closeListLanguage(item.value, item.title)}
             key={index}
           >
             <SvgIcon width={20} height={20}>
