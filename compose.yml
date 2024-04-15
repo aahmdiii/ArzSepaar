@@ -138,14 +138,14 @@ services:
     <<: *common
     image: ${REGISTRY_URL}/crystal-api:${DEV_IMAGE_TAG}
     environment:
-      - CRYSTAL_API_KEY=${CRYSTAL_API_KEY}
       - CRYSTAL_BASE_URL=${CRYSTAL_BASE_URL?}
+      - CRYSTAL_API_KEY=${CRYSTAL_API_KEY}
+      - CURRENCIES=${CURRENCIES}
   crystal-requestor:
     <<: *common
     image: ${REGISTRY_URL}/crystal-requestor:${DEV_IMAGE_TAG}
     environment:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_URL=http://gateway-private
       - CRYSTAL_API_URL=http://crystal-api
       - CRYSTAL_REQUESTS_QUEUE=crystal-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
@@ -154,6 +154,7 @@ services:
     depends_on:
       - rabbit
       - crystal-api
+      - gateway-private
   gateway-requestor:
     <<: *common
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}

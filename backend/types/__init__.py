@@ -68,7 +68,8 @@ class CrystalResponseStatus(StrEnum):
 class CrystalTransaction(TypedDict):
     tx_id: str
     tx_hash: str
-    currency: str
+    currency_code: str
+    native_coin: str
     address: str
     name: str
     direction: TransactionType

@@ -25,12 +25,46 @@ class CrystalIntelligenceAdapter:
         self: Self,
         api_url: str,
         api_key: str,
+        currencies: list,
     ) -> None:
         headers = None
         if api_key:
             headers = {"X-Auth-Apikey": api_key}
 
         self.rest = Rest(base_url=api_url, headers=headers)
+
+        currencies_list = []
+        for currency in currencies:
+            coin_code, native_coin = currency.split("-")
+            currency_obj = {
+                "coin_code": coin_code,
+                "native_coin": native_coin,
+                "token_id": None,
+            }
+            currencies_list.append(currency_obj)
+
+        tokens = self.get_tokens()
+        for currency_obj in currencies_list:
+            for crystal_token in tokens:
+                if (
+                    crystal_token["symbol"].lower() == currency_obj["coin_code"] and
+                    crystal_token["currency"] == currency_obj["native_coin"]
+                ):
+                    currency_obj["token_id"] = crystal_token["token_id"]
+
+        self.currencies = currencies_list
+
+    def _get_currency(self: Self, coin_code: str, native_coin: str) -> dict | None:
+        if native_coin == "bnb":
+            native_coin = "bsc"
+
+        for currency_obj in self.currencies:
+            if (
+                currency_obj["coin_code"] == coin_code and
+                currency_obj["native_coin"] == native_coin
+            ):
+                return currency_obj
+        return None
 
     def get_tokens(self: Self) -> list[dict]:
         url = "/monitor/currency/list"
@@ -47,11 +81,18 @@ class CrystalIntelligenceAdapter:
         tx: str,
         direction: TransactionType,
         address: str,
-        currency: str,
-        token_id: int,
+        currency_code: str,
+        native_coin: str,
         name: str = "",
     ):
         url = "monitor/tx/add"
+        currency_obj = self._get_currency(
+            coin_code=currency_code,
+            native_coin=native_coin,
+        )
+
+        currency = currency_obj.get("native_coin")
+        token_id = currency_obj.get("token_id")
 
         body = {
             "token_id": token_id,

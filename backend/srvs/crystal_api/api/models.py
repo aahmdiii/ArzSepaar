@@ -7,11 +7,11 @@ from backend.types import TransactionType
 
 
 class TransactionValidator(PydanticValidator):
-    token_id: int
     tx: str
     direction: TransactionType
     address: str
-    currency: str
+    currency_code: str
+    native_coin: str
     name: Optional[str]
 
 

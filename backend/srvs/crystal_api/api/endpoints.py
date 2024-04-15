@@ -15,12 +15,14 @@ from backend.libs.crystal_intelligence import CrystalIntelligenceAdapter
 from backend.srvs.crystal_api.settings import (
     API_KEY,
     BASE_URL,
+    CURRENCIES,
 )
 
 
 crystal = CrystalIntelligenceAdapter(
     api_url=BASE_URL,
     api_key=API_KEY,
+    currencies=CURRENCIES,
 )
 
 

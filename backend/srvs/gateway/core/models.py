@@ -3859,9 +3859,13 @@ class Transaction(BaseAbstractModel):
         ):
             return
 
+        currency_code = self.currency.coin.code.lower()
+        native_coin = self.currency.network.native_coin.code.lower()
+
         transaction: CrystalTransaction = {
             "tx_id": str(self.id),
-            "currency": self.currency.name,
+            "currency_code": currency_code,
+            "native_coin": native_coin,
             "address": self.receiver,
             "name": self.sender,
             "direction": TransactionType.DEPOSIT,

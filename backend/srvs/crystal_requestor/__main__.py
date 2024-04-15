@@ -6,7 +6,6 @@ from backend.clients.crystal_intelligence import (
 )
 from backend.clients.gateway import (
     AsyncGatewayClient,
-    GatewayClient,
 )
 from backend.libs.log import (
     log,
@@ -17,7 +16,6 @@ from backend.libs.rabbit import (
 from backend.srvs.crystal_requestor.settings import (
     CRYSTAL_REQUESTS_QUEUE,
     GATEWAY_REQUESTS_QUEUE,
-    GATEWAY_URL,
     CRYSTAL_API_URL,
     RABBIT_URL,
     MAX_KYT_RETRY,
@@ -33,14 +31,9 @@ async_gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
     queue=GATEWAY_REQUESTS_QUEUE,
 )
-gateway = GatewayClient(
-    api_url=GATEWAY_URL,
-)
-gateway_currencies = gateway.get_currencies()
 
 crystal = CrystalIntelligenceClient(
     api_url=CRYSTAL_API_URL,
-    gateway_currencies=gateway_currencies,
 )
 async_crystal = AsyncCrystalIntelligenceClient(
     rabbit_url=RABBIT_URL,
@@ -113,7 +106,8 @@ def callback(request: Request) -> None:
                 tx_hash=transaction["tx_hash"],
                 direction=transaction["direction"],
                 address=transaction["address"],
-                currency=transaction["currency"],
+                currency_code=transaction["currency_code"],
+                native_coin=transaction["native_coin"],
                 name=transaction["name"],
             )
 
