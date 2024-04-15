@@ -170,7 +170,13 @@ const Payments: FC = () => {
       },
       {
         onSuccess: (data) => {
-          setExcelData(data.data.results);
+          const excelData = data.data.results.map((item:any) => {
+            return ({
+              ...item,
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+            })
+          });
+          setExcelData(excelData);
         },
       }
     );
@@ -199,7 +205,14 @@ const Payments: FC = () => {
       },
       {
         onSuccess: (data) => {
-          setDataDownloadPdf(data.data.results);
+          const pafData = data.data.results.map((item:any) => {
+            return ({
+              ...item,
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+            })
+          });
+          setDataDownloadPdf(pafData);
         },
       }
     );

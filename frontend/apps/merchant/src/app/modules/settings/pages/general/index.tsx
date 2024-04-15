@@ -128,7 +128,7 @@ const General: FC = () => {
         callbackGenerate={createNewToken}
         shopId={currentShop?.id}
         hmacSecret={currentShop?.hmac_secret}
-        tokenList={profile?.data.results[0].tokens.reverse()}
+        tokenList={profile?.data.results[0].default_shop.tokens.reverse()}
         isLoading={isLoadingGetProfile}
         isDisableButton={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
       />

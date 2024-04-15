@@ -13,10 +13,6 @@ import { toast } from 'react-toastify';
 import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Divider from '@mui/material/Divider';
-import SvgIcon from '@mui/material/SvgIcon';
-import Question from '@new-zion/assets/svg/question.svg';
-import Tooltip from '@mui/material/Tooltip';
-import { ZionColor } from '@mui/material/styles/createPalette';
 
 const Payments: FC = () => {
   const navigate = useNavigate();

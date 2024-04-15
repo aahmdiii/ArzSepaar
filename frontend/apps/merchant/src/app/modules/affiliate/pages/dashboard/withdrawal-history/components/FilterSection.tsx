@@ -58,7 +58,14 @@ const FilterSection: FC<IFilterWithdrawalHistorySection> = ({
       },
       {
         onSuccess: (data) => {
-          setExcelData(data.data.results);
+          const excelData = data.data.results.map((item:any) => {
+            return ({
+              ...item,
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+            })
+          });
+          setExcelData(excelData);
         },
       }
     );
@@ -79,7 +86,14 @@ const FilterSection: FC<IFilterWithdrawalHistorySection> = ({
       },
       {
         onSuccess: (data) => {
-          setDataDownloadPdf(data.data.results);
+          const pdfData = data.data.results.map((item:any) => {
+            return ({
+              ...item,
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+            })
+          });
+          setDataDownloadPdf(pdfData);
         },
       }
     );
