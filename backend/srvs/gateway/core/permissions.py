@@ -54,9 +54,7 @@ from backend.srvs.gateway.core.settings import (
 
 
 class WithPasswordPermission(BasePermission):
-    message = (
-        "This action needs your valid password to be performed. Invalid password."
-    )
+    message = "This action needs your valid password to be performed. Invalid password."
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
         if request.method == "GET":
@@ -91,9 +89,7 @@ class WithOTPPermission(BasePermission):
 
 
 class IsOwnerOrMemberPermission(BasePermission):
-    message = (
-        "This action needs owner or a valid member permission. Permission denied."
-    )
+    message = "This action needs owner or a valid member permission. Permission denied."
     view_models_map = {
         "wallet": [
             Withdrawal,

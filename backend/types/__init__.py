@@ -2,8 +2,13 @@ from abc import (
     ABC,
     abstractmethod,
 )
-from enum import StrEnum, auto
-from typing import NotRequired
+from enum import (
+    StrEnum,
+    auto,
+)
+from typing import (
+    NotRequired,
+)
 
 from typing_extensions import (
     Self,

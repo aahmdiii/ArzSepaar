@@ -7,17 +7,18 @@ from starlette.responses import (
     Response,
 )
 
-from backend.srvs.crystal_api.api.models import (
-    TransactionValidator,
-    FilterValidator,
+from backend.libs.crystal_intelligence import (
+    CrystalIntelligenceAdapter,
 )
-from backend.libs.crystal_intelligence import CrystalIntelligenceAdapter
+from backend.srvs.crystal_api.api.models import (
+    FilterValidator,
+    TransactionValidator,
+)
 from backend.srvs.crystal_api.settings import (
     API_KEY,
     BASE_URL,
     CURRENCIES,
 )
-
 
 crystal = CrystalIntelligenceAdapter(
     api_url=BASE_URL,

@@ -1,9 +1,9 @@
-from typing import Optional
-
 from backend.libs.rest.validators import (
     PydanticValidator,
 )
-from backend.types import TransactionType
+from backend.types import (
+    TransactionType,
+)
 
 
 class TransactionValidator(PydanticValidator):
@@ -12,7 +12,7 @@ class TransactionValidator(PydanticValidator):
     address: str
     currency_code: str
     native_coin: str
-    name: Optional[str]
+    name: str | None
 
 
 class FilterValidator(PydanticValidator):

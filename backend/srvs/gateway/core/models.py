@@ -126,7 +126,9 @@ from backend.clients.blockchain import (
     AsyncBlockchainClient,
     BlockchainClient,
 )
-from backend.clients.crystal_intelligence import AsyncCrystalIntelligenceClient
+from backend.clients.crystal_intelligence import (
+    AsyncCrystalIntelligenceClient,
+)
 from backend.clients.extractor import (
     AsyncExtractorClient,
 )
@@ -214,8 +216,8 @@ from backend.srvs.gateway.settings import (
 from backend.types import (
     CrystalTransaction,
     HeightTransaction,
-    WithdrawTransaction,
     TransactionType,
+    WithdrawTransaction,
 )
 
 # region declarations
@@ -572,7 +574,7 @@ class User(AbstractUser):
             raise InvalidKYC from ex
         match result["review"]["reviewStatus"]:
             case "completed":
-                if result["review"]["reviewResult"]['reviewAnswer'] == "GREEN":
+                if result["review"]["reviewResult"]["reviewAnswer"] == "GREEN":
                     self.kyc_approved_at = timezone.now()
                     self.status = self.Status.APPROVED
                     self.first_name = result["info"]["firstNameEn"]
@@ -3853,9 +3855,9 @@ class Transaction(BaseAbstractModel):
 
     def send_deposit_for_kyt(self: Self):
         if (
-            self.type != Transaction.Type.DEPOSIT or
-            self.kyt_rejected_at or
-            self.kyt_verified_at
+            self.type != Transaction.Type.DEPOSIT
+            or self.kyt_rejected_at
+            or self.kyt_verified_at
         ):
             return
 
@@ -4037,7 +4039,9 @@ class Block(BaseAbstractModel):
                 if condition:
                     continue
 
-                txs: list[HeightTransaction] = payment.blockchain_client.get_transaction(
+                txs: list[
+                    HeightTransaction
+                ] = payment.blockchain_client.get_transaction(
                     transaction_.transaction_hash,
                 )
                 for tx in txs:
@@ -4053,12 +4057,8 @@ class Block(BaseAbstractModel):
                             if payment.transaction_collect:
                                 completed = True
                         elif (
-                            (
-                                payment.transaction_collect
-                                and payment.transaction_reclaim
-                            )
-                            or transaction_.type == Transaction.Type.MANUAL_COLLECT
-                        ):
+                            payment.transaction_collect and payment.transaction_reclaim
+                        ) or transaction_.type == Transaction.Type.MANUAL_COLLECT:
                             completed = True
                         if completed:
                             if tx["height"] == transaction_.height:

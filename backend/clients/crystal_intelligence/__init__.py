@@ -29,10 +29,9 @@ class CrystalIntelligenceClient:
         self: Self,
         api_url: str,
     ) -> None:
-
         self.rest = Rest(base_url=api_url)
 
-    def add_transaction(  # noqa: PLR0913
+    def add_transaction(
         self: Self,
         *,
         tx_hash: str,
@@ -93,4 +92,3 @@ class AsyncCrystalIntelligenceClient:
                 "payload": transaction,
             },
         )
-

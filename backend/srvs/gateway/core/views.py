@@ -1,7 +1,13 @@
+from uuid import (
+    UUID,
+)
+
 from django.shortcuts import (
     get_object_or_404,
 )
-from django.utils import timezone
+from django.utils import (
+    timezone,
+)
 from django_filters.rest_framework import (
     DjangoFilterBackend,
 )
@@ -24,11 +30,9 @@ from rest_framework.viewsets import (
     GenericViewSet,
     ModelViewSet,
 )
-from typing import Optional
 from typing_extensions import (
     Self,
 )
-from uuid import UUID
 
 from backend.libs.coinmarketcap import (
     CoinMarketCapAdapter,
@@ -86,8 +90,9 @@ from backend.srvs.gateway.core.settings import (
     RABBIT_URL,
     WITHDRAW_RABBIT_QUEUE,
 )
-from backend.types import CrystalResponseStatus
-
+from backend.types import (
+    CrystalResponseStatus,
+)
 
 # region declarations
 
@@ -486,7 +491,7 @@ class TransactionViewSet(ModelViewSet):
         serializer_class=TransactionKYTSerializer,
         url_path="update-kyt",
     )
-    def update_kyt(self: Self, request: Request, pk: Optional[UUID] = None) -> Response:
+    def update_kyt(self: Self, request: Request, pk: UUID | None = None) -> Response:
         _ = request
         del request
 

@@ -47,8 +47,8 @@ class CrystalIntelligenceAdapter:
         for currency_obj in currencies_list:
             for crystal_token in tokens:
                 if (
-                    crystal_token["symbol"].lower() == currency_obj["coin_code"] and
-                    crystal_token["currency"] == currency_obj["native_coin"]
+                    crystal_token["symbol"].lower() == currency_obj["coin_code"]
+                    and crystal_token["currency"] == currency_obj["native_coin"]
                 ):
                     currency_obj["token_id"] = crystal_token["token_id"]
 
@@ -60,8 +60,8 @@ class CrystalIntelligenceAdapter:
 
         for currency_obj in self.currencies:
             if (
-                currency_obj["coin_code"] == coin_code and
-                currency_obj["native_coin"] == native_coin
+                currency_obj["coin_code"] == coin_code
+                and currency_obj["native_coin"] == native_coin
             ):
                 return currency_obj
         return None

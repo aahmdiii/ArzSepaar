@@ -25,6 +25,7 @@ from backend.types import (
 
 class TonCoinAdapter(BlockchainAdapterInterface):
     client = None
+    shard = 0
 
     def __init__(
         self,
@@ -52,12 +53,15 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         }
         info = self._rest.get(url="blocks", params=params)
         height = info["blocks"][0]["seqno"]
+        self.shard = int(info["blocks"][0]["shard"])
         return height
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
+        if self.shard == 0:
+            await self.get_height()
         params = {
             "workchain": 0,
-            "shard": 8000000000000000,
+            "shard": self.shard,
             "seqno": height,
             "sort": "desc",
         }
@@ -75,7 +79,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 transactions += parse_tx
         block.transactions = transactions
         block.height = height
-        block.time = block_data["transactions"][0]["now"]
+        if len(transactions) > 0:
+            block.time = block_data["transactions"][0]["now"]
         return block
 
     async def send_tx(
@@ -109,7 +114,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_transactions(self: Self, address: str) -> list[TimedTransaction]:
         params = {
             "workchain": 0,
-            "shard": 8000000000000000,
             "account": address,
             "sort": "desc",
         }
@@ -129,7 +133,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_transaction(self: Self, tx_hash: str) -> list[TimedTransaction]:
         params = {
             "workchain": 0,
-            "shard": 8000000000000000,
             "hash": tx_hash,
             "sort": "desc",
         }

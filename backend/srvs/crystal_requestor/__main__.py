@@ -1,8 +1,10 @@
-from time import sleep
+from time import (
+    sleep,
+)
 
 from backend.clients.crystal_intelligence import (
-    CrystalIntelligenceClient,
     AsyncCrystalIntelligenceClient,
+    CrystalIntelligenceClient,
 )
 from backend.clients.gateway import (
     AsyncGatewayClient,
@@ -14,17 +16,17 @@ from backend.libs.rabbit import (
     RabbitAdapter,
 )
 from backend.srvs.crystal_requestor.settings import (
+    CRYSTAL_API_URL,
     CRYSTAL_REQUESTS_QUEUE,
     GATEWAY_REQUESTS_QUEUE,
-    CRYSTAL_API_URL,
-    RABBIT_URL,
-    MAX_KYT_RETRY,
     KYT_RETRY_DELAY,
+    MAX_KYT_RETRY,
+    RABBIT_URL,
 )
 from backend.types import (
-    Request,
-    CrystalTransaction,
     CrystalResponseStatus,
+    CrystalTransaction,
+    Request,
 )
 
 async_gateway = AsyncGatewayClient(
