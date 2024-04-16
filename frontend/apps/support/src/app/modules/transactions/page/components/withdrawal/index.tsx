@@ -27,6 +27,7 @@ const Withdrawal = () => {
     created_at__gt: '',
     created_at__lt: '',
     preliminary_transaction__shop: shop,
+    preliminary_transaction__shop__mock: ''
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -54,7 +55,8 @@ const Withdrawal = () => {
     status: string,
     createdAtLt: string,
     createdAtGt: string,
-    shop: string | null
+    shop: string | null,
+    mock: string
   ) => {
     withdrawal({
       limit: 10,
@@ -66,6 +68,7 @@ const Withdrawal = () => {
       created_at__lt: createdAtLt,
       created_at__gt: createdAtGt,
       preliminary_transaction__shop: shop,
+      preliminary_transaction__shop__mock: mock
     });
   };
 
@@ -80,13 +83,14 @@ const Withdrawal = () => {
       status: '',
       created_at__lt: '',
       created_at__gt: '',
-      preliminary_transaction__shop: ''
+      preliminary_transaction__shop: '',
+      preliminary_transaction__shop__mock: ''
     });
-    filterApply('', '', '', '', '', '', '');
+    filterApply('', '', '', '', '', '', '', '');
   };
 
   useEffect(() => {
-    filterApply('', '', '', '', '', '', shop);
+    filterApply('', '', '', '', '', '', shop, '');
   }, [shop]);
   const handleChangePageWithdrawal = (
     event: React.ChangeEvent<unknown>,
@@ -103,7 +107,8 @@ const Withdrawal = () => {
       status: inputValues.status,
       created_at__lt: inputValues.created_at__lt,
       created_at__gt: inputValues.created_at__gt,
-      preliminary_transaction__shop: inputValues.preliminary_transaction__shop
+      preliminary_transaction__shop: inputValues.preliminary_transaction__shop,
+      preliminary_transaction__shop__mock: inputValues.preliminary_transaction__shop__mock
     })
     setPageWithdrawals(newPage);
   };
@@ -121,7 +126,8 @@ const Withdrawal = () => {
               inputValues.status,
               inputValues.created_at__lt,
               inputValues.created_at__gt,
-              inputValues.preliminary_transaction__shop
+              inputValues.preliminary_transaction__shop,
+              inputValues.preliminary_transaction__shop__mock
             )
           }
           isLoading={loading}

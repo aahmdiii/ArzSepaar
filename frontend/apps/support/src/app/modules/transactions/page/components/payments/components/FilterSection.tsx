@@ -17,6 +17,7 @@ import HandleInputChange from '@support/core/components/handle-input-change/Hand
 import AcceptedDatePicker from '@support/core/components/accepted-date-picker/AcceptedDatePicker';
 import ResetDatePicker from '@support/core/components/reset-date-picker/ResetDatePicker';
 import { GridSection } from '@support/core/components/grid-section-filter/GridSectionFilter';
+import {mock} from '@support/core/constant/Mock';
 
 const FilterSection: FC<IFilterPayment> = ({
   closeFilter,
@@ -115,6 +116,13 @@ const FilterSection: FC<IFilterPayment> = ({
             options={FeePaidByUser}
             value={inputValues.fee_paid_by_user}
             callback={(e) => HandleInputChange({ field: 'fee_paid_by_user', value: e, setInputValues, inputValues })}
+          />
+        </GridSection>
+        <GridSection>
+          <ZionSelect
+            options={mock}
+            value={inputValues.preliminary_transaction__shop__mock}
+            callback={(e) => HandleInputChange({ field: 'preliminary_transaction__shop__mock', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>

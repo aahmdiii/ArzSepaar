@@ -25,6 +25,8 @@ const Transactions = () => {
     transaction_request__preliminary_transaction__shop: shop,
     created_at__gt: '',
     created_at__lt: '',
+    transaction_request__preliminary_transaction__shop__mock
+      : '',
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -59,7 +61,9 @@ const Transactions = () => {
       inputValues.transaction_request__preliminary_transaction__shop,
       created_at__lt: inputValues.created_at__lt,
       created_at__gt: inputValues.created_at__gt,
-    });
+      transaction_request__preliminary_transaction__shop__mock
+        : inputValues.transaction_request__preliminary_transaction__shop__mock
+    })
     setPage(newPage);
   };
 
@@ -68,7 +72,8 @@ const Transactions = () => {
     type: string,
     shop: string | null,
     createdAtLt: string,
-    createdAtGt: string
+    createdAtGt: string,
+    mock: string
   ) => {
     transactions({
       limit: 10,
@@ -78,11 +83,12 @@ const Transactions = () => {
       transaction_request__preliminary_transaction__shop: shop,
       created_at__lt: createdAtLt,
       created_at__gt: createdAtGt,
-    });
+      transaction_request__preliminary_transaction__shop__mock: mock
+    })
   };
 
   useEffect(() => {
-    filterApply('', '', shop, '', '');
+    filterApply('', '', shop, '', '', '');
   }, [shop]);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
@@ -94,8 +100,10 @@ const Transactions = () => {
       transaction_request__preliminary_transaction__shop: '',
       created_at__lt: '',
       created_at__gt: '',
+      transaction_request__preliminary_transaction__shop__mock
+        : '',
     });
-    filterApply('', '', '', '', '');
+    filterApply('', '', '', '', '', '');
   };
   return (
     <Box>
@@ -109,7 +117,8 @@ const Transactions = () => {
               inputValues.type,
               inputValues.transaction_request__preliminary_transaction__shop,
               inputValues.created_at__lt,
-              inputValues.created_at__gt
+              inputValues.created_at__gt,
+              inputValues.transaction_request__preliminary_transaction__shop__mock
             )
           }
           isLoading={loading}

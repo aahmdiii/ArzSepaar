@@ -23,6 +23,7 @@ const Shops = () => {
     owner: owner,
     created_at__gt: '',
     created_at__lt: '',
+    mock: ''
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -59,6 +60,7 @@ const Shops = () => {
       owner: inputValues.owner,
       created_at__lt: inputValues.created_at__lt,
       created_at__gt: inputValues.created_at__gt,
+      mock: inputValues.mock
     })
     setPage(newPage);
   };
@@ -69,7 +71,8 @@ const Shops = () => {
     active: string,
     owner: string | null,
     createdAtLt: string,
-    createdAtGt: string
+    createdAtGt: string,
+    mock: string
   ) => {
     shop({
       limit: 10,
@@ -80,11 +83,12 @@ const Shops = () => {
       owner: owner,
       created_at__lt: createdAtLt,
       created_at__gt: createdAtGt,
+      mock
     });
   };
 
   useEffect(() => {
-    filterApply('', '', '', owner, '', '');
+    filterApply('', '', '', owner, '', '', '');
   }, [owner]);
 
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
@@ -97,8 +101,9 @@ const Shops = () => {
       owner: '',
       created_at__lt: '',
       created_at__gt: '',
+      mock: ''
     });
-    filterApply('', '', '', '', '', '');
+    filterApply('', '', '', '', '', '', '');
   };
   return (
     <Box>
@@ -113,7 +118,8 @@ const Shops = () => {
               inputValues.active,
               inputValues.owner,
               inputValues.created_at__lt,
-              inputValues.created_at__gt
+              inputValues.created_at__gt,
+              inputValues.mock
             )
           }
           isLoading={loading}

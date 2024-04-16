@@ -175,7 +175,7 @@
     "invoiceDetails": "Invoice details",
     "createInvoice": {
       "newInvoice": "New Invoice link",
-      "newInvoiceLinkDescribe": "Here you can create a payment link and share it with your customer.This can be used in case they didn't pay enough by using regular payment tools.",
+      "newInvoiceLinkDescribe": "Here you can create a payment link and share it with your customer. This can be used in case they didn't pay enough by using regular payment tools.",
       "newInvoiceLinkDescribeQuestion": "How to create payment link?",
       "createPayment": "Here you can create a payment link and share it with your customer.This can be used in case they didn't pay enough by using regular payment tools.",
       "orderDescription": "Order description (optional)",

@@ -42,7 +42,7 @@ const Invoice = () => {
     <InvoiceContainer>
       <InvoiceHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
-          Zion payment
+          Zion
         </Typography>
       </InvoiceHeader>
       <Container sx={{ maxWidth: 'unset !important' }}>

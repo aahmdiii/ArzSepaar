@@ -29,7 +29,8 @@ const Payments = () => {
     transactions__transaction_hash__icontains: '',
     created_at__gt: '',
     created_at__lt: '',
-    preliminary_transaction__shop: shop
+    preliminary_transaction__shop: shop,
+    preliminary_transaction__shop__mock: ''
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -69,7 +70,8 @@ const Payments = () => {
       inputValues.transactions__transaction_hash__icontains,
       created_at__lt: inputValues.created_at__lt,
       created_at__gt: inputValues.created_at__gt,
-      preliminary_transaction__shop: inputValues.preliminary_transaction__shop
+      preliminary_transaction__shop: inputValues.preliminary_transaction__shop,
+      preliminary_transaction__shop__mock: inputValues.preliminary_transaction__shop__mock
     })
     setPagePayment(newPage);
   };
@@ -84,7 +86,8 @@ const Payments = () => {
     transactionHash: string,
     createdAtLt: string,
     createdAtGt: string,
-    shop: string | null
+    shop: string | null,
+    mock: string
   ) => {
     payment({
       limit: 10,
@@ -98,7 +101,8 @@ const Payments = () => {
       transactions__transaction_hash__icontains: transactionHash,
       created_at__lt: createdAtLt,
       created_at__gt: createdAtGt,
-      preliminary_transaction__shop: shop
+      preliminary_transaction__shop: shop,
+      preliminary_transaction__shop__mock: mock
     });
   };
 
@@ -116,12 +120,13 @@ const Payments = () => {
       transactions__transaction_hash__icontains: '',
       created_at__lt: '',
       created_at__gt: '',
-      preliminary_transaction__shop: ''
+      preliminary_transaction__shop: '',
+      preliminary_transaction__shop__mock: ''
     });
-    filterApply('', '', '', '', '', '', '', '', '', '');
+    filterApply('', '', '', '', '', '', '', '', '', '', '');
   };
   useEffect(() => {
-    filterApply('', '', '', '', '', '', '', '', '', shop);
+    filterApply('', '', '', '', '', '', '', '', '', shop, '');
   }, [shop]);
   return (
     <Box>
@@ -140,7 +145,8 @@ const Payments = () => {
               inputValues.transactions__transaction_hash__icontains,
               inputValues.created_at__lt,
               inputValues.created_at__gt,
-              inputValues.preliminary_transaction__shop
+              inputValues.preliminary_transaction__shop,
+              inputValues.preliminary_transaction__shop__mock
             )
           }
           isLoading={loading}

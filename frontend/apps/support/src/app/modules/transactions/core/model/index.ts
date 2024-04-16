@@ -113,6 +113,7 @@ export interface IFilterConversion {
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
+    preliminary_transaction__shop__mock: string
   }) => void;
   inputValues: {
     type: string;
@@ -120,6 +121,7 @@ export interface IFilterConversion {
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
+    preliminary_transaction__shop__mock: string;
   };
   apply: () => void;
   isLoading: boolean;
@@ -141,6 +143,7 @@ export interface IFilterPayment {
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
+    preliminary_transaction__shop__mock: string
   }) => void;
   inputValues: {
     fee_paid_by_user: string;
@@ -153,6 +156,7 @@ export interface IFilterPayment {
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
+    preliminary_transaction__shop__mock: string
   };
   apply: () => void;
   isLoading: boolean;
@@ -170,7 +174,8 @@ export interface IFilterWithdrawal {
     status: string;
     created_at__gt: string;
     created_at__lt: string;
-    preliminary_transaction__shop: string | null
+    preliminary_transaction__shop: string | null;
+    preliminary_transaction__shop__mock: string
   }) => void;
   inputValues: {
     address__icontains: string;
@@ -179,7 +184,8 @@ export interface IFilterWithdrawal {
     status: string;
     created_at__gt: string;
     created_at__lt: string;
-    preliminary_transaction__shop:string | null
+    preliminary_transaction__shop:string | null;
+    preliminary_transaction__shop__mock: string
   };
   apply: () => void;
   isLoading: boolean;

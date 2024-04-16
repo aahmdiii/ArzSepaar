@@ -40,6 +40,7 @@ export interface IFilter {
     transaction_request__preliminary_transaction__shop: string | null;
     created_at__gt: string;
     created_at__lt: string;
+    transaction_request__preliminary_transaction__shop__mock: string;
   }) => void;
   inputValues: {
     transaction_hash: string;
@@ -47,6 +48,7 @@ export interface IFilter {
     transaction_request__preliminary_transaction__shop: string | null;
     created_at__gt: string;
     created_at__lt: string;
+    transaction_request__preliminary_transaction__shop__mock: string;
   };
   apply: () => void;
   isLoading: boolean;
