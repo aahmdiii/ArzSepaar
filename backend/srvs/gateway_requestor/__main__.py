@@ -11,6 +11,7 @@ from backend.libs.rabbit import (
     RabbitAdapter,
 )
 from backend.srvs.gateway_requestor.settings import (
+    CRYSTAL_RISK_DECIMAL,
     GATEWAY_URL,
     QUEUE,
     RABBIT_URL,
@@ -226,6 +227,11 @@ def callback(request: Request):
         case "update_transaction_kyt":
             details: dict = request["payload"]
             tx_id = details["tx_id"]
+
+            kyt_risk_score = details.get("kyt_riskscore")
+            if kyt_risk_score:
+                details["kyt_riskscore"] = kyt_risk_score * CRYSTAL_RISK_DECIMAL
+
             gateway.update_transaction_kyt(tx_id=tx_id, details=details)
             log.info(f"KYT of transaction id: '{tx_id}' has been updated")
 

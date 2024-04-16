@@ -30,6 +30,7 @@ from backend.srvs.gateway.core.models import (
 )
 from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
+    CRYSTAL_RISK_DECIMAL,
     ROUND_DECIMAL,
 )
 
@@ -339,11 +340,11 @@ class CreateConversionTransferSerializer(Serializer):
 class TransactionKYTSerializer(Serializer):
     tx_hash: CharField = CharField()
     kyt_status: CharField = CharField()
-    kyt_riskscore: DecimalField = DecimalField(
+    kyt_riskscore: IntegerField = IntegerField(
         required=False,
         allow_null=True,
-        max_digits=2,
-        decimal_places=ROUND_DECIMAL,
+        max_value=CRYSTAL_RISK_DECIMAL,
+        min_value=0,
     )
 
 

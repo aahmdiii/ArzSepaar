@@ -229,6 +229,7 @@ services:
       - EMAIL_TIMEOUT=${EMAIL_TIMEOUT:-2}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   gateway-public:
     <<: *gateway
     ports:
@@ -292,6 +293,7 @@ services:
       - LOG_REQUESTS=${LOG_REQUESTS:-false}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   gateway-merchant:
     <<: *gateway
     ports:
@@ -361,6 +363,7 @@ services:
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   gateway-support:
     <<: *gateway
     ports:
@@ -428,6 +431,7 @@ services:
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   gateway-admin:
     <<: *gateway
     ports:
@@ -493,6 +497,7 @@ services:
       - TELEGRAM_BOT_URL=${TELEGRAM_BOT_URL}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   gateway-auth:
     <<: *gateway
     ports:
@@ -560,6 +565,7 @@ services:
       - GOOGLE_OAUTH_CLIENT_SECRET=${GOOGLE_OAUTH_CLIENT_SECRET}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   gateway-doc:
     <<: *gateway
     ports:
@@ -620,6 +626,7 @@ services:
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   gateway-migrate:
     <<: *gateway
     command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
@@ -679,6 +686,7 @@ services:
       - GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=${GOOGLE_ANALYTICS_GTAG_PROPERTY_ID}
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
+      - DISABLE_KYT=${DISABLE_KYT:-false}
   btc-api:
     <<: *blockchain-api
     ports:

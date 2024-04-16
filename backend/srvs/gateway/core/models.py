@@ -183,6 +183,7 @@ from backend.srvs.gateway.core.settings import (
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
     CRYSTAL_REQUESTS_QUEUE,
+    DISABLE_KYT,
     KYT_MAX_ACCEPTABLE_RISK_SCORE,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
@@ -3988,8 +3989,17 @@ class Transaction(BaseAbstractModel):
 
                 self.transaction_request.save()
 
-                # send deposit transaction for kyt
-                self.send_deposit_for_kyt()
+                if DISABLE_KYT:
+                    self.kyt_risk_score = 0
+                    self.kyt_verified_at = timezone.now()
+
+                    payment: Payment = Payment.objects.filter(
+                        pk=self.transaction_request_id,
+                    ).first()
+                    payment.collect_or_delegate()
+                else:
+                    # send deposit transaction for kyt
+                    self.send_deposit_for_kyt()
             else:
                 super().save(*args, **kwargs)
         else:
@@ -4003,12 +4013,13 @@ class Transaction(BaseAbstractModel):
                     payment.rejected_at = self.kyt_rejected_at
 
                 elif self.kyt_risk_score and not self.kyt_verified_at:
-                    if self.kyt_risk_score < KYT_MAX_ACCEPTABLE_RISK_SCORE:
-                        self.kyt_verified_at = timezone.now()
-                        payment.collect_or_delegate()
-                    else:
-                        self.kyt_rejected_at = timezone.now()
-                        payment.rejected_at = self.kyt_rejected_at
+                    if 0 < self.kyt_risk_score:
+                        if self.kyt_risk_score < KYT_MAX_ACCEPTABLE_RISK_SCORE:
+                            self.kyt_verified_at = timezone.now()
+                            payment.collect_or_delegate()
+                        else:
+                            self.kyt_rejected_at = timezone.now()
+                            payment.rejected_at = self.kyt_rejected_at
 
                 payment.save()
 

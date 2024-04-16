@@ -84,6 +84,7 @@ from backend.srvs.gateway.core.serializers import (
 from backend.srvs.gateway.core.settings import (
     COIN_MARKET_CAP_API_URL,
     COIN_MARKET_CAP_SECRET_KEY,
+    CRYSTAL_RISK_DECIMAL,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
     PRICE_DECIMALS,
@@ -502,7 +503,7 @@ class TransactionViewSet(ModelViewSet):
         data = serializer.validated_data
 
         kyt_status = data["kyt_status"]
-        kyt_riskscore = data["kyt_riskscore"]
+        kyt_riskscore = data["kyt_riskscore"] / CRYSTAL_RISK_DECIMAL
 
         match kyt_status:
             case CrystalResponseStatus.READY:
