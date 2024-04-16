@@ -25,7 +25,7 @@ export const LanguageMenu: FC<ILanguageMenu> = ({miniSidebar}) => {
       }
     });
 
-  }, []);
+  }, [selectedLanguage]);
 
   const openListLanguage = (
     event:

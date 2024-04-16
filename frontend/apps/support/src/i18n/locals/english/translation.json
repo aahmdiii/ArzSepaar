@@ -4,7 +4,8 @@
     "downloadPDF": "Download PDF",
     "export": "Export",
     "openFilter": "Open Filter",
-    "apply": "Apply"
+    "apply": "Apply",
+    "resultsFound": "Results found:"
   },
   "sidebar": {
     "logout": "Logout"
