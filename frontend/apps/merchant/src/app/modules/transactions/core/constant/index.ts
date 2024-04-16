@@ -10,17 +10,17 @@ import expiredIcon from '@new-zion/assets/png/uncheck-mark.png';
 
 export const listTabsItemTransactions: IListTabsItem[] = [
   {
-    label: 'Payments',
+    label: 'tabs.payments',
     value: '',
     isDisable: false,
   },
   {
-    label: 'Conversions',
+    label: 'tabs.conversions',
     value: 'conversions',
     isDisable: false,
   },
   {
-    label: 'Withdrawals',
+    label: 'tabs.withdrawals',
     value: 'withdrawals',
     isDisable: false,
   },
@@ -149,7 +149,7 @@ export const paymentsListHeaderTableMobile: IHeaderCell[] = [
   { id: 'reference', label: 'global.reference', textAlign: 'center' },
   { id: 'amount', label: 'tables.paymentAmount', textAlign: 'center' },
   { id: 'status', label: 'tables.status', textAlign: 'center' },
-  { id: 'Created_at', label: 'Created At', textAlign: 'center' },
+  { id: 'Created_at', label: 'global.createdAt', textAlign: 'center' },
   { id: 'action', label: 'global.action', textAlign: 'center' },
 ];
 export const paymentsListHeaderTableMiniMobile: IHeaderCell[] = [

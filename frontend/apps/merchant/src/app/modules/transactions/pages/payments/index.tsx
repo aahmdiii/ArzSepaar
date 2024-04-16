@@ -291,7 +291,7 @@ const Payments: FC = () => {
             </GridSection>
             <GridSection>
               <TextField
-                placeholder="Payin address"
+                placeholder={t('transactions.payinHash')}
                 value={fieldInput.wallet__address__icontains}
                 onChange={(event) =>
                   setFieldInput({

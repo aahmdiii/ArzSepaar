@@ -88,22 +88,22 @@ export const headerList: IHeaderCell[] = [];
 export const posTerminal: IHeaderCell[] = [
   {
     id: 'reference',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
   {
     id: 'page_link',
-    label: 'Page Link',
+    label: 'posPage.pageLink',
     textAlign: 'center',
   },
   {
     id: 'created_at',
-    label: 'Created At',
+    label: 'global.createdAt',
     textAlign: 'center',
   },
   {
     id: 'action',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];
@@ -111,17 +111,17 @@ export const posTerminal: IHeaderCell[] = [
 export const posTerminalMobile: IHeaderCell[] = [
   {
     id: 'reference',
-    label: 'Reference',
+    label: 'global.reference',
     textAlign: 'center',
   },
   {
     id: 'page_link',
-    label: 'Page Link',
+    label: 'posPage.pageLink',
     textAlign: 'center',
   },
   {
     id: 'action',
-    label: 'Actions',
+    label: 'global.action',
     textAlign: 'center',
   },
 ];

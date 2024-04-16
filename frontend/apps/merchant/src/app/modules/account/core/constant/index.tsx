@@ -2,17 +2,17 @@ import {IListTabsItem} from '@merchant/app/modules/account/core/model';
 
 export const listTabsItem:IListTabsItem[] = [
   {
-    label: 'General',
+    label: 'tabs.general',
     value: '',
     isDisable: false,
   },
   {
-    label: 'Security',
+    label: 'tabs.security',
     value: 'security',
     isDisable: false,
   },
   {
-    label: 'Shops',
+    label: 'tabs.shops',
     value: 'shops',
     isDisable: false,
   }

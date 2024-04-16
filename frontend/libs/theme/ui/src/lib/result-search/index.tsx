@@ -10,6 +10,7 @@ import { ISearchResult } from './model';
 import useTheme from '@mui/material/styles/useTheme';
 // @ts-ignore
 import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
+import { useTranslation } from 'react-i18next';
 
 const ResultSearch: FC<ISearchResult> = ({
   isLoading,
@@ -17,9 +18,11 @@ const ResultSearch: FC<ISearchResult> = ({
   closeFilter,
 }) => {
   const theme = useTheme();
+  const { t } = useTranslation();
+
   return (
     <StyledResult>
-      <Typography variant="xxSmallSemiBold">Results found:</Typography>
+      <Typography variant="xxSmallSemiBold">{t('global.resultsFound')}</Typography>
       &nbsp;
       {isLoading ? (
         <CircularProgress color="inherit" size={15} />

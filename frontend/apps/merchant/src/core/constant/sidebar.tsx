@@ -56,7 +56,7 @@ export const sidebarBottom: Array<INavItem> = [
     path: '/account',
   },
   {
-    title: 'Help',
+    title: 'help.title',
     icon: helpIcon,
     path: '/help',
   },

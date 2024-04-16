@@ -14,7 +14,7 @@ import {useTranslation} from 'react-i18next';
 const About = () => {
   const {t} = useTranslation();
   return (
-    <ZionBaseCard title="Learn more about Zion">
+    <ZionBaseCard title={t('start.learnMoreAboutZion')}>
       <Box
         display={'flex'}
         flexDirection={{ lg: 'row', xs: 'column' }}

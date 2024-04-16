@@ -191,7 +191,7 @@ const Sidebar: FC<ISidebar> = ({
                   >
                     <Box display="flex" flexDirection="column">
                       <Typography variant="regularBold">
-                        Not verified
+                        {t('sidebar.notVerified')}
                       </Typography>
                       <Typography
                         variant="xxSmallMedium"
@@ -199,9 +199,9 @@ const Sidebar: FC<ISidebar> = ({
                         color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
                         sx={{opacity: '0.6'}}
                       >
-                        To access all the features of the website, you need to undergo the verification process.<br />
+                        {t('sidebar.toAccessAllTheFeatures')}<br />
                         <br />
-                        Please follow the link below to complete the verification:
+                        {t('sidebar.pleaseFollow')}
                         <a href={`${auth}kyc/`}>
                           &nbsp;https://auth.zionpayment.com/kyc/
                         </a>
@@ -230,7 +230,7 @@ const Sidebar: FC<ISidebar> = ({
               <Box>
                 {!isMiniSidebar && (
                   <Typography noWrap={true}>
-                    Zion payment
+                    Zion {t('sidebar.payment')}
                   </Typography>
                 )}
               </Box>

@@ -41,7 +41,7 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve,
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       minWidth="600px"
-      title={'Payment details'}
+      title={t('transactions.paymentDetails')}
     >
       <Box display="flex" flexDirection="column" mt={1}>
         <Box display="flex" flexDirection="column" width="100%" height={'480px'} overflow="scrool">

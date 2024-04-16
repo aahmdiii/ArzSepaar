@@ -49,14 +49,14 @@ export const UserShopSelect: FC<IUserShopSelect> = ({
       ) : isKyc ? (
         <Box display="flex" flexDirection="column">
           <Typography variant="smallMediumBold" noWrap={true}>
-            {isKyc && <Typography variant="smallBold" color="error">Not verified</Typography>}
+            {isKyc && <Typography variant="smallBold" color="error">{t('sidebar.notVerified')}</Typography>}
           </Typography>
         </Box>
         ) : (
         <Link color={'unset'} href={linkDoc} target={'_blank'} underline={'none'}>
           <Box display="flex" flexDirection="column">
             <Typography variant="smallMediumBold" noWrap={true}>
-              API documentation
+              {t('start.apiDocumentation')}
             </Typography>
           </Box>
         </Link>
