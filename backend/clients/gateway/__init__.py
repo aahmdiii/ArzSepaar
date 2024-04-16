@@ -324,7 +324,7 @@ class GatewayClient:
         self.rest.post(url="hooks/", data=details)
 
     def update_transaction_kyt(self: Self, *, tx_id: str, details: dict) -> None:
-        self.rest.post(url=f"transactions/{tx_id}/update_kyt/", data=details)
+        self.rest.post(url=f"transactions/{tx_id}/update-kyt/", data=details)
 
 
 class AsyncGatewayClient:
