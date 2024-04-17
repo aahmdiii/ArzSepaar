@@ -8,6 +8,7 @@
     "resultsFound": "Results found:"
   },
   "sidebar": {
-    "logout": "Logout"
+    "logout": "Logout",
+    "payment": "payment"
   }
 }

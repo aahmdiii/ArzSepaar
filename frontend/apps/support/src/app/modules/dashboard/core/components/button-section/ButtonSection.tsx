@@ -1,17 +1,12 @@
 import React, { FC, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import PieChart from '@support/app/modules/dashboard/core/components/button-section/PieChart';
-import {
-  IDataCurrencyShares,
-  IListRange,
-  IListShop,
-} from '@support/app/modules/dashboard/core/model';
+import { IDataCurrencyShares, IListShop, } from '@support/app/modules/dashboard/core/model';
 import { MainContainer } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 import currencyInfo from '../../../../../../../../../libs/theme/ui/src/constant/currency-info';
-import SvgIcon from '@mui/material/SvgIcon';
 import Skeleton from '@mui/material/Skeleton';
 import TableSection from '@support/app/modules/dashboard/core/components/button-section/TableSection';
 import { useMutation } from '@tanstack/react-query';
@@ -22,12 +17,10 @@ import Pagination from '@mui/material/Pagination';
 type ButtonSection = {
   dataCurrencyShares: IDataCurrencyShares[] | undefined;
   dailyDepositLoading: boolean;
-  // dataDailyNetwork: IListRange[] | undefined;
 };
 const ButtonSection: FC<ButtonSection> = ({
   dataCurrencyShares,
   dailyDepositLoading,
-  // dataDailyNetwork,
 }) => {
   const {
     mutate: getShops,
@@ -112,19 +105,7 @@ const ButtonSection: FC<ButtonSection> = ({
                         margin="10px 0"
                       >
                         <Box display="flex" alignItems="center">
-                          <SvgIcon
-                            sx={{
-                              width: '20px',
-                              height: '20px',
-                              marginRight: '5px',
-                            }}
-                          >
-                            {
-                              currencyInfo[dataCurrencyShares[index]?.currency][
-                                'img'
-                              ]
-                            }
-                          </SvgIcon>
+                          <img src={currencyInfo[dataCurrencyShares[index]?.currency]?.img} style={{ width: '20px', height: '20px' }}/>
                           <Typography variant="xxSmallMedium">
                             {i.currency}
                           </Typography>
