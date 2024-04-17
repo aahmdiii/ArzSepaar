@@ -1,0 +1,22 @@
+import ErrorImage from '@new-zion/assets/svg/error_img.svg?url';
+import Box from '@mui/material/Box';
+const Error403 = () => {
+  return (
+    <Box display="flex" justifyContent="center" flexDirection="column" alignItems="center" height="77vh">
+      <img
+        style={{width: 300, height: 300}}
+        src={ErrorImage}
+        className="mw-100 mh-300px theme-dark-show"
+        alt=""
+      />
+      <h1 className="fw-bolder fs-2hx text-gray-900 mb-4">Oops!</h1>
+      <div className="fw-semibold fs-6 text-gray-500 mb-7">
+          <span>You don't have permission to access this page.</span>
+      </div>
+      <div className="mb-3">
+      </div>
+    </Box>
+  );
+}
+
+export default Error403;

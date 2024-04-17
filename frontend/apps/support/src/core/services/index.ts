@@ -75,6 +75,9 @@ export const catcherServerApi = (error: unknown) => {
     case 403: {
       if (error.response.data.detail) {
         toast.error(error.response.data.detail);
+        setTimeout(() => {
+          window.location.replace(`${window.location.origin}/error/permission`);
+        }, 2000);
       } else {
         toast.error('403 forbidden');
       }

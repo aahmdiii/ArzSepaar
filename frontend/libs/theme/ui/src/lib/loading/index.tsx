@@ -6,7 +6,7 @@ interface LoadingProps {
   open: boolean;
 }
 
-const Loading: React.FC<LoadingProps> = ({ open }) => {
+const Index: React.FC<LoadingProps> = ({ open }) => {
   return (
     <Backdrop
       sx={{ background: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
@@ -25,4 +25,4 @@ const Loading: React.FC<LoadingProps> = ({ open }) => {
   );
 };
 
-export default Loading;
+export default Index;

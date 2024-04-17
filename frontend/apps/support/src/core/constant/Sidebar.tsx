@@ -14,46 +14,55 @@ export const sidebarTop: Array<INavItem> = [
   {
     title: 'Dashboard',
     icon: dashboard,
+    permissionField: 'dashboard',
     path: '/',
   },
   {
     title: 'Users',
     icon: User,
+    permissionField: 'users',
     path: '/users',
   },
   {
     title: 'Shops',
     icon: ShopSvg,
+    permissionField: 'shops',
     path: '/shops',
   },
   {
     title: 'Blockchain transactions',
     icon: Transaction,
+    permissionField: 'blockchain_txs',
     path: '/blockchain-transactions',
   },
   {
     title: 'Transactions',
     icon: Request,
+    permissionField: 'txs',
     path: '/transactions',
   },
   {
     title: 'Currencies',
     icon: Currencies,
+    permissionField: 'currencies',
     path: '/currencies',
   },
   {
     title: 'Sessions',
     icon: Session,
+    permissionField: 'sessions',
     path: '/sessions',
   },
   {
     title: 'Wallets',
     icon: wallet,
+    permissionField: 'wallets',
     path: '/wallets',
   },
   {
     title: 'Ips',
     icon: Ip,
+    permissionField: 'ips',
     path: '/ips',
   },
 ];

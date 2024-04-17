@@ -5,6 +5,7 @@ import App from '../App';
 import Dashboard from '@support/app/modules/dashboard/pages';
 import {ProfileProvider} from '@support/core/context/ProfileProvider';
 import {AuthError, ErrorsPage} from '@new-zion/theme-ui';
+import Error403 from '@support/core/components/error/Error403';
 
 const AppRoutes: FC = () => {
   return (
@@ -15,6 +16,7 @@ const AppRoutes: FC = () => {
           <Route element={<App />}>
             <Route path="error/*" element={<ErrorsPage/>}/>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/error/permission" element={<Error403/>} />
             <Route path="/*" element={<PrivateRoutes />} />
             <Route index element={<Dashboard />} />
           </Route>

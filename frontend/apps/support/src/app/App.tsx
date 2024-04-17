@@ -4,15 +4,32 @@ import { ZionMain } from '@support/core/style';
 import Box from '@mui/material/Box';
 import { Footer, Sidebar } from '@new-zion/theme-ui';
 import { sidebarBottom, sidebarTop } from '@support/core/constant/Sidebar';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { footerText } from '@support/core/constant/footer';
+import { useProfileContext } from '@support/core/context/ProfileProvider';
+import { INavItem } from '@support/core/models';
 
 const App = () => {
   const [isMiniSidebar, setIsMiniSidebar] = useState(false);
+  const [sidebarTopItems, setSidebarTopItems] = useState<INavItem[]>([]);
+
+  const { profile } = useProfileContext();
+  useEffect(() => {
+    let updatedSidebarTop = [...sidebarTop];
+    if (profile) {
+      const listPermissions = Object.keys(profile.permissions);
+      listPermissions.map((item) => {
+        if (profile.permissions[item] === 'DISABLED') {
+          updatedSidebarTop = updatedSidebarTop.filter(list => list.permissionField !== item)
+        }
+      })
+    }
+    setSidebarTopItems(updatedSidebarTop)
+  }, [profile]);
   return (
     <>
       <Sidebar
-        sidebarTop={sidebarTop}
+        sidebarTop={sidebarTopItems}
         sidebarBottom={sidebarBottom}
         onChangeSize={() => setIsMiniSidebar(!isMiniSidebar)}
         logoutUrl={`${import.meta.env.VITE_AUTH}logout/`}
@@ -25,10 +42,10 @@ const App = () => {
             gap={4}
             sx={{ margin: { md: '30px 0', xs: '90px 0 0 0' } }}
           >
-            <Outlet />
+            <Outlet/>
           </Box>
         </Container>
-        <Footer footerText={footerText} />
+        <Footer footerText={footerText}/>
       </ZionMain>
     </>
   );

@@ -5,6 +5,7 @@ import {LogoSidebar} from '../style/styled';
 export interface INavItem {
   path: string,
   icon: string,
+  permissionField?: string,
   title: string
 }
 

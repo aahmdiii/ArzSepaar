@@ -3,6 +3,7 @@ import { IProfile } from '@support/core/models';
 import { getProfile } from '@support/core/services/App';
 import { useMutation } from '@tanstack/react-query';
 import { Outlet } from 'react-router-dom';
+import { Loading } from '@new-zion/theme-ui';
 
 interface ProfileContextProps {
   profile?: IProfile | undefined;
@@ -21,7 +22,9 @@ export const ProfileProvider: FC = () => {
       },
     });
   }, []);
-
+  if (!profile) {
+    return <Loading open={true} />
+  }
   return (
     <profileContext.Provider value={{ profile, setProfile }}>
       <Outlet/>

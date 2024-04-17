@@ -4,7 +4,7 @@ import { WithChildren } from '../../core/models';
 import {store} from '@merchant/core/store';
 import {Provider} from 'react-redux';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
-import Loading from '@merchant/core/components/Loading';
+import { Loading } from '@new-zion/theme-ui';
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));

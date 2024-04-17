@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Container from '@mui/material/Container';
-import { colors, Footer, Sidebar } from '@new-zion/theme-ui';
+import { colors, Footer, Loading, Sidebar } from '@new-zion/theme-ui';
 import { ZionMain } from './styled';
 import Box from '@mui/material/Box';
 import { sidebarBottom, sidebarTop } from '@merchant/core/constant/sidebar';
@@ -13,7 +13,6 @@ import { getShops } from '@merchant/core/services/shopApi';
 import { toast } from 'react-toastify';
 import { footerText } from '@merchant/core/constant/footer';
 import { INavItem } from '@merchant/core/models';
-import Loading from '@merchant/core/components/Loading';
 import { useAllShopContext } from '@merchant/core/context/AllShopProvider';
 import OutletIcon from '/assets/api_icon.svg?url';
 import kycIcon from '/assets/kyc-icon.png';

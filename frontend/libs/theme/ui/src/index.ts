@@ -35,7 +35,7 @@ import Error401 from './lib/error/components/Error401';
 import AuthError from './lib/error/AuthError';
 import ErrorsPage from './lib/error/ErrorsPage';
 import ErrorsLayout from './lib/error/ErrorsLayout';
-
+import Loading from './lib/loading';
 export {
   MuiTheme,
   WidgetCard,
@@ -73,5 +73,6 @@ export {
   Error401,
   Error404,
   ErrorsLayout,
-  ErrorsPage
+  ErrorsPage,
+  Loading
 };
