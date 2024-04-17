@@ -44,7 +44,7 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve,
       title={t('transactions.paymentDetails')}
     >
       <Box display="flex" flexDirection="column" mt={1}>
-        <Box display="flex" flexDirection="column" width="100%" height={'480px'} overflow="scrool">
+        <Box display="flex" flexDirection="column" width="100%" height={'500px'} overflow="auto">
           {fieldOrderTransactionModal.map((item: string) => {
             return (
               <Box
@@ -56,6 +56,7 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve,
               >
                 <Typography
                   typography="xxSmallSemiBold"
+                  width={'30%'}
                   color={(theme) =>
                     (theme.palette.tertiary as ZionColor)['100']
                   }
