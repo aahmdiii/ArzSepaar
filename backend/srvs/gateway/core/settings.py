@@ -17,7 +17,7 @@ WITHDRAW_RABBIT_QUEUE = settings.API.get("WITHDRAW_RABBIT_QUEUE")
 BINANCE_API_URL = settings.API.get("BINANCE_API_URL", "http://binance-api/")
 COIN_MARKET_CAP_API_URL = settings.API.get(
     "COIN_MARKET_CAP_API_URL",
-    "https://pro-api.coinmarketcap.com/v2/tools/",
+    "https://pro-api.coinmarketcap.com",
 )
 COIN_MARKET_CAP_SECRET_KEY = settings.API.get("COIN_MARKET_CAP_SECRET_KEY")
 HOOKER_QUEUE = settings.API.get("HOOKER_QUEUE")

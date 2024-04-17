@@ -1,3 +1,4 @@
+import contextlib
 from uuid import (
     UUID,
 )
@@ -171,17 +172,13 @@ class CoinViewSet(ModelViewSet):
                 continue
 
             price: int | None = None
-            try:
+            with contextlib.suppress(CoinMarketCapError):
                 price: int = coin_market_cap.get_currency_price(coin.code)
-            except CoinMarketCapError:
-                pass
 
             # if CoinMarketCap couldn't handle price retrieval we will get it from LiveCoinWatch
             if price is None:
-                try:
+                with contextlib.suppress(LiveCoinWatchError):
                     price: int = live_coin_watch.get_currency_price(coin.code)
-                except LiveCoinWatchError:
-                    pass
 
             # if price is still None, it couldn't get it from LiveCoinWatch neither
             # so we don't save it

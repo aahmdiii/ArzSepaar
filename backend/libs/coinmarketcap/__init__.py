@@ -38,7 +38,7 @@ class CoinMarketCapAdapter:
         try:
             currency_with_price = self.rest.get(
                 url="/v2/tools/price-conversion",
-                query_params={
+                params={
                     "symbol": currency,
                     "amount": 1,
                     "convert": "USDT",
