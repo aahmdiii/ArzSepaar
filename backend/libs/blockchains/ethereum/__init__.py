@@ -1,5 +1,6 @@
 import json
 import math
+from time import sleep
 from typing import (
     TYPE_CHECKING,
 )
@@ -218,6 +219,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             transaction_hash=tx_hash,
             timeout=600,
         )
+        sleep(60)
 
         if receipt.status != 1:
             raise InvalidTransaction("Invalid transaction")
