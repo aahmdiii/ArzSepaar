@@ -14,7 +14,7 @@ from backend.srvs.gateway.support.views import (
     DailyTotalDepositStatsViewSet,
     DailyTotalNetworkStatsViewSet,
     DonationLinkViewSet,
-    EventsViewSet,
+    # EventsViewSet,
     HookViewSet,
     InvoiceViewSet,
     MonthlyTotalBalanceStatsViewSet,
@@ -127,11 +127,11 @@ support_router.register(
     WalletViewSet,
     basename="support_wallets",
 )
-support_router.register(
-    r"events",
-    EventsViewSet,
-    basename="support_events",
-)
+# support_router.register(
+#     r"events",
+#     EventsViewSet,
+#     basename="support_events",
+# )
 support_router.register(
     r"daily-deposit-stats",
     DailyTotalDepositStatsViewSet,

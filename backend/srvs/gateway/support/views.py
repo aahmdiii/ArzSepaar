@@ -13,9 +13,9 @@ from django.utils import (
 from django_filters.rest_framework import (
     DjangoFilterBackend,
 )
-from easyaudit.models import (
-    CRUDEvent,
-)
+# from easyaudit.models import (
+#     CRUDEvent,
+# )
 from rest_framework import (
     status,
 )
@@ -100,7 +100,6 @@ from backend.srvs.gateway.support.serializers import (
     ConversionSerializer,
     CurrencySerializer,
     DonationLinkSerializer,
-    EventSerializer,
     GroupSerializer,
     HookSerializer,
     InvoiceSerializer,
@@ -1005,18 +1004,18 @@ class WalletViewSet(ReadOnlyModelViewSet):
     ordering_fields = ["created_at"]
 
 
-class EventsViewSet(ReadOnlyModelViewSet):
-    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-    throttle_scope = "support"
-    queryset = CRUDEvent.objects.all()
-    serializer_class = EventSerializer
-    filter_backends = [OrderingFilter, DjangoFilterBackend]
-    filterset_fields = {
-        "datetime": ["gt", "lt"],
-        "user__email": ["icontains"],
-        "object_id": ["exact"],
-    }
-    ordering_fields = ["-datetime"]
+# class EventsViewSet(ReadOnlyModelViewSet):
+#     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+#     throttle_scope = "support"
+#     queryset = CRUDEvent.objects.all()
+#     serializer_class = EventSerializer
+#     filter_backends = [OrderingFilter, DjangoFilterBackend]
+#     filterset_fields = {
+#         "datetime": ["gt", "lt"],
+#         "user__email": ["icontains"],
+#         "object_id": ["exact"],
+#     }
+#     ordering_fields = ["-datetime"]
 
 
 class DailyTotalDepositStatsViewSet(ListModelMixin, GenericViewSet):

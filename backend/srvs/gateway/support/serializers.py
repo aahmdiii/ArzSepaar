@@ -4,9 +4,9 @@ from django.contrib.auth.models import (
 from django.shortcuts import (
     get_object_or_404,
 )
-from easyaudit.models import (
-    CRUDEvent,
-)
+# from easyaudit.models import (
+#     CRUDEvent,
+# )
 from rest_framework.fields import (
     BooleanField,
     CharField,
@@ -861,18 +861,19 @@ class WalletSerializer(BaseSerializer):
         ]
 
 
-class EventSerializer(BaseSerializer):
-    user_email = CharField(source="user.email", read_only=True)
-
-    class Meta:
-        model = CRUDEvent
-        fields = [
-            "datetime",
-            "user_email",
-            "object_id",
-            "changed_fields",
-        ]
-
+#
+# class EventSerializer(BaseSerializer):
+#     user_email = CharField(source="user.email", read_only=True)
+#
+#     class Meta:
+#         model = CRUDEvent
+#         fields = [
+#             "datetime",
+#             "user_email",
+#             "object_id",
+#             "changed_fields",
+#         ]
+#
 
 class TotalCurrencyDepositStatsSerializer(Serializer):
     currency: CharField = CharField(source="currency_name")
