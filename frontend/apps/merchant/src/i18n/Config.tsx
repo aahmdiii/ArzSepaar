@@ -1,10 +1,10 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import * as english from './locals/en.json';
-import * as russia from './locals/ru.json';
-import * as spain from './locals/es.json';
-import * as poland from './locals/pl.json';
+import * as english from './locals/en.generated.json';
+import * as russia from './locals/ru.generated.json';
+import * as spain from './locals/es.generated.json';
+import * as poland from './locals/pl.generated.json';
 
 const resources = {
   en: {

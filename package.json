@@ -13,6 +13,7 @@
     "build-support": "nx run support:build",
     "build-embeds": "nx run embeds:build",
     "build-all": "npx nx run-many -t build",
+    "generate-translate-files": "ts-node ./frontend/apps/merchant/src/i18n/locals/translate-generator.ts",
     "start-test": "npx playwright test",
     "playwright": "npx playwright test --project=chromium",
     "playwright:debug": "npx playwright test --project=chromium --debug",

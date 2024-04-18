@@ -8,7 +8,7 @@ import Box from '@mui/material/Box';
 import {useTranslation} from 'react-i18next';
 import {useMutation} from '@tanstack/react-query';
 import {contactUs} from '@merchant/app/modules/start/core/service';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {toast} from 'react-toastify';
 declare const dataLayer:any;
 const MasterStart = () => {
@@ -36,6 +36,7 @@ const MasterStart = () => {
     dataLayer.push({'event':'lk_create_BTN_CLICK_ZP'})
   }
   const {t} = useTranslation();
+
   return (
     <Box width="100%">
       <Stack padding={'30px'} gap={'20px'}>
