@@ -57,7 +57,7 @@ const main = async () => {
 
   languages.map((item, i) => {
     let res = {};
-    parse(fileContent, { delimiter: ',' })
+    parse(fileContent, {delimiter: ','})
       .on('data', function (row: any) {
         const key = row[0].split(".");
         const val = row[i + 1];
@@ -78,7 +78,7 @@ const main = async () => {
       .on('end', function () {
         console.log(res);
         const outputPath = path.join(__dirname, `${item.title}.generated.json`);
-        fs.writeFile(outputPath, JSON.stringify(res), (err: any) => {
+        fs.writeFile(outputPath, JSON.stringify(res, null, 4), (err: any) => {
           if (err) {
             console.error(err);
           } else {
