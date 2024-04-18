@@ -13,7 +13,7 @@ export const welcomeList = [
     icon: bitcoinConverter,
   },
   {
-    title: ' 1%',
+    title: ' 2.9%',
     description1: 'start.commission',
     description2: 'start.eachTransaction',
     icon: percentage,
