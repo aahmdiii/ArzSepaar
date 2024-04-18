@@ -23,6 +23,7 @@ from random import (
 from time import (
     sleep,
 )
+from typing import NoReturn
 from uuid import (
     uuid4,
 )
@@ -311,8 +312,8 @@ class CoinManager(Manager):
 
 
 class ShopCurrencyManager(Manager):
-    def get_queryset(self: Self):
-        return super().get_queryset().filter(currency__disable=False)
+    def filter_enabled(self: Self) -> QuerySet:
+        return super().filter(currency__disable=False)
 
 
 class InvoiceManager(Manager):
@@ -1048,6 +1049,16 @@ class Currency(BaseAbstractModel):
     def __str__(self: Self) -> str:
         return self.name
 
+    def save(self: Self, *args: list, **kwargs: dict) -> NoReturn:
+        adding = self._state.adding
+        super().save(*args, **kwargs)
+
+        if adding:
+            with db_transaction.atomic():
+                shops: QuerySet[Shop] = Shop.objects.all()
+                for shop in shops:
+                    ShopCurrency.objects.create(shop=shop, currency=self)
+
     def natural_key(self: Self) -> tuple:
         return (self.name,)
 
@@ -1164,6 +1175,50 @@ class Shop(BaseAbstractModel):
 
     def __str__(self: Self) -> str:
         return self.name
+
+    def save(self: Self, *args: list, **kwargs: dict) -> None:
+        adding = self._state.adding
+
+        if adding:
+            shops_count = self.owner.owned_shops.count()
+            if shops_count + 1 > MAX_NUM_SHOPS:
+                raise TooManyShops(
+                    detail=f"You have created {shops_count} shops."
+                    f" Can not create more.",
+                )
+
+            with db_transaction.atomic():
+                super().save(*args, **kwargs)
+                for currency in Currency.objects.all():
+                    ShopCurrency.objects.create(
+                        shop=self,
+                        currency=currency,
+                    )
+
+                ReferralLink.objects.create(
+                    name="default",
+                    shop=self,
+                    default=True,
+                    slug=str(uuid4()),
+                )
+            return
+        else:
+            old: Shop = self.__class__.objects.get(pk=self.pk)
+            # apply coin groups
+            if old.popular_enabled != self.popular_enabled:
+                ShopCurrency.objects.filter(currency__popular=True).update(
+                    active=self.popular_enabled,
+                )
+            if old.stable_enabled != self.stable_enabled:
+                ShopCurrency.objects.filter(currency__stable=True).update(
+                    active=self.stable_enabled,
+                )
+            if old.other_enabled != self.other_enabled:
+                ShopCurrency.objects.filter(
+                    Q(currency__stable=False) and Q(currency__popular=False),
+                ).update(active=self.other_enabled)
+
+        super().save(*args, **kwargs)
 
     def natural_key(self: Self) -> tuple:
         return (self.name,)
@@ -1291,50 +1346,6 @@ class Shop(BaseAbstractModel):
     @property
     def wallets(self: Self) -> QuerySet:
         raise NotImplementedError
-
-    def save(self: Self, *args, **kwargs) -> None:
-        adding = self._state.adding
-
-        if adding:
-            shops_count = self.owner.owned_shops.count()
-            if shops_count + 1 > MAX_NUM_SHOPS:
-                raise TooManyShops(
-                    detail=f"You have created {shops_count} shops."
-                    f" Can not create more.",
-                )
-
-            with db_transaction.atomic():
-                super().save(*args, **kwargs)
-                for currency in Currency.objects.all():
-                    ShopCurrency.objects.create(
-                        shop=self,
-                        currency=currency,
-                    )
-
-                ReferralLink.objects.create(
-                    name="default",
-                    shop=self,
-                    default=True,
-                    slug=str(uuid4()),
-                )
-            return
-        else:
-            old: Shop = self.__class__.objects.get(pk=self.pk)
-            # apply coin groups
-            if old.popular_enabled != self.popular_enabled:
-                ShopCurrency.objects.filter(currency__popular=True).update(
-                    active=self.popular_enabled,
-                )
-            if old.stable_enabled != self.stable_enabled:
-                ShopCurrency.objects.filter(currency__stable=True).update(
-                    active=self.stable_enabled,
-                )
-            if old.other_enabled != self.other_enabled:
-                ShopCurrency.objects.filter(
-                    Q(currency__stable=False) and Q(currency__popular=False),
-                ).update(active=self.other_enabled)
-
-        super().save(*args, **kwargs)
 
     def update(
         self,
@@ -1851,11 +1862,6 @@ class ShopWallet(BaseAbstractModel):
 
 
 class ShopCurrency(BaseAbstractModel):
-    class Meta:
-        verbose_name_plural = "ShopCurrencies"
-
-    objects = ShopCurrencyManager()
-
     shop: ForeignKey[Shop] = ForeignKey(
         to=Shop,
         on_delete=RESTRICT,
@@ -1880,6 +1886,11 @@ class ShopCurrency(BaseAbstractModel):
         default=True,
         null=False,
     )
+
+    objects = ShopCurrencyManager()
+
+    class Meta:
+        verbose_name_plural = "ShopCurrencies"
 
 
 class PreliminaryTransaction(BaseAbstractModel):
@@ -2789,7 +2800,7 @@ class Payment(TransactionRequest):
         if self.balance <= 0:
             raise InsufficientBalance("insufficient balance to collect")
 
-        shop_currency: ShopCurrency = ShopCurrency.objects.get(
+        shop_currency: ShopCurrency = ShopCurrency.objects.filter_enabled().get(
             shop=self.preliminary_transaction.shop,
             currency=self.currency,
         )
@@ -2924,7 +2935,7 @@ class Payment(TransactionRequest):
             self.async_blockchain_client.send_transaction(transaction)
 
     def under_amount(self: Self) -> bool:
-        shop_currency: ShopCurrency = ShopCurrency.objects.get(
+        shop_currency: ShopCurrency = ShopCurrency.objects.filter_enabled().get(
             shop=self.preliminary_transaction.shop,
             currency=self.currency,
         )
@@ -4013,7 +4024,7 @@ class Transaction(BaseAbstractModel):
                     payment.rejected_at = self.kyt_rejected_at
 
                 elif self.kyt_risk_score and not self.kyt_verified_at:
-                    if 0 < self.kyt_risk_score:
+                    if self.kyt_risk_score > 0:
                         if self.kyt_risk_score < KYT_MAX_ACCEPTABLE_RISK_SCORE:
                             self.kyt_verified_at = timezone.now()
                             payment.collect_or_delegate()

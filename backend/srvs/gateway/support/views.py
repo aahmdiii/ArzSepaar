@@ -324,7 +324,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     class ShopCurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
         throttle_scope = "support"
-        queryset = ShopCurrency.objects.all()
+        queryset = ShopCurrency.objects.filter_enabled()
         serializer_class = ShopCurrencySerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {

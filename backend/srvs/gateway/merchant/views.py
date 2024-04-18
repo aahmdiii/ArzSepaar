@@ -804,7 +804,7 @@ class ShopViewSet(
 
     class ShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
-        queryset = ShopCurrency.objects.all()
+        queryset = ShopCurrency.objects.filter_enabled()
         throttle_scope = "merchant"
         serializer_class = ShopCurrencySerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
