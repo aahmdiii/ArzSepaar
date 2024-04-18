@@ -555,6 +555,11 @@ class PaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     deposit_hash: CharField = CharField(read_only=True)
+    deposit_kyt_score: CharField = CharField(
+        source="deposit_transaction.kyt_risk_score",
+        read_only=True,
+        allow_null=True,
+    )
     deposit_block_date: DateTimeField = DateTimeField()
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -592,6 +597,7 @@ class PaymentSerializer(BaseSerializer):
             "invoice_currency",
             "invoice_amount",
             "deposit_hash",
+            "deposit_kyt_score",
             "deposit_block_date",
             "mock",
         ]
