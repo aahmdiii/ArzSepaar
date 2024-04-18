@@ -205,6 +205,7 @@ class ShopAdmin(admin.ModelAdmin):
         "owner",
         "active",
         "webhook_url",
+        "mock",
         "created_at",
     )
     list_filter = ("active",)

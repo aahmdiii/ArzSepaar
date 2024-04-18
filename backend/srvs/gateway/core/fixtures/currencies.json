@@ -57,6 +57,20 @@
   },
   {
     "model": "core.coin",
+    "pk": "637b0ea0-7071-418f-89f8-4e2b0fb971c2",
+    "fields": {
+      "created_at": "2024-04-18T11:09:32Z",
+      "modified_at": "2024-04-18T11:11:58.841Z",
+      "name": "Binance Tether",
+      "code": "BSC-USD",
+      "fluctuate": "0.00",
+      "decimals": 18,
+      "price": "10000000000",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
+    "model": "core.coin",
     "pk": "659980d7-8b20-41de-b8a8-c927e8d92530",
     "fields": {
       "created_at": "2023-07-10T06:25:28.342Z",
@@ -226,7 +240,9 @@
       "token_standard": null,
       "api": "bch-api",
       "explorer_url": "https://blockchair.com/bitcoin-cash/address",
-      "min_confirmation": 3
+      "min_confirmation": 3,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -246,7 +262,9 @@
       "token_standard": null,
       "api": "btc-api",
       "explorer_url": "https://www.blockchain.com/explorer/addresses/btc",
-      "min_confirmation": 3
+      "min_confirmation": 3,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -266,7 +284,9 @@
       "token_standard": "BEP20",
       "api": "bnb-api",
       "explorer_url": "https://bscscan.com/address",
-      "min_confirmation": 19
+      "min_confirmation": 19,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -286,7 +306,9 @@
       "token_standard": "ERC20",
       "api": "eth-api",
       "explorer_url": "https://etherscan.io/address",
-      "min_confirmation": 12
+      "min_confirmation": 12,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -306,7 +328,9 @@
       "token_standard": null,
       "api": "ltc-api",
       "explorer_url": "https://blockchair.com/litecoin/address",
-      "min_confirmation": 6
+      "min_confirmation": 6,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -326,7 +350,9 @@
       "token_standard": null,
       "api": "xmr-api",
       "explorer_url": "",
-      "min_confirmation": 10
+      "min_confirmation": 10,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -346,7 +372,9 @@
       "token_standard": null,
       "api": "xrp-api",
       "explorer_url": "https://xrpscan.com/account",
-      "min_confirmation": 12
+      "min_confirmation": 12,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -366,7 +394,9 @@
       "token_standard": null,
       "api": "doge-api",
       "explorer_url": "https://blockchair.com/dogecoin/address",
-      "min_confirmation": 6
+      "min_confirmation": 6,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -386,7 +416,9 @@
       "token_standard": null,
       "api": "dash-api",
       "explorer_url": "https://blockchair.com/dash/address",
-      "min_confirmation": 6
+      "min_confirmation": 6,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -406,7 +438,9 @@
       "token_standard": null,
       "api": "zec-api",
       "explorer_url": "https://blockchair.com/zcash/address",
-      "min_confirmation": 24
+      "min_confirmation": 24,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -423,11 +457,12 @@
       "bank_wallet": "TMtx2Km1tmzeP3rKfqSrBkznd6HLfpyP6a",
       "bank_balance": null,
       "delegate_amount": "20000000",
-      "delegate_energy_amount": "5000000000",
       "token_standard": "TRC20",
       "api": "trx-api",
       "explorer_url": "https://tronscan.org/#/address",
-      "min_confirmation": 19
+      "min_confirmation": 19,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": "5000000000"
     }
   },
   {
@@ -444,11 +479,12 @@
       "bank_wallet": null,
       "bank_balance": null,
       "delegate_amount": null,
-      "delegate_energy_amount": null,
       "token_standard": null,
       "api": "ton-api",
       "explorer_url": "https://tonscan.org/address",
-      "min_confirmation": 10
+      "min_confirmation": 10,
+      "fee_fluctuate": "0.00",
+      "delegate_energy_amount": null
     }
   },
   {
@@ -506,6 +542,25 @@
       "disable": false,
       "popular": false,
       "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "252740c0-4af3-49db-8161-8cf7140ccbf5",
+    "fields": {
+      "created_at": "2024-04-18T11:12:06Z",
+      "modified_at": "2024-04-18T11:14:13.840Z",
+      "name": "USDTBEP20",
+      "coin": [
+        "BSC-USD"
+      ],
+      "network": [
+        "Binance Smart Chain"
+      ],
+      "fee": "103401000000000",
+      "disable": false,
+      "popular": true,
+      "stable": true
     }
   },
   {
@@ -719,25 +774,6 @@
   },
   {
     "model": "core.currency",
-    "pk": "ff6c805c-4711-4584-bed9-0e079e30cd3f",
-    "fields": {
-      "created_at": "2023-07-10T06:25:28.355Z",
-      "modified_at": "2023-07-10T06:25:28.355Z",
-      "name": "USDTTRC20",
-      "coin": [
-        "USDT"
-      ],
-      "network": [
-        "Tron"
-      ],
-      "fee": "133959000",
-      "disable": false,
-      "popular": true,
-      "stable": true
-    }
-  },
-  {
-    "model": "core.currency",
     "pk": "ff6c805c-4711-4584-bed9-0e079e30c999",
     "fields": {
       "created_at": "2024-03-11T06:25:28.355Z",
@@ -753,6 +789,25 @@
       "disable": false,
       "popular": false,
       "stable": false
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "ff6c805c-4711-4584-bed9-0e079e30cd3f",
+    "fields": {
+      "created_at": "2023-07-10T06:25:28.355Z",
+      "modified_at": "2023-07-10T06:25:28.355Z",
+      "name": "USDTTRC20",
+      "coin": [
+        "USDT"
+      ],
+      "network": [
+        "Tron"
+      ],
+      "fee": "133959000",
+      "disable": false,
+      "popular": true,
+      "stable": true
     }
   }
 ]

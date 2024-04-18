@@ -599,6 +599,20 @@
     }
   },
   {
+    "model": "auth.group",
+    "pk": 2,
+    "fields": {
+      "name": "sale",
+      "permissions": [
+        [
+          "view_user",
+          "core",
+          "user"
+        ]
+      ]
+    }
+  },
+  {
     "model": "core.user",
     "pk": "0e0e3f5a-e8bf-4bda-9477-6c28b08de8fb",
     "fields": {
@@ -622,6 +636,8 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [],
       "user_permissions": []
     }
@@ -631,7 +647,7 @@
     "pk": "34292b32-3c8c-49fd-80a5-1c634d1259a4",
     "fields": {
       "password": "pbkdf2_sha256$600000$TtTu6mf9LdjK5aTMaJsfBa$sca4vu4wQ8/C4+ld8RSS3gljF24y/XshYt5JMDv05Oo=",
-      "last_login": "2023-07-10T06:26:57.453Z",
+      "last_login": "2024-04-18T11:17:47.954Z",
       "is_superuser": false,
       "first_name": "",
       "last_name": "",
@@ -640,18 +656,20 @@
       "date_joined": "2022-08-29T15:04:21.845Z",
       "username": "max@zion.ae",
       "email": "max@zion.ae",
-      "default_shop": [
-        "eBay"
-      ],
       "phone": "0",
       "allowed_ip": null,
       "company": "",
       "referral_link": null,
+      "default_shop": [
+        "eBay"
+      ],
       "kyc_created_at": "2023-07-10T06:26:57.453Z",
       "kyc_pending_at": "2023-07-11T06:26:57.453Z",
       "kyc_approved_at": "2023-07-12T06:26:57.453Z",
       "kyc_disapproved_at": null,
       "status": "APPROVED",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [],
       "user_permissions": []
     }
@@ -667,10 +685,10 @@
       "last_name": "",
       "is_staff": false,
       "is_active": true,
-      "date_joined": "2022-08-29T15:04:54.659Z",
+      "date_joined": "2022-08-29T15:04:54Z",
       "username": "julia@zion.ae",
       "email": "julia@zion.ae",
-      "phone": "0",
+      "phone": "+12125552368",
       "allowed_ip": null,
       "company": "",
       "referral_link": null,
@@ -682,7 +700,13 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
-      "groups": [],
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
+      "groups": [
+        [
+          "sale"
+        ]
+      ],
       "user_permissions": []
     }
   },
@@ -712,6 +736,8 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [],
       "user_permissions": []
     }
@@ -742,6 +768,8 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [
         [
           "support"
@@ -776,6 +804,8 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [],
       "user_permissions": []
     }
@@ -806,6 +836,8 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [],
       "user_permissions": []
     }
@@ -836,6 +868,8 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [],
       "user_permissions": []
     }
@@ -866,6 +900,8 @@
       "kyc_approved_at": null,
       "kyc_disapproved_at": null,
       "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
       "groups": [],
       "user_permissions": []
     }
@@ -884,10 +920,14 @@
       "webhook_url": "https://www.Kroger.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -904,10 +944,14 @@
       "webhook_url": "https://www.Shopify.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -924,10 +968,14 @@
       "webhook_url": "https://zion.ae/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -944,10 +992,14 @@
       "webhook_url": "https://www.Mercari.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -964,10 +1016,14 @@
       "webhook_url": "https://www.Amazon.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -984,10 +1040,14 @@
       "webhook_url": "https://www.Google.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -1004,10 +1064,14 @@
       "webhook_url": null,
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -1024,10 +1088,14 @@
       "webhook_url": "https://www.Meijer.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -1044,10 +1112,14 @@
       "webhook_url": "https://zion.ae/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -1064,10 +1136,14 @@
       "webhook_url": "https://www.walmart.com/wh/zion/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
-      "commission_rate": "0.01",
+      "commission_rate": "0.0100",
       "auto_convert_currency": null,
       "auto_convert": false,
-      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c"
+      "hmac_secret": "9596f1194c0249d6ad31c4d238abcf0c",
+      "mock": true,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
     }
   },
   {
@@ -1141,6 +1217,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "038ede87-bfe9-46ab-ab9f-803b1a6294b4",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.747Z",
+      "modified_at": "2024-04-18T11:52:47.747Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "TON"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "05108312-1760-4c04-8d98-19df22dfe39e",
     "fields": {
       "created_at": "2023-05-25T08:32:45.378Z",
@@ -1150,6 +1244,24 @@
       ],
       "currency": [
         "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "056f797c-0d14-4381-92e3-ee48bae87984",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.865Z",
+      "modified_at": "2024-04-18T11:52:47.865Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "DASH"
       ],
       "active": true,
       "auto_convert": false,
@@ -1177,6 +1289,60 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "0759a502-deb5-4492-9254-c3795a80c6de",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.766Z",
+      "modified_at": "2024-04-18T11:52:47.766Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "TON"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "0824c041-25ce-42e2-9d25-da198b0e094f",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.875Z",
+      "modified_at": "2024-04-18T11:52:47.875Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "091d3094-0b38-44d0-a5c2-7d2141dd4be0",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.723Z",
+      "modified_at": "2024-04-18T11:52:47.723Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "TON"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "0a0f0dd9-c4ac-434e-a650-f70eacb76c79",
     "fields": {
       "created_at": "2023-05-25T08:32:38.322Z",
@@ -1186,6 +1352,60 @@
       ],
       "currency": [
         "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "0a6d03dc-a4f6-42e1-947a-c5651b0a5690",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.894Z",
+      "modified_at": "2024-04-18T11:52:47.895Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "0e930936-94dc-46c5-9d44-001b74fb5072",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.904Z",
+      "modified_at": "2024-04-18T11:52:47.904Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "111a4294-a490-4738-8d4c-4c4b2cde5cd0",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.899Z",
+      "modified_at": "2024-04-18T11:52:47.899Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "TON"
       ],
       "active": true,
       "auto_convert": false,
@@ -1483,6 +1703,60 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "23deb855-5d63-4375-b419-13ab309509db",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.726Z",
+      "modified_at": "2024-04-18T11:52:47.726Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "USDTBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "24335551-f4cf-4dca-9a81-ac6a32ca05e1",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.730Z",
+      "modified_at": "2024-04-18T11:52:47.730Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "24d5e784-3b79-4e9b-b418-3f98290d7a61",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.844Z",
+      "modified_at": "2024-04-18T11:52:47.844Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "USDTBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "2552b912-1bf1-4cf9-8541-5218f9bbf29e",
     "fields": {
       "created_at": "2023-07-10T06:28:39.047Z",
@@ -1492,6 +1766,24 @@
       ],
       "currency": [
         "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "25a56f49-87e7-4ceb-b949-12b55d2bd940",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.870Z",
+      "modified_at": "2024-04-18T11:52:47.870Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "XRP"
       ],
       "active": true,
       "auto_convert": false,
@@ -1528,6 +1820,24 @@
       ],
       "currency": [
         "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "2c461438-a52a-4b1a-aaf4-93a9a39b2ae5",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.860Z",
+      "modified_at": "2024-04-18T11:52:47.860Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "TON"
       ],
       "active": true,
       "auto_convert": false,
@@ -1735,6 +2045,42 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "3d05d6ca-841e-4fa4-9b3a-1eefbc1d4e23",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.881Z",
+      "modified_at": "2024-04-18T11:52:47.881Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "3f06f396-a2bc-4de7-816d-cdc4fddba364",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.863Z",
+      "modified_at": "2024-04-18T11:52:47.863Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "USDTBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "41869a52-5645-4943-aa5b-c2b26f524a1a",
     "fields": {
       "created_at": "2023-05-25T08:32:49.349Z",
@@ -1762,6 +2108,24 @@
       ],
       "currency": [
         "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "434c2443-33a7-400d-9a6f-6124ec6f4b30",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.805Z",
+      "modified_at": "2024-04-18T11:52:47.805Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "TON"
       ],
       "active": true,
       "auto_convert": false,
@@ -1861,6 +2225,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "50f7263d-f1a6-45ea-91af-ecaa9b16139f",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.829Z",
+      "modified_at": "2024-04-18T11:52:47.829Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "55bb2f01-272f-4494-9d18-a5f747543212",
     "fields": {
       "created_at": "2023-05-25T08:32:34.695Z",
@@ -1933,6 +2315,42 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "5ade3e4b-da80-47bc-be1b-d9d006d4c872",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.786Z",
+      "modified_at": "2024-04-18T11:52:47.786Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "TON"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "5b72716b-40b6-4ea0-94b3-160f28a4b0d4",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.892Z",
+      "modified_at": "2024-04-18T11:52:47.892Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "LTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "5b75ace8-5d58-415a-8af2-4de9e6dea746",
     "fields": {
       "created_at": "2023-05-25T08:32:30.080Z",
@@ -1942,6 +2360,24 @@
       ],
       "currency": [
         "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "5ed97818-12e8-47b3-8df2-dd73ac6abe2f",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.885Z",
+      "modified_at": "2024-04-18T11:52:47.885Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "ZEC"
       ],
       "active": true,
       "auto_convert": false,
@@ -2041,6 +2477,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "6d7b3f0b-9374-4e67-9ab9-0fa9acfee831",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.879Z",
+      "modified_at": "2024-04-18T11:52:47.879Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "70e17d86-a05c-4ca9-9a5e-18e12d73e0fd",
     "fields": {
       "created_at": "2023-05-25T08:32:27.008Z",
@@ -2095,6 +2549,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "796731de-5ab3-4411-a470-16071ff44239",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.792Z",
+      "modified_at": "2024-04-18T11:52:47.793Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "7a5ffa13-14b1-47d2-ba2f-3f1bc072407f",
     "fields": {
       "created_at": "2023-05-25T08:32:55.175Z",
@@ -2104,6 +2576,24 @@
       ],
       "currency": [
         "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "84d1d58b-a282-4200-aea1-fc3525757714",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.888Z",
+      "modified_at": "2024-04-18T11:52:47.888Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "BNB"
       ],
       "active": true,
       "auto_convert": false,
@@ -2131,6 +2621,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "860beaf0-984e-40de-9634-2de462a7a47f",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.847Z",
+      "modified_at": "2024-04-18T11:52:47.847Z",
+      "shop": [
+        "Meijer"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "86187714-8fa1-4b2a-bbf7-634cfc061017",
     "fields": {
       "created_at": "2023-05-25T08:32:43.835Z",
@@ -2140,6 +2648,24 @@
       ],
       "currency": [
         "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "868cfc20-33a6-413d-81d5-bd6770999a81",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.877Z",
+      "modified_at": "2024-04-18T11:52:47.877Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "ETH"
       ],
       "active": true,
       "auto_convert": false,
@@ -2194,6 +2720,24 @@
       ],
       "currency": [
         "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "8ae18718-d80a-498e-ad2b-e0700ca32cb4",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.918Z",
+      "modified_at": "2024-04-18T11:52:47.918Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "TON"
       ],
       "active": true,
       "auto_convert": false,
@@ -2419,6 +2963,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "9c8634da-4cca-46de-af4e-eca91c9592ac",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.824Z",
+      "modified_at": "2024-04-18T11:52:47.824Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "TON"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "9cbad4af-0667-4a7a-8724-cffef49cf5f3",
     "fields": {
       "created_at": "2023-05-25T08:32:30.358Z",
@@ -2446,6 +3008,42 @@
       ],
       "currency": [
         "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "9f9deb48-64a0-49a2-92b7-acf1cae08338",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.773Z",
+      "modified_at": "2024-04-18T11:52:47.774Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "a09905b2-b07d-43f3-b33c-ed8fefaebd10",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.769Z",
+      "modified_at": "2024-04-18T11:52:47.769Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "USDTBEP20"
       ],
       "active": true,
       "auto_convert": false,
@@ -2491,6 +3089,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "a55529c4-1dd4-4280-8772-be0ed675f591",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.901Z",
+      "modified_at": "2024-04-18T11:52:47.901Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "USDTBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "a5afae70-2c3a-4e94-aa6f-c989d8d1f1fb",
     "fields": {
       "created_at": "2023-07-10T06:28:39.042Z",
@@ -2500,6 +3116,42 @@
       ],
       "currency": [
         "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "a618bde6-4177-4844-8a3f-ef1c93936d89",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.749Z",
+      "modified_at": "2024-04-18T11:52:47.749Z",
+      "shop": [
+        "Shopify"
+      ],
+      "currency": [
+        "USDTBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "aacb92b9-d7a8-49ac-a953-ae421d59e0fd",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.897Z",
+      "modified_at": "2024-04-18T11:52:47.897Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "USDTTRC20"
       ],
       "active": true,
       "auto_convert": false,
@@ -2581,6 +3233,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "b2e45610-994b-4de4-9018-6e0b6407a76f",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.883Z",
+      "modified_at": "2024-04-18T11:52:47.883Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "BUSDBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "b3edd357-7c84-4617-998a-5636b2d20461",
     "fields": {
       "created_at": "2023-05-25T08:32:35.505Z",
@@ -2590,6 +3260,24 @@
       ],
       "currency": [
         "BCH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "b504fe51-3494-4e93-a4b4-8d474d117f3d",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.789Z",
+      "modified_at": "2024-04-18T11:52:47.789Z",
+      "shop": [
+        "Mercari"
+      ],
+      "currency": [
+        "USDTBEP20"
       ],
       "active": true,
       "auto_convert": false,
@@ -2626,6 +3314,24 @@
       ],
       "currency": [
         "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "bbd01bdb-b84c-4b6f-bbce-c2c90117b48f",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.842Z",
+      "modified_at": "2024-04-18T11:52:47.842Z",
+      "shop": [
+        "Adidas"
+      ],
+      "currency": [
+        "TON"
       ],
       "active": true,
       "auto_convert": false,
@@ -2734,6 +3440,24 @@
       ],
       "currency": [
         "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "c976dc52-a8e0-44fb-b089-81f6522553b9",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.826Z",
+      "modified_at": "2024-04-18T11:52:47.826Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "USDTBEP20"
       ],
       "active": true,
       "auto_convert": false,
@@ -2995,6 +3719,42 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "d9c77ece-05d6-47ba-bb6c-83d362909590",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.920Z",
+      "modified_at": "2024-04-18T11:52:47.920Z",
+      "shop": [
+        "Walmart"
+      ],
+      "currency": [
+        "USDTBEP20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "da4e6535-64d5-4d40-85d9-43e2e6dc63ed",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.867Z",
+      "modified_at": "2024-04-18T11:52:47.867Z",
+      "shop": [
+        "Netflix"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "db8da2d6-f794-4dc8-9b86-7d495f2edbd1",
     "fields": {
       "created_at": "2023-05-25T08:32:54.642Z",
@@ -3073,6 +3833,24 @@
       "modified_at": "2023-05-25T08:32:42.549Z",
       "shop": [
         "Shopify"
+      ],
+      "currency": [
+        "TRX"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "e4d95089-f85a-4a32-8c9f-8b723979de91",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.872Z",
+      "modified_at": "2024-04-18T11:52:47.872Z",
+      "shop": [
+        "Netflix"
       ],
       "currency": [
         "TRX"
@@ -3211,6 +3989,42 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "f1ca3802-d339-40f2-9623-bc0b2f100d1b",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.753Z",
+      "modified_at": "2024-04-18T11:52:47.753Z",
+      "shop": [
+        "eBay"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f23de6d4-ff89-4dfd-95d3-b9e97a92ecf6",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.811Z",
+      "modified_at": "2024-04-18T11:52:47.811Z",
+      "shop": [
+        "Google"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "f36167b3-326a-4104-ae7a-19d9d642f04f",
     "fields": {
       "created_at": "2023-05-25T08:32:50.403Z",
@@ -3238,6 +4052,24 @@
       ],
       "currency": [
         "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f46597fa-8656-4678-ab00-6568e7f87a0c",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.808Z",
+      "modified_at": "2024-04-18T11:52:47.808Z",
+      "shop": [
+        "Amazon"
+      ],
+      "currency": [
+        "USDTBEP20"
       ],
       "active": true,
       "auto_convert": false,
@@ -3361,6 +4193,42 @@
       "modified_at": "2023-05-25T08:32:36.282Z",
       "shop": [
         "Mercari"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "f9a285c7-12a5-4d05-9f51-794c037bf352",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.696Z",
+      "modified_at": "2024-04-18T11:52:47.696Z",
+      "shop": [
+        "Kroger"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "fc0d5a30-1fc3-4067-9edf-13df52132e49",
+    "fields": {
+      "created_at": "2024-04-18T11:52:47.890Z",
+      "modified_at": "2024-04-18T11:52:47.890Z",
+      "shop": [
+        "Netflix"
       ],
       "currency": [
         "BTC"
