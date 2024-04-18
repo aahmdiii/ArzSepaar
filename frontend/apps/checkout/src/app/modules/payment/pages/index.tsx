@@ -6,7 +6,7 @@ import {
   PaymentHeader,
 } from '@checkout/app/modules/payment/core/styled';
 import Typography from '@mui/material/Typography';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import Stepper from '@checkout/app/modules/payment/core/components/Stepper';
 import Divider from '@mui/material/Divider';
 import OrderInfo from '@checkout/app/modules/payment/core/components/OrderInfo';

@@ -105,9 +105,7 @@ const useApiHook = ({setUrl, setCurrencies, invoice, setInvoice, setLoadingGener
         {
           onSuccess: ({data}) => {
             setLoadingGenerate(false);
-            setInterval(() => {
-              navigate(`/payment/${data.id}`);
-            }, 1000);
+            navigate(`/payment/${data.id}`);
           },
           onError: () => {
             setLoadingGenerate(false);

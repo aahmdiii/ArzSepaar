@@ -1,7 +1,7 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {PAYMENT_STATUS, PaymentInfoType} from '@checkout/app/modules/payment/core/model';
 import {useParams} from 'react-router-dom';
-import {useMutation} from '@tanstack/react-query';
+import {useQuery} from '@tanstack/react-query';
 import {paymentApi} from '@checkout/app/modules/payment/core/service';
 import SectionOne from '@checkout/app/modules/payment/core/components/SectionOne';
 import SectionTwo from '@checkout/app/modules/payment/core/components/SectionTwo';
@@ -24,19 +24,8 @@ const useApiHook = ({paymentInfo, setPaymentInfo, pause}: Props) => {
   const {id} = useParams();
 
   // ---------------------- methods ----------------------------
-  const {mutate: getPaymentStatus} = useMutation(paymentApi.getPaymentStatus);
-  const getPayment = () => {
-    if (id) {
-      getPaymentStatus(
-        {id},
-        {
-          onSuccess: ({data}) => {
-            setPaymentInfo(data);
-          },
-        }
-      );
-    }
-  };
+  const {} = useQuery(['paymentStatus'], () => paymentApi.getPaymentStatus({id: id as any}), { refetchInterval: 5000, onSuccess: ({data}) => setPaymentInfo(data) });
+
   const checkStatusPayment = (status:PAYMENT_STATUS) => {
     if (status === PAYMENT_STATUS.COMPLETED || status === PAYMENT_STATUS.MULTIPLE || status === PAYMENT_STATUS.OVERPAID || status === PAYMENT_STATUS.UNDERPAID ) {
       return true
@@ -113,16 +102,6 @@ const useApiHook = ({paymentInfo, setPaymentInfo, pause}: Props) => {
       );
     }
   };
-  // ---------------------- useEffects ----------------------------
-
-  useEffect(() => {
-    getPayment();
-    const time = setInterval(() => {
-      getPayment();
-    }, 5000);
-    return () => clearInterval(time);
-  }, [id]);
-
   return {checkTime};
 };
 
