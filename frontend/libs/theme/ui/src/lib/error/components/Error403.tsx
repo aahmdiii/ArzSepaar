@@ -17,7 +17,7 @@ const Error404:FC<IError404> = ({ profile }) => {
       />
       <h1 className="fw-bolder fs-2hx text-gray-900 mb-4">Oops!</h1>
       <div className="fw-semibold fs-6 text-gray-500 mb-7">
-        {profile.status === 'APPROVED' ? (
+        {profile?.status === 'APPROVED' ? (
           <span>You don't have permission to access this page.</span>
         ) : (
           <span> First you need to go through the KYC procedure </span>
