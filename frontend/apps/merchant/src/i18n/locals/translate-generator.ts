@@ -31,7 +31,7 @@ async function downloadFile(url: string) {
   }
 }
 
-const url = 'https://docs.google.com/spreadsheets/d/1FBoxF0O-s_dLVW6MnqmbljnDlDmN6rFyS0YgDQc-rDY/export?format=csv';
+const url: string = process.argv[2];
 const main = async () => {
   await downloadFile(url)
     .then(() => {
