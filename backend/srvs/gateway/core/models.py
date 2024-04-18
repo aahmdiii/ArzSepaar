@@ -4,6 +4,7 @@ from __future__ import (
 
 import decimal
 import time
+import contextlib
 from datetime import (
     date,
     datetime,
@@ -3410,15 +3411,17 @@ class Withdrawal(TransactionRequest):
             for user in users:
                 if not user.telegram_chat_id:
                     continue
-                bot.send_withdrawal_notification(
-                    reference=self.reference,
-                    user_email=self.preliminary_transaction.shop.owner.email,
-                    shop=self.preliminary_transaction.shop.name,
-                    amount=self.standard_amount,
-                    currency=self.standard_currency,
-                    address=self.address,
-                    chat_id=user.telegram_chat_id,
-                )
+
+                with contextlib.suppress(Exception):
+                    bot.send_withdrawal_notification(
+                        reference=self.reference,
+                        user_email=self.preliminary_transaction.shop.owner.email,
+                        shop=self.preliminary_transaction.shop.name,
+                        amount=self.standard_amount,
+                        currency=self.standard_currency,
+                        address=self.address,
+                        chat_id=user.telegram_chat_id,
+                    )
 
     def approve(self: Self, hot_wallet_address: str, hot_wallet_pk: str):
         if self.disapproved_at is not None:
