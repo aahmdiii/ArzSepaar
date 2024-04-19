@@ -36,6 +36,7 @@ services:
       - "127.0.0.1:6379:6379"
     volumes:
       - /tmp/redis:/data
+    profiles: [ "full", "basic" ]
   rabbit:
     <<: *common
     image: rabbitmq:3.10-management-alpine
@@ -45,6 +46,7 @@ services:
       - "0.0.0.0:15672:15672"
     volumes:
       - /tmp/rabbitmq:/var/lib/rabbitmq
+    profiles: [ "full", "basic" ]
   postgres:
     <<: *common
     image: postgres:15.3-alpine3.18
@@ -56,22 +58,25 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - /tmp/postgres:/var/lib/postgresql/data
-  #  scheduler:
-  #    <<: *common
-  #    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-  #    environment:
-  #      - GATEWAY_URL=http://gateway-private
-  #      - BROKER_URL=redis://redis:6379/0
-  #    depends_on:
-  #      - redis
-  #      - gateway-private
-  #  hooker:
-  #    <<: *common
-  #    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
-  #    environment:
-  #      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-  #      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-  #      - QUEUE=hooks
+    profiles: [ "full", "basic" ]
+  scheduler:
+    <<: *common
+    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
+    environment:
+      - GATEWAY_URL=http://gateway-private
+      - BROKER_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - gateway-private
+    profiles: [ "full" ]
+  hooker:
+    <<: *common
+    image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
+    environment:
+      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
+      - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - QUEUE=hooks
+    profiles: [ "full" ]
   merchant-frontend:
     <<: *common
     image: ${REGISTRY_URL}/merchant-frontend:${DEV_IMAGE_TAG}
@@ -80,6 +85,7 @@ services:
     environment:
       - CONNECT_SRC=${CONNECT_SRC}
       - FRAME_OPTIONS=SAMEORIGIN
+    profiles: [ "full", "basic" ]
   support-frontend:
     <<: *common
     image: ${REGISTRY_URL}/support-frontend:${DEV_IMAGE_TAG}
@@ -88,6 +94,7 @@ services:
     environment:
       - CONNECT_SRC=${CONNECT_SRC}
       - FRAME_OPTIONS=SAMEORIGIN
+    profiles: [ "full", "basic" ]
   checkout-frontend:
     <<: *common
     image: ${REGISTRY_URL}/checkout-frontend:${DEV_IMAGE_TAG}
@@ -96,6 +103,7 @@ services:
     environment:
       - CONNECT_SRC=${CONNECT_SRC}
       - FRAME_OPTIONS=SAMEORIGIN
+    profiles: [ "full", "basic" ]
   embeds-frontend:
     <<: *common
     image: ${REGISTRY_URL}/embeds-frontend:${DEV_IMAGE_TAG}
@@ -104,16 +112,19 @@ services:
     environment:
       - CONNECT_SRC=${CONNECT_SRC}
       - FRAME_OPTIONS=Allowall
+    profiles: [ "full" ]
   static-api:
     <<: *common
     image: ${REGISTRY_URL}/static-api:${DEV_IMAGE_TAG}
     ports:
       - "127.0.0.1:8000:80"
+    profiles: [ "full", "basic" ]
   address-api:
     <<: *common
     image: ${REGISTRY_URL}/address-api:${DEV_IMAGE_TAG}
     ports:
       - "127.0.0.1:3000:80"
+    profiles: [ "full", "basic" ]
   binance-api:
     <<: *common
     image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
@@ -123,6 +134,7 @@ services:
       - TEST_API_KEY=${BINANCE_TEST_API_KEY}
       - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
       - AVAILABLE_CURRENCIES="BTCUSDT"
+    profiles: [ "full" ]
   binance-requestor:
     <<: *common
     image: ${REGISTRY_URL}/binance-requestor:${DEV_IMAGE_TAG}
@@ -134,6 +146,7 @@ services:
     depends_on:
       - rabbit
       - binance-api
+    profiles: [ "full" ]
   crystal-api:
     <<: *common
     image: ${REGISTRY_URL}/crystal-api:${DEV_IMAGE_TAG}
@@ -141,6 +154,7 @@ services:
       - CRYSTAL_BASE_URL=${CRYSTAL_BASE_URL?}
       - CRYSTAL_API_KEY=${CRYSTAL_API_KEY}
       - CURRENCIES=${CURRENCIES}
+    profiles: [ "full" ]
   crystal-requestor:
     <<: *common
     image: ${REGISTRY_URL}/crystal-requestor:${DEV_IMAGE_TAG}
@@ -155,6 +169,7 @@ services:
       - rabbit
       - crystal-api
       - gateway-private
+    profiles: [ "full" ]
   gateway-requestor:
     <<: *common
     image: ${REGISTRY_URL}/gateway-requestor:${DEV_IMAGE_TAG}
@@ -165,6 +180,7 @@ services:
     depends_on:
       - rabbit
       - gateway-private
+    profiles: [ "full" ]
   gateway-private:
     <<: *gateway
     ports:
@@ -230,6 +246,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   gateway-public:
     <<: *gateway
     ports:
@@ -294,6 +311,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   gateway-merchant:
     <<: *gateway
     ports:
@@ -364,6 +382,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   gateway-support:
     <<: *gateway
     ports:
@@ -432,6 +451,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   gateway-admin:
     <<: *gateway
     ports:
@@ -498,6 +518,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   gateway-auth:
     <<: *gateway
     ports:
@@ -566,6 +587,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   gateway-doc:
     <<: *gateway
     ports:
@@ -627,6 +649,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   gateway-migrate:
     <<: *gateway
     command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
@@ -687,6 +710,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+    profiles: [ "full", "basic" ]
   btc-api:
     <<: *blockchain-api
     ports:
@@ -700,6 +724,7 @@ services:
       - SYMBOL=BTC
       - REST_URL=https://btcbook.nownodes.io/api/
       - RPC_URL=https://btc.nownodes.io/
+    profiles: [ "full" ]
   doge-api:
     <<: *blockchain-api
     ports:
@@ -713,6 +738,7 @@ services:
       - NETWORK=DOGE
       - REST_URL=https://dogebook.nownodes.io/api/
       - RPC_URL=https://doge.nownodes.io/
+    profiles: [ "full" ]
   ton-api:
     <<: *blockchain-api
     ports:
@@ -723,6 +749,7 @@ services:
       - SYMBOL=TON
       - NETWORK=TON
       - REST_URL=https://toncenter.com/api/v3/
+    profiles: [ "full" ]
   ltc-api:
     <<: *blockchain-api
     ports:
@@ -736,6 +763,7 @@ services:
       - NETWORK=LTC
       - REST_URL=https://ltcbook.nownodes.io/api/
       - RPC_URL=https://ltc.nownodes.io/
+    profiles: [ "full" ]
   dash-api:
     <<: *blockchain-api
     ports:
@@ -749,6 +777,7 @@ services:
       - NETWORK=DASH
       - REST_URL=https://dashbook.nownodes.io/api/
       - RPC_URL=https://dash.nownodes.io
+    profiles: [ "full" ]
   bch-api:
     <<: *blockchain-api
     ports:
@@ -759,6 +788,7 @@ services:
       - NETWORK=BCH
       - BLOCKCHAIN_NETWORK=main
       - WITNESS_TYPE=segwit
+    profiles: [ "full" ]
   eth-api:
     <<: *blockchain-api
     ports:
@@ -770,6 +800,7 @@ services:
       - REST_URL=${ETHEREUM_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=ETH
+    profiles: [ "full" ]
   zec-api:
     <<: *blockchain-api
     ports:
@@ -779,6 +810,7 @@ services:
       - API_KEY=${NOW_NODES_API_KEY?}
       - BLOCKCHAIN_NETWORK=zcash
       - NETWORK=ZEC
+    profiles: [ "full" ]
   trx-api:
     <<: *blockchain-api
     ports:
@@ -787,6 +819,7 @@ services:
       - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${TRON_API_KEY?}
       - NETWORK=TRX
+    profiles: [ "full" ]
   bnb-api:
     <<: *blockchain-api
     ports:
@@ -798,6 +831,7 @@ services:
       - API_KEY=${NOW_NODES_API_KEY?}
       - CHAIN_ID=56
       - NETWORK=BNB
+    profiles: [ "full" ]
   xrp-api:
     <<: *blockchain-api
     ports:
@@ -805,6 +839,7 @@ services:
     environment:
       - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - NETWORK=XRP
+    profiles: [ "full" ]
   btc-requestor:
     <<: *blockchain-requestor
     environment:
@@ -815,6 +850,7 @@ services:
     depends_on:
       - rabbit
       - btc-api
+    profiles: [ "full" ]
   ltc-requestor:
     <<: *blockchain-requestor
     environment:
@@ -825,6 +861,7 @@ services:
     depends_on:
       - rabbit
       - ltc-api
+    profiles: [ "full" ]
   doge-requestor:
     <<: *blockchain-requestor
     environment:
@@ -835,6 +872,7 @@ services:
     depends_on:
       - rabbit
       - doge-api
+    profiles: [ "full" ]
   ton-requestor:
     <<: *blockchain-requestor
     environment:
@@ -845,6 +883,7 @@ services:
     depends_on:
       - rabbit
       - ton-api
+    profiles: [ "full" ]
   dash-requestor:
     <<: *blockchain-requestor
     environment:
@@ -855,6 +894,7 @@ services:
     depends_on:
       - rabbit
       - dash-api
+    profiles: [ "full" ]
   bch-requestor:
     <<: *blockchain-requestor
     environment:
@@ -865,6 +905,7 @@ services:
     depends_on:
       - rabbit
       - bch-api
+    profiles: [ "full" ]
   eth-requestor:
     <<: *blockchain-requestor
     environment:
@@ -877,6 +918,7 @@ services:
     depends_on:
       - rabbit
       - eth-api
+    profiles: [ "full" ]
   zec-requestor:
     <<: *blockchain-requestor
     environment:
@@ -887,6 +929,7 @@ services:
     depends_on:
       - rabbit
       - zec-api
+    profiles: [ "full" ]
   trx-requestor:
     <<: *blockchain-requestor
     environment:
@@ -899,6 +942,7 @@ services:
     depends_on:
       - rabbit
       - trx-api
+    profiles: [ "full" ]
   bnb-requestor:
     <<: *blockchain-requestor
     environment:
@@ -911,6 +955,7 @@ services:
     depends_on:
       - rabbit
       - bnb-api
+    profiles: [ "full" ]
   xrp-requestor:
     <<: *blockchain-requestor
     environment:
@@ -921,6 +966,7 @@ services:
     depends_on:
       - rabbit
       - xrp-api
+    profiles: [ "full" ]
   btc-detector:
     <<: *detector
     environment:
@@ -934,6 +980,7 @@ services:
       - rabbit
       - redis
       - btc-api
+    profiles: [ "full" ]
   doge-detector:
     <<: *detector
     environment:
@@ -947,6 +994,7 @@ services:
       - rabbit
       - redis
       - doge-api
+    profiles: [ "full" ]
   ton-detector:
     <<: *detector
     environment:
@@ -960,6 +1008,7 @@ services:
       - rabbit
       - redis
       - ton-api
+    profiles: [ "full" ]
   ltc-detector:
     <<: *detector
     environment:
@@ -973,6 +1022,7 @@ services:
       - rabbit
       - redis
       - ltc-api
+    profiles: [ "full" ]
   bch-detector:
     <<: *detector
     environment:
@@ -986,6 +1036,7 @@ services:
       - rabbit
       - redis
       - bch-api
+    profiles: [ "full" ]
   zec-detector:
     <<: *detector
     environment:
@@ -999,6 +1050,7 @@ services:
       - rabbit
       - redis
       - zec-api
+    profiles: [ "full" ]
   dash-detector:
     <<: *detector
     environment:
@@ -1012,6 +1064,7 @@ services:
       - rabbit
       - redis
       - dash-api
+    profiles: [ "full" ]
   eth-detector:
     <<: *detector
     environment:
@@ -1025,6 +1078,7 @@ services:
       - rabbit
       - redis
       - eth-api
+    profiles: [ "full" ]
   bnb-detector:
     <<: *detector
     environment:
@@ -1038,6 +1092,7 @@ services:
       - rabbit
       - redis
       - bnb-api
+    profiles: [ "full" ]
   trx-detector:
     <<: *detector
     environment:
@@ -1051,6 +1106,7 @@ services:
       - rabbit
       - redis
       - trx-api
+    profiles: [ "full" ]
   xrp-detector:
     <<: *detector
     environment:
@@ -1064,6 +1120,7 @@ services:
       - rabbit
       - redis
       - xrp-api
+    profiles: [ "full" ]
   btc-extractor:
     <<: *extractor
     environment:
@@ -1075,6 +1132,7 @@ services:
       - rabbit
       - btc-api
       - gateway-private
+    profiles: [ "full" ]
   ltc-extractor:
     <<: *extractor
     environment:
@@ -1086,6 +1144,7 @@ services:
       - rabbit
       - ltc-api
       - gateway-private
+    profiles: [ "full" ]
   doge-extractor:
     <<: *extractor
     environment:
@@ -1097,6 +1156,7 @@ services:
       - rabbit
       - doge-api
       - gateway-private
+    profiles: [ "full" ]
   ton-extractor:
     <<: *extractor
     environment:
@@ -1108,6 +1168,7 @@ services:
       - rabbit
       - ton-api
       - gateway-private
+    profiles: [ "full" ]
   dash-extractor:
     <<: *extractor
     environment:
@@ -1119,6 +1180,7 @@ services:
       - rabbit
       - dash-api
       - gateway-private
+    profiles: [ "full" ]
   bch-extractor:
     <<: *extractor
     environment:
@@ -1130,6 +1192,7 @@ services:
       - rabbit
       - bch-api
       - gateway-private
+    profiles: [ "full" ]
   eth-extractor:
     <<: *extractor
     environment:
@@ -1141,6 +1204,7 @@ services:
       - rabbit
       - eth-api
       - gateway-private
+    profiles: [ "full" ]
   zec-extractor:
     <<: *extractor
     environment:
@@ -1152,6 +1216,7 @@ services:
       - rabbit
       - zec-api
       - gateway-private
+    profiles: [ "full" ]
   trx-extractor:
     <<: *extractor
     environment:
@@ -1163,6 +1228,7 @@ services:
       - rabbit
       - trx-api
       - gateway-private
+    profiles: [ "full" ]
   bnb-extractor:
     <<: *extractor
     environment:
@@ -1174,6 +1240,7 @@ services:
       - rabbit
       - bnb-api
       - gateway-private
+    profiles: [ "full" ]
   xrp-extractor:
     <<: *extractor
     environment:
@@ -1185,6 +1252,7 @@ services:
       - rabbit
       - xrp-api
       - gateway-private
+    profiles: [ "full" ]
   callback-api:
     <<: *common
     image: ${REGISTRY_URL}/callback-api:${DEV_IMAGE_TAG}
@@ -1195,6 +1263,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - SUMSUB_WEBHOOK_SECRET=${SUMSUB_WEBHOOK_SECRET}
+    profiles: [ "full" ]
   telegram-bot:
     <<: *common
     image: ${REGISTRY_URL}/telegram-bot:${DEV_IMAGE_TAG}
@@ -1206,5 +1275,6 @@ services:
     depends_on:
       - rabbit
       - gateway-requestor
+    profiles: [ "full" ]
 networks:
   zion-overlay:
