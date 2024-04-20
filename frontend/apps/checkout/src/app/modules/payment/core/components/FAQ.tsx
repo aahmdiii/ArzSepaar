@@ -31,12 +31,10 @@ const FAQ:FC<Props> = ({currency}) => {
         </QuestionIcon>
       </Box>
       <Typography>
-        {
-          ` After sending ${currency}, you should wait for 30 confirmations of the
+          After sending <span translate='no'>{currency}</span>, you should wait for 30 confirmations of the
         blockchain. On average, one confirmation takes 10-60 minutes. As soon as
         the confirmation is received, amount will be sent to you account within
-        1 - 3 hours.`
-        }
+        1 - 3 hours.
       </Typography>
     </Question>
   );

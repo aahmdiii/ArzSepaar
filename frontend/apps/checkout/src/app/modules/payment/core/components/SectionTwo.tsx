@@ -40,7 +40,7 @@ const SectionTwo: FC<Props> = ({ amount, currency, address }) => {
         </Typography>
         <Typography variant={'mediumSemiBold'} color={'tertiary.700'}>
           {/* {`${amount} ${coin} (${network})`}*/}
-          {`${amount} ${currency}`}
+          <span translate='no'>{`${amount} ${currency}`}</span>
         </Typography>
       </Stack>
       <Stack>
@@ -57,7 +57,7 @@ const SectionTwo: FC<Props> = ({ amount, currency, address }) => {
           color={'tertiary.700'}
           ref={textRef}
         >
-          {address}
+          <span translate='no'>{address}</span>
         </AddressWallet>
 
         <Box width={'190px'}>

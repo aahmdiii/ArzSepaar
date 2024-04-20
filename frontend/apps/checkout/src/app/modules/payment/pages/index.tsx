@@ -28,7 +28,7 @@ const Payment = () => {
     <>
       <PaymentHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
-          Zion payment
+          <span translate='no'>Zion payment</span>
         </Typography>
       </PaymentHeader>
       {paymentInfo && (

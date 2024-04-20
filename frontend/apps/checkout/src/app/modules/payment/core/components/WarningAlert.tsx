@@ -18,10 +18,10 @@ const WarningAlert: FC<Props> = ({ amount, currency }) => {
         lineHeight={'20px'}
         component={'p'}
       >
-        {`This wallet address is for one transaction only. For the next payment,
-        you will need to request a new invoice. Send exactly ${amount} ${currency}
+        This wallet address is for one transaction only. For the next payment,
+        you will need to request a new invoice. Send exactly <span>{amount} {currency} </span>
          to the address. Check that the wallet address is correct before
-        sending the transaction.`}
+        sending the transaction.
       </Typography>
     </Warning>
   );
