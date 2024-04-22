@@ -43,7 +43,8 @@ gateway = AsyncGatewayClient(
 
 def hooker(hook: dict):
     status: int = -1
-    data = json.dumps(hook["payment"])
+    payment = hook["payment"]
+    data = json.dumps(payment)
 
     for _ in range(3):
         try:
@@ -56,14 +57,25 @@ def hooker(hook: dict):
             )
 
             status = response.status_code
-            log.info("done!")
+
+            log.info(
+                "Web hook has been sent!"
+                f"payment: {payment['id']} with status: {payment['status']}, "
+                f"resp status: {status}",
+            )
             break
         except HTTPError as e:
-            log.warning(f"error: {e}")
+            log.warning(
+                f"error: {e}"
+                f"payment: {payment['id']} with status: {payment['status']}",
+            )
             status = e.errno
             sleep(5)
         except Exception as e:
-            log.warning(f"error: {e}")
+            log.warning(
+                f"error: {e}"
+                f"payment: {payment['id']} with status: {payment['status']}",
+            )
             sleep(5)
 
     gateway.create_hook(
