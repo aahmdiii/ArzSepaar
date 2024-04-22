@@ -315,11 +315,6 @@ class PaymentSerializer(BaseSerializer):
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
     address: CharField = CharField(source="wallet.address", read_only=True)
-    invoice_amount: DecimalField = DecimalField(
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        read_only=True,
-    )
     received_amount: DecimalField = DecimalField(
         source="standard_received_amount",
         max_digits=CRYPTO_MAX_DIGITS,
@@ -357,9 +352,15 @@ class PaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
-    preliminary_model: CharField = CharField(read_only=True)
-    preliminary_reference: CharField = CharField(
-        source="preliminary_transaction.reference",
+    preliminary_source: CharField = CharField(
+        source="preliminary_model",
+        read_only=True,
+    )
+    preliminary_reference: CharField = CharField(read_only=True)
+    preliminary_currency: CharField = CharField(read_only=True)
+    preliminary_amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
 
@@ -385,9 +386,10 @@ class PaymentSerializer(BaseSerializer):
             "deposit_block_date",
             "fee",
             "commission",
-            "preliminary_model",
+            "preliminary_source",
             "preliminary_reference",
-            "invoice_amount",
+            "preliminary_currency",
+            "preliminary_amount",
         ]
 
     def create(self: Self, validated_data):

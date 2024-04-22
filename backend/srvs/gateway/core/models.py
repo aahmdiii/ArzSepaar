@@ -1918,6 +1918,10 @@ class PreliminaryTransaction(BaseAbstractModel):
         raise NotImplementedError
 
     @property
+    def subscription(self: Self):
+        raise NotImplementedError
+
+    @property
     def transaction_requests(
         self: Self,
     ) -> ManyToManyField[list[TransactionRequest]]:
@@ -2572,23 +2576,29 @@ class Payment(TransactionRequest):
         return outcome_amount
 
     @property
-    def invoice_reference(self: Self) -> str | None:
+    def preliminary_reference(self: Self) -> str | None:
         if self.preliminary_transaction:
             return self.preliminary_transaction.reference
 
         return None
 
     @property
-    def invoice_currency(self: Self) -> str | None:
+    def preliminary_currency(self: Self) -> str | None:
         if self.preliminary_transaction.invoice:
             return self.preliminary_transaction.invoice.currency.standard_name
+
+        if self.preliminary_transaction.subscription:
+            return self.preliminary_transaction.subscription.currency.standard_name
 
         return None
 
     @property
-    def invoice_amount(self: Self) -> str | None:
+    def preliminary_amount(self: Self) -> float | None:
         if self.preliminary_transaction.invoice:
             return self.preliminary_transaction.invoice.standard_amount
+
+        if self.preliminary_transaction.subscription:
+            return self.preliminary_transaction.subscription.standard_amount
 
         return None
 
