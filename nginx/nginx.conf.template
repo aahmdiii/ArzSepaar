@@ -11,7 +11,7 @@ server {
         add_header Strict-Transport-Security 'max-age=31536000; includeSubDomains; preload';
         add_header Referrer-Policy "strict-origin";
         add_header Permissions-Policy "accelerometer=(),autoplay=(),camera=(),fullscreen=(),geolocation=(),gyroscope=(),magnetometer=(),microphone=(),midi=(),payment=(),usb=()";
-        add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' ${CONNECT_SRC} assets/; connect-src ${CONNECT_SRC}; script-src 'self' ${CONNECT_SRC}; script-src-elem 'self' ${CONNECT_SRC}; media-src 'self' ${CONNECT_SRC}; font-src 'self' ${CONNECT_SRC}";
+        add_header Content-Security-Policy "default-src 'self'; style-src 'self' ${CONNECT_SRC} 'unsafe-inline'; img-src 'self' ${CONNECT_SRC} assets/; connect-src ${CONNECT_SRC}; script-src 'self' ${CONNECT_SRC}; script-src-elem 'self' ${CONNECT_SRC}; media-src 'self' ${CONNECT_SRC}; font-src 'self' ${CONNECT_SRC}";
 
         try_files $uri /index.html;
     }
