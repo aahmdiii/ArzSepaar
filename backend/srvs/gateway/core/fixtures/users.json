@@ -712,6 +712,38 @@
   },
   {
     "model": "core.user",
+    "pk": "452ad553-3bf3-44ea-b635-d0c08b094430",
+    "fields": {
+      "password": "pbkdf2_sha256$600000$ZTpVL2NCFNI2ul1HEIbdxp$Hiy9/pGAbDsNTqBNpEsNtQHWf/VQsJkcdvD+UBi/8jA=",
+      "last_login": "2024-04-21T09:33:23.240Z",
+      "is_superuser": false,
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-04-21T09:31:27.199Z",
+      "username": "votakovmaksim20",
+      "email": "votakovmaksim20@gmail.com",
+      "phone": null,
+      "allowed_ip": null,
+      "company": "",
+      "referral_link": null,
+      "default_shop": [
+        "Apple"
+      ],
+      "kyc_created_at": null,
+      "kyc_pending_at": null,
+      "kyc_approved_at": null,
+      "kyc_disapproved_at": null,
+      "status": "NEW",
+      "kyc_applicant_id": null,
+      "telegram_chat_id": null,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
     "pk": "56b3a84a-7c7a-4686-97e0-f157ceaae66c",
     "fields": {
       "password": "pbkdf2_sha256$390000$gUrFz1Qv0dTlfjGCMkwvt1$fc9YTT9pzOaYoxo/BZXvJTy72q427y/jF+aR3R0qlaM=",
@@ -1052,6 +1084,30 @@
   },
   {
     "model": "core.shop",
+    "pk": "7ca278dc-3ff9-44f0-b677-ef5975d89564",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27Z",
+      "modified_at": "2024-04-21T09:36:15.023Z",
+      "name": "Apple",
+      "owner": [
+        "votakovmaksim20@gmail.com"
+      ],
+      "active": true,
+      "webhook_url": null,
+      "underpaid_threshold": "0.00",
+      "overpaid_threshold": "0.00",
+      "commission_rate": "0.0100",
+      "auto_convert_currency": null,
+      "auto_convert": false,
+      "hmac_secret": "ec5ab1b1961827f7fa2b573377b8034e",
+      "mock": false,
+      "popular_enabled": true,
+      "stable_enabled": true,
+      "other_enabled": true
+    }
+  },
+  {
+    "model": "core.shop",
     "pk": "bebbc786-2c77-416e-ae63-e358ee1451f6",
     "fields": {
       "created_at": "2023-07-10T06:28:39.037Z",
@@ -1198,6 +1254,23 @@
     }
   },
   {
+    "model": "core.referrallink",
+    "pk": "9f770a38-adee-426e-9e18-a085608d7ac5",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.599Z",
+      "modified_at": "2024-04-21T09:31:27.602Z",
+      "name": "default",
+      "page": "REGISTER",
+      "shop": [
+        "Apple"
+      ],
+      "slug": "82b6d75f-dda8-4c41-a5b5-23cd4485921c",
+      "default": true,
+      "visited_count": 0,
+      "is_deleted": false
+    }
+  },
+  {
     "model": "core.shopcurrency",
     "pk": "023ce406-f42b-4682-9be2-1ec4aed098fb",
     "fields": {
@@ -1262,6 +1335,24 @@
       ],
       "currency": [
         "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "0647fba1-12df-473a-8f93-4b25d6453489",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.590Z",
+      "modified_at": "2024-04-21T09:31:27.590Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "USDTBEP20"
       ],
       "active": true,
       "auto_convert": false,
@@ -1559,6 +1650,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "1c7ba7ea-d511-4df4-80e0-84a2c51227ce",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.588Z",
+      "modified_at": "2024-04-21T09:31:27.588Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "DASH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "1efcded2-f84f-4f55-9798-f256f3e34624",
     "fields": {
       "created_at": "2023-05-25T08:32:31.433Z",
@@ -1622,6 +1731,24 @@
       ],
       "currency": [
         "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "20a0c863-2ba9-4b75-bd0c-e5691a8a3b54",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.597Z",
+      "modified_at": "2024-04-21T09:31:27.598Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "TON"
       ],
       "active": true,
       "auto_convert": false,
@@ -1784,6 +1911,24 @@
       ],
       "currency": [
         "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "2603298a-0cd7-4ee4-8f1f-c40721ba6bbe",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.596Z",
+      "modified_at": "2024-04-21T09:31:27.596Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "LTC"
       ],
       "active": true,
       "auto_convert": false,
@@ -2135,6 +2280,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "4362b841-ae4d-4a3e-98a6-db9ba99a1b08",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.592Z",
+      "modified_at": "2024-04-21T09:31:27.592Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "ETH"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "447e4184-5c6c-4df8-bb30-cd73df44ed77",
     "fields": {
       "created_at": "2023-05-25T08:32:32.777Z",
@@ -2189,6 +2352,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "4c9564ae-e8b6-477a-95af-bff4fb06c325",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.595Z",
+      "modified_at": "2024-04-21T09:31:27.595Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "BNB"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "4fe8f22e-f7cf-48f7-86e6-c3db9a6bc500",
     "fields": {
       "created_at": "2023-05-25T08:32:37.080Z",
@@ -2225,6 +2406,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "5073ef75-ffbe-418a-9ecc-270c90616e4d",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.590Z",
+      "modified_at": "2024-04-21T09:31:27.590Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "XRP"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "50f7263d-f1a6-45ea-91af-ecaa9b16139f",
     "fields": {
       "created_at": "2024-04-18T11:52:47.829Z",
@@ -2234,6 +2433,24 @@
       ],
       "currency": [
         "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "51fb4787-d6f3-40ba-b650-0599f29fb698",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.597Z",
+      "modified_at": "2024-04-21T09:31:27.597Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "DOGE"
       ],
       "active": true,
       "auto_convert": false,
@@ -2360,6 +2577,24 @@
       ],
       "currency": [
         "DOGE"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "5e0102ec-2aa9-4b32-aa36-4ba47850512f",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.591Z",
+      "modified_at": "2024-04-21T09:31:27.591Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "TRX"
       ],
       "active": true,
       "auto_convert": false,
@@ -2504,6 +2739,24 @@
       ],
       "currency": [
         "USDTTRC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "71361750-5915-469a-b5c4-42b936598c65",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.591Z",
+      "modified_at": "2024-04-21T09:31:27.592Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "BCH"
       ],
       "active": true,
       "auto_convert": false,
@@ -3089,6 +3342,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "a4d83042-1c53-44ab-8a01-fd286d7d6425",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.596Z",
+      "modified_at": "2024-04-21T09:31:27.596Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "a55529c4-1dd4-4280-8772-be0ed675f591",
     "fields": {
       "created_at": "2024-04-18T11:52:47.901Z",
@@ -3161,6 +3432,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "acfcf166-79bf-4e8b-a63b-06e2f0827048",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.595Z",
+      "modified_at": "2024-04-21T09:31:27.595Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "ZEC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "ad31e10d-9d3b-4ea7-99e0-52b340d15303",
     "fields": {
       "created_at": "2023-05-25T08:32:33.032Z",
@@ -3188,6 +3477,24 @@
       ],
       "currency": [
         "BTC"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "b0445bb7-1fb0-47db-b7d6-881c6d985c74",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.594Z",
+      "modified_at": "2024-04-21T09:31:27.594Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "BUSDBEP20"
       ],
       "active": true,
       "auto_convert": false,
@@ -3503,6 +3810,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "ca5e776f-8733-403d-8fab-a2680d941c22",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.593Z",
+      "modified_at": "2024-04-21T09:31:27.593Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "cb1d7172-2090-416b-887a-2007fdceb9e7",
     "fields": {
       "created_at": "2023-05-25T08:32:30.890Z",
@@ -3584,6 +3909,24 @@
       ],
       "currency": [
         "USDCERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
+    "pk": "cd8dde34-7af7-41ea-b9b1-f93ba7f362e1",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.598Z",
+      "modified_at": "2024-04-21T09:31:27.598Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "USDTTRC20"
       ],
       "active": true,
       "auto_convert": false,
@@ -4025,6 +4368,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "f357b8a8-0219-491b-9fba-83658db95041",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.589Z",
+      "modified_at": "2024-04-21T09:31:27.589Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "XMR"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "f36167b3-326a-4104-ae7a-19d9d642f04f",
     "fields": {
       "created_at": "2023-05-25T08:32:50.403Z",
@@ -4223,6 +4584,24 @@
   },
   {
     "model": "core.shopcurrency",
+    "pk": "f9e68b2d-5f6f-4698-9c85-70d6a52ee249",
+    "fields": {
+      "created_at": "2024-04-21T09:31:27.593Z",
+      "modified_at": "2024-04-21T09:31:27.593Z",
+      "shop": [
+        "Apple"
+      ],
+      "currency": [
+        "USDTERC20"
+      ],
+      "active": true,
+      "auto_convert": false,
+      "fee_paid_by_user": true,
+      "commission_paid_by_user": true
+    }
+  },
+  {
+    "model": "core.shopcurrency",
     "pk": "fc0d5a30-1fc3-4067-9edf-13df52132e49",
     "fields": {
       "created_at": "2024-04-18T11:52:47.890Z",
@@ -4396,6 +4775,18 @@
       "tolerance": 1,
       "drift": 0,
       "last_t": 56677102
+    }
+  },
+  {
+    "model": "account.emailaddress",
+    "pk": 10,
+    "fields": {
+      "user": [
+        "votakovmaksim20@gmail.com"
+      ],
+      "email": "votakovmaksim20@gmail.com",
+      "verified": true,
+      "primary": true
     }
   }
 ]
