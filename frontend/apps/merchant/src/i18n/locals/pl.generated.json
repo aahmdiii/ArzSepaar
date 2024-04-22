@@ -484,7 +484,7 @@
         "outcomeAmount": "Kwota wyniku",
         "status": "Status",
         "amountFrom": "Kwota od",
-        "amountTo": "Wynieść",
+        "convertedAmount": "Przeliczona kwota",
         "lastUpdate": "Ostatnia aktualizacja o godz",
         "date": "Data",
         "finishTransaction": "Zakończone transakcje",

@@ -167,12 +167,12 @@ export const conversionsListHeaderTable: IHeaderCell[] = [
   },
   {
     id: '2',
-    label: 'tables.amountFrom',
+    label: 'tables.amount',
     textAlign: 'center',
   },
   {
     id: '3',
-    label: 'tables.amountTo',
+    label: 'tables.convertedAmount',
     textAlign: 'center',
   },
   {
@@ -193,8 +193,8 @@ export const conversionsListHeaderTable: IHeaderCell[] = [
 ];
 export const conversionsListHeaderTableMobile: IHeaderCell[] = [
   {
-    id: 'amountTO',
-    label: 'tables.amountTo',
+    id: 'ConvertedAmount',
+    label: 'tables.convertedAmount',
     textAlign: 'center',
   },
   {

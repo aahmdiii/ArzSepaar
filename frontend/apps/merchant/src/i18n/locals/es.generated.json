@@ -484,7 +484,7 @@
         "outcomeAmount": "Monto del resultado",
         "status": "Estado",
         "amountFrom": "Cantidad de",
-        "amountTo": "Cantidad a",
+        "convertedAmount": "Cantidad convertida",
         "lastUpdate": "Última actualización en",
         "date": "fecha",
         "finishTransaction": "Transacciones terminadas",

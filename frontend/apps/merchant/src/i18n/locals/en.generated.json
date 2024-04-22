@@ -484,7 +484,7 @@
         "outcomeAmount": "Outcome Amount",
         "status": "Status",
         "amountFrom": "Amount from",
-        "amountTo": "Amount to",
+        "convertedAmount": "Converted amount",
         "lastUpdate": "Last updated at",
         "date": "Date",
         "finishTransaction": "Finished transactions",
