@@ -326,6 +326,12 @@ class PaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
+    outcome_equivalent_amount: DecimalField = DecimalField(
+        source="standard_outcome_equivalent_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
     outcome_amount: DecimalField = DecimalField(
         source="standard_outcome_amount",
         max_digits=CRYPTO_MAX_DIGITS,
@@ -368,6 +374,7 @@ class PaymentSerializer(BaseSerializer):
             "address",
             "currency",
             "amount",
+            "outcome_equivalent_amount",
             "received_amount",
             "outcome_amount",
             "fixed_rate",
