@@ -95,7 +95,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     ) -> str:
         await self.client.init_tonlib()
         wallet = await self.client.import_wallet(priv_key)
-        balance = await wallet.get_balance()
+        balance = await self.get_balance(sender)
         if balance == amount:
             await wallet.transfer(
                 receiver,
