@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "zion"
-version = "0.4.19a6"
+version = "0.4.21a1"
 description = "New generation digital bank"
 authors = []
 readme = "README.md"
