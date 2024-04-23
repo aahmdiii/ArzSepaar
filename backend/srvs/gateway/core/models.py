@@ -2723,25 +2723,6 @@ class Payment(TransactionRequest):
         due_date = self.due_date - timedelta(seconds=int(PAYMENT_EXPIRATION / 2))
         return due_date
 
-    @property
-    def standard_outcome_equivalent_amount(self: Self) -> decimal:
-        if self.confirmed_at is None or self.rejected_at:
-            return None
-
-        invoice = getattr(self.preliminary_transaction, "invoice", None)
-        subscription = getattr(self.preliminary_transaction, "subscription", None)
-
-        preliminary_model: Invoice | Subscription | None = invoice or subscription
-
-        if not preliminary_model:
-            return None
-
-        rate = self.rate
-        if not rate:
-            rate = preliminary_model.currency.coin.price / self.currency.coin.price
-
-        return self.standard_outcome_amount / float(rate)
-
     @staticmethod
     def generate_mock(invoice: Invoice) -> TransactionRequest:
         payment: Payment = Payment()

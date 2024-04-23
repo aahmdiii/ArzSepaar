@@ -532,25 +532,16 @@ class PaymentSerializer(BaseSerializer):
         source="standard_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
-        read_only=True,
-    )
-    outcome_equivalent_amount: DecimalField = DecimalField(
-        source="standard_outcome_equivalent_amount",
-        max_digits=CRYPTO_MAX_DIGITS,
-        decimal_places=ROUND_DECIMAL,
-        read_only=True,
     )
     received_amount: DecimalField = DecimalField(
         source="standard_received_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
-        read_only=True,
     )
     outcome_amount: DecimalField = DecimalField(
         source="standard_outcome_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
-        read_only=True,
     )
     fixed_rate: BooleanField = BooleanField(read_only=True)
     fee_paid_by_user: BooleanField = BooleanField(read_only=True)
@@ -595,7 +586,6 @@ class PaymentSerializer(BaseSerializer):
             "address",
             "currency",
             "amount",
-            "outcome_equivalent_amount",
             "received_amount",
             "outcome_amount",
             "fixed_rate",
