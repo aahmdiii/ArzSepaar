@@ -31,10 +31,10 @@ from backend.libs.blockchains.zcash import (
     ZcashAdapter,
 )
 from backend.srvs.blockchain_api.api.models import (
-    TransactionQueryValidator,
     BalanceValidator,
     BlockValidator,
     FeeValidator,
+    TransactionQueryValidator,
     TransactionValidator,
 )
 from backend.srvs.blockchain_api.settings import (
