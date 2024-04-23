@@ -1349,6 +1349,10 @@ class Shop(BaseAbstractModel):
     def wallets(self: Self) -> QuerySet:
         raise NotImplementedError
 
+    @property
+    def enabled_currencies(self: Self) -> QuerySet:
+        return self.shopcurrency_set.filter_enabled()
+
     def update(
         self,
         name: str | None = None,

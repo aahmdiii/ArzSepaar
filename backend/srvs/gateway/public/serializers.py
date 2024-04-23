@@ -71,7 +71,7 @@ class BaseShopInfoSerializer(ModelSerializer):
         read_only=True,
     )
     shop_currencies = BaseShopCurrencySerializer(
-        source="shop.shopcurrency_set",
+        source="shop.enabled_currencies",
         many=True,
         read_only=True,
     )
@@ -393,7 +393,7 @@ class PaymentSerializer(BaseSerializer):
         read_only=True,
     )
     shop_currencies = BaseShopCurrencySerializer(
-        source="preliminary_transaction.shop.shopcurrency_set",
+        source="preliminary_transaction.shop.enabled_currencies",
         many=True,
         read_only=True,
     )
@@ -490,7 +490,7 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         read_only=True,
     )
     shop_currencies = BaseShopCurrencySerializer(
-        source="subscription.shop.shopcurrency_set",
+        source="subscription.shop.enabled_currencies",
         many=True,
         read_only=True,
     )
