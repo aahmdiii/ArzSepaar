@@ -23,5 +23,6 @@ class BalanceValidator(PydanticValidator):
     address: str
 
 
-class AddressValidator(PydanticValidator):
-    address: str
+class TransactionQueryValidator(PydanticValidator):
+    address: str = None
+    tx_hash: str = None

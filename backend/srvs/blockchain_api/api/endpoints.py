@@ -31,7 +31,7 @@ from backend.libs.blockchains.zcash import (
     ZcashAdapter,
 )
 from backend.srvs.blockchain_api.api.models import (
-    AddressValidator,
+    TransactionQueryValidator,
     BalanceValidator,
     BlockValidator,
     FeeValidator,
@@ -152,17 +152,15 @@ async def get_balance(request: Request) -> Response:
 
 
 async def get_transactions(request: Request) -> Response:
-    validated = AddressValidator(**dict(request.query_params))
-    txs = await blockchain.get_transactions(validated.address)
+    validated = TransactionQueryValidator(**dict(request.query_params))
+    if validated.address:
+        txs = await blockchain.get_transactions(address=validated.address)
+    elif validated.tx_hash:
+        txs = await blockchain.get_transaction(tx_hash=validated.tx_hash)
+    else:
+        raise Exception("invalid query parameters")
 
     return JSONResponse(txs)
-
-
-async def get_transaction(request: Request) -> Response:
-    tx_hash = request.path_params["tx_hash"]
-    tx = await blockchain.get_transaction(tx_hash=tx_hash)
-
-    return JSONResponse(tx)
 
 
 async def get_simple_block(request: Request) -> Response:

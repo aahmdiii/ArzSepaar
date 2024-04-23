@@ -82,7 +82,7 @@ class BlockchainClient:
         return list(result)
 
     def get_transaction(self: Self, tx_hash: str) -> list[HeightTransaction]:
-        result = self.rest.get(url=f"/transaction/{tx_hash}/")
+        result = self.rest.get(url=f"/transaction/?tx_hash={tx_hash}")
         return list(result)
 
     def get_fee(self: Self, token: str) -> int:
