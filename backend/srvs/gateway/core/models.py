@@ -156,6 +156,7 @@ from backend.srvs.gateway.core.exceptions import (
     DuplicateSubscriptionCustomerException,
     DuplicateTransaction,
     DustTransaction,
+    FixedRateRequiredError,
     GeneratePreliminaryForDeactivatedShop,
     InsufficientBalance,
     InsufficientNativeCurrency,
@@ -3031,7 +3032,7 @@ class Payment(TransactionRequest):
             if not self.fixed_rate and (
                 self.fee_paid_by_user or self.commission_paid_by_user
             ):
-                raise Exception
+                raise FixedRateRequiredError
 
             shop_currency = self.preliminary_transaction.shop.shopcurrency_set.get(
                 currency__name=self.currency.name,

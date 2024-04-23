@@ -300,6 +300,14 @@ class InvalidAddress(APIException):
     default_code = "invalid_address"
 
 
+class FixedRateRequiredError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = (
+        "Fees or commissions can only be applied to invoices with a fixed rate"
+    )
+    default_code = "not_allowed_without_fixed_rate"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,
