@@ -1,6 +1,8 @@
 import json
 import math
-from time import sleep
+from time import (
+    sleep,
+)
 from typing import (
     TYPE_CHECKING,
 )

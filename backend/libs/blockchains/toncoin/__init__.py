@@ -1,4 +1,7 @@
 import datetime
+from time import (
+    sleep,
+)
 
 from pytoniq_core import (
     Address,
@@ -105,8 +108,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             )
         else:
             await wallet.transfer(receiver, amount=amount, allow_send_to_uninited=True)
-        receipt = await wallet.get_state()
-        return receipt.last_transaction_id.to_json()["hash"]
+        sleep(60)
+        sender_transaction = await self.get_transactions(sender)
+        return sender_transaction[0]["hash"]
 
     async def get_fee(self: Self, token: str = None) -> int:
         return 50000000
@@ -116,6 +120,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "workchain": 0,
             "account": address,
             "sort": "desc",
+            "limit": 256,
         }
         account_txs = self._rest.get(
             url="transactions",
@@ -213,7 +218,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         ):
             in_msg = tx["in_msg"]
             print(in_msg)
-
+            if not in_msg["source"]:
+                return transactions
             raw_source = Address(in_msg["source"])
             sender = raw_source.to_str(
                 is_user_friendly=True,
