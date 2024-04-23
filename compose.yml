@@ -724,7 +724,7 @@ services:
       - SYMBOL=BTC
       - REST_URL=https://btcbook.nownodes.io/api/
       - RPC_URL=https://btc.nownodes.io/
-    profiles: [ "full" ]
+    profiles: [ "full", "btc" ]
   doge-api:
     <<: *blockchain-api
     ports:
@@ -738,7 +738,7 @@ services:
       - NETWORK=DOGE
       - REST_URL=https://dogebook.nownodes.io/api/
       - RPC_URL=https://doge.nownodes.io/
-    profiles: [ "full" ]
+    profiles: [ "full", "doge" ]
   ton-api:
     <<: *blockchain-api
     ports:
@@ -749,7 +749,7 @@ services:
       - SYMBOL=TON
       - NETWORK=TON
       - REST_URL=https://toncenter.com/api/v3/
-    profiles: [ "full" ]
+    profiles: [ "full", "ton" ]
   ltc-api:
     <<: *blockchain-api
     ports:
@@ -763,7 +763,7 @@ services:
       - NETWORK=LTC
       - REST_URL=https://ltcbook.nownodes.io/api/
       - RPC_URL=https://ltc.nownodes.io/
-    profiles: [ "full" ]
+    profiles: [ "full", "ltc" ]
   dash-api:
     <<: *blockchain-api
     ports:
@@ -777,7 +777,7 @@ services:
       - NETWORK=DASH
       - REST_URL=https://dashbook.nownodes.io/api/
       - RPC_URL=https://dash.nownodes.io
-    profiles: [ "full" ]
+    profiles: [ "full", "dash" ]
   bch-api:
     <<: *blockchain-api
     ports:
@@ -788,7 +788,7 @@ services:
       - NETWORK=BCH
       - BLOCKCHAIN_NETWORK=main
       - WITNESS_TYPE=segwit
-    profiles: [ "full" ]
+    profiles: [ "full", "bch" ]
   eth-api:
     <<: *blockchain-api
     ports:
@@ -800,7 +800,7 @@ services:
       - REST_URL=${ETHEREUM_REST_URL?}
       - API_KEY=${NOW_NODES_API_KEY?}
       - NETWORK=ETH
-    profiles: [ "full" ]
+    profiles: [ "full", "eth" ]
   zec-api:
     <<: *blockchain-api
     ports:
@@ -810,7 +810,7 @@ services:
       - API_KEY=${NOW_NODES_API_KEY?}
       - BLOCKCHAIN_NETWORK=zcash
       - NETWORK=ZEC
-    profiles: [ "full" ]
+    profiles: [ "full", "zec" ]
   trx-api:
     <<: *blockchain-api
     ports:
@@ -819,7 +819,7 @@ services:
       - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - API_KEY=${TRON_API_KEY?}
       - NETWORK=TRX
-    profiles: [ "full" ]
+    profiles: [ "full", "trx" ]
   bnb-api:
     <<: *blockchain-api
     ports:
@@ -831,7 +831,7 @@ services:
       - API_KEY=${NOW_NODES_API_KEY?}
       - CHAIN_ID=56
       - NETWORK=BNB
-    profiles: [ "full" ]
+    profiles: [ "full", "bnb" ]
   xrp-api:
     <<: *blockchain-api
     ports:
@@ -839,7 +839,7 @@ services:
     environment:
       - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
       - NETWORK=XRP
-    profiles: [ "full" ]
+    profiles: [ "full", "xrp" ]
   btc-requestor:
     <<: *blockchain-requestor
     environment:
@@ -850,7 +850,7 @@ services:
     depends_on:
       - rabbit
       - btc-api
-    profiles: [ "full" ]
+    profiles: [ "full", "btc" ]
   ltc-requestor:
     <<: *blockchain-requestor
     environment:
@@ -861,7 +861,7 @@ services:
     depends_on:
       - rabbit
       - ltc-api
-    profiles: [ "full" ]
+    profiles: [ "full", "ltc" ]
   doge-requestor:
     <<: *blockchain-requestor
     environment:
@@ -872,7 +872,7 @@ services:
     depends_on:
       - rabbit
       - doge-api
-    profiles: [ "full" ]
+    profiles: [ "full", "doge" ]
   ton-requestor:
     <<: *blockchain-requestor
     environment:
@@ -883,7 +883,7 @@ services:
     depends_on:
       - rabbit
       - ton-api
-    profiles: [ "full" ]
+    profiles: [ "full", "ton" ]
   dash-requestor:
     <<: *blockchain-requestor
     environment:
@@ -894,7 +894,7 @@ services:
     depends_on:
       - rabbit
       - dash-api
-    profiles: [ "full" ]
+    profiles: [ "full", "dash" ]
   bch-requestor:
     <<: *blockchain-requestor
     environment:
@@ -905,7 +905,7 @@ services:
     depends_on:
       - rabbit
       - bch-api
-    profiles: [ "full" ]
+    profiles: [ "full", "bch" ]
   eth-requestor:
     <<: *blockchain-requestor
     environment:
@@ -918,7 +918,7 @@ services:
     depends_on:
       - rabbit
       - eth-api
-    profiles: [ "full" ]
+    profiles: [ "full", "eth" ]
   zec-requestor:
     <<: *blockchain-requestor
     environment:
@@ -929,7 +929,7 @@ services:
     depends_on:
       - rabbit
       - zec-api
-    profiles: [ "full" ]
+    profiles: [ "full", "zec" ]
   trx-requestor:
     <<: *blockchain-requestor
     environment:
@@ -942,7 +942,7 @@ services:
     depends_on:
       - rabbit
       - trx-api
-    profiles: [ "full" ]
+    profiles: [ "full", "trx" ]
   bnb-requestor:
     <<: *blockchain-requestor
     environment:
@@ -955,7 +955,7 @@ services:
     depends_on:
       - rabbit
       - bnb-api
-    profiles: [ "full" ]
+    profiles: [ "full", "bnb" ]
   xrp-requestor:
     <<: *blockchain-requestor
     environment:
@@ -966,7 +966,7 @@ services:
     depends_on:
       - rabbit
       - xrp-api
-    profiles: [ "full" ]
+    profiles: [ "full", "xrp" ]
   btc-detector:
     <<: *detector
     environment:
@@ -980,7 +980,7 @@ services:
       - rabbit
       - redis
       - btc-api
-    profiles: [ "full" ]
+    profiles: [ "full", "btc" ]
   doge-detector:
     <<: *detector
     environment:
@@ -994,7 +994,7 @@ services:
       - rabbit
       - redis
       - doge-api
-    profiles: [ "full" ]
+    profiles: [ "full", "doge" ]
   ton-detector:
     <<: *detector
     environment:
@@ -1008,7 +1008,7 @@ services:
       - rabbit
       - redis
       - ton-api
-    profiles: [ "full" ]
+    profiles: [ "full", "ton" ]
   ltc-detector:
     <<: *detector
     environment:
@@ -1022,7 +1022,7 @@ services:
       - rabbit
       - redis
       - ltc-api
-    profiles: [ "full" ]
+    profiles: [ "full", "ltc" ]
   bch-detector:
     <<: *detector
     environment:
@@ -1036,7 +1036,7 @@ services:
       - rabbit
       - redis
       - bch-api
-    profiles: [ "full" ]
+    profiles: [ "full", "bch" ]
   zec-detector:
     <<: *detector
     environment:
@@ -1050,7 +1050,7 @@ services:
       - rabbit
       - redis
       - zec-api
-    profiles: [ "full" ]
+    profiles: [ "full", "zec" ]
   dash-detector:
     <<: *detector
     environment:
@@ -1064,7 +1064,7 @@ services:
       - rabbit
       - redis
       - dash-api
-    profiles: [ "full" ]
+    profiles: [ "full", "dash" ]
   eth-detector:
     <<: *detector
     environment:
@@ -1078,7 +1078,7 @@ services:
       - rabbit
       - redis
       - eth-api
-    profiles: [ "full" ]
+    profiles: [ "full", "eth" ]
   bnb-detector:
     <<: *detector
     environment:
@@ -1092,7 +1092,7 @@ services:
       - rabbit
       - redis
       - bnb-api
-    profiles: [ "full" ]
+    profiles: [ "full", "bnb" ]
   trx-detector:
     <<: *detector
     environment:
@@ -1106,7 +1106,7 @@ services:
       - rabbit
       - redis
       - trx-api
-    profiles: [ "full" ]
+    profiles: [ "full", "trx" ]
   xrp-detector:
     <<: *detector
     environment:
@@ -1120,7 +1120,7 @@ services:
       - rabbit
       - redis
       - xrp-api
-    profiles: [ "full" ]
+    profiles: [ "full", "xrp" ]
   btc-extractor:
     <<: *extractor
     environment:
@@ -1132,7 +1132,7 @@ services:
       - rabbit
       - btc-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "btc" ]
   ltc-extractor:
     <<: *extractor
     environment:
@@ -1144,7 +1144,7 @@ services:
       - rabbit
       - ltc-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "ltc" ]
   doge-extractor:
     <<: *extractor
     environment:
@@ -1156,7 +1156,7 @@ services:
       - rabbit
       - doge-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "doge" ]
   ton-extractor:
     <<: *extractor
     environment:
@@ -1168,7 +1168,7 @@ services:
       - rabbit
       - ton-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "ton" ]
   dash-extractor:
     <<: *extractor
     environment:
@@ -1180,7 +1180,7 @@ services:
       - rabbit
       - dash-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "dash" ]
   bch-extractor:
     <<: *extractor
     environment:
@@ -1192,7 +1192,7 @@ services:
       - rabbit
       - bch-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "bch" ]
   eth-extractor:
     <<: *extractor
     environment:
@@ -1204,7 +1204,7 @@ services:
       - rabbit
       - eth-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "eth" ]
   zec-extractor:
     <<: *extractor
     environment:
@@ -1216,7 +1216,7 @@ services:
       - rabbit
       - zec-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "zec" ]
   trx-extractor:
     <<: *extractor
     environment:
@@ -1228,7 +1228,7 @@ services:
       - rabbit
       - trx-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "trx" ]
   bnb-extractor:
     <<: *extractor
     environment:
@@ -1240,7 +1240,7 @@ services:
       - rabbit
       - bnb-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "bnb" ]
   xrp-extractor:
     <<: *extractor
     environment:
@@ -1252,7 +1252,7 @@ services:
       - rabbit
       - xrp-api
       - gateway-private
-    profiles: [ "full" ]
+    profiles: [ "full", "xrp" ]
   callback-api:
     <<: *common
     image: ${REGISTRY_URL}/callback-api:${DEV_IMAGE_TAG}
