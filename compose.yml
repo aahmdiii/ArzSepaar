@@ -246,6 +246,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   gateway-public:
     <<: *gateway
@@ -311,6 +312,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   gateway-merchant:
     <<: *gateway
@@ -382,6 +384,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   gateway-support:
     <<: *gateway
@@ -451,6 +454,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   gateway-admin:
     <<: *gateway
@@ -518,6 +522,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   gateway-auth:
     <<: *gateway
@@ -587,6 +592,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   gateway-doc:
     <<: *gateway
@@ -649,6 +655,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   gateway-migrate:
     <<: *gateway
@@ -710,6 +717,7 @@ services:
       - CRYSTAL_REQUESTS_QUEUE=${CRYSTAL_REQUESTS_QUEUE:-crystal-requests}
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
+      - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
     profiles: [ "full", "basic" ]
   btc-api:
     <<: *blockchain-api

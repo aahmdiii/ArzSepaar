@@ -175,6 +175,18 @@ ROOT_URLCONF = "backend.srvs.gateway.urls"
 WSGI_APPLICATION = "backend.srvs.gateway.wsgi.application"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Debug Toolbar Configuration
+ENABLE_DEBUG_TOOLBAR = env.bool("ENABLE_DEBUG_TOOLBAR", default=False)
+if ENABLE_DEBUG_TOOLBAR and DEBUG:
+    INSTALLED_APPS += ["debug_toolbar"]
+    MIDDLEWARE += [
+        "debug_toolbar.middleware.DebugToolbarMiddleware",
+    ]
+    INTERNAL_IPS = [
+        "127.0.0.1",
+        *ALLOWED_HOSTS_LIST,
+    ]
+
 # Database
 DB: str = env.str("DATABASES_BACKEND", default="postgres")
 match DB:
