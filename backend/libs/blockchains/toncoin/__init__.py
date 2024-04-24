@@ -33,10 +33,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     def __init__(
         self,
         api_url: str,
+        api_key: str,
     ) -> None:
         self.client = TonlibClient(default_timeout=100000)
         TonlibClient.enable_unaudited_binaries()
-        self._rest = Rest(base_url=api_url)
+        headers = {
+            "X-API-Key": api_key
+        }
+        self._rest = Rest(base_url=api_url, headers=headers)
 
     async def gen_wallet(self: Self) -> Wallet:
         await self.client.init_tonlib()

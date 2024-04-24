@@ -92,7 +92,7 @@ match NETWORK:
             network=BLOCKCHAIN_NETWORK,
         )
     case "TON":
-        blockchain = TonCoinAdapter(api_url=REST_URL)
+        blockchain = TonCoinAdapter(api_url=REST_URL, api_key=API_KEY)
 
 
 async def get_ping(request: Request) -> Response:
