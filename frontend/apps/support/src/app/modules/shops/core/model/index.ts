@@ -67,7 +67,7 @@ export interface IFilter {
     owner: string | null;
     created_at__gt: string;
     created_at__lt: string;
-    mock: string;
+    mock: boolean;
   }) => void;
   inputValues: {
     name__icontains: string;
@@ -76,7 +76,7 @@ export interface IFilter {
     owner: string | null;
     created_at__gt: string;
     created_at__lt: string;
-    mock: string
+    mock: boolean
   };
   apply: () => void;
   isLoading: boolean;

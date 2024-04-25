@@ -25,7 +25,7 @@ const Conversion = () => {
     created_at__gt: '',
     created_at__lt: '',
     preliminary_transaction__shop: shop,
-    preliminary_transaction__shop__mock: '',
+    preliminary_transaction__shop__mock: false,
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -54,7 +54,7 @@ const Conversion = () => {
     createdAtLt: string,
     createdAtGt: string,
     shop: string | null,
-    mock: string
+    mock: boolean
   ) => {
     conversion({
       limit: 10,
@@ -78,12 +78,12 @@ const Conversion = () => {
       created_at__lt: '',
       created_at__gt: '',
       preliminary_transaction__shop: '',
-      preliminary_transaction__shop__mock: ''
+      preliminary_transaction__shop__mock: false
     });
-    filterApply('', '', '', '', '', '');
+    filterApply('', '', '', '', '', false);
   };
   useEffect(() => {
-    filterApply('', '', '', '', shop, '');
+    filterApply('', '', '', '', shop, false);
   }, [shop]);
   const handleChangePageConversion = (
     event: React.ChangeEvent<unknown>,

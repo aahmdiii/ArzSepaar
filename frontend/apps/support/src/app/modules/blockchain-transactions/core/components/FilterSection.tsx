@@ -15,15 +15,15 @@ import { GridSection } from '@support/core/components/grid-section-filter/GridSe
 import { mock } from '@support/core/constant/Mock';
 
 const FilterSection: FC<IFilter> = ({
-                                      setInputValues,
-                                      inputValues,
-                                      apply,
-                                      isLoading,
-                                      closeFilter,
-                                      totalCount,
-                                      datePickerState,
-                                      setDatePickerState
-                                    }) => {
+  setInputValues,
+  inputValues,
+  apply,
+  isLoading,
+  closeFilter,
+  totalCount,
+  datePickerState,
+  setDatePickerState
+}) => {
   return (
     <FilterContainer
       isExport={false}

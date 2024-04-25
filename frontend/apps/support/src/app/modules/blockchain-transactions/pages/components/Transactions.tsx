@@ -25,9 +25,8 @@ const Transactions = () => {
     transaction_request__preliminary_transaction__shop: shop,
     created_at__gt: '',
     created_at__lt: '',
-    transaction_request__preliminary_transaction__shop__mock
-      : '',
-  });
+    transaction_request__preliminary_transaction__shop__mock: false,
+  })
   const [totalCount, setTotalCount] = useState(0);
   const {
     mutate: getTransactions,
@@ -61,8 +60,7 @@ const Transactions = () => {
       inputValues.transaction_request__preliminary_transaction__shop,
       created_at__lt: inputValues.created_at__lt,
       created_at__gt: inputValues.created_at__gt,
-      transaction_request__preliminary_transaction__shop__mock
-        : inputValues.transaction_request__preliminary_transaction__shop__mock
+      transaction_request__preliminary_transaction__shop__mock: inputValues.transaction_request__preliminary_transaction__shop__mock
     })
     setPage(newPage);
   };
@@ -73,7 +71,7 @@ const Transactions = () => {
     shop: string | null,
     createdAtLt: string,
     createdAtGt: string,
-    mock: string
+    mock: boolean
   ) => {
     transactions({
       limit: 10,
@@ -88,7 +86,7 @@ const Transactions = () => {
   };
 
   useEffect(() => {
-    filterApply('', '', shop, '', '', '');
+    filterApply('', '', shop, '', '', false);
   }, [shop]);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
@@ -100,10 +98,9 @@ const Transactions = () => {
       transaction_request__preliminary_transaction__shop: '',
       created_at__lt: '',
       created_at__gt: '',
-      transaction_request__preliminary_transaction__shop__mock
-        : '',
-    });
-    filterApply('', '', '', '', '', '');
+      transaction_request__preliminary_transaction__shop__mock: false,
+    })
+    filterApply('', '', '', '', '', false);
   };
   return (
     <Box>

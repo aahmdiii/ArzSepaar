@@ -23,7 +23,7 @@ const Shops = () => {
     owner: owner,
     created_at__gt: '',
     created_at__lt: '',
-    mock: ''
+    mock: false
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -72,7 +72,7 @@ const Shops = () => {
     owner: string | null,
     createdAtLt: string,
     createdAtGt: string,
-    mock: string
+    mock: boolean
   ) => {
     shop({
       limit: 10,
@@ -88,7 +88,7 @@ const Shops = () => {
   };
 
   useEffect(() => {
-    filterApply('', '', '', owner, '', '', '');
+    filterApply('', '', '', owner, '', '', false);
   }, [owner]);
 
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
@@ -101,9 +101,9 @@ const Shops = () => {
       owner: '',
       created_at__lt: '',
       created_at__gt: '',
-      mock: ''
+      mock: false
     });
-    filterApply('', '', '', '', '', '', '');
+    filterApply('', '', '', '', '', '', false);
   };
   return (
     <Box>

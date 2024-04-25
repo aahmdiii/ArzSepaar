@@ -30,7 +30,7 @@ const Payments = () => {
     created_at__gt: '',
     created_at__lt: '',
     preliminary_transaction__shop: shop,
-    preliminary_transaction__shop__mock: ''
+    preliminary_transaction__shop__mock: false
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -87,7 +87,7 @@ const Payments = () => {
     createdAtLt: string,
     createdAtGt: string,
     shop: string | null,
-    mock: string
+    mock: boolean
   ) => {
     payment({
       limit: 10,
@@ -121,12 +121,12 @@ const Payments = () => {
       created_at__lt: '',
       created_at__gt: '',
       preliminary_transaction__shop: '',
-      preliminary_transaction__shop__mock: ''
+      preliminary_transaction__shop__mock: false
     });
-    filterApply('', '', '', '', '', '', '', '', '', '', '');
+    filterApply('', '', '', '', '', '', '', '', '', '', false);
   };
   useEffect(() => {
-    filterApply('', '', '', '', '', '', '', '', '', shop, '');
+    filterApply('', '', '', '', '', '', '', '', '', shop, false);
   }, [shop]);
   return (
     <Box>

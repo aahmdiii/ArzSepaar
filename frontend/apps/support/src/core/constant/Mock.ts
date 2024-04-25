@@ -1,5 +1,4 @@
 export const mock = [
-  {value: '', label: 'Mock'},
-  {value: 'true', label: 'True'},
-  {value: 'false', label: 'False'},
+  {value: 'false', label: 'Isn\'t mock'},
+  {value: 'true', label: 'Is mock'},
 ];

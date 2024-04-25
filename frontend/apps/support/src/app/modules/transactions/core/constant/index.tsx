@@ -8,18 +8,18 @@ export interface IHeaderCell {
 
 export const listTabsItem: IListTabsItem[] = [
   {
-    label: 'Conversions',
+    label: 'Payments',
     value: '',
+    isDisable: false,
+  },
+  {
+    label: 'Conversions',
+    value: 'conversion',
     isDisable: false,
   },
   {
     label: 'Withdrawals',
     value: 'withdrawals',
-    isDisable: false,
-  },
-  {
-    label: 'Payments',
-    value: 'payments',
     isDisable: false,
   },
 ];

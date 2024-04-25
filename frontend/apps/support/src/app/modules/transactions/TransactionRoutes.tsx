@@ -23,9 +23,9 @@ const TransactionsRoutes = () => {
           />
           <Route path="/payments/:paymentsId" element={<DetailsPayment />} />
           <Route element={<TransactionContainer />}>
-            <Route path="" element={<Conversion />} />
+            <Route path="conversion" element={<Conversion />} />
             <Route path="withdrawals" element={<Withdrawal />} />
-            <Route path="payments" element={<Payments />} />
+            <Route path="" element={<Payments />} />
           </Route>
         </Route>
       </Route>
