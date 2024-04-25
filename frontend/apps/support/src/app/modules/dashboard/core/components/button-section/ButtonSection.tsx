@@ -6,13 +6,13 @@ import { MainContainer } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
-import currencyInfo from '../../../../../../../../../libs/theme/ui/src/constant/currency-info';
 import Skeleton from '@mui/material/Skeleton';
 import TableSection from '@support/app/modules/dashboard/core/components/button-section/TableSection';
 import { useMutation } from '@tanstack/react-query';
 import { dashboardApi } from '@support/app/modules/dashboard/core/service';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
+import currencyInfo from '@support/core/constant/curency-info';
 
 type ButtonSection = {
   dataCurrencyShares: IDataCurrencyShares[] | undefined;
@@ -104,7 +104,7 @@ const ButtonSection: FC<ButtonSection> = ({
                         justifyContent="space-between"
                         margin="10px 0"
                       >
-                        <Box display="flex" alignItems="center">
+                        <Box display="flex" alignItems="center" gap={1}>
                           <img src={currencyInfo[dataCurrencyShares[index]?.currency]?.img} style={{ width: '20px', height: '20px' }}/>
                           <Typography variant="xxSmallMedium">
                             {i.currency}

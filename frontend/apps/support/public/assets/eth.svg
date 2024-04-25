@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 70 82">
+  <g id="ethereum" transform="translate(-116 -566)">
+    <path id="Path_4233" d="M57,139.54a30,30,0,1,0-30-30A30,30,0,0,0,57,139.54Z" transform="translate(89 486.46)" fill="#fff"/>
+    <g id="Group_8524" transform="translate(-497.295 68.237)">
+      <g id="Group_8519" transform="translate(628 521.833)" opacity="0.6">
+        <path id="Path_4367" d="M50.291,86.39,35,92.746,50.291,101l15.285-8.257Z" transform="translate(-35 -86.39)" fill="#010101" opacity="0.6"/>
+      </g>
+      <g id="Group_8520" transform="translate(628 505)" opacity="0.45">
+        <path id="Path_4368" d="M35,77.189l15.291,8.257V54Z" transform="translate(-35 -54)" fill="#010101" opacity="0.45"/>
+      </g>
+      <g id="Group_8521" transform="translate(643.291 505)" opacity="0.8">
+        <path id="Path_4369" d="M64.425,54V85.446L79.71,77.189Z" transform="translate(-64.425 -54)" fill="#010101" opacity="0.8"/>
+      </g>
+      <g id="Group_8522" transform="translate(628 530.837)" opacity="0.45">
+        <path id="Path_4370" d="M35,103.716l15.291,19.689V111.973Z" transform="translate(-35 -103.716)" fill="#010101" opacity="0.45"/>
+      </g>
+      <g id="Group_8523" transform="translate(643.291 530.837)" opacity="0.8">
+        <path id="Path_4371" d="M64.425,111.973v11.432l15.3-19.689Z" transform="translate(-64.425 -103.716)" fill="#010101" opacity="0.8"/>
+      </g>
+    </g>
+  </g>
+</svg>
