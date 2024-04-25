@@ -23,6 +23,7 @@ from backend.srvs.detector.settings import (
     NETWORK,
     RABBIT_URL,
     REDIS_URL,
+    REDIS_EXPIRE_TIME
 )
 
 blockchain = BlockchainClient(api_url=BLOCKCHAIN_API_URL)
@@ -77,6 +78,7 @@ def main():
                 "last_height": last_height,
                 "last_time": last_time,
             },
+            expire=REDIS_EXPIRE_TIME
         )
         log.info("Blocks have been sent to rabbit.")
 

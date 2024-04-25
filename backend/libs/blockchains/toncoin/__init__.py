@@ -88,6 +88,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         block.height = height
         if len(transactions) > 0:
             block.time = block_data["transactions"][0]["now"]
+        else:
+            block.time = int(datetime.datetime.now().timestamp())
         return block
 
     async def send_tx(
@@ -163,7 +165,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "sort": "desc",
         }
         info = self._rest.get(url="blocks", params=params)
-        height = info["blocks"][0]["seqno"]
+        height = info["blocks"][0]["seqno"] - 10
         time = int(datetime.datetime.now().timestamp())
         return Block(
             height=height,
@@ -185,7 +187,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         transactions = []
         height = tx["block_ref"]["seqno"]
         for out in tx["out_msgs"]:
-            print(out)
             if "destination" not in out or not out["destination"]:
                 continue
 
@@ -221,7 +222,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             and tx["in_msg"]["destination"]
         ):
             in_msg = tx["in_msg"]
-            print(in_msg)
             if not in_msg["source"]:
                 return transactions
             raw_source = Address(in_msg["source"])
