@@ -3040,9 +3040,7 @@ class Payment(TransactionRequest):
                 self.preliminary_transaction.shop.overpaid_threshold
             )
 
-            if not self.fixed_rate and (
-                self.fee_paid_by_user or self.commission_paid_by_user
-            ):
+            if (not self.fixed_rate) and self.fee_paid_by_user:
                 raise FixedRateRequiredError
 
             shop_currency = self.preliminary_transaction.shop.shopcurrency_set.get(
