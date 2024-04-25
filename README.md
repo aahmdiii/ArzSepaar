@@ -14,7 +14,8 @@ backend code, and you can always use
 You can simply build everything with a single Pants command:
 
 ```shell
-pants build ::
+export CI_IMAGE_TAG_LATEST=loc && export CI_IMAGE_TAG=loc
+pants package ::
 ```
 
 after Pants build everything you can then run the whole system with one docker
