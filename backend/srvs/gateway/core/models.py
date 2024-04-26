@@ -38,6 +38,9 @@ from django.contrib.auth.models import (
     Group,
     UserManager as BaseUserManager,
 )
+from django.contrib.postgres.expressions import (
+    ArraySubquery,
+)
 from django.core.mail import (
     send_mail,
 )
@@ -70,11 +73,13 @@ from django.db.models import (
     Min,
     Model,
     OneToOneField,
+    OuterRef,
     Q,
     QuerySet,
     SlugField,
     SmallIntegerField,
     Sum,
+    Subquery,
     TextChoices,
     TextField,
     URLField,
@@ -84,9 +89,15 @@ from django.db.models import (
 )
 from django.db.models.expressions import (
     CombinedExpression,
+    ExpressionWrapper,
+)
+from django.db.models.manager import (
+    BaseManager,
 )
 from django.db.models.functions import (
     Coalesce,
+    Concat,
+    JSONObject,
     Lower,
     Trunc,
 )
@@ -323,8 +334,108 @@ class InvoiceManager(Manager):
         return self.get(address=address)
 
 
-class PaymentManager(Manager):
-    def update_expired_date(self: Self):
+class PaymentQuerySet(QuerySet):
+    def annotate_standard_currency(self: Self) -> QuerySet:
+        return super().annotate(
+            currency_name=Concat(
+                F("currency__coin__code"),
+                Coalesce(
+                    F("currency__network__token_standard"),
+                    Value(""),
+                ),
+                output_field=CharField(),
+            ),
+        )
+
+    def annotate_transactions_list(self: Self) -> QuerySet:
+        txs = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+        ).annotate(
+            data=JSONObject(
+                pk=F("pk"),
+                type=F("type"),
+                hash=F("transaction_hash"),
+            ),
+        ).values_list("data")
+        return super().annotate(txs=ArraySubquery(txs))
+
+    def annotate_standard_amount(self: Self) -> QuerySet:
+        return super().annotate(
+            standard_amount_=(
+                F("amount") /
+                (Value(10) ** F("currency__coin__decimals"))
+            ),
+        )
+
+    def annotate_standard_received_amount(self: Self) -> QuerySet:
+        received_amount = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_COLLECT,
+            ),
+        ).annotate(
+            total=Sum("amount"),
+        ).values_list("total")
+
+        return super().annotate(
+            standard_received_amount_=ExpressionWrapper(
+                Coalesce(Subquery(received_amount), Value(0)) /
+                (Value(10) ** F("currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+        )
+
+    def annotate_standard_outcome_amount(self: Self) -> QuerySet:
+        outcome_amount = InternalTransaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type=InternalTransaction.Type.Deposit,
+        ).annotate(
+            total=Sum("amount"),
+        ).values_list("total")
+
+        return super().annotate(
+            standard_outcome_amount_=ExpressionWrapper(
+                Coalesce(Subquery(outcome_amount), Value(0)) /
+                (Value(10) ** F("currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+        )
+
+    def annotate_standard_fee_and_commission(self: Self) -> QuerySet:
+        deposit_txs_count = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_COLLECT,
+            ),
+        ).annotate(
+            count=Count("pk", distinct=True),
+        ).values_list("count")
+
+        return super().annotate(
+            deposit_txs_count=Subquery(deposit_txs_count),
+            standard_fee_=ExpressionWrapper(
+                (
+                    (F("fee") + F("extra_fee")) *
+                    Coalesce("deposit_txs_count", Value(1))
+                ) /
+                (Value(10) ** F("currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+            standard_commission_=ExpressionWrapper(
+                (
+                    F("commission") *
+                    Coalesce("deposit_txs_count", Value(1))
+                ) /
+                (Value(10) ** F("currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+        )
+
+
+class PaymentManager(BaseManager.from_queryset(PaymentQuerySet)):
+    def update_expired_date(self: Self) -> NoReturn:
         now = timezone.now()
         payments = self.get_queryset().filter(
             due_date__lt=now,

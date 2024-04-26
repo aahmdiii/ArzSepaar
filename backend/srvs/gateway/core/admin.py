@@ -13,9 +13,11 @@ from django.db import (
     transaction as db_transaction,
 )
 from django.db.models import (
+    F,
     QuerySet,
 )
 from django.http import (
+    HttpRequest,
     HttpResponseRedirect,
 )
 from django.shortcuts import (
@@ -375,14 +377,14 @@ class PaymentAdmin(admin.ModelAdmin):
 
     list_display = (
         "reference",
-        "standard_currency",
+        "currency_name",
         "explorer_link",
         "rate",
         "standard_amount",
         "standard_received_amount",
+        "standard_outcome_amount",
         "standard_fee",
         "standard_commission",
-        "standard_outcome_amount",
         "expired_at",
         "due_date",
         "created_at",
@@ -402,7 +404,7 @@ class PaymentAdmin(admin.ModelAdmin):
     )
     search_fields = ("id", "wallet__address", "reference")
     ordering = ("-created_at",)
-    actions = [
+    actions = (
         "extract_transactions",
         "extract_internal_transactions",
         "collect_transactions",
@@ -410,51 +412,119 @@ class PaymentAdmin(admin.ModelAdmin):
         "reclaim_transactions",
         "manual_collect",
         "update_status",
-    ]
+    )
+
+    def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
+        return (
+            Payment.objects
+            .select_related("preliminary_transaction__invoice")
+            .annotate_standard_currency()
+            .annotate_transactions_list()
+            .annotate_standard_amount()
+            .annotate_standard_received_amount()
+            .annotate_standard_outcome_amount()
+            .annotate_standard_fee_and_commission()
+            .annotate(
+                network_explorer_url=F("currency__network__explorer_url"),
+                wallet_address=F("wallet__address"),
+            )
+        )
+
+    @staticmethod
+    def get_txs_by_type(txs: list, types: [Transaction.Type]) -> list:
+        filtered_txs = []
+        for tx in txs:
+            if tx["type"] in types:
+                filtered_txs.append(tx)
+        return filtered_txs
+
+    @staticmethod
+    def currency_name(obj: Payment) -> str:
+        return obj.currency_name
+
+    currency_name.short_description = "Standard Currency"
+
+    @staticmethod
+    def standard_amount(obj: Payment) -> str:
+        return f"{obj.standard_amount_:.10f}"
+
+    standard_amount.short_description = "Standard Amount"
+
+    @staticmethod
+    def standard_received_amount(obj: Payment) -> str:
+        return f"{obj.standard_received_amount_:.10f}"
+
+    standard_received_amount.short_description = "Standard Received Amount"
+
+    @staticmethod
+    def standard_outcome_amount(obj: Payment) -> str:
+        return f"{obj.standard_outcome_amount_:.10f}"
+
+    standard_outcome_amount.short_description = "Standard Outcome Amount"
+
+    @staticmethod
+    def standard_commission(obj: Payment) -> str:
+        return f"{obj.standard_commission_:.10f}"
+
+    standard_commission.short_description = "Standard Commission"
+
+    @staticmethod
+    def standard_fee(obj: Payment) -> str:
+        return f"{obj.standard_fee_:.10f}"
+
+    standard_fee.short_description = "Standard Fee"
 
     def deposit_link(self: Self, obj: Payment):
-        if not obj.transaction_deposit:
+        deposit_txs = self.get_txs_by_type(obj.txs, types=[Transaction.Type.DEPOSIT])
+        if not deposit_txs:
             return "-"
 
+        deposit_tx = deposit_txs[0]
         return format_html(
-            f'<a href="/core/transaction/{obj.transaction_deposit.pk}/">'
-            f"{obj.transaction_deposit}"
+            f'<a href="/core/transaction/{deposit_tx["pk"]}/">'
+            f"{deposit_tx['hash']}"
             f"</a>",
         )
 
     deposit_link.short_description = "Deposit"
 
     def collect_link(self: Self, obj: Payment):
-        if not obj.transaction_collect:
+        collect_txs = self.get_txs_by_type(obj.txs, types=[Transaction.Type.COLLECT])
+        if not collect_txs:
             return "-"
 
+        collect_tx = collect_txs[0]
         return format_html(
-            f'<a href="/core/transaction/{obj.transaction_collect.pk}/">'
-            f"{obj.transaction_collect}"
+            f'<a href="/core/transaction/{collect_tx["pk"]}/">'
+            f"{collect_tx['hash']}"
             f"</a>",
         )
 
     collect_link.short_description = "Collect"
 
     def delegate_link(self: Self, obj: Payment):
-        if not obj.transaction_delegate:
+        delegate_txs = self.get_txs_by_type(obj.txs, types=[Transaction.Type.DELEGATE])
+        if not delegate_txs:
             return "-"
 
+        delegate_tx = delegate_txs[0]
         return format_html(
-            f'<a href="/core/transaction/{obj.transaction_delegate.pk}/">'
-            f"{obj.transaction_delegate}"
+            f'<a href="/core/transaction/{delegate_tx["pk"]}/">'
+            f"{delegate_tx['hash']}"
             f"</a>",
         )
 
     delegate_link.short_description = "Delegate"
 
     def reclaim_link(self: Self, obj: Payment):
-        if not obj.transaction_reclaim:
+        reclaim_txs = self.get_txs_by_type(obj.txs, types=[Transaction.Type.RECLAIM])
+        if not reclaim_txs:
             return "-"
 
+        reclaim_tx = reclaim_txs[0]
         return format_html(
-            f'<a href="/core/transaction/{obj.transaction_reclaim.pk}/">'
-            f"{obj.transaction_reclaim}"
+            f'<a href="/core/transaction/{reclaim_tx["pk"]}/">'
+            f"{reclaim_tx['hash']}"
             f"</a>",
         )
 
@@ -473,10 +543,12 @@ class PaymentAdmin(admin.ModelAdmin):
     invoice_link.short_description = "Invoice"
 
     def explorer_link(self: Self, obj):
+        network_explorer_url = obj.network_explorer_url
+        wallet_address = obj.wallet_address
         return format_html(
-            f'<a href="{obj.currency.network.explorer_url}'
-            f'/{obj.wallet.address}/">'
-            f"{obj.wallet.address}"
+            f'<a href="{network_explorer_url}'
+            f'/{wallet_address}/">'
+            f"{wallet_address}"
             f"</a>",
         )
 
