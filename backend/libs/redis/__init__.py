@@ -22,7 +22,7 @@ class RedisAdapter:
 
         return value
 
-    def set(self: Self, name: str, value: dict, expire: Union[ExpiryT, None] = None) -> bool:
+    def set(self: Self, name: str, value: dict, expire: ExpiryT | None = None) -> bool:
         _value = json.dumps(value)
         if self.client.set(name, _value, ex=expire):
             return True
