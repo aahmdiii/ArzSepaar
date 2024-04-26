@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { MainContainer } from '@new-zion/theme-ui';
+import {MainContainer, Separator} from '@new-zion/theme-ui';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { IWidget } from '@support/app/modules/dashboard/core/model';
 import Skeleton from '@mui/material/Skeleton';
@@ -25,7 +25,7 @@ const WidgetCard: FC<IWidget> = ({ title, value, isLoading, percent }) => {
             }
             variant="xLargeMedium"
           >
-            {isLoading ? <Skeleton /> : value}
+            {isLoading ? <Skeleton /> : Separator(value)}
           </Typography>
         </Box>
         {percent && (

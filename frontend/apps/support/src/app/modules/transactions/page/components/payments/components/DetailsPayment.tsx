@@ -35,6 +35,7 @@ const DetailsPayment = () => {
     owner_email: '',
     shop_name: '',
     shop: '',
+    deposit_kyt_score: ''
   });
   const location = useLocation();
   const { mutate: getPayment } = useMutation(requestApi.usePaymentWithId);
@@ -77,6 +78,7 @@ const DetailsPayment = () => {
             owner_email: '',
             shop_name: '',
             shop: '',
+            deposit_kyt_score: ''
           };
           data.created_at = moment(
             new Date(data.created_at).toISOString()
@@ -120,6 +122,9 @@ const DetailsPayment = () => {
           listPayment.deposit_hash = data.deposit_hash
             ? data.deposit_hash
             : '-';
+          listPayment.deposit_kyt_score = data.deposit_kyt_score
+            ? data.deposit_kyt_score
+            : '-';
           setDataPayment(listPayment);
         },
       }
@@ -150,6 +155,7 @@ const DetailsPayment = () => {
     invoice_currency: 'Invoice currency',
     invoice_amount: 'Invoice amount',
     deposit_hash: 'Deposit hash',
+    deposit_kyt_score: 'KYT score'
   };
   return (
     <Box>
