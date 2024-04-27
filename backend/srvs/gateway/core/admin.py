@@ -14,6 +14,7 @@ from django.db import (
 )
 from django.db.models import (
     F,
+    Prefetch,
     QuerySet,
 )
 from django.http import (
@@ -65,6 +66,7 @@ from backend.srvs.gateway.core.models import (
     ShopToken,
     ShopWallet,
     Transaction,
+    TransactionRequest,
     User,
     Wallet,
     Withdrawal,
@@ -1086,36 +1088,35 @@ class InternalTransactionAdmin(admin.ModelAdmin):
     list_filter = ("currency", "type")
     search_fields = (
         "shop__name",
-        "transaction__sender",
-        "transaction__receiver",
-        "transaction__transaction_hash",
+        "transaction_request__transactions__sender",
+        "transaction_request__transactions__receiver",
+        "transaction_request__transactions__transaction_hash",
     )
     ordering = ("-created_at",)
     raw_id_fields = ("transaction_request", "shop")
 
+    def get_queryset(self: Self, request: HttpRequest) -> QuerySet[InternalTransaction]:
+        return (
+            super().get_queryset(request)
+            .prefetch_related(
+                Prefetch(
+                    "transaction_request",
+                    TransactionRequest.objects.annotate_type(),
+                ),
+            )
+            .select_related("shop")
+            .select_related("currency")
+        )
+
     def transaction_request_link(self: Self, obj):
         if obj.transaction_request:
-            if hasattr(obj.transaction_request, "payment"):
-                return format_html(
-                    f'<a href="/core/payment/'
-                    f'{obj.transaction_request.payment.pk}/">'
-                    f"{obj.transaction_request.payment}"
-                    f"</a>",
-                )
-            if hasattr(obj.transaction_request, "conversion"):
-                return format_html(
-                    f'<a href="/core/conversion/'
-                    f'{obj.transaction_request.conversion.pk}/">'
-                    f"{obj.transaction_request.conversion}"
-                    f"</a>",
-                )
-            if hasattr(obj.transaction_request, "withdrawal"):
-                return format_html(
-                    f'<a href="/core/withdrawal/'
-                    f'{obj.transaction_request.withdrawal.pk}/">'
-                    f"{obj.transaction_request.withdrawal}"
-                    f"</a>",
-                )
+            return format_html(
+                f'<a href="/core/{obj.transaction_request.type.lower()}/'
+                f'{obj.transaction_request.pk}/">'
+                f"{obj.transaction_request.type.lower()}"
+                f"#{obj.transaction_request.reference}"
+                f"</a>",
+            )
         return None
 
     transaction_request_link.allow_tags = True

@@ -334,6 +334,31 @@ class InvoiceManager(Manager):
         return self.get(address=address)
 
 
+class TransactionRequestQuerySet(QuerySet):
+    def annotate_type(self: Self) -> QuerySet:
+        return super().annotate(
+            type=Case(
+                When(
+                    payment__isnull=False,
+                    then=Value("PAYMENT"),
+                ),
+                When(
+                    conversion__isnull=False,
+                    then=Value("CONVERSION"),
+                ),
+                When(
+                    withdrawal__isnull=False,
+                    then=Value("WITHDRAWAL"),
+                ),
+                default=Value("NOTHING"),
+            ),
+        )
+
+
+class TransactionRequestManager(BaseManager.from_queryset(TransactionRequestQuerySet)):
+    pass
+
+
 class PaymentQuerySet(QuerySet):
     def annotate_standard_currency(self: Self) -> QuerySet:
         return super().annotate(
@@ -2399,6 +2424,8 @@ class TransactionRequest(BaseAbstractModel):
         null=True,
         blank=True,
     )
+
+    objects = TransactionRequestManager()
 
     @property
     def standard_currency(self: Self) -> str:
