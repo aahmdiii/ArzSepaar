@@ -44,11 +44,11 @@ from backend.srvs.gateway.core.models import (
     ShopToken,
     ShopWallet,
     Subscription,
+    SupportGroup,
     User,
     Withdrawal,
 )
 from backend.srvs.gateway.core.settings import (
-    ALLOWED_IP_LIST,
     IP_REQUIRED,
     OTP_REQUIRED,
 )
@@ -261,7 +261,7 @@ class CustomDjangoModelPermission(DjangoModelPermissions):
         self.perms_map["GET"] = ["%(app_label)s.view_%(model_name)s"]
 
 
-class AllowedIpList(BasePermission):
+class IsSupportIPValidPermission(BasePermission):
     message = "This action needs a valid support ip address. Invalid IP."
 
     def has_permission(self: Self, request, view):
@@ -269,15 +269,17 @@ class AllowedIpList(BasePermission):
             return True
 
         client_ip, is_routable = get_client_ip(request)
-
         if client_ip:
-            allowed_ips = copy.deepcopy(ALLOWED_IP_LIST)
-            if request.user.allowed_ip:
-                allowed_ips += [request.user.allowed_ip]
+            user_groups_ids = request.user.groups.values_list("id", flat=True)
 
-            for allowed_ip in allowed_ips:
-                if client_ip == allowed_ip or client_ip.startswith(allowed_ip):
-                    return True
+            user_ips_list = SupportGroup.objects.filter(
+                id__in=user_groups_ids,
+            ).values_list("ips", flat=True)
+
+            for user_ips in user_ips_list:
+                for user_ip in user_ips:
+                    if client_ip == user_ip or client_ip.startswith(user_ip):
+                        return True
 
         return False
 

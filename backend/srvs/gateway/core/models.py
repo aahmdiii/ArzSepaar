@@ -38,6 +38,9 @@ from django.contrib.auth.models import (
     Group,
     UserManager as BaseUserManager,
 )
+from django.contrib.postgres.fields import (
+    ArrayField,
+)
 from django.contrib.postgres.expressions import (
     ArraySubquery,
 )
@@ -66,6 +69,7 @@ from django.db.models import (
     F,
     FloatField,
     ForeignKey,
+    GenericIPAddressField,
     IntegerField,
     JSONField,
     Manager,
@@ -856,6 +860,14 @@ class User(AbstractUser):
             recipient_list=(EMAIL_HOST_USER,),
             fail_silently=False,
         )
+
+
+class SupportGroup(Group):
+    ips = ArrayField(
+        GenericIPAddressField(),
+        blank=True,
+        null=True,
+    )
 
 
 class ReferralLink(BaseAbstractModel):

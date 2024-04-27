@@ -8,6 +8,9 @@ from django.contrib.admin import (
 from django.contrib.auth.admin import (
     UserAdmin as BaseUserAdmin,
 )
+from django.contrib.auth.models import (
+    Group,
+)
 from django.db import (
     IntegrityError,
     transaction as db_transaction,
@@ -65,6 +68,7 @@ from backend.srvs.gateway.core.models import (
     ShopIP,
     ShopToken,
     ShopWallet,
+    SupportGroup,
     Transaction,
     TransactionRequest,
     User,
@@ -77,6 +81,9 @@ from backend.srvs.gateway.core.settings import (
 from backend.srvs.gateway.core.utils import (
     random_hmac_secret,
 )
+
+
+admin.site.unregister(Group)
 
 
 @admin.register(User)
@@ -166,6 +173,17 @@ class UserAdmin(BaseUserAdmin):
                     request,
                     f"Error for user:[{user.email}] [{str(ex)}]",
                 )
+
+
+@admin.register(SupportGroup)
+class SupportGroupAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "ips",
+    )
+    search_fields = ("name", "ips")
+    filter_horizontal = ("permissions",)
+    ordering = ("id",)
 
 
 @admin.register(ReferralLink)

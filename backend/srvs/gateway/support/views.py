@@ -83,8 +83,8 @@ from backend.srvs.gateway.core.models import (
     Withdrawal,
 )
 from backend.srvs.gateway.core.permissions import (
-    AllowedIpList,
     CustomDjangoModelPermission,
+    IsSupportIPValidPermission,
 )
 from backend.srvs.gateway.core.serializers import (
     EmptySerializer,
@@ -465,7 +465,7 @@ class InvoiceViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="private-key",
     )
@@ -487,7 +487,7 @@ class InvoiceViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         serializer_class=ManualCollectPayment,
     )
@@ -585,7 +585,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="collect",
     )
@@ -626,7 +626,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         serializer_class=ManualWithdrawalSerializer,
     )
@@ -655,7 +655,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="approve",
     )
@@ -691,7 +691,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="disapprove",
     )
@@ -778,7 +778,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="approve",
     )
@@ -809,7 +809,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="disapprove",
     )
@@ -831,7 +831,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="convert",
     )
@@ -852,7 +852,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="binance-withdraw",
     )
@@ -874,7 +874,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_path="verify-binance-withdraw",
     )
@@ -930,7 +930,7 @@ class NetworkViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            AllowedIpList,
+            IsSupportIPValidPermission,
         ],
         url_name="buy",
         serializer_class=BuyNetworkSerializer,
