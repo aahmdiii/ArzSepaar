@@ -47,7 +47,13 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         account = await self.client.create_wallet()
         seed = await account.export()
         wallet = Wallet()
-        wallet.address = account.address
+        address = Address(account.address)
+        address = address.to_str(
+            is_user_friendly=True,
+            is_bounceable=False,
+            is_url_safe=True,
+        )
+        wallet.address = address
         wallet.private_key = seed
         return wallet
 
@@ -81,7 +87,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         for tx in block_data["transactions"]:
             if "in_msg" not in tx or "out_msgs" not in tx:
                 continue
-            parse_tx = self._parse_tx(tx)
+            parse_tx = self._parse_tx(tx, from_block=True)
             if len(parse_tx) != 0:
                 transactions += parse_tx
         block.transactions = transactions
@@ -183,39 +189,41 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_energy(self, address: str) -> dict:
         return await super().get_energy(address)
 
-    def _parse_tx(self, tx) -> list[HeightTransaction]:
+    def _parse_tx(self, tx, from_block=False) -> list[HeightTransaction]:
         transactions = []
         height = tx["block_ref"]["seqno"]
-        for out in tx["out_msgs"]:
-            if "destination" not in out or not out["destination"]:
-                continue
+        if not from_block:
+            for out in tx["out_msgs"]:
+                if "destination" not in out or not out["destination"]:
+                    continue
 
-            raw_source = Address(out["source"])
-            sender = raw_source.to_str(
-                is_user_friendly=True,
-                is_bounceable=True,
-                is_url_safe=True,
-            )
+                raw_source = Address(out["source"])
+                sender = raw_source.to_str(
+                    is_user_friendly=True,
+                    is_bounceable=False,
+                    is_url_safe=True,
+                )
 
-            raw_destination = Address(out["destination"])
-            receiver = raw_destination.to_str(
-                is_user_friendly=True,
-                is_bounceable=True,
-                is_url_safe=True,
-            )
+                raw_destination = Address(out["destination"])
+                receiver = raw_destination.to_str(
+                    is_user_friendly=True,
+                    is_bounceable=False,
+                    is_url_safe=True,
+                )
 
-            transaction: HeightTransaction = {
-                "hash": tx["hash"],
-                "time": int(tx["now"]),
-                "fee": int(out["fwd_fee"]),
-                "amount": int(out["value"]),
-                "sender": sender,
-                "receiver": receiver,
-                "currency": "TON",
-                "height": height,
-                "payment": None,
-            }
-            transactions.append(transaction)
+                transaction: HeightTransaction = {
+                    "hash": tx["hash"],
+                    "time": int(tx["now"]),
+                    "fee": int(out["fwd_fee"]),
+                    "amount": int(out["value"]),
+                    "sender": sender,
+                    "receiver": receiver,
+                    "currency": "TON",
+                    "height": height,
+                    "payment": None,
+                }
+                transactions.append(transaction)
+
         if (
             len(tx["out_msgs"]) == 0
             and "destination" in tx["in_msg"]
@@ -227,14 +235,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             raw_source = Address(in_msg["source"])
             sender = raw_source.to_str(
                 is_user_friendly=True,
-                is_bounceable=True,
+                is_bounceable=False,
                 is_url_safe=True,
             )
 
             raw_destination = Address(in_msg["destination"])
             receiver = raw_destination.to_str(
                 is_user_friendly=True,
-                is_bounceable=True,
+                is_bounceable=False,
                 is_url_safe=True,
             )
 
