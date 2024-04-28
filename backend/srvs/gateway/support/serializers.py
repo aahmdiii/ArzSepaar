@@ -526,7 +526,7 @@ class PaymentSerializer(BaseSerializer):
     order_id: CharField = CharField(read_only=True)
     order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
-    address: CharField = CharField(read_only=True)
+    address: CharField = CharField(source="wallet.address", read_only=True)
     currency: CharField = CharField(source="currency.name", read_only=True)
     amount: DecimalField = DecimalField(
         source="standard_amount",
