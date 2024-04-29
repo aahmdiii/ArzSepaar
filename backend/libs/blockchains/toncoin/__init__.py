@@ -35,7 +35,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         api_url: str,
         api_key: str,
     ) -> None:
-        self.client = TonlibClient(default_timeout=100000)
+        self.client = TonlibClient(default_timeout=1000000000, ls_index=2)
         TonlibClient.enable_unaudited_binaries()
         headers = {
             "X-API-Key": api_key,
