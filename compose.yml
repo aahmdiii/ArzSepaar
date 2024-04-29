@@ -758,6 +758,7 @@ services:
       - NETWORK=TON
       - REST_URL=https://toncenter.com/api/v3/
       - API_KEY=${TON_CENTER_API_KEY?}
+      - LS_INDEX=${LS_INDEX:-2}
     profiles: [ "full", "ton" ]
   ltc-api:
     <<: *blockchain-api
