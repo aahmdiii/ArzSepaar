@@ -49,6 +49,7 @@ from backend.srvs.blockchain_api.settings import (
     RPC_URL,
     SYMBOL,
     WITNESS_TYPE,
+    LS_INDEX,
 )
 from backend.types import (
     BlockchainAdapterInterface,
@@ -92,7 +93,11 @@ match NETWORK:
             network=BLOCKCHAIN_NETWORK,
         )
     case "TON":
-        blockchain = TonCoinAdapter(api_url=REST_URL, api_key=API_KEY)
+        blockchain = TonCoinAdapter(
+            api_url=REST_URL,
+            api_key=API_KEY,
+            ls_index=LS_INDEX,
+        )
 
 
 async def get_ping(request: Request) -> Response:
