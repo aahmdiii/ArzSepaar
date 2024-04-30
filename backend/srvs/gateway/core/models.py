@@ -4051,7 +4051,12 @@ class Transaction(BaseAbstractModel):
         max_length=25,
         choices=Type.choices,
     )
-    height: BigIntegerField[int] = BigIntegerField(null=True, blank=True)
+    height: DecimalField[int] = DecimalField(
+        max_digits=64,
+        decimal_places=0,
+        null=True,
+        blank=True,
+    )
     fee: BigIntegerField[int] = BigIntegerField(null=True, blank=True)
     price: DecimalField[Decimal] = DecimalField(
         max_digits=PRICE_MAX_DIGITS + PRICE_DECIMALS,
@@ -4235,7 +4240,7 @@ class Transaction(BaseAbstractModel):
 
 
 class Block(BaseAbstractModel):
-    height: BigIntegerField[int] = DecimalField(
+    height: DecimalField[int] = DecimalField(
         max_digits=64,
         decimal_places=0,
     )
