@@ -207,7 +207,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "sort": "desc",
         }
         info = self._rest.get(url="blocks", params=params)
-        print(info["blocks"][0]["shard"])
         shard = int(info["blocks"][0]["shard"], 16)
         seqno = int(info["blocks"][0]["seqno"])
         height = (shard * 10 ** 16) + seqno
