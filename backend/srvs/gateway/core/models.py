@@ -4270,7 +4270,7 @@ class Block(BaseAbstractModel):
         network: Network = self.network
         network.async_extractor_client.public_active_wallet(
             {
-                "height": self.height,
+                "height": int(self.height),
                 "time": int(self.date.timestamp()),
                 "network": network.native_coin.code,
             },
