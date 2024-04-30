@@ -156,8 +156,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         else:
             await wallet.transfer(receiver, amount=amount, allow_send_to_uninited=True)
         sleep(60)
-        sender_transaction = await self.get_transactions(sender)
-        return sender_transaction[0]["hash"]
+
+        receipt = await wallet.get_state()
+        return receipt.last_transaction_id.to_json()["hash"]
 
     async def get_fee(self: Self, token: str = None) -> int:
         return 50000000
