@@ -149,7 +149,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             if not height:
                 height = await self.get_height()
 
-            raw_block = self.w3.eth.get_block(height, full_transactions=True)
+            raw_block = self.w3.eth.get_block(int(height), full_transactions=True)
             block_timestamp_ms = raw_block["timestamp"]
             block_timestamp = block_timestamp_ms
             transactions = []

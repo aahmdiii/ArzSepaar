@@ -4,7 +4,7 @@ from backend.libs.rest.validators import (
 
 
 class BlockValidator(PydanticValidator):
-    height: int = None
+    height: str = None
 
 
 class TransactionValidator(PydanticValidator):
