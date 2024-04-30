@@ -28,6 +28,7 @@ from backend.types import (
 
 class TonCoinAdapter(BlockchainAdapterInterface):
     client = None
+    shard = 0
 
     def __init__(
         self,
@@ -69,12 +70,13 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         self.shard = int(info["blocks"][0]["shard"])
         return height
 
-    async def get_block(self: Self, height: str = None) -> BlockTransaction:
-        params = height.split(":")
+    async def get_block(self: Self, height: int = None) -> BlockTransaction:
+        if self.shard == 0:
+            await self.get_height()
         params = {
             "workchain": 0,
-            "shard": params[0],
-            "seqno": params[1],
+            "shard": self.shard,
+            "seqno": height,
             "sort": "desc",
         }
         block_data = self._rest.get(
@@ -170,11 +172,10 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "sort": "desc",
         }
         info = self._rest.get(url="blocks", params=params)
-        height = info["blocks"][0]["seqno"]
-        shard = info["blocks"][0]["shard"]
+        height = info["blocks"][0]["seqno"] - 10
         time = int(datetime.datetime.now().timestamp())
         return Block(
-            height=f'{shard}:{height}',
+            height=height,
             time=time,
         )
 

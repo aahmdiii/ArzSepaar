@@ -85,7 +85,7 @@ class TronAdapter(BlockchainAdapterInterface):
 
     async def get_block(self: Self, *, height: int = None) -> BlockTransaction:
         try:
-            raw_block = self.client.get_block(id_or_num=int(height))
+            raw_block = self.client.get_block(id_or_num=height)
             block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
             block_timestamp = block_timestamp_ms / 1000
             transactions = []

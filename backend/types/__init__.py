@@ -83,7 +83,7 @@ class CrystalTransaction(TypedDict):
 
 class Block(TypedDict):
     time: int
-    height: str
+    height: int
     network: str
 
 
@@ -126,7 +126,7 @@ class BlockchainAdapterInterface(ABC):
         ...
 
     @abstractmethod
-    async def get_block(self: Self, height: str = None) -> BlockTransaction:
+    async def get_block(self: Self, height: int = None) -> BlockTransaction:
         ...
 
     # TODO: we can use a better type for this method
