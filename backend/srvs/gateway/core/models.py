@@ -4235,7 +4235,10 @@ class Transaction(BaseAbstractModel):
 
 
 class Block(BaseAbstractModel):
-    height: BigIntegerField[int] = BigIntegerField()
+    height: BigIntegerField[int] = DecimalField(
+        max_digits=64,
+        decimal_places=0,
+    )
     date: DateTimeField[datetime] = DateTimeField()
     network: ForeignKey[Network] = ForeignKey(
         to=Network,
