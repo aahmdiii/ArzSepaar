@@ -15,9 +15,9 @@ import Keyboard from '@checkout/app/modules/pos/core/components/Keyboard';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import SvgIcon from '@mui/material/SvgIcon';
-import { currencyInfo } from '@new-zion/theme-ui';
 import Button from '@mui/material/Button';
 import { initialPos, posDtoOut } from '@checkout/app/modules/pos/core/constant';
+import currencyInfo from '@checkout/core/constant/curency-info';
 
 type Props = {
   setStep: React.Dispatch<React.SetStateAction<number>>;
