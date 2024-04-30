@@ -71,18 +71,52 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return height
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
+        shard = int(height / 10 ** 10)
+        seqno = int(height % 10 ** 10)
+
         if self.shard == 0:
             await self.get_height()
         params = {
             "workchain": 0,
-            "shard": self.shard,
-            "seqno": height,
+            "shard": shard,
+            "seqno": seqno,
             "sort": "desc",
+            "limit": 256,
+            "offset": 0,
         }
         block_data = self._rest.get(
             url="transactions",
             params=params,
         )
+        if len(block_data["transactions"]) == 256:
+            params = {
+                "workchain": 0,
+                "shard": shard,
+                "seqno": seqno,
+                "sort": "desc",
+                "limit": 256,
+                "offset": 256,
+            }
+            next_block_data = self._rest.get(
+                url="transactions",
+                params=params,
+            )
+            block_data["transactions"] += next_block_data["transactions"]
+            if len(next_block_data["transactions"]) == 256:
+                params = {
+                    "workchain": 0,
+                    "shard": shard,
+                    "seqno": seqno,
+                    "sort": "desc",
+                    "limit": 256,
+                    "offset": 512,
+                }
+                next_block_data = self._rest.get(
+                    url="transactions",
+                    params=params,
+                )
+                block_data["transactions"] += next_block_data["transactions"]
+
         block = BlockTransaction()
         transactions = []
         for tx in block_data["transactions"]:
@@ -92,7 +126,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             if len(parse_tx) != 0:
                 transactions += parse_tx
         block.transactions = transactions
-        block.height = height
+        block.height = seqno
         if len(transactions) > 0:
             block.time = block_data["transactions"][0]["now"]
         else:
@@ -172,7 +206,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "sort": "desc",
         }
         info = self._rest.get(url="blocks", params=params)
-        height = info["blocks"][0]["seqno"] - 10
+        shard = info["blocks"][0]["shard"]
+        seqno = info["blocks"][0]["seqno"]
+        height = (shard * 10 ** 10) + seqno
         time = int(datetime.datetime.now().timestamp())
         return Block(
             height=height,
