@@ -52,12 +52,6 @@ def main():
 
         height = block_info["height"]
         time = block_info["time"]
-        shard = None
-
-        if ":" in height:
-            shard, height = height.split(":")
-
-        height = int(height)
 
         blocks = []
         while last_height < height:
@@ -72,7 +66,7 @@ def main():
             blocks.append(
                 {
                     "time": last_time,
-                    "height": last_height if not shard else f'{shard}:{last_height}',
+                    "height": last_height,
                     "network": NETWORK,
                 },
             )
