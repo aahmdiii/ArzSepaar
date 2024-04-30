@@ -228,7 +228,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
     def _parse_tx(self, tx, from_block=False) -> list[HeightTransaction]:
         transactions = []
-        height = tx["block_ref"]["seqno"]
+        shard = tx["block_ref"]["shard"]
+        seqno = tx["block_ref"]["seqno"]
+        height = (shard * 10 ** 10) + seqno
         if not from_block:
             for out in tx["out_msgs"]:
                 if "destination" not in out or not out["destination"]:
