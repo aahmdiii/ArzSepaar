@@ -78,7 +78,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             await self.get_height()
         params = {
             "workchain": 0,
-            "shard": shard,
+            "shard": f'{shard:x}',
             "seqno": seqno,
             "sort": "desc",
             "limit": 256,
