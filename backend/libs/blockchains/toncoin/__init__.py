@@ -70,17 +70,48 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return height
 
     async def get_block(self: Self, height: str = None) -> BlockTransaction:
-        params = height.split(":")
+        shard, height = height.split(":")
         params = {
             "workchain": 0,
-            "shard": params[0],
-            "seqno": params[1],
+            "shard": shard,
+            "seqno": height,
             "sort": "desc",
+            "limit": 256,
+            "offset": 0,
         }
         block_data = self._rest.get(
             url="transactions",
             params=params,
         )
+        if len(block_data["transactions"]) == 256:
+            params = {
+                "workchain": 0,
+                "shard": shard,
+                "seqno": height,
+                "sort": "desc",
+                "limit": 256,
+                "offset": 256,
+            }
+            next_block_data = self._rest.get(
+                url="transactions",
+                params=params,
+            )
+            block_data["transactions"] += next_block_data["transactions"]
+            if len(next_block_data["transactions"]) == 256:
+                params = {
+                    "workchain": 0,
+                    "shard": shard,
+                    "seqno": height,
+                    "sort": "desc",
+                    "limit": 256,
+                    "offset": 512,
+                }
+                next_block_data = self._rest.get(
+                    url="transactions",
+                    params=params,
+                )
+                block_data["transactions"] += next_block_data["transactions"]
+
         block = BlockTransaction()
         transactions = []
         for tx in block_data["transactions"]:
