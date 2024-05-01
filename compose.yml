@@ -1006,7 +1006,7 @@ services:
       - doge-api
     profiles: [ "full", "doge" ]
   ton-detector:
-     image: ${REGISTRY_URL}/ton-detector:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/ton-detector:${DEV_IMAGE_TAG}
     environment:
       - BLOCKCHAIN_API_URL=http://ton-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
