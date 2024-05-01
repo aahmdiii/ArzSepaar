@@ -63,6 +63,10 @@ class BlockchainClient:
         url = "/simple-block/"
         return self.rest.get(url=url)
 
+    def get_simple_blocks(self: Self) -> list[Block]:
+        url = "/simple-blocks/"
+        return self.rest.get(url=url)
+
     def send_transaction(self: Self, priv_key: str, transaction: dict) -> dict:
         data = dict(transaction) | {"private_key": priv_key}
         return self.rest.post(url="/transaction/", data=data)

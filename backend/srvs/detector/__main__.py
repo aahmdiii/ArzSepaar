@@ -22,8 +22,8 @@ from backend.srvs.detector.settings import (
     INTERVAL,
     NETWORK,
     RABBIT_URL,
-    REDIS_URL,
     REDIS_EXPIRE_TIME,
+    REDIS_URL,
 )
 
 blockchain = BlockchainClient(api_url=BLOCKCHAIN_API_URL)
@@ -51,7 +51,7 @@ def main():
             continue
 
         if NETWORK == "TON":
-            height = block_info["height"] % 10 ** 16
+            height = block_info["height"] % 10**16
         else:
             height = block_info["height"]
         time = block_info["time"]

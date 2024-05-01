@@ -71,14 +71,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return height
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
-        shard = int(height / 10 ** 16)
-        seqno = int(height % 10 ** 16)
+        shard = int(height / 10**16)
+        seqno = int(height % 10**16)
 
         if self.shard == 0:
             await self.get_height()
         params = {
             "workchain": 0,
-            "shard": f'{shard:x}',
+            "shard": f"{shard:x}",
             "seqno": seqno,
             "sort": "desc",
             "limit": 256,
@@ -209,12 +209,34 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         info = self._rest.get(url="blocks", params=params)
         shard = int(info["blocks"][0]["shard"], 16)
         seqno = int(info["blocks"][0]["seqno"])
-        height = (shard * 10 ** 16) + seqno
+        height = (shard * 10**16) + seqno
         time = int(datetime.datetime.now().timestamp())
         return Block(
             height=height,
             time=time,
         )
+
+    async def get_simple_blocks(self: Self) -> list[Block]:
+        params = {
+            "workchain": 0,
+            "limit": 100,
+            "offset": 0,
+            "sort": "desc",
+        }
+        info = self._rest.get(url="blocks", params=params)
+        blocks = []
+        for block in info["blocks"]:
+            shard = int(block["shard"], 16)
+            seqno = int(block["seqno"])
+            height = (shard * 10**16) + seqno
+            time = int(datetime.datetime.now().timestamp())
+            blocks.append(
+                Block(
+                    height=height,
+                    time=time,
+                ),
+            )
+        return blocks
 
     async def get_balance(self: Self, address) -> int:
         params = {
@@ -231,7 +253,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         transactions = []
         shard = int(tx["block_ref"]["shard"], 16)
         seqno = int(tx["block_ref"]["seqno"])
-        height = (shard * 10 ** 16) + seqno
+        height = (shard * 10**16) + seqno
         if not from_block:
             for out in tx["out_msgs"]:
                 if "destination" not in out or not out["destination"]:

@@ -44,12 +44,12 @@ from backend.srvs.blockchain_api.settings import (
     ENCRYPTION_SECRET,
     FEE,
     FEE_WALLET,
+    LS_INDEX,
     NETWORK,
     REST_URL,
     RPC_URL,
     SYMBOL,
     WITNESS_TYPE,
-    LS_INDEX,
 )
 from backend.types import (
     BlockchainAdapterInterface,
@@ -174,6 +174,14 @@ async def get_simple_block(request: Request) -> Response:
 
     block = await blockchain.get_simple_block()
     return JSONResponse(block)
+
+
+async def get_simple_blocks(request: Request) -> Response:
+    _ = request
+    del request
+
+    blocks = await blockchain.get_simple_blocks()
+    return JSONResponse(blocks)
 
 
 async def post_delegate(request: Request) -> Response:

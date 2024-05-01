@@ -1,7 +1,9 @@
 import json
 
 import redis as _redis
-from redis.typing import ExpiryT
+from redis.typing import (
+    ExpiryT,
+)
 from typing_extensions import (
     Self,
 )
@@ -24,7 +26,7 @@ class RedisAdapter:
 
     def set(self: Self, name: str, value: dict, expire: ExpiryT | None = None) -> bool:
         _value = json.dumps(value)
-        if self.client.set(name, _value, ex=expire):
+        if not self.client.set(name, _value, ex=expire, get=True):
             return True
         return False
 

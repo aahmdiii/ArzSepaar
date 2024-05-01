@@ -1006,14 +1006,12 @@ services:
       - doge-api
     profiles: [ "full", "doge" ]
   ton-detector:
-    <<: *detector
+     image: ${REGISTRY_URL}/ton-detector:${DEV_IMAGE_TAG}
     environment:
       - BLOCKCHAIN_API_URL=http://ton-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
-      - NETWORK=TON
-      - BLOCK_TIME=4
-      - REDIS_URL=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/1
     depends_on:
       - rabbit
       - redis
