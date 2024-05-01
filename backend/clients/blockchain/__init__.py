@@ -1,3 +1,5 @@
+import urllib.parse
+
 from typing_extensions import (
     Self,
 )
@@ -82,7 +84,8 @@ class BlockchainClient:
         return list(result)
 
     def get_transaction(self: Self, tx_hash: str) -> list[HeightTransaction]:
-        result = self.rest.get(url=f"/transaction/?tx_hash={tx_hash}")
+        safe_tx_hash = urllib.parse.quote(tx_hash)
+        result = self.rest.get(url=f"/transaction/?tx_hash={safe_tx_hash}")
         return list(result)
 
     def get_fee(self: Self, token: str) -> int:
