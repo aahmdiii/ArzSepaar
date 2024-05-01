@@ -1006,6 +1006,7 @@ services:
       - doge-api
     profiles: [ "full", "doge" ]
   ton-detector:
+    <<: *common
     image: ${REGISTRY_URL}/ton-detector:${DEV_IMAGE_TAG}
     environment:
       - BLOCKCHAIN_API_URL=http://ton-api
