@@ -50,6 +50,7 @@ class BaseHttpClient:
     base_url: str = None
     headers: dict = {
         "User-Agent": "Sun 0.1.1",
+        "Accept-Encoding": "gzip, deflate, br",
     }
 
     def __init__(
