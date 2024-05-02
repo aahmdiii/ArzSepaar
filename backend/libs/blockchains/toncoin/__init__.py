@@ -87,38 +87,18 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             url="transactions",
             params=params,
         )
-        if len(block_data["transactions"]) == 256:
-            params = {
-                "workchain": 0,
-                "shard": shard,
-                "seqno": seqno,
-                "sort": "desc",
-                "limit": 256,
-                "offset": 256,
-            }
-            next_block_data = self._rest.get(
+        transactions_ = block_data["transactions"]
+        while len(block_data["transactions"]) == 256:
+            params["offset"] += 256
+            block_data = self._rest.get(
                 url="transactions",
                 params=params,
             )
-            block_data["transactions"] += next_block_data["transactions"]
-            if len(next_block_data["transactions"]) == 256:
-                params = {
-                    "workchain": 0,
-                    "shard": shard,
-                    "seqno": seqno,
-                    "sort": "desc",
-                    "limit": 256,
-                    "offset": 512,
-                }
-                next_block_data = self._rest.get(
-                    url="transactions",
-                    params=params,
-                )
-                block_data["transactions"] += next_block_data["transactions"]
+            transactions_ += block_data["transactions"]
 
         block = BlockTransaction()
         transactions = []
-        for tx in block_data["transactions"]:
+        for tx in transactions_:
             if "in_msg" not in tx or "out_msgs" not in tx:
                 continue
             parse_tx = self._parse_tx(tx, from_block=True)
