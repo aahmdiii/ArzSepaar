@@ -266,3 +266,6 @@ playwright/.cache/
 # Visual Studio Code
 .vscode/
 .history
+
+# Toncoin caches
+.keystore/
