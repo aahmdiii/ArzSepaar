@@ -67,13 +67,13 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         info = self._rest.get(url="blocks", params=params)
         shard = int(info["blocks"][0]["shard"], 16)
         seqno = int(info["blocks"][0]["seqno"])
-        height = (shard * 10**16) + seqno
+        height = (shard * 10 ** 16) + seqno
 
         return height
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
-        shard = int(height / 10**16)
-        seqno = int(height % 10**16)
+        shard = int(height / 10 ** 16)
+        seqno = int(height % 10 ** 16)
 
         params = {
             "workchain": 0,
@@ -125,19 +125,39 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         await self.client.init_tonlib()
         wallet = await self.client.import_wallet(priv_key)
         balance = await self.get_balance(sender)
+        receipt = await wallet.get_state()
+        old_hash = receipt.last_transaction_id.to_json()["hash"]
+
+        if balance == 0:
+            raise Exception("Balance is 0")
+
         if balance == amount:
-            await wallet.transfer(
+            resp = await wallet.transfer(
                 receiver,
                 amount=0,
                 send_mode=128,
                 allow_send_to_uninited=True,
             )
         else:
-            await wallet.transfer(receiver, amount=amount, allow_send_to_uninited=True)
-        sleep(60)
+            resp = await wallet.transfer(receiver, amount=amount, allow_send_to_uninited=True)
 
-        receipt = await wallet.get_state()
-        return receipt.last_transaction_id.to_json()["hash"]
+        json_resp = resp.to_json()
+        if json_resp["@type"] != "ok":
+            raise Exception("The TON network reject the transaction")
+
+        for _ in range(10):
+            sleep(10)
+            await self.client.init_tonlib()
+            wallet = await self.client.import_wallet(priv_key)
+            receipt = await wallet.get_state()
+            new_hash = receipt.last_transaction_id.to_json()["hash"]
+
+            if new_hash == old_hash:
+                continue
+
+            return new_hash
+
+        raise Exception("fail to fetch transaction hash")
 
     async def get_fee(self: Self, token: str = None) -> int:
         return 50000000
@@ -188,7 +208,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         info = self._rest.get(url="blocks", params=params)
         shard = int(info["blocks"][0]["shard"], 16)
         seqno = int(info["blocks"][0]["seqno"])
-        height = (shard * 10**16) + seqno
+        height = (shard * 10 ** 16) + seqno
         time = int(datetime.datetime.now().timestamp())
         return Block(
             height=height,
@@ -207,7 +227,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         for block in info["blocks"]:
             shard = int(block["shard"], 16)
             seqno = int(block["seqno"])
-            height = (shard * 10**16) + seqno
+            height = (shard * 10 ** 16) + seqno
             time = int(datetime.datetime.now().timestamp())
             blocks.append(
                 Block(
@@ -232,7 +252,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         transactions = []
         shard = int(tx["block_ref"]["shard"], 16)
         seqno = int(tx["block_ref"]["seqno"])
-        height = (shard * 10**16) + seqno
+        height = (shard * 10 ** 16) + seqno
         if not from_block:
             for out in tx["out_msgs"]:
                 if "destination" not in out or not out["destination"]:
