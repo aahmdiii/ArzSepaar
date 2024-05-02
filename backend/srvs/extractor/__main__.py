@@ -43,12 +43,10 @@ def callback(request):
                 if wallet["currency_name"] != transaction["currency"]:
                     return
                 log.info(f"found transaction ({transaction['hash']})")
-                dict(transaction) | {"time": block.time}
-                height_transaction = dict(transaction) | {"height": block.height}
-                height_transaction = height_transaction | {"time": block.time}
-                height_transaction = height_transaction | {"payment": wallet["payment"]}
+
+                transaction["payment"] = wallet["payment"]
                 async_gateway.create_deposit(
-                    transaction=height_transaction,
+                    transaction=transaction,
                 )
 
 

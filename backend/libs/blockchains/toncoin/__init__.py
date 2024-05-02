@@ -105,7 +105,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             if len(parse_tx) != 0:
                 transactions += parse_tx
         block.transactions = transactions
-        block.height = seqno
+        block.height = height
         if len(transactions) > 0:
             block.time = block_data["transactions"][0]["now"]
         else:
