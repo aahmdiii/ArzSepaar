@@ -3408,8 +3408,6 @@ class Payment(TransactionRequest):
 
         if self.rejected_at:
             self.status = self.Status.REJECTED
-        elif self.expired_at:
-            self.status = self.Status.EXPIRED
         elif not self.confirmed_at and deposits and deposits.exists():
             self.status = self.Status.CONFIRMING
         elif deposits and self.confirmed_at:
@@ -3443,7 +3441,7 @@ class Payment(TransactionRequest):
                 self.status = self.Status.OVERPAID
             else:
                 self.status = self.Status.COMPLETED
-        elif self.due_date < timezone.now():
+        elif self.expired_at:
             self.status = self.Status.EXPIRED
 
         if (self.status != self.Status.COMPLETED) and (self.resolved_at is not None):
