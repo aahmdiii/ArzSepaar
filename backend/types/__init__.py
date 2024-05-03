@@ -165,10 +165,6 @@ class BlockchainAdapterInterface(ABC):
     async def get_simple_block(self: Self) -> Block:
         ...
 
-    @abstractmethod
-    async def get_simple_blocks(self: Self) -> list[Block]:
-        ...
-
     async def get_balance(self: Self, address) -> int:
         ...
 
