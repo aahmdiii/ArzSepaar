@@ -57,7 +57,8 @@
         "submit": "Składać",
         "addWallet": "Dodaj portfel",
         "notFoundData": "Nie znaleziono danych",
-        "percent": "Procent"
+        "percent": "Procent",
+        "resultsFound": "Znalezione rezultaty:"
     },
     "sidebar": {
         "transactions": "Transakcje",

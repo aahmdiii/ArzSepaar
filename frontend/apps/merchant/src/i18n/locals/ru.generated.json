@@ -57,7 +57,8 @@
         "submit": "Представлять на рассмотрение",
         "addWallet": "Добавить кошелек",
         "notFoundData": "Не найдено данных",
-        "percent": "Процент"
+        "percent": "Процент",
+        "resultsFound": "Результаты найдены:"
     },
     "sidebar": {
         "transactions": "Транзакции",

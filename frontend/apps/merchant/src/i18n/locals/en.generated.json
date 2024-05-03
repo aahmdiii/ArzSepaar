@@ -57,7 +57,8 @@
         "submit": "Submit",
         "addWallet": "Add wallet",
         "notFoundData": "Not found data",
-        "percent": "Percent"
+        "percent": "Percent",
+        "resultsFound": "Results found:"
     },
     "sidebar": {
         "transactions": "Transactions",

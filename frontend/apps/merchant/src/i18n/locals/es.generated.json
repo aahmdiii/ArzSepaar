@@ -57,7 +57,8 @@
         "submit": "Entregar",
         "addWallet": "Agregar billetera",
         "notFoundData": "Datos no encontrados",
-        "percent": "Por ciento"
+        "percent": "Por ciento",
+        "resultsFound": "Resultados encontrados:"
     },
     "sidebar": {
         "transactions": "Actas",
