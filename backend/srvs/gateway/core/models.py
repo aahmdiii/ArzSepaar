@@ -4295,8 +4295,7 @@ class Block(BaseAbstractModel):
             transactions__type__in=(
                 Transaction.Type.COLLECT,
                 Transaction.Type.MANUAL_COLLECT,
-            ),
-            transactions__height__lt=self.height - network.min_confirmation,
+            )
         )
         for payment in payments:
             payment: Payment = payment
