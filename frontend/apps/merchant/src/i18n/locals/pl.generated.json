@@ -17,6 +17,7 @@
         "autoConvert": "Automatyczna konwersja",
         "setting": "ustawienia",
         "withdrawal": "wycofanie",
+        "resultsFound": "Znalezione rezultaty:",
         "withdraw": "Wycofać",
         "availableBalance": "Dostępne saldo",
         "headerCurrency": "Waluta",
@@ -57,8 +58,7 @@
         "submit": "Składać",
         "addWallet": "Dodaj portfel",
         "notFoundData": "Nie znaleziono danych",
-        "percent": "Procent",
-        "resultsFound": "Znalezione rezultaty:"
+        "percent": "Procent"
     },
     "sidebar": {
         "transactions": "Transakcje",
@@ -75,7 +75,8 @@
         "notVerified": "Nie zweryfikowany",
         "toAccessAllTheFeatures": "Aby uzyskać dostęp do wszystkich funkcji serwisu należy przejść proces weryfikacji.",
         "pleaseFollow": "Aby dokończyć weryfikację, kliknij poniższy link:",
-        "payment": "Zapłata"
+        "payment": "Zapłata",
+        "modalDescription": "Tutaj możesz przełączać się pomiędzy swoimi sklepami lub dodać nowy. Możesz oglądać i edytować swoje programy w dowolnym momencie w Ustawieniach konta w sekcji menu."
     },
     "start": {
         "welcome": "Witamy w",

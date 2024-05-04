@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import WidgetSelectShop from '@merchant/core/components/WidgetSelectShop';
 import Button from '@mui/material/Button';
 import { useMutation } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { getShops } from '@merchant/core/services/shopApi';
 import { IProfile, IShopInformation } from '@merchant/core/models/dto';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
@@ -22,6 +23,7 @@ const ActiveShopModal: FC<IActiveShopModal> = ({
   setIsCreateNewShop,
   allShops,
 }) => {
+  const { t } = useTranslation();
   const { currentShop, setCurrentShop } = useShopContext();
   const { mutate: updateDefaultShop, isLoading: isLoadingUpdateDefaultShop } =
     useMutation(getShops.useUpdateShopActive);
@@ -52,11 +54,9 @@ const ActiveShopModal: FC<IActiveShopModal> = ({
       maxWidth="400px"
     >
       <Box display="flex" flexDirection="column">
-        <Typography variant="regularBold">Switch shops</Typography>
+        <Typography variant="regularBold">{t('sidebar.switchShop')}</Typography>
         <Typography mt={2} variant="xxSmallMedium">
-          Here you can switch between your shops or add a new one. You can see
-          and edit your shops any time from Account settings in the menu
-          section.
+          {t('sidebar.modalDescription')}
         </Typography>
       </Box>
       <Box

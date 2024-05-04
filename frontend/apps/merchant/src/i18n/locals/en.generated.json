@@ -17,6 +17,7 @@
         "autoConvert": "Auto convert",
         "setting": "settings",
         "withdrawal": "withdrawal",
+        "resultsFound": "Results found:",
         "withdraw": "Withdraw",
         "availableBalance": "Available balance",
         "headerCurrency": "Currency",
@@ -57,8 +58,7 @@
         "submit": "Submit",
         "addWallet": "Add wallet",
         "notFoundData": "Not found data",
-        "percent": "Percent",
-        "resultsFound": "Results found:"
+        "percent": "Percent"
     },
     "sidebar": {
         "transactions": "Transactions",
@@ -75,7 +75,8 @@
         "notVerified": "Not verified",
         "toAccessAllTheFeatures": "To access all the features of the website, you need to undergo the verification process.",
         "pleaseFollow": "Please follow the link below to complete the verification:",
-        "payment": "payment"
+        "payment": "payment",
+        "modalDescription": "Here you can switch between your shops or add a new one. You can see and edit your shops any time from Account settings in the menu section."
     },
     "start": {
         "welcome": "Welcome to",
