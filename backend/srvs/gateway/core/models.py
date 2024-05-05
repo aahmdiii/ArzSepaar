@@ -3462,6 +3462,38 @@ class Payment(TransactionRequest):
         self.resolved_at = timezone.now()
         self.save()
 
+    def troubleshoot(self: Self):
+        self.extract_transactions()
+
+        if not self.transaction_deposit:
+            return
+
+        deposit_count = 0
+        delegate_count = 0
+        collect_count = 0
+        reclaim_count = 0
+        for tx in self.transactions.all():
+            if tx.type == Transaction.Type.DEPOSIT:
+                deposit_count += 1
+            elif tx.type == Transaction.Type.DELEGATE:
+                delegate_count += 1
+            elif tx.type == Transaction.Type.COLLECT:
+                collect_count += 1
+            elif tx.type == Transaction.Type.RECLAIM:
+                reclaim_count += 1
+
+        if not self.currency.native and delegate_count < deposit_count:
+            self.delegate()
+            return
+
+        if collect_count < deposit_count:
+            self.collect()
+            return
+
+        if not self.currency.native and reclaim_count < deposit_count:
+            self.reclaim()
+            return
+
 
 class Withdrawal(TransactionRequest):
     class Status(TextChoices):

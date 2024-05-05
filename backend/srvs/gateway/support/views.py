@@ -587,15 +587,16 @@ class PaymentViewSet(ReadOnlyModelViewSet):
             CustomDjangoModelPermission,
             IsSupportIPValidPermission,
         ],
-        url_path="collect",
+        url_path="troubleshoot",
     )
-    def collect(self: Self, request: Request, pk=None) -> Response:
+    def troubleshoot(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         payment: Payment = self.get_object()
-        payment.extract_transactions()
-        payment.collect()
+
+        payment.troubleshoot()
+
         serializer = self.get_serializer(payment)
         return Response(serializer.data)
 
