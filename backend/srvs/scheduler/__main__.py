@@ -36,12 +36,6 @@ def main():
             log.error(e)
 
         try:
-            gateway.update_balances()
-            log.info("balances have been updated")
-        except Exception as e:
-            log.error(e)
-
-        try:
             gateway.send_subscription_customer_emails()
             log.info("emails have been sent")
         except Exception as e:
