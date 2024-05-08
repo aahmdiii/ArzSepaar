@@ -276,6 +276,7 @@ class IsSupportIPValidPermission(BasePermission):
                 id__in=user_groups_ids,
             ).values_list("ips", flat=True)
 
+            user_ips_list = user_ips_list or []
             for user_ips in user_ips_list:
                 for user_ip in user_ips:
                     if client_ip == user_ip or client_ip.startswith(user_ip):
