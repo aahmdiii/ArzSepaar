@@ -564,6 +564,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "preliminary_transaction": ["exact"],
+        "preliminary_transaction__shop__owner__email": ["icontains"],
         "preliminary_transaction__shop": ["exact"],
         "preliminary_transaction__shop__mock": ["exact"],
         "reference": ["icontains"],
@@ -610,6 +611,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
     filterset_fields = {
         "currency__name": ["exact"],
         "preliminary_transaction": ["exact"],
+        "preliminary_transaction__shop__owner__email": ["icontains"],
         "preliminary_transaction__shop": ["exact"],
         "preliminary_transaction__shop__mock": ["exact"],
         "reference": ["icontains"],
@@ -762,6 +764,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "preliminary_transaction": ["exact"],
+        "preliminary_transaction__shop__owner__email": ["icontains"],
         "preliminary_transaction__shop": ["exact"],
         "preliminary_transaction__shop__mock": ["exact"],
         "status": ["exact"],
@@ -905,6 +908,7 @@ class TransactionViewSet(ReadOnlyModelViewSet):
         "currency__name": ["exact"],
         "created_at": ["gt", "lt"],
         "block_date": ["gt", "lt"],
+        "transaction_request__preliminary_transaction__shop__owner__email": ["icontains"],
         "transaction_request__preliminary_transaction__shop": ["exact"],
         "transaction_request__preliminary_transaction__shop__mock": ["exact"],
         "transaction_hash": ["exact"],
