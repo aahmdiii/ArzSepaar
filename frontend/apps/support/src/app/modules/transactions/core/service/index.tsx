@@ -49,8 +49,8 @@ export const requestApi = {
     return apiService.get(`${GET_PAYMENT}${id}/`);
   },
 
-  useCollect: ({ id }: Params) => {
-    return apiService.post(`${GET_PAYMENT}${id}/collect/`);
+  useTroubleshoot: ({ id }: Params) => {
+    return apiService.post(`${GET_PAYMENT}${id}/troubleshoot/`);
   },
 
   useAcceptConversion: (params: Payload) =>

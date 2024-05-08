@@ -39,12 +39,12 @@ const DetailsPayment = () => {
   });
   const location = useLocation();
   const { mutate: getPayment } = useMutation(requestApi.usePaymentWithId);
-  const { mutate: postCollect, isLoading } = useMutation(requestApi.useCollect);
+  const { mutate: postTroubleshoot, isLoading } = useMutation(requestApi.useTroubleshoot);
   const id = location.pathname.split('/')[3];
-  const collect = () => {
-    postCollect({id},{
+  const troubleshoot = () => {
+    postTroubleshoot({id},{
       onSuccess: ({data}) => {
-        toast.success('Collect request has sent')
+        toast.success('Troubleshoot request has sent')
       }
     });
   }
@@ -173,11 +173,11 @@ const DetailsPayment = () => {
           })}
         </Box>
         <Box padding="0 20px 20px 20px">
-          <Button sx={{marginTop: 0}} onClick={()=>collect()} variant="contained">
+          <Button sx={{marginTop: 0}} onClick={()=>troubleshoot()} variant="contained">
             {
               isLoading ? (
                 <CircularProgress color="inherit" size={25} />
-              ) : <Typography variant="xxSmallMedium"> Collect </Typography>
+              ) : <Typography variant="xxSmallMedium"> Troubleshoot </Typography>
             }
           </Button>
         </Box>
