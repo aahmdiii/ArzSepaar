@@ -32,7 +32,7 @@ class CoinMarketCapAdapter:
         self.price_decimals = price_decimals
 
     def get_currency_price(self: Self, currency: str) -> int:
-        if currency == "USDT":
+        if currency in ("USDT", "BSC-USD"):
             return 1 * (10**self.price_decimals)
 
         try:

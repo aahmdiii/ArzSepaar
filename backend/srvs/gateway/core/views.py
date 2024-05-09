@@ -1,4 +1,4 @@
-import contextlib
+import logging
 from uuid import (
     UUID,
 )
@@ -37,7 +37,6 @@ from typing_extensions import (
 
 from backend.libs.coinmarketcap import (
     CoinMarketCapAdapter,
-    CoinMarketCapError,
 )
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
@@ -166,19 +165,20 @@ class CoinViewSet(ModelViewSet):
         _ = request
         del request
 
-        coins = Coin.objects.all()
+        coins = Coin.objects.filter(currencies__disable=False)
         for coin in coins:
-            if not Currency.objects.filter(coin=coin, disable=False).exists():
-                continue
-
             price: int | None = None
-            with contextlib.suppress(CoinMarketCapError):
+            try:
                 price: int = coin_market_cap.get_currency_price(coin.code)
+            except Exception as e:
+                logging.warning(e)
 
             # if CoinMarketCap couldn't handle price retrieval we will get it from LiveCoinWatch
             if price is None:
-                with contextlib.suppress(LiveCoinWatchError):
+                try:
                     price: int = live_coin_watch.get_currency_price(coin.code)
+                except Exception as e:
+                    logging.warning(e)
 
             # if price is still None, it couldn't get it from LiveCoinWatch neither
             # so we don't save it
@@ -615,6 +615,5 @@ class UsersViewSet(GenericViewSet):
 class HookViewSet(ModelViewSet):
     queryset = Hook.objects.all()
     serializer_class = HookSerializer
-
 
 # endregion
