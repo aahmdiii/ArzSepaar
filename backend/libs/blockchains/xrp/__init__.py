@@ -1,3 +1,6 @@
+import logging
+from time import sleep
+
 from typing_extensions import (
     Self,
 )
@@ -5,7 +8,7 @@ from xrpl.asyncio.account import (
     get_next_valid_seq_number,
 )
 from xrpl.asyncio.clients import (
-    AsyncJsonRpcClient,
+    AsyncJsonRpcClient, XRPLRequestFailureException,
 )
 from xrpl.asyncio.ledger import (
     get_fee,
@@ -63,7 +66,12 @@ class XRPAdapter(BlockchainAdapterInterface):
         return w
 
     async def get_height(self: Self) -> int:
-        return await get_latest_validated_ledger_sequence(self.asyncRPC)
+        for _ in range(5):
+            try:
+                return await get_latest_validated_ledger_sequence(self.asyncRPC)
+            except XRPLRequestFailureException as e:
+                logging.warning(e)
+                sleep(10)
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
         if not height:
@@ -108,7 +116,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             self.asyncRPC,
         )
         fee = await get_fee(self.asyncRPC)
-        left = 10**7
+        left = 10 ** 7
         if balance < (amount + left + int(fee)):
             amount = amount - (left + int(fee))
         if amount < 0:
@@ -150,7 +158,7 @@ class XRPAdapter(BlockchainAdapterInterface):
 
     async def get_fee(self: Self, token: str = None) -> int:
         fee = await get_fee(self.asyncRPC)
-        return int(fee) + 10**7
+        return int(fee) + 10 ** 7
 
     async def get_transactions(
         self: Self,
