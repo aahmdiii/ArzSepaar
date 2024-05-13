@@ -1,8 +1,14 @@
+import decimal
+
 from django.contrib.auth.models import (
     Group,
 )
 from django.db.models import (
+    OuterRef,
+    Q,
     QuerySet,
+    Subquery,
+    Value,
 )
 from django.shortcuts import (
     get_object_or_404,
@@ -341,7 +347,25 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         def get_queryset(self: Self) -> QuerySet:
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(Shop, pk=shop_id)
-            return self.queryset.filter(shop=shop)
+
+            balances = shop.balances.filter(currency=OuterRef("currency"))
+
+            existed_currencies = self.queryset.filter(
+                shop=shop,
+                currency=Subquery(balances.values("currency")),
+            ).annotate(
+                balance=balances.values("balance")
+            ).select_related("currency__coin")
+            existed_currencies_ids = existed_currencies.values_list("id", flat=True)
+
+            not_existed_currencies = self.queryset.filter(
+                ~Q(id__in=existed_currencies_ids),
+                shop=shop,
+            ).annotate(
+                balance=Value(decimal.Decimal(0))
+            ).select_related("currency__coin")
+
+            return existed_currencies.union(not_existed_currencies)
 
     class ReferralLinkViewSet(ModelViewSet):
         permission_classes = [IsAuthenticated, CustomDjangoModelPermission]

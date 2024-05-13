@@ -1,3 +1,5 @@
+import decimal
+
 from django.contrib.auth.models import (
     Group,
 )
@@ -343,6 +345,12 @@ class ShopCurrencySerializer(BaseSerializer):
     currency_name = ReadOnlyField(source="currency.name")
     currency_popular = CharField(source="currency.popular", read_only=True)
     currency_stable = CharField(source="currency.stable", read_only=True)
+    balance: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        rounding=decimal.ROUND_DOWN,
+        default=decimal.Decimal(0),
+    )
 
     class Meta:
         model = ShopCurrency
@@ -358,6 +366,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "auto_convert",
             "fee_paid_by_user",
             "commission_paid_by_user",
+            "balance",
         ]
 
 
