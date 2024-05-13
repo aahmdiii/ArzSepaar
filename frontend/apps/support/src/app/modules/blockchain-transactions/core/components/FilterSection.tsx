@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import {
   DateSelect,
   FilterContainer,
@@ -13,6 +13,9 @@ import AcceptedDatePicker from '@support/core/components/accepted-date-picker/Ac
 import ResetDatePicker from '@support/core/components/reset-date-picker/ResetDatePicker';
 import { GridSection } from '@support/core/components/grid-section-filter/GridSectionFilter';
 import { mock } from '@support/core/constant/Mock';
+import {ICurrenciesItem, IOptionItemSelectBox} from '@merchant/app/modules/transactions/core/model';
+import {transactionApi} from '@support/app/modules/blockchain-transactions/core/service';
+import { useMutation } from '@tanstack/react-query';
 
 const FilterSection: FC<IFilter> = ({
   setInputValues,
@@ -24,6 +27,33 @@ const FilterSection: FC<IFilter> = ({
   datePickerState,
   setDatePickerState
 }) => {
+  const [currencyList, setCurrencyList] = useState<IOptionItemSelectBox[]>([]);
+
+  const { mutate: getCurrencies } = useMutation(
+    transactionApi.useGetCurrenciesShop
+  );
+
+  useEffect(() => {
+    getCurrencies(
+      undefined,
+      {
+        onSuccess: ({ data }) => {
+          const listItem: IOptionItemSelectBox[] = [];
+          listItem.push({
+            label: 'All currencies',
+            value: '',
+          });
+          data.results.map((item: ICurrenciesItem) =>
+            listItem.push({
+              label: item.name,
+              value: item.name,
+            })
+          );
+          setCurrencyList(listItem);
+        },
+      }
+    );
+  }, []);
   return (
     <FilterContainer
       isExport={false}
@@ -68,11 +98,41 @@ const FilterSection: FC<IFilter> = ({
           />
         </GridSection>
         <GridSection>
+          <TextField
+            placeholder="Shop owner email"
+            value={
+              inputValues.transaction_request__preliminary_transaction__shop
+            }
+            onChange={(e) =>
+              HandleInputChange(
+                {
+                  field: 'transaction_request__preliminary_transaction__shop__owner__email__icontains',
+                  value: e.target.value,
+                  setInputValues,
+                  inputValues
+                }
+              )
+            }
+          />
+        </GridSection>
+        <GridSection>
           <ZionSelect
             options={mock}
             value={inputValues.transaction_request__preliminary_transaction__shop__mock}
             callback={(e) => HandleInputChange({
               field: 'transaction_request__preliminary_transaction__shop__mock',
+              value: e,
+              setInputValues,
+              inputValues
+            })}
+          />
+        </GridSection>
+        <GridSection>
+          <ZionSelect
+            options={currencyList}
+            value={inputValues.currency__name}
+            callback={(e) => HandleInputChange({
+              field: 'currency__name',
               value: e,
               setInputValues,
               inputValues

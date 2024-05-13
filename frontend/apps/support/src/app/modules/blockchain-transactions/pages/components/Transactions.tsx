@@ -26,6 +26,8 @@ const Transactions = () => {
     created_at__gt: '',
     created_at__lt: '',
     transaction_request__preliminary_transaction__shop__mock: false,
+    currency__name: '',
+    transaction_request__preliminary_transaction__shop__owner__email__icontains: ''
   })
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -60,7 +62,9 @@ const Transactions = () => {
       inputValues.transaction_request__preliminary_transaction__shop,
       created_at__lt: inputValues.created_at__lt,
       created_at__gt: inputValues.created_at__gt,
-      transaction_request__preliminary_transaction__shop__mock: inputValues.transaction_request__preliminary_transaction__shop__mock
+      transaction_request__preliminary_transaction__shop__mock: inputValues.transaction_request__preliminary_transaction__shop__mock,
+      currency__name: inputValues.currency__name,
+      transaction_request__preliminary_transaction__shop__owner__email__icontains: inputValues.transaction_request__preliminary_transaction__shop__owner__email__icontains
     })
     setPage(newPage);
   };
@@ -71,7 +75,9 @@ const Transactions = () => {
     shop: string | null,
     createdAtLt: string,
     createdAtGt: string,
-    mock: boolean
+    mock: boolean,
+    currency__name: string,
+    transaction_request__preliminary_transaction__shop__owner__email__icontains: string
   ) => {
     transactions({
       limit: 10,
@@ -81,12 +87,14 @@ const Transactions = () => {
       transaction_request__preliminary_transaction__shop: shop,
       created_at__lt: createdAtLt,
       created_at__gt: createdAtGt,
-      transaction_request__preliminary_transaction__shop__mock: mock
+      transaction_request__preliminary_transaction__shop__mock: mock,
+      currency__name,
+      transaction_request__preliminary_transaction__shop__owner__email__icontains
     })
   };
 
   useEffect(() => {
-    filterApply('', '', shop, '', '', false);
+    filterApply('', '', shop, '', '', false, '', '');
   }, [shop]);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
 
@@ -99,8 +107,10 @@ const Transactions = () => {
       created_at__lt: '',
       created_at__gt: '',
       transaction_request__preliminary_transaction__shop__mock: false,
+      currency__name: '',
+      transaction_request__preliminary_transaction__shop__owner__email__icontains: ''
     })
-    filterApply('', '', '', '', '', false);
+    filterApply('', '', '', '', '', false, '', '');
   };
   return (
     <Box>
@@ -115,7 +125,9 @@ const Transactions = () => {
               inputValues.transaction_request__preliminary_transaction__shop,
               inputValues.created_at__lt,
               inputValues.created_at__gt,
-              inputValues.transaction_request__preliminary_transaction__shop__mock
+              inputValues.transaction_request__preliminary_transaction__shop__mock,
+              inputValues.currency__name,
+              inputValues.transaction_request__preliminary_transaction__shop__owner__email__icontains
             )
           }
           isLoading={loading}

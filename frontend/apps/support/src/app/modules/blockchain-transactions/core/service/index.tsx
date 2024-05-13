@@ -15,4 +15,6 @@ export const transactionApi = {
   useTransactionsApiWithId: ({ id }: Params) => {
     return apiService.get(`${GET_TRANSACTIONS}${id}/`);
   },
+  useGetCurrenciesShop: () =>
+    apiService.get(`currencies/?ordering=-created_at&limit=99`),
 };
