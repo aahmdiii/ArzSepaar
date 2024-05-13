@@ -7,6 +7,7 @@ export interface IHeaderCell {
 export const headerTable: IHeaderCell[] = [
   {id: '1', label: 'Name', textAlign: 'center'},
   {id: '2', label: 'Owner Email', textAlign: 'center'},
+  {id: '6', label: 'Balance', textAlign: 'center'},
   {id: '3', label: 'Active', textAlign: 'center'},
   {id: '4', label: 'Created At', textAlign: 'center'},
   {id: '5', label: 'View', textAlign: 'center'},

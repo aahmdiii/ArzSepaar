@@ -13,6 +13,7 @@ import moment from 'moment';
 import Box from '@mui/material/Box';
 import { colorStatus } from '@support/core/constant/color';
 import Typography from '@mui/material/Typography';
+import TooltipDate from '@support/core/components/tooltip';
 
 export type ListConversion = {
   listConversion?: IConversion[];
@@ -80,11 +81,12 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              <Box>
-                {moment(new Date(item.created_at).toISOString()).format(
+              <TooltipDate
+                tooltipText={item.created_at}
+                mainText={moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              </Box>
+              />
             </TableCell>
             <TableCell align="center" size="small">
               <ActionsTable list={generateActions(item.id)} />
