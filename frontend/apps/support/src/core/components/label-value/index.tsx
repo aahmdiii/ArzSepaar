@@ -5,34 +5,59 @@ import Box from '@mui/material/Box';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {ILabelValue} from '../label-value/model';
 import Button from '@mui/material/Button';
+import {IDataTransaction} from '@support/app/modules/blockchain-transactions/core/model';
 
 const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen}) => {
   return (
-    <Box display="flex" flexDirection="column" mb="15px">
-      <Typography
-        variant="small"
-        color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
-        sx={{opacity: '0.6'}}
+    <Box display="flex" flexDirection="column" mb="15px" justifyContent="space-between">
+      <Box
+        display="flex"
+        width={{ xs: '100%', lg: '50%' }}
+        flexDirection={{ xs: 'column', md: 'row' }}
+        justifyContent="space-between"
+        marginTop="15px"
       >
-        {label}
-      </Typography>
-      <Box display="flex" gap={1}>
-        <Typography
-          variant="mediumSemiBold"
-          color={(theme) => (theme.palette.primary as ZionColor)['dark']}
-          sx={{wordBreak: 'break-all'}}
+        <Box>
+          <Typography
+            variant="xxSmallBold"
+            color={(theme) =>
+              (theme.palette.tertiary as ZionColor)['100']
+            }
+          >
+            {label}
+          </Typography>
+        </Box>
+        <Box
+          display="flex"
+          justifyContent="start"
+          width="70%"
+          marginLeft={{ xs: 0, md: '15px' }}
+          alignItems="center"
+          gap={1}
         >
-          {value ? value : <Skeleton width='100px'/>}
-        </Typography>
-        {
-          isEdit && setOpen && (
-            <Box>
-              <Button sx={{marginTop: 0}} onClick={() => setOpen(true)}>
-                Edit
-              </Button>
-            </Box>
-          )
-        }
+          <Typography
+            variant="xxSmallMedium"
+            color={(theme) =>
+              (theme.palette.primary as ZionColor)['contrastText']
+            }
+            sx={{ lineBreak: 'anywhere' }}
+          >
+            {!value ? (
+              <Skeleton width="150px" />
+            ) : (
+              value
+            )}
+          </Typography>
+          {
+            isEdit && setOpen && (
+              <Box>
+                <Button sx={{marginTop: 0}} onClick={() => setOpen(true)}>
+                  Edit
+                </Button>
+              </Box>
+            )
+          }
+        </Box>
       </Box>
     </Box>
   )

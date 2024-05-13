@@ -10,6 +10,7 @@ import moment from 'moment';
 import { useLocation } from 'react-router-dom';
 import { IDataTransaction } from '../../core/model';
 import Skeleton from '@mui/material/Skeleton';
+import LabelValue from '@support/core/components/label-value';
 
 type DataTransactionKeys = keyof IDataTransaction;
 
@@ -85,43 +86,8 @@ const Details: FC = () => {
         <Box padding="20px">
           {listDetails.map((key) => {
             return (
-              <Box
-                display="flex"
-                width={{ xs: '100%', lg: '60%' }}
-                flexDirection={{ xs: 'column', md: 'row' }}
-                justifyContent="space-between"
-                marginTop="15px"
-              >
-                <Box>
-                  <Typography
-                    variant="xxSmallBold"
-                    color={(theme) =>
-                      (theme.palette.tertiary as ZionColor)['100']
-                    }
-                  >
-                    {title[key]}
-                  </Typography>
-                </Box>
-                <Box
-                  display="flex"
-                  justifyContent="start"
-                  width="70%"
-                  marginLeft={{ xs: 0, md: '15px' }}
-                >
-                  <Typography
-                    variant="xxSmallMedium"
-                    color={(theme) =>
-                      (theme.palette.primary as ZionColor)['contrastText']
-                    }
-                    sx={{ lineBreak: 'anywhere' }}
-                  >
-                    {loading ? (
-                      <Skeleton width="200px" />
-                    ) : (
-                      dataTransaction[key as keyof IDataTransaction]
-                    )}
-                  </Typography>
-                </Box>
+              <Box>
+                <LabelValue label={title[key]} value={dataTransaction[key as keyof IDataTransaction]} />
               </Box>
             );
           })}
