@@ -45,11 +45,12 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   isLine = true,
   isLoading,
   opacity,
-  disable = false
+  disable = false,
+  withoutBorderBottom  = false
 }) => {
   const { t } = useTranslation();
   return (
-    <MainContainer>
+    <MainContainer withoutBorderBottom={withoutBorderBottom}>
       <Box
         display="flex"
         paddingX="20px"

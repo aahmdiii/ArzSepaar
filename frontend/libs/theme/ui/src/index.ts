@@ -36,6 +36,8 @@ import AuthError from './lib/error/AuthError';
 import ErrorsPage from './lib/error/ErrorsPage';
 import ErrorsLayout from './lib/error/ErrorsLayout';
 import Loading from './lib/loading';
+import ZionTable from './lib/zion-table/TableZion';
+
 export {
   MuiTheme,
   WidgetCard,
@@ -74,5 +76,6 @@ export {
   Error404,
   ErrorsLayout,
   ErrorsPage,
-  Loading
+  Loading,
+  ZionTable
 };

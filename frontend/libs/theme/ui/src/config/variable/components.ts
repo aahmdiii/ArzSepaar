@@ -353,6 +353,52 @@ const components = (theme: Theme) => {
         },
       },
     },
+    MuiDataGrid: {
+      styleOverrides: {
+        root: {
+          borderRadius: '0 0 8px 8px',
+          '& .MuiDataGrid-cell': {
+            border: 'none !important',
+            fontSize: '12px',
+            fontWeight: '500',
+            color: colors.primary['contrastText']
+          },
+          '& .MuiDataGrid-row:nth-of-type(odd)': {
+            backgroundColor: colors.secondary[300],
+          },
+          '& .MuiDataGrid-row:nth-of-type(even)': {
+            backgroundColor: colors.secondary['main'],
+          },
+          '& .custom-header': {
+            color: colors.tertiary['100'],
+            fontSize: '12px',
+            fontWeight: '500',
+            outline: 'none !important'
+          },
+          '& .MuiDataGrid-columnHeaders': {
+            borderBottom: 'none !important',
+          },
+          '& .MuiDataGrid-cell:focus': {
+            outline: 'none !important'
+          },
+          '& .MuiDataGrid-row': {
+            borderRadius: '8px'
+          }
+        },
+      },
+    },
+    MuiPagination: {
+      styleOverrides: {
+        root: {
+          margin: '20px 0',
+          '& .MuiPaginationItem-root': {
+            fontSize: '16px',
+            fontWeight: '600',
+            color: colors.primary['contrastText'],
+            padding: '13px'
+          },
+        }}
+    },
   };
 };
 

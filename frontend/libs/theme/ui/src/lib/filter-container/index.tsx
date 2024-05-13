@@ -34,6 +34,7 @@ const FilterContainer: FC<IFilterContainer> = ({
   isLoading,
   isExport = true,
   applyPdf,
+  isLine= true
 }) => {
   const { t } = useTranslation();
   const [openMenu, setOpenMenu] = useState(null);
@@ -132,7 +133,11 @@ const FilterContainer: FC<IFilterContainer> = ({
           </Box>
         </AccordionDetails>
       </ZionAccordion>
-      <Divider />
+      {
+        isLine && (
+          <Divider />
+        )
+      }
     </Box>
   );
 };

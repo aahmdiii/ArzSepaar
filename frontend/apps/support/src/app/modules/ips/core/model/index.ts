@@ -22,6 +22,7 @@ export interface IFilter {
   isLoading: boolean,
   totalCount: number,
   closeFilter: () => void,
+  isLine: boolean
 }
 
 export type Params = {

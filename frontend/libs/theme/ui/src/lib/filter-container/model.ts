@@ -17,4 +17,5 @@ export interface IFilterContainer {
   isExport?: boolean;
   columnsExcel?: object[],
   dataForDownloadExcel?: any,
+  isLine?: boolean
 }

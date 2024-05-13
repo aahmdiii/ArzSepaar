@@ -14,6 +14,7 @@ const FilterSection: FC<IFilter> = ({
   isLoading,
   closeFilter,
   totalCount,
+  isLine,
 }) => {
   return (
     <FilterContainer
@@ -22,6 +23,7 @@ const FilterSection: FC<IFilter> = ({
       isLoading={isLoading}
       closeFilter={closeFilter}
       totalCount={totalCount}
+      isLine={isLine}
     >
       <Grid container gap={1}>
         <GridSection>
