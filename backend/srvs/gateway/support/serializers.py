@@ -669,6 +669,7 @@ class WithdrawalSerializer(BaseSerializer):
             "fee",
             "commission",
             "mock",
+            "transaction_hash",
         ]
 
 
