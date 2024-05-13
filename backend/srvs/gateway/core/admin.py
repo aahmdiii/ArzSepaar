@@ -414,7 +414,6 @@ class PaymentAdmin(admin.ModelAdmin):
         "collect_link",
         "reclaim_link",
         "fee",
-        "real_fee",
     )
     list_filter = (
         "currency",
