@@ -4,6 +4,8 @@ from __future__ import (
 
 import decimal
 import time
+import pytz
+from backend.types.exceptions import TimeLimitError, NoDepositError
 import contextlib
 from datetime import (
     date,
@@ -3462,11 +3464,25 @@ class Payment(TransactionRequest):
         self.resolved_at = timezone.now()
         self.save()
 
+    def check_troubleshoot_time_limit(self: Self):
+        last_deposit_time = None
+        for tx in self.transactions.all():
+            if tx.type == Transaction.Type.DEPOSIT:
+                last_deposit_time = tx.block_date.replace(tzinfo=pytz.UTC)
+
+        if last_deposit_time is None:
+            raise NoDepositError("No deposit has been made.")
+
+        now = datetime.utcnow().replace(tzinfo=pytz.UTC)
+        time_delta = now - last_deposit_time
+        if time_delta < timedelta(hours=2):
+            raise TimeLimitError('A deposit was recently made. Please wait ' + str(timedelta(hours=2) - time_delta)
+                                 + ' then try again.')
+
     def troubleshoot(self: Self):
         self.extract_transactions()
 
-        if not self.transaction_deposit:
-            return
+        self.check_troubleshoot_time_limit()
 
         deposit_count = 0
         delegate_count = 0
