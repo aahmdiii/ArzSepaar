@@ -8,7 +8,6 @@ import { headerTable } from '../constant';
 import { IListSession } from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
-import TooltipDate from '@support/core/components/tooltip';
 
 type SessionProps = {
   listSession?: IListSession[];
@@ -35,12 +34,11 @@ const TableSection: FC<SessionProps> = ({ listSession }) => {
               {validateString(item.ip_address)}
             </TableCell>
             <TableCell align="center" size="small">
-              <TooltipDate
-                tooltipText={item.created_at}
-                mainText={moment(new Date(item.created_at).toISOString()).format(
+              <Box>
+                {moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              />
+              </Box>
             </TableCell>
           </TableRow>
         ))

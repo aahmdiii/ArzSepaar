@@ -8,7 +8,6 @@ import { headerTableWallet } from '../constant';
 import { IListWallet } from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
-import TooltipDate from '@support/core/components/tooltip';
 
 type WalletProps = {
   listWallet?: IListWallet[];
@@ -43,12 +42,11 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
               {item.shop_name} ({item.owner_email})
             </TableCell>
             <TableCell align="center" size="small">
-              <TooltipDate
-                tooltipText={item.created_at}
-                mainText={moment(new Date(item.created_at).toISOString()).format(
+              <Box>
+                {moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              />
+              </Box>
             </TableCell>
           </TableRow>
         ))

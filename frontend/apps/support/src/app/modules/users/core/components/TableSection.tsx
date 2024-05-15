@@ -10,7 +10,6 @@ import { headerTable, headerTableMobile } from '../constant';
 import Box from '@mui/material/Box';
 import { colorStatus } from '@support/core/constant/color';
 import Typography from '@mui/material/Typography';
-import TooltipDate from '@support/core/components/tooltip';
 
 export type Props = {
   list?: IUserList[];
@@ -79,12 +78,19 @@ const TableSection: FC<Props> = ({ list }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              <TooltipDate
-                tooltipText={item.date_joined}
-                mainText={moment(new Date(item.date_joined).toISOString()).format(
-                  'D MMM YYYY, hh:mma'
-                )}
-              />
+              {isMobile ? (
+                <Box>
+                  {moment(new Date(item.date_joined).toISOString()).format(
+                    'D MMM YYYY'
+                  )}
+                </Box>
+              ) : (
+                <Box>
+                  {moment(new Date(item.date_joined).toISOString()).format(
+                    'D MMM YYYY, hh:mma'
+                  )}
+                </Box>
+              )}
             </TableCell>
             <TableCell align="center" size="small">
               <ActionsTable list={generateActions(item.id)} />

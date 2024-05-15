@@ -11,7 +11,6 @@ import { ZionTable } from '@new-zion/theme-ui';
 import {ipsApi} from '@support/app/modules/ips/core/service';
 import { useMutation,useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
-import TooltipDate from '@support/core/components/tooltip';
 
 type PropsIp = {
   data: any;
@@ -95,12 +94,9 @@ const Table: FC<PropsIp>= ({data, goTo, isLoading}) => {
       renderCell: (params: any) => (
         <Box>
           {params.value &&
-            <TooltipDate
-              tooltipText={params.row.created_at}
-              mainText={moment(new Date(params.row.created_at).toISOString()).format(
-                'D MMM YYYY, hh:mma'
-              )}
-            />
+            moment(new Date(params.value).toISOString()).format(
+              'D MMM YYYY, hh:mma'
+            )
           }
         </Box>
       )

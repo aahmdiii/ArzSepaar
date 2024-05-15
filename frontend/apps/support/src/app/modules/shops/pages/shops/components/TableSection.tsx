@@ -7,9 +7,9 @@ import { TableRowsLoader, TableList, ActionsTable } from '@new-zion/theme-ui';
 import { headerTable, headerTableMobile } from '../../../core/constant';
 import { IShopsList } from '../../../core/model';
 import moment from 'moment';
+import Box from '@mui/material/Box';
 import { colorStatus } from '@support/core/constant/color';
 import Typography from '@mui/material/Typography';
-import TooltipDate from '@support/core/components/tooltip';
 
 export type List = {
   listShops?: IShopsList[];
@@ -87,9 +87,6 @@ const TableSection: FC<List> = ({ listShops }) => {
             <TableCell align="center" size="small">
               {validateString(item.owner_email)}
             </TableCell>
-            <TableCell align="center" size="small">
-              {validateString(item.balance)}
-            </TableCell>
             <TableCell
               align="center"
               size="small"
@@ -105,12 +102,11 @@ const TableSection: FC<List> = ({ listShops }) => {
               </Typography>
             </TableCell>
             <TableCell align="center" size="small">
-              <TooltipDate
-                tooltipText={item.created_at}
-                mainText={moment(new Date(item.created_at).toISOString()).format(
+              <Box>
+                {moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              />
+              </Box>
             </TableCell>
             <TableCell align="center" size="small">
               <ActionsTable list={generateActions(item.id)} />
@@ -120,7 +116,7 @@ const TableSection: FC<List> = ({ listShops }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6} />
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
   );

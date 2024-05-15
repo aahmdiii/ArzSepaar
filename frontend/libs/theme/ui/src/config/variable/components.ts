@@ -330,9 +330,9 @@ const components = (theme: Theme) => {
       styleOverrides: {
         tooltip: {
           backgroundColor: colors.tertiary['600'],
-          padding: '10px 20px 5px 20px',
+          padding: '10px 20px 1px 20px',
           borderRadius: '4px',
-          width: '235px',
+          width: '220px',
         },
         arrow: {
           color: colors.tertiary['600'],

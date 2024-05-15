@@ -9,7 +9,6 @@ import { ICurrencies } from '../model';
 import { ActionsTable } from '@new-zion/theme-ui';
 import moment from 'moment';
 import Box from '@mui/material/Box';
-import TooltipDate from '@support/core/components/tooltip';
 
 type ListCurrencies = {
   listCurrencies?: ICurrencies[];
@@ -66,12 +65,11 @@ const TableSection: FC<ListCurrencies> = ({ listCurrencies }) => {
               {Separator(item.fee)}
             </TableCell>
             <TableCell align="center" size="small">
-              <TooltipDate
-                tooltipText={item.created_at}
-                mainText={moment(new Date(item.created_at).toISOString()).format(
+              <Box>
+                {moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              />
+              </Box>
             </TableCell>
             <TableCell align="center" size="small">
               <ActionsTable list={generateActions(item.id)} />
