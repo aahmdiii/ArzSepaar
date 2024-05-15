@@ -2015,11 +2015,11 @@ class ShopWallet(BaseAbstractModel):
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
             )
-        if not address_validator.validate(
-            self.address,
-            self.currency.network.native_coin.code,
-        ):
-            raise InvalidAddress("Your address is invalid")
+
+        coin_code = self.currency.network.native_coin.code
+        if coin_code != "TON":
+            if not address_validator.validate(self.address, coin_code):
+                raise InvalidAddress("Your address is invalid")
 
         super().save(*args, **kwargs)
 
