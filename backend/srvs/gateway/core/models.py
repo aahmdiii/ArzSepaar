@@ -3465,13 +3465,12 @@ class Payment(TransactionRequest):
         self.save()
 
     def check_troubleshoot_time_limit(self: Self):
-        last_deposit_time = None
-        for tx in self.transactions.all():
-            if tx.type == Transaction.Type.DEPOSIT:
-                last_deposit_time = tx.block_date.replace(tzinfo=pytz.UTC)
-
-        if last_deposit_time is None:
-            raise NoDepositError("No deposit has been made.")
+        last_deposit: Transaction = (
+            Transaction.objects.order_by("block_date")
+            .filter(transaction_request_id=self.id, type=Transaction.Type.DEPOSIT)
+            .last()
+        )
+        last_deposit_time = last_deposit.block_date.replace(tzinfo=pytz.UTC)
 
         now = datetime.utcnow().replace(tzinfo=pytz.UTC)
         time_delta = now - last_deposit_time
@@ -3481,6 +3480,9 @@ class Payment(TransactionRequest):
 
     def troubleshoot(self: Self):
         self.extract_transactions()
+
+        if self.transaction_deposit is None:
+            raise NoDepositError("No deposit has been made.")
 
         self.check_troubleshoot_time_limit()
 
