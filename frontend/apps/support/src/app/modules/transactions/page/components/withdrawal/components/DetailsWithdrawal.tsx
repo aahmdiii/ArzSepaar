@@ -25,6 +25,7 @@ const DetailsWithdrawal = () => {
     owner_email: '',
     shop_name: '',
     shop: '',
+    transaction_hash: ''
   });
   const location = useLocation();
   const { mutate: getWithdrawal } = useMutation(requestApi.useWithdrawalWithId);
@@ -54,6 +55,7 @@ const DetailsWithdrawal = () => {
             owner_email: '',
             shop_name: '',
             shop: '',
+            transaction_hash: ''
           };
           data.created_at = moment(
             new Date(data.created_at).toISOString()
@@ -70,6 +72,7 @@ const DetailsWithdrawal = () => {
           listWithdrawal.shop_name = data.shop_name;
           listWithdrawal.owner_email = data.owner_email;
           listWithdrawal.shop = data.shop;
+          listWithdrawal.transaction_hash = data.transaction_hash;
           setDataWithdrawal(listWithdrawal);
         },
       }
@@ -85,6 +88,7 @@ const DetailsWithdrawal = () => {
     owner_email: 'Owner email',
     shop: 'Shop id',
     address: 'Address',
+    transaction_hash: 'Transaction hash',
     commission: 'Commission',
     type: 'Type',
     status: 'Status',

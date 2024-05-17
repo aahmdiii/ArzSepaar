@@ -93,6 +93,7 @@ export interface ICurrenciesData {
   commission_paid_by_user: string;
   auto_convert: string;
   id?: string;
+  balance: number
 }
 
 export interface IOptionSelect {

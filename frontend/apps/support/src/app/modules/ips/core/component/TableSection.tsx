@@ -14,6 +14,7 @@ import { useMutation } from '@tanstack/react-query';
 import { ipsApi } from '../service';
 import { toast } from 'react-toastify';
 import {colorStatus} from '@support/core/constant/color';
+import TooltipDate from '@support/core/components/tooltip';
 
 type Ips = {
   listIPs?: IListIPs[];
@@ -95,11 +96,12 @@ const TableSection: FC<Ips> = ({ listIPs, setIpsData }) => {
               {item.shop_name} ({item.owner_email})
             </TableCell>
             <TableCell align="center" size="small">
-              <Box>
-                {moment(new Date(item.created_at).toISOString()).format(
+              <TooltipDate
+                tooltipText={item.created_at}
+                mainText={moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              </Box>
+              />
             </TableCell>
             <TableCell align="center" size="small">
               <Box>

@@ -6,26 +6,19 @@ import { useTheme } from '@mui/material/styles';
 import {TableRowsLoader, TableList, Separator} from '@new-zion/theme-ui';
 import { headerTable, headerTableMobile } from '../constant';
 import { ICurrencies } from '../model';
-import { ActionsTable } from '@new-zion/theme-ui';
 import moment from 'moment';
-import Box from '@mui/material/Box';
+import TooltipDate from '@support/core/components/tooltip';
+import SvgIcon from '@mui/material/SvgIcon';
+import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import {useNavigate} from 'react-router-dom';
 
 type ListCurrencies = {
   listCurrencies?: ICurrencies[];
 };
-
-const generateActions = (id: string) => {
-  return [
-    {
-      label: 'Details',
-      link: '/currencies/' + id,
-    },
-  ];
-};
-
 const TableSection: FC<ListCurrencies> = ({ listCurrencies }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const navigate = useNavigate();
   const validateString = (text: string | undefined) => {
     if (typeof text === 'string') {
       return text;
@@ -65,14 +58,17 @@ const TableSection: FC<ListCurrencies> = ({ listCurrencies }) => {
               {Separator(item.fee)}
             </TableCell>
             <TableCell align="center" size="small">
-              <Box>
-                {moment(new Date(item.created_at).toISOString()).format(
+              <TooltipDate
+                tooltipText={item.created_at}
+                mainText={moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              </Box>
+              />
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={generateActions(item.id)} />
+              <SvgIcon onClick={() => navigate(`/currencies/${item.id}`)} sx={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}>
+                <EyeIcon />
+              </SvgIcon>
             </TableCell>
           </TableRow>
         ))

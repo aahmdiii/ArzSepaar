@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { TableRowsLoader, TableList, Separator } from '@new-zion/theme-ui';
 import { headerTableCommission } from '../../../core/constant';
 import { ICurrenciesData } from '../../../core/model';
 import { colorStatus } from '@support/core/constant/color';
@@ -13,6 +13,7 @@ type CurrenciesList = {
   list?: ICurrenciesData[];
 };
 const TableCommission: FC<CurrenciesList> = ({ list }) => {
+  console.log(list);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const validateString = (text: string | undefined) => {
@@ -31,6 +32,9 @@ const TableCommission: FC<CurrenciesList> = ({ list }) => {
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
               {validateString(item.currency_name)}
+            </TableCell>
+            <TableCell align="center" size="small">
+              {Separator(item.balance)}
             </TableCell>
             <TableCell align="center" size="small">
               <Typography
@@ -75,7 +79,7 @@ const TableCommission: FC<CurrenciesList> = ({ list }) => {
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={3} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={4} />
+        <TableRowsLoader rowsNum={10} column={5} />
       )}
     </TableList>
   );

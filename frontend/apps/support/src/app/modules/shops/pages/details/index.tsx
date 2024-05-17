@@ -89,6 +89,7 @@ const Details = () => {
               commission_paid_by_user: item.commission_paid_by_user,
               auto_convert: item.auto_convert,
               id: item.id,
+              balance: item.balance,
             })
           );
           setDataCurrencies(listCommission);

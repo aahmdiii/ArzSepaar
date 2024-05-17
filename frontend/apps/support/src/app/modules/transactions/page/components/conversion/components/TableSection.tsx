@@ -3,16 +3,19 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import {TableRowsLoader, TableList, ActionsTable, Separator} from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, Separator} from '@new-zion/theme-ui';
 import {
   headerTableConversion,
   headerTableMobileConversion,
 } from '../../../../core/constant';
 import { IConversion } from '../../../../core/model';
 import moment from 'moment';
-import Box from '@mui/material/Box';
 import { colorStatus } from '@support/core/constant/color';
 import Typography from '@mui/material/Typography';
+import TooltipDate from '@support/core/components/tooltip';
+import SvgIcon from '@mui/material/SvgIcon';
+import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import {useNavigate} from 'react-router-dom';
 
 export type ListConversion = {
   listConversion?: IConversion[];
@@ -20,6 +23,7 @@ export type ListConversion = {
 const TableSection: FC<ListConversion> = ({ listConversion }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const navigate = useNavigate();
   const validateString = (text: string | undefined) => {
     if (typeof text === 'string') {
       return text;
@@ -31,15 +35,6 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
       return headerTableMobileConversion;
     }
     return headerTableConversion;
-  };
-
-  const generateActions = (id: string) => {
-    return [
-      {
-        label: 'Details',
-        link: '/transactions/conversions/' + id,
-      },
-    ];
   };
 
   return (
@@ -80,14 +75,17 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               size="small"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              <Box>
-                {moment(new Date(item.created_at).toISOString()).format(
+              <TooltipDate
+                tooltipText={item.created_at}
+                mainText={moment(new Date(item.created_at).toISOString()).format(
                   'D MMM YYYY, hh:mma'
                 )}
-              </Box>
+              />
             </TableCell>
             <TableCell align="center" size="small">
-              <ActionsTable list={generateActions(item.id)} />
+              <SvgIcon onClick={() => navigate(`/transactions/conversions/${item.id}`)} sx={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}>
+                <EyeIcon />
+              </SvgIcon>
             </TableCell>
           </TableRow>
         ))
