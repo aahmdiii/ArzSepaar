@@ -107,7 +107,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         block.transactions = transactions
         block.height = height
         if len(transactions) > 0:
-            block.time = block_data["transactions"][0]["now"]
+            block.time = transactions_[0]["now"]
         else:
             block.time = int(datetime.datetime.now().timestamp())
         return block
