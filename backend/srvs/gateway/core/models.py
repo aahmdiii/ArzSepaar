@@ -5,7 +5,6 @@ from __future__ import (
 import decimal
 import time
 import pytz
-from backend.types.exceptions import TimeLimitError, NoDepositError
 import contextlib
 from datetime import (
     date,
@@ -194,6 +193,8 @@ from backend.srvs.gateway.core.exceptions import (
     TransferToBinanceNotFound,
     UnavailableNetwork,
     UnderMinimumAcceptedAmount,
+    TroubleshootTimeLimitError,
+    NoDepositError
 )
 from backend.srvs.gateway.core.settings import (
     ADDRESS_API_URL,
@@ -3475,14 +3476,15 @@ class Payment(TransactionRequest):
         now = datetime.utcnow().replace(tzinfo=pytz.UTC)
         time_delta = now - last_deposit_time
         if time_delta < timedelta(hours=2):
-            raise TimeLimitError('A deposit was recently made. Please wait ' + str(timedelta(hours=2) - time_delta)
-                                 + ' then try again.')
+            raise TroubleshootTimeLimitError(
+                detail='A deposit was recently made. Please wait ' + str(timedelta(hours=2) - time_delta)
+                       + ' then try again.')
 
     def troubleshoot(self: Self):
         self.extract_transactions()
 
         if self.transaction_deposit is None:
-            raise NoDepositError("No deposit has been made.")
+            raise NoDepositError(detail="No deposit has been made.")
 
         self.check_troubleshoot_time_limit()
 

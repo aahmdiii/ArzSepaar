@@ -134,7 +134,6 @@ from backend.srvs.gateway.support.serializers import (
     WalletSerializer,
     WithdrawalSerializer,
 )
-from backend.types.exceptions import TimeLimitError, NoDepositError
 
 
 class ProfileViewSet(
@@ -621,10 +620,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
 
         payment: Payment = self.get_object()
 
-        try:
-            payment.troubleshoot()
-        except (NoDepositError, TimeLimitError) as e:
-            return Response(str(e))
+        payment.troubleshoot()
 
         serializer = self.get_serializer(payment)
         return Response(serializer.data)

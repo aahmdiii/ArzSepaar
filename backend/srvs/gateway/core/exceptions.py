@@ -308,6 +308,22 @@ class FixedRateRequiredError(APIException):
     default_code = "not_allowed_without_fixed_rate"
 
 
+class TroubleshootTimeLimitError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = (
+        "A deposit was recently made. Please wait."
+    )
+    default_code = "troubleshoot_time_limit"
+
+
+class NoDepositError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = (
+        "No deposit has been made."
+    )
+    default_code = "no_deposit"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,

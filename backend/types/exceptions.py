@@ -28,11 +28,3 @@ class NetworkError(Exception):
 
 class InvalidAddress(Exception):
     pass
-
-
-class TimeLimitError(Exception):
-    pass
-
-
-class NoDepositError(Exception):
-    pass
