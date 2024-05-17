@@ -1162,7 +1162,11 @@ class ShopIPAdmin(admin.ModelAdmin):
         "status",
     )
     list_filter = ("shop",)
-    search_fields = ("address", "shop")
+    search_fields = (
+        "address",
+        "shop__name",
+        "shop__owner__email",
+    )
     ordering = ("created_at",)
 
     actions = [
@@ -1191,7 +1195,11 @@ class ShopWalletAdmin(admin.ModelAdmin):
         "currency",
     )
     list_filter = ("shop",)
-    search_fields = ("address", "shop")
+    search_fields = (
+        "address",
+        "shop__name",
+        "shop__owner__email",
+    )
     ordering = ("created_at",)
 
     actions = [
