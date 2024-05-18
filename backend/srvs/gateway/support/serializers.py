@@ -535,7 +535,14 @@ class PaymentSerializer(BaseSerializer):
     order_id: CharField = CharField(read_only=True)
     order_description: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
-    address: CharField = CharField(source="wallet.address", read_only=True)
+    address: CharField = CharField(
+        source="wallet.address",
+        read_only=True,
+    )
+    network_explorer_url: CharField = CharField(
+        source="currency.network.explorer_url",
+        read_only=True,
+    )
     currency: CharField = CharField(source="currency.name", read_only=True)
     amount: DecimalField = DecimalField(
         source="standard_amount",
@@ -546,11 +553,19 @@ class PaymentSerializer(BaseSerializer):
         source="standard_received_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        read_only=True,
     )
     outcome_amount: DecimalField = DecimalField(
         source="standard_outcome_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        read_only=True,
+    )
+    outcome_equivalent_amount: DecimalField = DecimalField(
+        source="standard_outcome_equivalent_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
     )
     fixed_rate: BooleanField = BooleanField(read_only=True)
     fee_paid_by_user: BooleanField = BooleanField(read_only=True)
@@ -578,11 +593,25 @@ class PaymentSerializer(BaseSerializer):
     )
     type: CharField = CharField(read_only=True)
     mock: BooleanField = BooleanField(read_only=True)
+    confirmed_at: DateTimeField = DateTimeField(read_only=True)
+    rejected_at: DateTimeField = DateTimeField(read_only=True)
+    overpaid_at: DateTimeField = DateTimeField(read_only=True)
+    underpaid_at: DateTimeField = DateTimeField(read_only=True)
+    multiple_at: DateTimeField = DateTimeField(read_only=True)
+    delayed_at: DateTimeField = DateTimeField(read_only=True)
+    resolved_at: DateTimeField = DateTimeField(read_only=True)
 
     class Meta:
         model = Payment
         fields = [
             *BaseSerializer.Meta.fields,
+            "confirmed_at",
+            "rejected_at",
+            "overpaid_at",
+            "underpaid_at",
+            "multiple_at",
+            "delayed_at",
+            "resolved_at",
             "preliminary_transaction",
             "shop",
             "shop_name",
@@ -595,6 +624,7 @@ class PaymentSerializer(BaseSerializer):
             "address",
             "currency",
             "amount",
+            "outcome_equivalent_amount",
             "received_amount",
             "outcome_amount",
             "fixed_rate",
@@ -608,6 +638,7 @@ class PaymentSerializer(BaseSerializer):
             "deposit_hash",
             "deposit_kyt_score",
             "deposit_block_date",
+            "network_explorer_url",
             "mock",
         ]
 
