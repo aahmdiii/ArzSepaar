@@ -600,6 +600,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         "fee_paid_by_user": ["exact"],
         "type": ["exact"],
         "created_at": ["gt", "lt"],
+        "wallet__address": ["exact"],
     }
     ordering_fields = ["created_at"]
 
