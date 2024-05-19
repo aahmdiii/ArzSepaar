@@ -311,12 +311,13 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 is_url_safe=True,
             )
             ihr_fee = int(in_msg["ihr_fee"])
+            total_fees = int(tx["total_fees"])
 
             transaction: HeightTransaction = {
                 "hash": tx["hash"],
                 "time": int(tx["now"]),
                 "fee": int(in_msg["fwd_fee"]),
-                "amount": int(in_msg["value"]) + ihr_fee,
+                "amount": int(in_msg["value"]) + ihr_fee - total_fees,
                 "sender": sender,
                 "receiver": receiver,
                 "currency": "TON",
