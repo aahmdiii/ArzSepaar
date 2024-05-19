@@ -131,6 +131,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         if balance == 0:
             raise Exception("Balance is 0")
 
+        if balance < amount:
+            raise Exception("Not enough fund")
+
         if balance == amount:
             resp = await wallet.transfer(
                 receiver,
