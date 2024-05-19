@@ -3721,7 +3721,7 @@ class Withdrawal(TransactionRequest):
 
         currency = Currency.objects.get(name=txs_info[0]["currency"])
         for tx in txs_info:
-            if tx["receiver"] != self.address:
+            if tx["receiver"].lower() != self.address.lower():
                 continue
 
             block_date = str(datetime.fromtimestamp(tx["time"]))
