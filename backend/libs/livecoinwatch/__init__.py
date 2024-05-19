@@ -55,6 +55,8 @@ class LiveCoinWatchAdapter:
     def get_currency_price(self: Self, coin: str) -> int:
         if coin == "USDT":
             return 1 * (10**self.price_decimals)
+        if coin == "TON":
+            coin = "TONCOIN"
 
         now_in_utc = int(datetime.datetime.now(pytz.utc).timestamp())
         start = (
