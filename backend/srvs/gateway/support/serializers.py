@@ -591,6 +591,12 @@ class PaymentSerializer(BaseSerializer):
         source="standard_commission",
         read_only=True,
     )
+    fee: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_fee",
+        read_only=True,
+    )
     type: CharField = CharField(read_only=True)
     mock: BooleanField = BooleanField(read_only=True)
     confirmed_at: DateTimeField = DateTimeField(read_only=True)
@@ -628,6 +634,7 @@ class PaymentSerializer(BaseSerializer):
             "received_amount",
             "outcome_amount",
             "fixed_rate",
+            "fee",
             "fee_paid_by_user",
             "commission",
             "commission_paid_by_user",
