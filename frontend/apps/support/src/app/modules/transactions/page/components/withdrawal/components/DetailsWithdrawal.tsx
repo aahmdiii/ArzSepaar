@@ -28,7 +28,7 @@ const DetailsWithdrawal = () => {
     transaction_hash: ''
   });
   const location = useLocation();
-  const { mutate: getWithdrawal } = useMutation(requestApi.useWithdrawalWithId);
+  const { mutate: getWithdrawal, isLoading } = useMutation(requestApi.useWithdrawalWithId);
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [postData, setPostData] = useState<any>({
@@ -156,6 +156,7 @@ const DetailsWithdrawal = () => {
                 key={key}
                 label={title[key]}
                 value={dataWithdrawal[key as keyof typeof dataWithdrawal]}
+                isLoading={isLoading}
               />
             );
           })}

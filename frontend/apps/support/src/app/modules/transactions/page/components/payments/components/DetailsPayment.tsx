@@ -10,9 +10,10 @@ import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
 import { CircularProgress } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import {IPaymentData} from '@support/core/components/label-value/model';
 
 const DetailsPayment = () => {
-  const [dataPayment, setDataPayment] = useState({
+  const [dataPayment, setDataPayment] = useState<IPaymentData>({
     reference: '',
     amount: '',
     order_id: '',
@@ -35,10 +36,12 @@ const DetailsPayment = () => {
     owner_email: '',
     shop_name: '',
     shop: '',
-    deposit_kyt_score: ''
+    deposit_kyt_score: '',
+    network_explorer_url: '',
+    outcome_equivalent_amount: ''
   });
   const location = useLocation();
-  const { mutate: getPayment } = useMutation(requestApi.usePaymentWithId);
+  const { mutate: getPayment, isLoading: paymentLoading } = useMutation(requestApi.usePaymentWithId);
   const { mutate: postTroubleshoot, isLoading } = useMutation(requestApi.useTroubleshoot);
   const id = location.pathname.split('/')[3];
   const troubleshoot = () => {
@@ -78,14 +81,15 @@ const DetailsPayment = () => {
             owner_email: '',
             shop_name: '',
             shop: '',
-            deposit_kyt_score: ''
+            deposit_kyt_score: '',
+            network_explorer_url: '',
+            outcome_equivalent_amount: '',
           };
           data.created_at = moment(
             new Date(data.created_at).toISOString()
           ).format('D MMM YYYY, hh:mma');
           listPayment.reference = data.reference;
-          listPayment.amount = Separator(data.amount);
-          listPayment.currency = data.currency;
+          listPayment.amount = `${Separator(data.amount)} ${data.currency}`;
           listPayment.order_id = data.order_id ? data.order_id : '-';
           listPayment.order_description = data.order_description
             ? data.order_description
@@ -95,16 +99,17 @@ const DetailsPayment = () => {
           listPayment.type = data.type;
           listPayment.status = data.status;
           listPayment.shop = data.shop;
-          listPayment.address = data.address ? data.address : '-';
+          listPayment.address = data.address && (
+            <a style={{color: 'inherit'}} href={`${data.network_explorer_url}/${data.address}/`} target="_blank">{data.address}</a>);
           listPayment.received_amount = data.received_amount
-            ? Separator(data.received_amount)
+            ? `${Separator(data.received_amount)} ${data.currency}`
             : '-';
-          listPayment.outcome_amount = Separator(data.outcome_amount);
+          listPayment.outcome_amount = `${Separator(data.outcome_amount)} ${data.currency}`;
           listPayment.fixed_rate = data.fixed_rate ? 'Enable' : 'disable';
           listPayment.fee_paid_by_user = data.fee_paid_by_user
             ? 'Enable'
             : 'disable';
-          listPayment.commission = data.commission ? 'Enable' : 'disable';
+          listPayment.commission = data.commission ? `${Separator(data.commission)} ${data.currency}` : '-';
           listPayment.commission_paid_by_user = data.commission_paid_by_user
             ? 'Enable'
             : 'disable';
@@ -113,11 +118,11 @@ const DetailsPayment = () => {
           listPayment.invoice_reference = data.invoice_reference
             ? data.invoice_reference
             : '-';
-          listPayment.invoice_currency = data.invoice_currency
-            ? data.invoice_currency
-            : '-';
           listPayment.invoice_amount = data.invoice_amount
-            ? data.invoice_amount
+            ? `${Separator(data.invoice_amount)} ${data.invoice_currency}`
+            : '-';
+          listPayment.outcome_equivalent_amount = data.outcome_equivalent_amount
+            ? `${Separator(data.outcome_equivalent_amount)} ${data.invoice_currency}`
             : '-';
           listPayment.deposit_hash = data.deposit_hash
             ? data.deposit_hash
@@ -133,28 +138,27 @@ const DetailsPayment = () => {
 
   const title: Record<string, string> = {
     reference: 'Reference',
-    currency: 'Currency',
+    invoice_reference: 'Invoice reference',
+    invoice_amount: 'Invoice amount',
+    outcome_equivalent_amount: 'Outcome equivalent amount',
     amount: 'Amount',
+    received_amount: 'Received amount',
+    outcome_amount: 'Outcome amount',
+    commission: 'Commission',
+    rate: 'Rate',
+    fee_paid_by_user: 'Fee paid by user',
+    commission_paid_by_user: 'Commission paid by user',
+    fixed_rate: 'Fixed rate',
     order_id: 'Order id',
     order_description: 'Order description',
     shop_name: 'Shop name',
-    owner_email: 'Owner email',
     shop: 'Shop id',
+    owner_email: 'Owner email',
     type: 'Type',
     status: 'Status',
     address: 'Address',
-    created_at: 'Created at',
-    received_amount: 'Received amount',
-    outcome_amount: 'Outcome amount',
-    fixed_rate: 'Fixed rate',
-    fee_paid_by_user: 'Fee paid by user',
-    commission: 'Commission',
-    commission_paid_by_user: 'Commission paid by user',
-    rate: 'Rate',
-    invoice_reference: 'Invoice reference',
-    invoice_currency: 'Invoice currency',
-    invoice_amount: 'Invoice amount',
     deposit_hash: 'Deposit hash',
+    created_at: 'Created at',
     deposit_kyt_score: 'KYT score'
   };
   return (
@@ -168,6 +172,7 @@ const DetailsPayment = () => {
                 key={key}
                 label={title[key]}
                 value={dataPayment[key as keyof typeof dataPayment]}
+                isLoading={paymentLoading}
               />
             );
           })}

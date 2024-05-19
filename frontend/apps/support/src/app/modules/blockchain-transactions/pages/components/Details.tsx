@@ -87,7 +87,7 @@ const Details: FC = () => {
           {listDetails.map((key) => {
             return (
               <Box>
-                <LabelValue label={title[key]} value={dataTransaction[key as keyof IDataTransaction]} />
+                <LabelValue label={title[key]} value={dataTransaction[key as keyof IDataTransaction]} isLoading={loading} />
               </Box>
             );
           })}

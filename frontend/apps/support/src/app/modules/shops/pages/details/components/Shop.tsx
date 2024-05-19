@@ -13,8 +13,9 @@ type ShopProps = {
   dataShop: IShopsList;
   id: string;
   shopData: () => void;
+  shopLoading: boolean
 };
-const Shop: FC<ShopProps> = ({ dataShop, id, shopData }) => {
+const Shop: FC<ShopProps> = ({ dataShop, id, shopData, shopLoading }) => {
   const title: Record<string, string> = {
     id: 'Id',
     active: 'Active',
@@ -71,6 +72,7 @@ const Shop: FC<ShopProps> = ({ dataShop, id, shopData }) => {
               value={dataShop[key as keyof typeof dataShop]}
               isEdit={edit}
               setOpen={() => handleOpenModal(key)}
+              isLoading={shopLoading}
             />
           );
         })}

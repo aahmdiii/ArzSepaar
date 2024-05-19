@@ -27,7 +27,7 @@ const Details = () => {
     overpaid_threshold: '',
   });
   const location = useLocation();
-  const { mutate: getShop } = useMutation(shopsApi.useShopsApiWithId);
+  const { mutate: getShop, isLoading: shopLoading } = useMutation(shopsApi.useShopsApiWithId);
 
   const id = location.pathname.split('/')[2];
   const shopData = () => {
@@ -101,9 +101,9 @@ const Details = () => {
     <Box>
       <Back link={-1} />
       <Divider sx={{ marginBottom: '20px' }} />
-      <Shop dataShop={dataShops} id={id} shopData={shopData} />
+      <Shop dataShop={dataShops} id={id} shopData={shopData} shopLoading={shopLoading} />
       <Box marginTop="20px">
-        <PaymentsSetting dataPayment={dataPayment} shopData={shopData} id={id} />
+        <PaymentsSetting shopLoading={shopLoading} dataPayment={dataPayment} shopData={shopData} id={id} />
       </Box>
       <Box marginTop="20px">
         <Currencies dataCurrencies={dataCurrencies} />

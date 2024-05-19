@@ -99,11 +99,13 @@ export interface APIPayment {
   type?: string;
   status?: string;
   fixed_rate?: string;
-  order_id__icontains?: string;
+  preliminary_transaction__shop__owner__email__icontains?: string;
   transactions__transaction_hash__icontains?: string;
   created_at__gt?: string;
   created_at__lt?: string;
   preliminary_transaction__shop?: string | null;
+  currency__name?: string;
+  wallet__address?: string
 }
 
 export interface IFilterConversion {
@@ -136,27 +138,31 @@ export interface IFilterPayment {
     fee_paid_by_user: string;
     fixed_rate: string;
     status: string;
-    order_id__icontains: string;
+    preliminary_transaction__shop__owner__email__icontains: string;
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
-    preliminary_transaction__shop__mock: boolean
+    preliminary_transaction__shop__mock: boolean;
+    currency__name: string;
+    wallet__address: string
   }) => void;
   inputValues: {
     fee_paid_by_user: string;
     fixed_rate: string;
     status: string;
-    order_id__icontains: string;
+    preliminary_transaction__shop__owner__email__icontains: string;
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
-    preliminary_transaction__shop__mock: boolean
+    preliminary_transaction__shop__mock: boolean;
+    currency__name: string;
+    wallet__address: string
   };
   apply: () => void;
   isLoading: boolean;

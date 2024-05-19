@@ -22,7 +22,7 @@ const Details = () => {
     status: '',
     date_joined: '',
   });
-  const { mutate: getUser } = useMutation(usersApi.useUsersApiWithId);
+  const { mutate: getUser, isLoading } = useMutation(usersApi.useUsersApiWithId);
   const { mutate: postApprove, isLoading: approveLoading } = useMutation(usersApi.usePostApprove);
   const { mutate: postDisapprove, isLoading: disapproveLoading } = useMutation(usersApi.usePostDisapprove);
   const { mutate: updateKyc, isLoading: updateLoading } = useMutation(usersApi.useUpdateKyc);
@@ -100,6 +100,7 @@ const Details = () => {
                 key={key}
                 label={title[key]}
                 value={dataUser[key as keyof typeof dataUser]}
+                isLoading={isLoading}
               />
             );
           })}

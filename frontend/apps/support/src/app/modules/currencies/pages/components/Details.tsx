@@ -20,7 +20,7 @@ const Details = () => {
     created_at: '',
   });
   const location = useLocation();
-  const { mutate: getCurrencies } = useMutation(
+  const { mutate: getCurrencies, isLoading: loading } = useMutation(
     currencyApi.useCurrenciesWithIDApi
   );
 
@@ -79,6 +79,7 @@ const Details = () => {
                 key={key}
                 label={title[key]}
                 value={dataCurrencies[key as keyof typeof dataCurrencies]}
+                isLoading={loading}
               />
             );
           })}

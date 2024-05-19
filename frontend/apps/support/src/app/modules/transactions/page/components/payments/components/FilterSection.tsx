@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useState, useEffect } from 'react';
 import {
   DateSelect,
   FilterContainer,
@@ -18,6 +18,9 @@ import AcceptedDatePicker from '@support/core/components/accepted-date-picker/Ac
 import ResetDatePicker from '@support/core/components/reset-date-picker/ResetDatePicker';
 import { GridSection } from '@support/core/components/grid-section-filter/GridSectionFilter';
 import {mock} from '@support/core/constant/Mock';
+import {ICurrenciesItem, IOptionItemSelectBox} from '@merchant/app/modules/transactions/core/model';
+import {requestApi} from '@support/app/modules/transactions/core/service';
+import { useMutation } from '@tanstack/react-query';
 
 const FilterSection: FC<IFilterPayment> = ({
   closeFilter,
@@ -29,6 +32,33 @@ const FilterSection: FC<IFilterPayment> = ({
   datePickerState,
   setDatePickerState
 }) => {
+  const [currencyList, setCurrencyList] = useState<IOptionItemSelectBox[]>([]);
+
+  const { mutate: getCurrencies } = useMutation(
+    requestApi.useGetCurrenciesShop
+  );
+
+  useEffect(() => {
+    getCurrencies(
+      undefined,
+      {
+        onSuccess: ({ data }) => {
+          const listItem: IOptionItemSelectBox[] = [];
+          listItem.push({
+            label: 'All currencies',
+            value: '',
+          });
+          data.results.map((item: ICurrenciesItem) =>
+            listItem.push({
+              label: item.name,
+              value: item.name,
+            })
+          );
+          setCurrencyList(listItem);
+        },
+      }
+    );
+  }, []);
   return (
     <FilterContainer
       isExport={false}
@@ -49,10 +79,19 @@ const FilterSection: FC<IFilterPayment> = ({
         </GridSection>
         <GridSection>
           <TextField
-            placeholder="Order ID"
-            value={inputValues.order_id__icontains}
+            placeholder="Shop owner email"
+            value={inputValues.preliminary_transaction__shop__owner__email__icontains}
             onChange={(e) =>
-              HandleInputChange({ field: 'order_id__icontains', value: e.target.value, setInputValues, inputValues })
+              HandleInputChange({ field: 'preliminary_transaction__shop__owner__email__icontains', value: e.target.value, setInputValues, inputValues })
+            }
+          />
+        </GridSection>
+        <GridSection>
+          <TextField
+            placeholder="Wallet address"
+            value={inputValues.wallet__address}
+            onChange={(e) =>
+              HandleInputChange({ field: 'wallet__address', value: e.target.value, setInputValues, inputValues })
             }
           />
         </GridSection>
@@ -95,6 +134,13 @@ const FilterSection: FC<IFilterPayment> = ({
             options={status}
             value={inputValues.status}
             callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}
+          />
+        </GridSection>
+        <GridSection>
+          <ZionSelect
+            options={currencyList}
+            value={inputValues.currency__name}
+            callback={(e) => HandleInputChange({ field: 'currency__name', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>

@@ -45,6 +45,9 @@ export const requestApi = {
     });
   },
 
+  useGetCurrenciesShop: () =>
+    apiService.get(`currencies/?ordering=-created_at&limit=99`),
+
   usePaymentWithId: ({ id }: Params) => {
     return apiService.get(`${GET_PAYMENT}${id}/`);
   },

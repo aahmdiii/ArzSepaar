@@ -27,7 +27,7 @@ const DetailsConversion = () => {
     shop: ''
   });
   const location = useLocation();
-  const { mutate: getConversion } = useMutation(requestApi.useConversionWithId);
+  const { mutate: getConversion, isLoading } = useMutation(requestApi.useConversionWithId);
 
   const id = location.pathname.split('/')[3];
   const navigate = useNavigate();
@@ -153,6 +153,7 @@ const DetailsConversion = () => {
                 key={key}
                 label={title[key]}
                 value={dataConversion[key as keyof typeof dataConversion]}
+                isLoading={isLoading}
               />
             );
           })}

@@ -13,8 +13,9 @@ type PaymentProps = {
   dataPayment: IPaymentList;
   shopData: () => void;
   id: string;
+  shopLoading: boolean
 }
-const PaymentsSetting: FC<PaymentProps> = ({dataPayment, shopData, id}) => {
+const PaymentsSetting: FC<PaymentProps> = ({dataPayment, shopData, id, shopLoading}) => {
   const title: Record<string, string> = {
     'underpaid_threshold': 'Payment covering',
     'overpaid_threshold': 'Payment markup',
@@ -62,6 +63,7 @@ const PaymentsSetting: FC<PaymentProps> = ({dataPayment, shopData, id}) => {
               value={dataPayment[key as keyof typeof dataPayment]}
               isEdit={edit}
               setOpen={() => handleOpenModal(key)}
+              isLoading={shopLoading}
             />
           )
         }

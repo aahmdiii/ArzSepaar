@@ -3,7 +3,7 @@ import FilterSection from './components/FilterSection';
 import { useMutation } from '@tanstack/react-query';
 import { requestApi } from '../../../core/service';
 import React, { useEffect, useState } from 'react';
-import { IFilterSectionPayment, IListPayment } from '../../../core/model';
+import {IFilterSectionPayment, IListPayment } from '../../../core/model';
 import TableSection from './components/TabelSection';
 import StyledContainer from '../../../core/styled/bottom-components';
 import Stack from '@mui/material/Stack';
@@ -23,14 +23,16 @@ const Payments = () => {
     fee_paid_by_user: '',
     fixed_rate: '',
     status: '',
-    order_id__icontains: '',
+    preliminary_transaction__shop__owner__email__icontains: '',
     reference__icontains: '',
     type: '',
     transactions__transaction_hash__icontains: '',
     created_at__gt: '',
     created_at__lt: '',
     preliminary_transaction__shop: shop,
-    preliminary_transaction__shop__mock: false
+    preliminary_transaction__shop__mock: false,
+    currency__name: '',
+    wallet__address: ''
   });
   const [totalCount, setTotalCount] = useState(0);
   const {
@@ -64,14 +66,16 @@ const Payments = () => {
       status: inputValues.status,
       fee_paid_by_user: inputValues.fee_paid_by_user,
       fixed_rate: inputValues.fixed_rate,
-      order_id__icontains: inputValues.order_id__icontains,
+      preliminary_transaction__shop__owner__email__icontains: inputValues.preliminary_transaction__shop__owner__email__icontains,
       reference__icontains: inputValues.reference__icontains,
       transactions__transaction_hash__icontains:
       inputValues.transactions__transaction_hash__icontains,
       created_at__lt: inputValues.created_at__lt,
       created_at__gt: inputValues.created_at__gt,
       preliminary_transaction__shop: inputValues.preliminary_transaction__shop,
-      preliminary_transaction__shop__mock: inputValues.preliminary_transaction__shop__mock
+      preliminary_transaction__shop__mock: inputValues.preliminary_transaction__shop__mock,
+      currency__name: inputValues.currency__name,
+      wallet__address: inputValues.wallet__address
     })
     setPagePayment(newPage);
   };
@@ -81,13 +85,15 @@ const Payments = () => {
     status: string,
     feePaidByUser: string,
     fixesRate: string,
-    orderId: string,
+    email: string,
     reference: string,
     transactionHash: string,
     createdAtLt: string,
     createdAtGt: string,
     shop: string | null,
-    mock: boolean
+    mock: boolean,
+    currency__name: string,
+    wallet__address: string
   ) => {
     payment({
       limit: 10,
@@ -95,14 +101,16 @@ const Payments = () => {
       fee_paid_by_user: feePaidByUser,
       fixed_rate: fixesRate,
       status,
-      order_id__icontains: orderId,
+      preliminary_transaction__shop__owner__email__icontains: email,
       reference__icontains: reference,
       type,
       transactions__transaction_hash__icontains: transactionHash,
       created_at__lt: createdAtLt,
       created_at__gt: createdAtGt,
       preliminary_transaction__shop: shop,
-      preliminary_transaction__shop__mock: mock
+      preliminary_transaction__shop__mock: mock,
+      currency__name,
+      wallet__address
     });
   };
 
@@ -114,19 +122,21 @@ const Payments = () => {
       fee_paid_by_user: '',
       fixed_rate: '',
       status: '',
-      order_id__icontains: '',
+      preliminary_transaction__shop__owner__email__icontains: '',
       reference__icontains: '',
       type: '',
       transactions__transaction_hash__icontains: '',
       created_at__lt: '',
       created_at__gt: '',
       preliminary_transaction__shop: '',
-      preliminary_transaction__shop__mock: false
+      preliminary_transaction__shop__mock: false,
+      currency__name: '',
+      wallet__address: ''
     });
-    filterApply('', '', '', '', '', '', '', '', '', '', false);
+    filterApply('', '', '', '', '', '', '', '', '', '', false, '', '');
   };
   useEffect(() => {
-    filterApply('', '', '', '', '', '', '', '', '', shop, false);
+    filterApply('', '', '', '', '', '', '', '', '', shop, false, '', '');
   }, [shop]);
   return (
     <Box>
@@ -140,13 +150,15 @@ const Payments = () => {
               inputValues.status,
               inputValues.fee_paid_by_user,
               inputValues.fixed_rate,
-              inputValues.order_id__icontains,
+              inputValues.preliminary_transaction__shop__owner__email__icontains,
               inputValues.reference__icontains,
               inputValues.transactions__transaction_hash__icontains,
               inputValues.created_at__lt,
               inputValues.created_at__gt,
               inputValues.preliminary_transaction__shop,
-              inputValues.preliminary_transaction__shop__mock
+              inputValues.preliminary_transaction__shop__mock,
+              inputValues.currency__name,
+              inputValues.wallet__address
             )
           }
           isLoading={loading}

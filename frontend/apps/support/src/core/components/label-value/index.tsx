@@ -7,12 +7,12 @@ import {ILabelValue} from '../label-value/model';
 import Button from '@mui/material/Button';
 import {IDataTransaction} from '@support/app/modules/blockchain-transactions/core/model';
 
-const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen}) => {
+const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen, isLoading}) => {
   return (
     <Box display="flex" flexDirection="column" mb="15px" justifyContent="space-between">
       <Box
         display="flex"
-        width={{ xs: '100%', lg: '50%' }}
+        width={{ xs: '100%', lg: '60%' }}
         flexDirection={{ xs: 'column', md: 'row' }}
         justifyContent="space-between"
         marginTop="15px"
@@ -42,11 +42,7 @@ const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen}) => {
             }
             sx={{ lineBreak: 'anywhere' }}
           >
-            {!value ? (
-              <Skeleton width="150px" />
-            ) : (
-              value
-            )}
+            {isLoading ? <Skeleton width="150px" /> : value}
           </Typography>
           {
             isEdit && setOpen && (
