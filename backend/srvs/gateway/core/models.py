@@ -465,6 +465,40 @@ class PaymentQuerySet(QuerySet):
             ),
         )
 
+    def annotate_transactions_creation_time(self: Self):
+        deposited_at = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type=Transaction.Type.DEPOSIT,
+        ).values("created_at")
+
+        delegated_at = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type=Transaction.Type.DELEGATE,
+        ).values("created_at")
+
+        collected_at = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type=Transaction.Type.COLLECT,
+        ).values("created_at")
+
+        reclaimed_at = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type=Transaction.Type.RECLAIM,
+        ).values("created_at")
+
+        manual_collected_at = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type=Transaction.Type.MANUAL_COLLECT,
+        ).values("created_at")
+
+        return super().annotate(
+            deposited_at=deposited_at,
+            delegated_at=delegated_at,
+            collected_at=collected_at,
+            reclaimed_at=reclaimed_at,
+            manual_collected_at=manual_collected_at,
+        )
+
 
 class PaymentManager(BaseManager.from_queryset(PaymentQuerySet)):
     def update_expired_date(self: Self) -> NoReturn:
