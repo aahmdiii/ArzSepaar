@@ -4,13 +4,15 @@ import { useMutation } from '@tanstack/react-query';
 import { requestApi } from '../../../../core/service';
 import moment from 'moment';
 import Box from '@mui/material/Box';
+import Skeleton from '@mui/material/Skeleton';
 import { Back, ZionBaseCard, Separator } from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
 import { CircularProgress } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import {IPaymentData} from '@support/core/components/label-value/model';
+import {IPaymentData, ITime} from '@support/core/components/label-value/model';
+import ProssessStepper from '@support/app/modules/transactions/page/components/payments/components/Stepper';
 
 const DetailsPayment = () => {
   const [dataPayment, setDataPayment] = useState<IPaymentData>({
@@ -40,8 +42,10 @@ const DetailsPayment = () => {
     network_explorer_url: '',
     outcome_equivalent_amount: ''
   });
+  const [times, setTimes] = useState<ITime[]>([]);
+
   const location = useLocation();
-  const { mutate: getPayment, isLoading: paymentLoading } = useMutation(requestApi.usePaymentWithId);
+  const { mutate: getPayment,data, isLoading: paymentLoading } = useMutation(requestApi.usePaymentWithId);
   const { mutate: postTroubleshoot, isLoading } = useMutation(requestApi.useTroubleshoot);
   const id = location.pathname.split('/')[3];
   const troubleshoot = () => {
@@ -85,9 +89,8 @@ const DetailsPayment = () => {
             network_explorer_url: '',
             outcome_equivalent_amount: '',
           };
-          data.created_at = moment(
-            new Date(data.created_at).toISOString()
-          ).format('D MMM YYYY, hh:mma');
+
+          const listTime = [];
           listPayment.reference = data.reference;
           listPayment.amount = `${Separator(data.amount)} ${data.currency}`;
           listPayment.order_id = data.order_id ? data.order_id : '-';
@@ -114,7 +117,9 @@ const DetailsPayment = () => {
             ? 'Enable'
             : 'disable';
           listPayment.rate = data.rate ? Separator(data.rate) : '-';
-          listPayment.created_at = data.created_at;
+          listPayment.created_at = moment(
+            new Date(data.created_at).toISOString()
+          ).format('D MMM YYYY, hh:mma');
           listPayment.invoice_reference = data.invoice_reference
             ? data.invoice_reference
             : '-';
@@ -131,6 +136,20 @@ const DetailsPayment = () => {
             ? data.deposit_kyt_score
             : '-';
           setDataPayment(listPayment);
+          listTime.push({ label: 'Created', value: data.created_at });
+          listTime.push({ label: 'Confirmed', value: data.confirmed_at });
+          listTime.push({ label: 'Rejected', value: data.rejected_at });
+          listTime.push({ label: 'Overpaid', value: data.overpaid_at });
+          listTime.push({ label: 'Underpaid', value: data.underpaid_at });
+          listTime.push({ label: 'Multiple', value: data.multiple_at });
+          listTime.push({ label: 'Delayed', value: data.delayed_at });
+          listTime.push({ label: 'Resolved', value: data.resolved_at });
+          listTime.push({ label: 'Manual collected', value: data.manual_collected_at });
+          listTime.push({ label: 'Reclaimed', value: data.reclaimed_at });
+          listTime.push({ label: 'Collected', value: data.collected_at });
+          listTime.push({ label: 'Delegated', value: data.delegated_at });
+          listTime.push({ label: 'Deposited', value: data.deposited_at });
+          setTimes(listTime);
         },
       }
     );
@@ -185,6 +204,12 @@ const DetailsPayment = () => {
               ) : <Typography variant="xxSmallMedium"> Troubleshoot </Typography>
             }
           </Button>
+          <Box marginTop="60px" marginBottom="10px">
+            {
+              paymentLoading ? <Skeleton />
+                : <ProssessStepper listTime={times} />
+            }
+          </Box>
         </Box>
       </ZionBaseCard>
     </Box>

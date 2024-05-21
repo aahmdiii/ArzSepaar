@@ -36,3 +36,8 @@ export interface ILabelValue {
   setOpen?: (value: boolean) => void,
   isLoading: boolean
 }
+
+export interface ITime {
+  label: string;
+  value: string;
+}
