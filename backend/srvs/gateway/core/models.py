@@ -766,19 +766,23 @@ class User(AbstractUser):
             result = kyc.get_applicant_data(self.email)
         except KYCError as ex:
             raise InvalidKYC from ex
+
         match result["review"]["reviewStatus"]:
             case "completed":
                 if result["review"]["reviewResult"]["reviewAnswer"] == "GREEN":
                     self.kyc_approved_at = timezone.now()
                     self.status = self.Status.APPROVED
+
                     self.first_name = result["info"]["firstNameEn"]
                     self.last_name = result["info"]["lastNameEn"]
+                    self.phone = result["phone"]
                 else:
                     self.kyc_disapproved_at = timezone.now()
                     self.status = self.Status.DISAPPROVED
             case "init" | "onHold" | "pending":
                 self.kyc_pending_at = timezone.now()
                 self.status = self.Status.PENDING
+
         self.save()
 
     def verify_otp(self: Self, token):
