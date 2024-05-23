@@ -21,6 +21,8 @@ const Details = () => {
     is_active: '',
     status: '',
     date_joined: '',
+    phone: '',
+    invitee: '',
   });
   const { mutate: getUser, isLoading } = useMutation(usersApi.useUsersApiWithId);
   const { mutate: postApprove, isLoading: approveLoading } = useMutation(usersApi.usePostApprove);
@@ -40,6 +42,8 @@ const Details = () => {
             is_active: '',
             status: '',
             date_joined: '',
+            phone: '',
+            invitee: '',
           };
           data.date_joined = moment(
             new Date(data.date_joined).toISOString()
@@ -50,6 +54,8 @@ const Details = () => {
           listUser.email = data.email;
           listUser.is_active = data.is_active ? 'Active' : 'Inactive';
           listUser.status = data.status;
+          listUser.phone = data.phone ? data.phone : '-';
+          listUser.invitee = data.invitee ? data.invitee : '-';
           listUser.date_joined = data.date_joined;
           setDataUser(listUser);
         },
@@ -58,13 +64,15 @@ const Details = () => {
   }, []);
 
   const title: Record<string, string> = {
-    id: 'id',
-    first_name: 'first name',
-    last_name: 'last name',
-    email: 'email',
-    is_active: 'active',
-    status: 'status',
-    date_joined: 'date joined',
+    id: 'Id',
+    first_name: 'First name',
+    last_name: 'Last name',
+    phone: 'Phone',
+    email: 'Email',
+    is_active: 'Active',
+    status: 'Status',
+    date_joined: 'Date joined',
+    invitee: 'Invitee',
   };
 
   const approve = () => {
