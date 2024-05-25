@@ -5,6 +5,7 @@ from __future__ import (
 import decimal
 import time
 import pytz
+import pycountry_convert
 import contextlib
 from datetime import (
     date,
@@ -631,6 +632,8 @@ class User(AbstractUser):
         max_length=255,
         unique=True,
     )
+    country: CharField[str] = CharField(max_length=50, null=True, blank=True)
+    language: CharField[str] = CharField(max_length=50, null=True, blank=True)
     phone: PhoneNumberField[str] = PhoneNumberField(null=True, blank=True)
     allowed_ip: CharField[str] = CharField(max_length=39, null=True, blank=True)
     company: CharField[str] = CharField(max_length=50, null=False, blank=True)
@@ -775,7 +778,12 @@ class User(AbstractUser):
 
                     self.first_name = result["info"]["firstNameEn"]
                     self.last_name = result["info"]["lastNameEn"]
+                    self.language = result["lang"]
                     self.phone = result["phone"]
+
+                    country_alpha2 = pycountry_convert.country_alpha3_to_country_alpha2(result["info"]["country"])
+                    country_name = pycountry_convert.country_alpha2_to_country_name(country_alpha2)
+                    self.country = country_name
                 else:
                     self.kyc_disapproved_at = timezone.now()
                     self.status = self.Status.DISAPPROVED
