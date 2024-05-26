@@ -7,6 +7,9 @@ import time
 import pytz
 import pycountry_convert
 import contextlib
+from iso639 import (
+    Lang,
+)
 from datetime import (
     date,
     datetime,
@@ -778,7 +781,7 @@ class User(AbstractUser):
 
                     self.first_name = result["info"]["firstNameEn"]
                     self.last_name = result["info"]["lastNameEn"]
-                    self.language = result["lang"]
+                    self.language = Lang(result["lang"]).name
                     self.phone = result["phone"]
 
                     country_alpha2 = pycountry_convert.country_alpha3_to_country_alpha2(result["info"]["country"])
