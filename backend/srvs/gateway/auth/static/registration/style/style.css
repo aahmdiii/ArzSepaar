@@ -279,7 +279,7 @@ li {
     position: relative;
     margin-bottom: 12px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 12px;
     line-height: 29px;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -352,7 +352,7 @@ li {
     height: 1px;
 }
 
-.signup-g-acc-wrapper {
+.auth-g-acc-wrapper {
     display: flex;
     width: 100%;
     flex: row nowrap;
@@ -360,7 +360,7 @@ li {
     padding: 15px 0;
 }
 
-.signup-g-acc-wrapper > a {
+.auth-g-acc-wrapper > a {
     display: flex;
     flex: row nowrap;
     justify-content: center;
@@ -490,23 +490,29 @@ li {
     z-index: 9;
 }
 
-.recaptcha_wrapper {
-    width: 85%;
-    transform: scale(.955);
-    margin: 0 auto;
+.recaptcha_wrapper > div#id_captcha > div:first-of-type {
+    height: auto !important;
 }
 
 @media screen and (max-width: 800px) {
     .user-agreement-wrapper {
         white-space: wrap;
-        margin: 0 18px;
+        margin: 5px 18px;
         line-height: 15px;
         white-space: nowrap;
         font-size: 9px;
     }
 
+    .user-agreement-wrapper > input {
+        margin-right: 5px;
+    }
+
     .recaptcha_wrapper {
-        transform: scale(.605);
+        transform: scale(.705);
+    }
+
+    .auth-g-acc-wrapper > a {
+        font-size: 12px;
     }
 
     .footer {
@@ -533,9 +539,7 @@ li {
     .forget-password {
         font-size: 11px;
     }
-}
 
-@media screen and (max-width: 800px) {
     .signup-wrapper {
         margin: 150px auto;
     }
@@ -586,6 +590,13 @@ li {
 }
 
 @media screen and (min-width: 800px) {
+
+    .recaptcha_wrapper {
+        width: 85%;
+        transform: scale(.955);
+        margin: 0 auto;
+    }
+
     .footer-of-mobile {
         display: none;
     }
