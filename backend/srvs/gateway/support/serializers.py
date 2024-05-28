@@ -134,6 +134,8 @@ class UserSerializer(ModelSerializer):
             "first_name",
             "last_name",
             "email",
+            "country",
+            "language",
             "phone",
             "is_active",
             "company",
