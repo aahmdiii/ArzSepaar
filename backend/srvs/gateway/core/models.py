@@ -4201,7 +4201,10 @@ class Transaction(BaseAbstractModel):
 
     @property
     def dust(self: Self) -> bool:
-        return self.transaction_request.fee > self.amount
+        return (
+            self.transaction_request.fee +
+            self.transaction_request.commission
+        ) > self.amount
 
     @property
     def internal_transactions(self: Self):
