@@ -33,6 +33,7 @@ from backend.srvs.gateway.auth.settings import (
     SUMSUB_SECRET_KEY,
     WEBSITE_FIRST_PAGE,
 )
+from backend.srvs.gateway.core.exceptions import ReferralLinkNotFound
 from backend.srvs.gateway.core.models import (
     ReferralLink,
 )
@@ -55,10 +56,11 @@ class SignUpView(AllAuthSignUpView):
         if not referral_slug:
             return initial
 
-        referral: ReferralLink = get_object_or_404(
-            ReferralLink,
-            slug=referral_slug,
-        )
+        try:
+            referral: ReferralLink = ReferralLink.objects.get(slug=referral_slug)
+        except ReferralLink.DoesNotExist:
+            raise ReferralLinkNotFound(detail=f"Referral {referral_slug} was not found.")
+
         initial["referral"] = referral.id
         initial["referral_slug"] = referral.slug
         initial["referral_email"] = referral.shop.owner.email

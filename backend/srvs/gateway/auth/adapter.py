@@ -7,12 +7,15 @@ from allauth.socialaccount.adapter import (
 from allauth_2fa.adapter import (
     OTPAdapter,
 )
+from django.shortcuts import get_object_or_404
 
 from backend.srvs.gateway.auth.settings import (
     MERCHANT_LOGIN_REDIRECT_URL,
     SUPPORT_GROUPS,
     SUPPORT_LOGIN_REDIRECT_URL,
 )
+from backend.srvs.gateway.core.exceptions import ReferralLinkNotFound
+from backend.srvs.gateway.core.models import ReferralLink
 
 
 class AccountAdapter(OTPAdapter):
@@ -62,3 +65,19 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # if it does, connect this new social login to the existing user
         sociallogin.connect(request, existing_email.user)
+
+    def populate_user(self, request, sociallogin, data):
+        user = super().populate_user(request, sociallogin, data)
+
+        referral_slug = self.request.COOKIES.get("referral")
+        if not referral_slug:
+            return user
+
+        try:
+            referral: ReferralLink = ReferralLink.objects.get(slug=referral_slug)
+        except ReferralLink.DoesNotExist:
+            raise ReferralLinkNotFound(detail=f"Referral {referral_slug} was not found.")
+
+        user.referral_link = referral
+
+        return user

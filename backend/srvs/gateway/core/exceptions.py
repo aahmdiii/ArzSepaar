@@ -324,6 +324,14 @@ class NoDepositError(APIException):
     default_code = "no_deposit"
 
 
+class ReferralLinkNotFound(APIException):
+    status_code = status.HTTP_404_NOT_FOUND
+    default_detail = (
+        "Referral link does not exist."
+    )
+    default_code = "referral_link_not_found"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,
