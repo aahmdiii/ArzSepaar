@@ -5,7 +5,7 @@ from time import (
 
 from pytoniq_core import (
     Address,
-    Cell
+    Cell,
 )
 from ton import (
     TonlibClient,
@@ -167,7 +167,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 params=params,
             )
             jetton_wallet_address = None
-            for jw in jetton_addresses['jetton_wallets']:
+            for jw in jetton_addresses["jetton_wallets"]:
                 raw_master = Address(jw["jetton"])
                 master = raw_master.to_str(
                     is_user_friendly=True,
@@ -186,13 +186,13 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 to_address=Addr(receiver),
                 jetton_amount=amount,
                 forward_amount=1,
-                response_address=Addr(sender)
+                response_address=Addr(sender),
             )
             query = contract_wallet.create_transfer_message(
                 jetton_wallet_address,
-                to_nano(0.1, 'ton'),
+                to_nano(0.1, "ton"),
                 seq,  # owner wallet seqno
-                payload=body
+                payload=body,
             )
             jettons_boc = query["message"].to_boc(False)
             resp = await self.client.send_boc(jettons_boc)
@@ -321,7 +321,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 currency = "TON"
                 if "destination" not in out or not out["destination"]:
                     continue
-                boc = b64str_to_bytes(out['message_content']['body'])
+                boc = b64str_to_bytes(out["message_content"]["body"])
                 body: Cell = Cell.from_boc(boc)[0]
 
                 op_code = None
@@ -370,7 +370,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             if not in_msg["source"]:
                 return transactions
 
-            boc = b64str_to_bytes(tx["in_msg"]['message_content']['body'])
+            boc = b64str_to_bytes(tx["in_msg"]["message_content"]["body"])
             body: Cell = Cell.from_boc(boc)[0]
 
             sender = ""
@@ -424,11 +424,11 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             url="jetton/wallets",
             params=params,
         )
-        if len(jetton_addresses['jetton_wallets']) < 0:
+        if len(jetton_addresses["jetton_wallets"]) < 0:
             return None, None, None, None, None
 
-        master = Address(jetton_addresses['jetton_wallets'][0]["jetton"]).to_str(1, 1, 1)
-        owner = Address(jetton_addresses['jetton_wallets'][0]["owner"]).to_str(1, 1, 0)
+        master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(1, 1, 1)
+        owner = Address(jetton_addresses["jetton_wallets"][0]["owner"]).to_str(1, 1, 0)
         _ = body_slice.load_bits(64)  # ignore query_id
         amount = body_slice.load_coins()
         raw_wallet = body_slice.load_address()

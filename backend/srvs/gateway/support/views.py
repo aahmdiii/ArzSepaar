@@ -354,7 +354,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
                 shop=shop,
                 currency=Subquery(balances.values("currency")),
             ).annotate(
-                balance=balances.values("balance")
+                balance=balances.values("balance"),
             ).select_related("currency__coin")
             existed_currencies_ids = existed_currencies.values_list("id", flat=True)
 
@@ -362,7 +362,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
                 ~Q(id__in=existed_currencies_ids),
                 shop=shop,
             ).annotate(
-                balance=Value(decimal.Decimal(0))
+                balance=Value(decimal.Decimal(0)),
             ).select_related("currency__coin")
 
             return existed_currencies.union(not_existed_currencies)

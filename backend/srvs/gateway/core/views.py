@@ -40,7 +40,6 @@ from backend.libs.coinmarketcap import (
 )
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
-    LiveCoinWatchError,
 )
 from backend.libs.rabbit import (
     RabbitAdapter,

@@ -188,6 +188,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidPaymentStatus,
     InvalidTransactionHash,
     MultipleDeposit,
+    NoDepositError,
     OTPNotEnabledException,
     PaymentNotConverted,
     ServiceUnavailable,
@@ -195,10 +196,9 @@ from backend.srvs.gateway.core.exceptions import (
     TooManyReferralLinksException,
     TooManyShops,
     TransferToBinanceNotFound,
+    TroubleshootTimeLimitError,
     UnavailableNetwork,
     UnderMinimumAcceptedAmount,
-    TroubleshootTimeLimitError,
-    NoDepositError
 )
 from backend.srvs.gateway.core.settings import (
     ADDRESS_API_URL,
@@ -931,7 +931,7 @@ class ReferralLink(BaseAbstractModel):
     page: CharField[str] = CharField(
         max_length=25,
         choices=PageType.choices,
-        default=PageType.REGISTER,
+        default=PageType.WEBSITE,
         db_index=True,
     )
     shop: ForeignKey[Shop] = ForeignKey(
@@ -3549,8 +3549,8 @@ class Payment(TransactionRequest):
         time_delta = now - last_deposit_time
         if time_delta < timedelta(hours=2):
             raise TroubleshootTimeLimitError(
-                detail='A deposit was recently made. Please wait ' + str(timedelta(hours=2) - time_delta)
-                       + ' then try again.')
+                detail="A deposit was recently made. Please wait " + str(timedelta(hours=2) - time_delta)
+                       + " then try again.")
 
     def troubleshoot(self: Self):
         self.extract_transactions()
@@ -4422,7 +4422,7 @@ class Block(BaseAbstractModel):
             transactions__type__in=(
                 Transaction.Type.COLLECT,
                 Transaction.Type.MANUAL_COLLECT,
-            )
+            ),
         )
         for payment in payments:
             payment: Payment = payment

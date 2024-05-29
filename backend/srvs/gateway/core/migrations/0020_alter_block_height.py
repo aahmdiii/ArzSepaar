@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('core', '0019_supportgroup'),
+        ("core", "0019_supportgroup"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='block',
-            name='height',
+            model_name="block",
+            name="height",
             field=models.DecimalField(decimal_places=0, max_digits=64),
         ),
     ]
