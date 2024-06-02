@@ -901,6 +901,8 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=ton-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - BANK_PRIVATE_KEY=${TON_BANK_PRIVATE_KEY?}
+      - BANK_ADDRESS=${TON_BANK_ADDRESS?}
     depends_on:
       - rabbit
       - ton-api
