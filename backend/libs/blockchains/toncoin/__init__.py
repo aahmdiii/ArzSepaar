@@ -190,7 +190,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             )
             query = contract_wallet.create_transfer_message(
                 jetton_wallet_address,
-                to_nano(0.1, "ton"),
+                to_nano(0.05, "ton"),
                 seq,  # owner wallet seqno
                 payload=body,
             )
