@@ -11,7 +11,7 @@ server {
         add_header Strict-Transport-Security 'max-age=31536000; includeSubDomains; preload';
         add_header Referrer-Policy "strict-origin";
         add_header Permissions-Policy "accelerometer=(),autoplay=(),camera=(),fullscreen=(),geolocation=(),gyroscope=(),magnetometer=(),microphone=(),midi=(),payment=(),usb=()";
-        add_header Content-Security-Policy "default-src 'self'; style-src 'self' ${CONNECT_SRC} 'unsafe-inline'; img-src 'self' ${CONNECT_SRC} assets/; connect-src ${CONNECT_SRC}; script-src 'self' ${CONNECT_SRC}; script-src-elem 'self' ${CONNECT_SRC}; media-src 'self' ${CONNECT_SRC}; font-src 'self' ${CONNECT_SRC}";
+        add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-v083yxXTyMgYHa/tiKY0ozJFi+mKVP6Fir1ybuREdnc=' 'sha256-U1sCjM0W7j+k4NDu9ha/nHsbDRWTtgdVP2APuEEivMg=' ${CONNECT_SRC}; img-src 'self' ${CONNECT_SRC} assets/; connect-src ${CONNECT_SRC}; script-src 'self' 'sha256-AIeDwab4C/hEG15PyfOnYS+nqg9tsZaoR9cFNyxn5EM=' 'sha256-FNN1qF/5KaKKe54b0MSpUae/1SPa+Vjlx4AuyhGGE9A=' ${CONNECT_SRC}; script-src-elem 'self' 'sha256-AIeDwab4C/hEG15PyfOnYS+nqg9tsZaoR9cFNyxn5EM=' 'sha256-FNN1qF/5KaKKe54b0MSpUae/1SPa+Vjlx4AuyhGGE9A=' ${CONNECT_SRC}; media-src 'self' ${CONNECT_SRC}; font-src 'self' ${CONNECT_SRC}; frame-src 'self' https://td.doubleclick.net/";
 
         try_files $uri /index.html;
     }
