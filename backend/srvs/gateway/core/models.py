@@ -1437,6 +1437,10 @@ class Shop(BaseAbstractModel):
         raise NotImplementedError
 
     @property
+    def default_referral_link(self: Self) -> ReferralLink:
+        return ReferralLink.objects.filter(shop=self, default=True).first()
+
+    @property
     def estimated_balance(self: Self) -> dict:
         internal_txs: QuerySet[
             InternalTransaction
@@ -2756,6 +2760,10 @@ class Payment(TransactionRequest):
         ).aggregate(total=Sum("amount"))
 
         return transaction["total"] or 0
+
+    @property
+    def default_referral_link(self: Self) -> str:
+        return self.preliminary_transaction.shop.default_referral_link.slug
 
     @property
     def outcome_amount(self: Self) -> Decimal:

@@ -196,6 +196,7 @@ class PaymentSerializer(BaseSerializer):
             "fee_paid_by_user",
             "coin_code",
             "currency_name",
+            "default_referral_link"
         ]
 
 
