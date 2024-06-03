@@ -83,7 +83,13 @@ services:
     ports:
       - "127.0.0.1:9001:80"
     environment:
+      - STYLE_SRC=${STYLE_SRC}
+      - IMAGE_SRC=${IMAGE_SRC}
       - CONNECT_SRC=${CONNECT_SRC}
+      - SCRIPT_SRC=${SCRIPT_SRC}
+      - MEDIA_SRC=${MEDIA_SRC}
+      - FONT_SRC=${FONT_SRC}
+      - FRAME_SRC=${FRAME_SRC}
       - FRAME_OPTIONS=SAMEORIGIN
     profiles: [ "full", "basic" ]
   support-frontend:
@@ -92,7 +98,13 @@ services:
     ports:
       - "127.0.0.1:9002:80"
     environment:
+      - STYLE_SRC=${STYLE_SRC}
+      - IMAGE_SRC=${IMAGE_SRC}
       - CONNECT_SRC=${CONNECT_SRC}
+      - SCRIPT_SRC=${SCRIPT_SRC}
+      - MEDIA_SRC=${MEDIA_SRC}
+      - FONT_SRC=${FONT_SRC}
+      - FRAME_SRC=${FRAME_SRC}
       - FRAME_OPTIONS=SAMEORIGIN
     profiles: [ "full", "basic" ]
   checkout-frontend:
@@ -101,7 +113,13 @@ services:
     ports:
       - "127.0.0.1:9003:80"
     environment:
+      - STYLE_SRC=${STYLE_SRC}
+      - IMAGE_SRC=${IMAGE_SRC}
       - CONNECT_SRC=${CONNECT_SRC}
+      - SCRIPT_SRC=${SCRIPT_SRC}
+      - MEDIA_SRC=${MEDIA_SRC}
+      - FONT_SRC=${FONT_SRC}
+      - FRAME_SRC=${FRAME_SRC}
       - FRAME_OPTIONS=SAMEORIGIN
     profiles: [ "full", "basic" ]
   embeds-frontend:
@@ -110,7 +128,13 @@ services:
     ports:
       - "127.0.0.1:9004:80"
     environment:
+      - STYLE_SRC=${STYLE_SRC}
+      - IMAGE_SRC=${IMAGE_SRC}
       - CONNECT_SRC=${CONNECT_SRC}
+      - SCRIPT_SRC=${SCRIPT_SRC}
+      - MEDIA_SRC=${MEDIA_SRC}
+      - FONT_SRC=${FONT_SRC}
+      - FRAME_SRC=${FRAME_SRC}
       - FRAME_OPTIONS=Allowall
     profiles: [ "full" ]
   static-api:
