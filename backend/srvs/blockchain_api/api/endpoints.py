@@ -35,7 +35,7 @@ from backend.srvs.blockchain_api.api.models import (
     BlockValidator,
     FeeValidator,
     TransactionQueryValidator,
-    TransactionValidator,
+    TransactionValidator, JettonWalletValidator,
 )
 from backend.srvs.blockchain_api.settings import (
     API_KEY,
@@ -223,4 +223,10 @@ async def post_undelegate(request: Request) -> Response:
 async def get_energy(request: Request) -> Response:
     validated = BalanceValidator(**dict(request.query_params))
     data = await blockchain.get_energy(validated.address)
+    return JSONResponse(data)
+
+
+async def get_jeeton_wallet(request: Request):
+    validated = JettonWalletValidator(**dict(request.query_params))
+    data = await blockchain.get_jeeton_wallet(validated.address)
     return JSONResponse(data)

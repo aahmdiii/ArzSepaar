@@ -309,6 +309,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         shard = int(tx["block_ref"]["shard"], 16)
         seqno = int(tx["block_ref"]["seqno"])
         height = (shard * 10 ** 16) + seqno
+        jetton_wallet = None
         if not from_block:
             for out in tx["out_msgs"]:
                 raw_source = Address(out["source"])
@@ -332,13 +333,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
                 if op_code and body_slice:
                     jetton_wallet = Address(out["destination"]).to_str(1, 1, 0)
-                    master, owner, amount, receiver, currency = self._parse_body(body_slice, jetton_wallet)
-                    if not master:
-                        continue
-                    if master not in CONTRACT_ADDRESSES.values():
-                        return transactions
-                    if sender != owner:  # FAKE Jetton Transfer
-                        return transactions
+                    amount, receiver, currency = self._parse_body(body_slice, jetton_wallet)
                 else:  # It's native coin
                     raw_destination = Address(out["destination"])
                     receiver = raw_destination.to_str(
@@ -358,6 +353,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     "currency": currency,
                     "height": height,
                     "payment": None,
+                    "jetton_wallet_address": jetton_wallet,
                 }
                 transactions.append(transaction)
 
@@ -388,11 +384,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 if op_code != 0x7362d09c:
                     return transactions
                 jetton_wallet = Address(in_msg["source"]).to_str(1, 1, 0)
-                master, owner, amount, sender, currency = self._parse_body(body_slice, jetton_wallet)
-                if master not in CONTRACT_ADDRESSES.values():
-                    return transactions
-                if receiver != owner:  # FAKE Jetton Transfer
-                    return transactions
+                amount, sender, currency = self._parse_body(body_slice, jetton_wallet)
             else:  # It's native coin
                 raw_source = Address(in_msg["source"])
                 sender = raw_source.to_str(
@@ -412,29 +404,38 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 "currency": currency,
                 "height": height,
                 "payment": None,
+                "jetton_wallet_address": jetton_wallet,
             }
             transactions.append(transaction)
         return transactions
 
     def _parse_body(self, body_slice, jetton_wallet: str):
+
+        _ = body_slice.load_bits(64)  # ignore query_id
+        amount = body_slice.load_coins()
+        raw_wallet = body_slice.load_address()
+        if not raw_wallet:
+            return None, None, None
+        wallet = raw_wallet.to_str(1, 1, 0)
+        currency = None
+
+        return amount, wallet, currency
+
+    async def get_jeeton_wallet(self, jetton_wallet_address: str) -> dict | None:
         params = {
-            "address": jetton_wallet,
+            "address": jetton_wallet_address,
         }
         jetton_addresses = self._rest.get(
             url="jetton/wallets",
             params=params,
         )
         if len(jetton_addresses["jetton_wallets"]) < 0:
-            return None, None, None, None, None
+            return None
 
         master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(1, 1, 1)
         owner = Address(jetton_addresses["jetton_wallets"][0]["owner"]).to_str(1, 1, 0)
-        _ = body_slice.load_bits(64)  # ignore query_id
-        amount = body_slice.load_coins()
-        raw_wallet = body_slice.load_address()
-        if not raw_wallet:
-            return None, None, None, None, None
-        wallet = raw_wallet.to_str(1, 1, 0)
-        currency = CONTRACT_ADDRESSES_REVERSED.get(master)
 
-        return master, owner, amount, wallet, currency
+        return {
+            "master": master,
+            "owner": owner,
+        }

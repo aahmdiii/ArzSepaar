@@ -26,3 +26,7 @@ class BalanceValidator(PydanticValidator):
 class TransactionQueryValidator(PydanticValidator):
     address: str = None
     tx_hash: str = None
+
+
+class JettonWalletValidator(PydanticValidator):
+    address: str = None

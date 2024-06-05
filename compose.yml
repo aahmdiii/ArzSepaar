@@ -1204,7 +1204,8 @@ services:
       - gateway-private
     profiles: [ "full", "doge" ]
   ton-extractor:
-    <<: *extractor
+    <<: *common
+    image: ${REGISTRY_URL}/ton-extractor:${DEV_IMAGE_TAG}
     environment:
       - BLOCKCHAIN_API_URL=http://ton-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0

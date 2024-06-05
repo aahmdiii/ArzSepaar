@@ -103,6 +103,10 @@ class BlockchainClient:
         result = self.rest.get(url=f"/energy/?address={address}")
         return result
 
+    def get_jetton_wallet(self,jetton_wallet_address):
+        result = self.rest.get(url=f"/jetton/?address={jetton_wallet_address}")
+        return result
+
 
 class AsyncBlockchainClient:
     def __init__(self: Self, rabbit_url: str, queue: str) -> None:
