@@ -639,7 +639,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Russian Federation",
+      "language": "English"
     }
   },
   {
@@ -671,7 +673,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Russian Federation",
+      "language": "English"
     }
   },
   {
@@ -707,7 +711,9 @@
           "sale"
         ]
       ],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Russian Federation",
+      "language": "English"
     }
   },
   {
@@ -724,7 +730,7 @@
       "date_joined": "2024-04-21T09:31:27.199Z",
       "username": "votakovmaksim20",
       "email": "votakovmaksim20@gmail.com",
-      "phone": null,
+      "phone": "+66979756297",
       "allowed_ip": null,
       "company": "",
       "referral_link": null,
@@ -739,7 +745,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Thailand",
+      "language": "English"
     }
   },
   {
@@ -771,7 +779,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Thailand",
+      "language": "English"
     }
   },
   {
@@ -807,7 +817,9 @@
           "support"
         ]
       ],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Viet Nam",
+      "language": "English"
     }
   },
   {
@@ -839,7 +851,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Thailand",
+      "language": "English"
     }
   },
   {
@@ -871,7 +885,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Russian Federation",
+      "language": "English"
     }
   },
   {
@@ -903,7 +919,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Viet Nam",
+      "language": "English"
     }
   },
   {
@@ -935,7 +953,9 @@
       "kyc_applicant_id": null,
       "telegram_chat_id": null,
       "groups": [],
-      "user_permissions": []
+      "user_permissions": [],
+      "country": "Russian Federation",
+      "language": "English"
     }
   },
   {
