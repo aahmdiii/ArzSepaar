@@ -38,18 +38,16 @@ const Payment = () => {
             <ContentTwo>
               <Stack sx={{ display: { xs: 'none', lg: 'block' } }}>
                 <Stack>
-                  <Typography
-                    variant={'xxLargeMedium'}
-                    color={'tertiary.600'}
-                    mb={'30px'}
-                  >
-                    {paymentInfo.shop_name}
-                  </Typography>
+                  <a style={{textDecoration: 'none'}} target="_blank" href={`${import.meta.env.VITE_AUTH}ref/${paymentInfo.default_referral_slug}/`}>
+                    <Typography variant="xxLargeMedium" color="tertiary.600" mb="30px">
+                      {paymentInfo.shop_name}
+                    </Typography>
+                  </a>
                   <Typography
                     variant={'xxSmallMedium'}
                     color={'primary.contrastText'}
                     component={'p'}
-                    padding={{ lg: '0 24px 20px 0', xl: '0 55px 20px 0' }}
+                    padding={{lg: '0 24px 20px 0', xl: '0 55px 20px 0'}}
                   >
                     The address is valid for the specified period only
                   </Typography>
