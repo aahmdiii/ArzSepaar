@@ -1214,7 +1214,7 @@
         "eBay"
       ],
       "slug": "my-link",
-      "default": false,
+      "default": true,
       "visited_count": 1,
       "is_deleted": false
     }
@@ -1231,7 +1231,7 @@
         "Walmart"
       ],
       "slug": "my-link3",
-      "default": false,
+      "default": true,
       "visited_count": 0,
       "is_deleted": false
     }
@@ -1248,7 +1248,7 @@
         "Adidas"
       ],
       "slug": "my-link2",
-      "default": false,
+      "default": true,
       "visited_count": 0,
       "is_deleted": false
     }

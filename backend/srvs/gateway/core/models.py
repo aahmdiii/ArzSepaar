@@ -2762,7 +2762,7 @@ class Payment(TransactionRequest):
         return transaction["total"] or 0
 
     @property
-    def default_referral_link(self: Self) -> str:
+    def default_referral_slug(self: Self) -> str:
         return self.preliminary_transaction.shop.default_referral_link.slug
 
     @property
