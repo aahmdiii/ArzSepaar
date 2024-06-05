@@ -26,8 +26,6 @@ python_sources(
         "//:poetry#python-telegram-bot",
         "//:poetry#emoji",
         "//:poetry#django-debug-toolbar",
-        "//:poetry#iso639-lang",
-        "//:poetry#pycountry-convert",
 
         "backend/clients/binance",
         "backend/clients/crystal_intelligence",
