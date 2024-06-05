@@ -23,6 +23,8 @@ const Details = () => {
     date_joined: '',
     phone: '',
     invitee: '',
+    language: '',
+    country: ''
   });
   const { mutate: getUser, isLoading } = useMutation(usersApi.useUsersApiWithId);
   const { mutate: postApprove, isLoading: approveLoading } = useMutation(usersApi.usePostApprove);
@@ -44,6 +46,8 @@ const Details = () => {
             date_joined: '',
             phone: '',
             invitee: '',
+            language: '',
+            country: ''
           };
           data.date_joined = moment(
             new Date(data.date_joined).toISOString()
@@ -56,6 +60,8 @@ const Details = () => {
           listUser.status = data.status;
           listUser.phone = data.phone ? data.phone : '-';
           listUser.invitee = data.invitee ? data.invitee : '-';
+          listUser.language = data.language ? data.language : '-';
+          listUser.country = data.country ? data.country : '-';
           listUser.date_joined = data.date_joined;
           setDataUser(listUser);
         },
@@ -68,6 +74,8 @@ const Details = () => {
     first_name: 'First name',
     last_name: 'Last name',
     phone: 'Phone',
+    language: 'Language',
+    country: 'Country',
     email: 'Email',
     is_active: 'Active',
     status: 'Status',
