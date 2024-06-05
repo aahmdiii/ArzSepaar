@@ -127,8 +127,6 @@ INSTALLED_APPS = [
     "phonenumber_field",
     "backend.srvs.gateway.core",
     # "easyaudit",
-    "pycountry_convert",
-    "iso639",
 ]
 
 MIDDLEWARE = [

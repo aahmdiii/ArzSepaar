@@ -5,11 +5,8 @@ from __future__ import (
 import decimal
 import time
 import pytz
-import pycountry_convert
 import contextlib
-from iso639 import (
-    Lang,
-)
+
 from datetime import (
     date,
     datetime,
@@ -781,12 +778,9 @@ class User(AbstractUser):
 
                     self.first_name = result["info"]["firstNameEn"]
                     self.last_name = result["info"]["lastNameEn"]
-                    self.language = Lang(result["lang"]).name
+                    self.language = result["lang"]
                     self.phone = result["phone"]
-
-                    country_alpha2 = pycountry_convert.country_alpha3_to_country_alpha2(result["info"]["country"])
-                    country_name = pycountry_convert.country_alpha2_to_country_name(country_alpha2)
-                    self.country = country_name
+                    self.country = result["info"]["country"]
                 else:
                     self.kyc_disapproved_at = timezone.now()
                     self.status = self.Status.DISAPPROVED
