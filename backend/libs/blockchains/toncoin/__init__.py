@@ -312,8 +312,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         height = (shard * 10 ** 16) + seqno
         jetton_wallet = None
         if not from_block:
-            if not tx['in_msg']['init_state'] and len(tx["out_msgs"]) > 0:
-                return transactions
             for out in tx["out_msgs"]:
                 raw_source = Address(out["source"])
                 sender = raw_source.to_str(
@@ -341,9 +339,11 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                         if not master:
                             continue
                         if master not in CONTRACT_ADDRESSES.values():
-                            return transactions
+                            continue
                         if sender != owner:  # FAKE Jetton Transfer
-                            return transactions
+                            continue
+                        if not tx['in_msg']['init_state'] and currency != "TON":
+                            continue
                 else:  # It's native coin
                     raw_destination = Address(out["destination"])
                     receiver = raw_destination.to_str(
