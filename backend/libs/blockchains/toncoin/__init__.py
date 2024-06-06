@@ -233,6 +233,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         for tx in account_txs["transactions"]:
             if "in_msg" not in tx or "out_msgs" not in tx:
                 continue
+
             parse_tx = self._parse_tx(tx)
             if len(parse_tx) != 0:
                 transactions += parse_tx
@@ -311,6 +312,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         height = (shard * 10 ** 16) + seqno
         jetton_wallet = None
         if not from_block:
+            if not tx['in_msg']['init_state'] and len(tx["out_msgs"]) > 0:
+                return transactions
             for out in tx["out_msgs"]:
                 raw_source = Address(out["source"])
                 sender = raw_source.to_str(
@@ -333,7 +336,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
                 if op_code and body_slice:
                     jetton_wallet = Address(out["destination"]).to_str(1, 1, 0)
-                    amount, receiver, currency = self._parse_body(body_slice, jetton_wallet)
+                    amount, receiver, currency, master, owner = self._parse_body(body_slice, jetton_wallet, from_block)
+                    if not from_block:
+                        if not master:
+                            continue
+                        if master not in CONTRACT_ADDRESSES.values():
+                            return transactions
+                        if sender != owner:  # FAKE Jetton Transfer
+                            return transactions
                 else:  # It's native coin
                     raw_destination = Address(out["destination"])
                     receiver = raw_destination.to_str(
@@ -378,13 +388,24 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             ihr_fee = int(in_msg["ihr_fee"])
             total_fees = int(tx["total_fees"])
 
+            op_code = None
+            body_slice = None
             if len(body.bits) >= 32:
+                body_slice = body.begin_parse()
+                op_code = body_slice.load_uint(32)
+
+            if op_code and body_slice:
                 body_slice = body.begin_parse()
                 op_code = body_slice.load_uint(32)
                 if op_code != 0x7362d09c:
                     return transactions
                 jetton_wallet = Address(in_msg["source"]).to_str(1, 1, 0)
-                amount, sender, currency = self._parse_body(body_slice, jetton_wallet)
+                amount, sender, currency, master, owner = self._parse_body(body_slice, jetton_wallet, from_block)
+                if not from_block:
+                    if master not in CONTRACT_ADDRESSES.values():
+                        return transactions
+                    if receiver != owner:  # FAKE Jetton Transfer
+                        return transactions
             else:  # It's native coin
                 raw_source = Address(in_msg["source"])
                 sender = raw_source.to_str(
@@ -409,17 +430,33 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             transactions.append(transaction)
         return transactions
 
-    def _parse_body(self, body_slice, jetton_wallet: str):
+    def _parse_body(self, body_slice, jetton_wallet: str, from_block=False):
+        master = None
+        owner = None
+        currency = None
+        if not from_block:
+            params = {
+                "address": jetton_wallet,
+            }
+            jetton_addresses = self._rest.get(
+                url="jetton/wallets",
+                params=params,
+            )
+            if len(jetton_addresses["jetton_wallets"]) < 0:
+                return None, None, None, None, None
+
+            master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(1, 1, 1)
+            owner = Address(jetton_addresses["jetton_wallets"][0]["owner"]).to_str(1, 1, 0)
+            currency = CONTRACT_ADDRESSES_REVERSED.get(master)
 
         _ = body_slice.load_bits(64)  # ignore query_id
         amount = body_slice.load_coins()
         raw_wallet = body_slice.load_address()
         if not raw_wallet:
-            return None, None, None
+            return None, None, None, master, owner
         wallet = raw_wallet.to_str(1, 1, 0)
-        currency = None
 
-        return amount, wallet, currency
+        return amount, wallet, currency, master, owner
 
     async def get_jeeton_wallet(self, jetton_wallet_address: str) -> dict | None:
         params = {
