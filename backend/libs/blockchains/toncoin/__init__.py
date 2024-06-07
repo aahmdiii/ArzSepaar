@@ -349,8 +349,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                             continue
                         if sender != owner:  # FAKE Jetton Transfer
                             continue
-                        if not tx['in_msg']['init_state'] and currency != "TON":
-                            continue
                 else:  # It's native coin
                     raw_destination = Address(out["destination"])
                     receiver = raw_destination.to_str(
