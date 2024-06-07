@@ -449,7 +449,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 url="jetton/wallets",
                 params=params,
             )
-            if len(jetton_addresses["jetton_wallets"]) < 0:
+            if len(jetton_addresses["jetton_wallets"]) == 0:
                 return None, None, None, None, None
 
             master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(1, 1, 1)
