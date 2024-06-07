@@ -201,7 +201,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         if json_resp["@type"] != "ok":
             raise Exception("The TON network reject the transaction")
 
-        for _ in range(10):
+        for _ in range(20):
             sleep(10)
             await self.client.init_tonlib()
             wallet = await self.client.import_wallet(priv_key)
