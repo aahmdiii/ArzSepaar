@@ -245,10 +245,17 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "hash": tx_hash,
             "sort": "desc",
         }
-        tx_data = self._rest.get(url="transactions", params=params)
-        tx = tx_data["transactions"][0]
+
+        tx = None
+        for _ in range(4):
+            tx_data = self._rest.get(url="transactions", params=params)
+            if tx_data["transactions"]:
+                tx = tx_data["transactions"][0]
+                break
+            sleep(5)
+
         transactions = []
-        if "in_msg" not in tx or "out_msgs" not in tx:
+        if not tx or "in_msg" not in tx or "out_msgs" not in tx:
             return []
         parse_tx = self._parse_tx(tx)
         if len(parse_tx) != 0:
