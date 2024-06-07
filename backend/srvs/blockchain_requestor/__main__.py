@@ -1,5 +1,3 @@
-from time import sleep
-
 from backend.clients.blockchain import (
     BlockchainClient,
 )
@@ -64,17 +62,7 @@ def callback(request: Request):
             case "send_transaction":
                 transaction: PrivateTransaction = request["payload"]
                 result = send_transaction(blockchain, transaction)
-                transactions = None
-                for _ in range(3):
-                    transactions = blockchain.get_transaction(result["tx_hash"])
-                    if not transactions:
-                        sleep(5)
-                        continue
-
-                if not transactions:
-                    raise Exception("No transactions")
-
-                new_transaction = transactions[0]
+                new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
@@ -127,17 +115,7 @@ def callback(request: Request):
                     transaction=_transaction,
                 )
 
-                transactions = None
-                for _ in range(3):
-                    transactions = blockchain.get_transaction(result["tx_hash"])
-                    if not transactions:
-                        sleep(5)
-                        continue
-
-                if not transactions:
-                    raise Exception("No transactions")
-
-                new_transaction = transactions[0]
+                new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
