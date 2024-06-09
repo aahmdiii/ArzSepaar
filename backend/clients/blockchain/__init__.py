@@ -107,6 +107,10 @@ class BlockchainClient:
         result = self.rest.get(url=f"/jetton/?address={jetton_wallet_address}")
         return result
 
+    def get_adjacent_transaction(self,tx_hash):
+        result = self.rest.get(url=f"/adjacent-transaction/?tx_hash={tx_hash}")
+        return result
+
 
 class AsyncBlockchainClient:
     def __init__(self: Self, rabbit_url: str, queue: str) -> None:

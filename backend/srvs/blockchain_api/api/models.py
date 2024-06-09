@@ -30,3 +30,7 @@ class TransactionQueryValidator(PydanticValidator):
 
 class JettonWalletValidator(PydanticValidator):
     address: str = None
+
+
+class AdjacentTransaction(PydanticValidator):
+    tx_hash: str = None

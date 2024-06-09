@@ -16,7 +16,8 @@ from backend.srvs.blockchain_api.api.endpoints import (
     post_delegate,
     post_transaction,
     post_undelegate,
-    get_jeeton_wallet
+    get_jeeton_wallet,
+    get_adjacent_transaction
 )
 
 routes = [
@@ -34,4 +35,5 @@ routes = [
     Route(path="/undelegate/", endpoint=post_undelegate, methods=["POST"]),
     Route(path="/energy/", endpoint=get_energy, methods=["GET"]),
     Route(path="/jetton/", endpoint=get_jeeton_wallet, methods=["GET"]),
+    Route(path="/adjacent-transaction/", endpoint=get_adjacent_transaction, methods=["GET"]),
 ]

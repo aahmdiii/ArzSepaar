@@ -481,3 +481,15 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "master": master,
             "owner": owner,
         }
+
+    async def get_adjacent_tx(self, tx_hash: str) -> dict:
+        params = {
+            "hash": tx_hash,
+        }
+        adjacent_tx = self._rest.get(
+            url="adjacentTransactions",
+            params=params,
+        )
+        return {
+            "tx_hash": adjacent_tx['transactions'][0]['hash']
+        }

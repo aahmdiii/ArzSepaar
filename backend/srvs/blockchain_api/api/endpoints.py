@@ -35,7 +35,7 @@ from backend.srvs.blockchain_api.api.models import (
     BlockValidator,
     FeeValidator,
     TransactionQueryValidator,
-    TransactionValidator, JettonWalletValidator,
+    TransactionValidator, JettonWalletValidator, AdjacentTransaction,
 )
 from backend.srvs.blockchain_api.settings import (
     API_KEY,
@@ -230,3 +230,9 @@ async def get_jeeton_wallet(request: Request):
     validated = JettonWalletValidator(**dict(request.query_params))
     data = await blockchain.get_jeeton_wallet(validated.address)
     return JSONResponse(data)
+
+
+async def get_adjacent_transaction(request: Request):
+    validated = AdjacentTransaction(**dict(request.query_params))
+    adjacent_tx = await blockchain.get_adjacent_tx(validated.tx_hash)
+    return JSONResponse(adjacent_tx)

@@ -114,6 +114,8 @@ def callback(request: Request):
                     priv_key=BANK_PRIVATE_KEY,
                     transaction=_transaction,
                 )
+                if "ton" in BLOCKCHAIN_REQUESTS_QUEUE:
+                    result = blockchain.get_adjacent_transaction(result["tx_hash"])
 
                 new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
                 new_transaction = dict(new_transaction) | {
