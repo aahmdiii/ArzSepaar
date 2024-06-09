@@ -108,7 +108,8 @@ class BlockchainClient:
         return result
 
     def get_adjacent_transaction(self,tx_hash):
-        result = self.rest.get(url=f"/adjacent-transaction/?tx_hash={tx_hash}")
+        safe_tx_hash = urllib.parse.quote(tx_hash)
+        result = self.rest.get(url=f"/adjacent-transaction/?tx_hash={safe_tx_hash}")
         return result
 
 
