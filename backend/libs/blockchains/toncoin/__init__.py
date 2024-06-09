@@ -210,6 +210,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             },
         )
         _hash = response["message_hash"]
+        sleep(60)
         return _hash
 
     async def get_fee(self: Self, token: str = None) -> int:
