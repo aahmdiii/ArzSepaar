@@ -12,7 +12,7 @@ from ton import (
 )
 from tonsdk.contract.token.ft import JettonWallet
 from tonsdk.contract.wallet import Wallets, WalletVersionEnum
-from tonsdk.utils import to_nano, Address as Addr, b64str_to_bytes
+from tonsdk.utils import to_nano, Address as Addr, b64str_to_bytes, bytes_to_b64str
 from typing_extensions import (
     Self,
 )
@@ -143,22 +143,35 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         if balance < amount:
             raise Exception("Not enough fund")
 
+        _, _, _, contract_wallet = Wallets.from_mnemonics(
+            priv_key.split(" "), WalletVersionEnum.v3r2, 0)
+        seq = await wallet.seqno()
+
         if currency == "TON":
             if balance == amount:
-                resp = await wallet.transfer(
-                    receiver,
+                query = contract_wallet.create_transfer_message(
+                    to_addr=receiver,
                     amount=0,
-                    send_mode=128,
-                    allow_send_to_uninited=True,
+                    seqno=seq,
+                    send_mode=128
                 )
+                boc = query["message"].to_boc(False)
+                response = self._rest.post(url="message", data={
+                    "boc": bytes_to_b64str(boc)
+                })
+                _hash = response["message_hash"]
             else:
-                resp = await wallet.transfer(receiver, amount=amount, allow_send_to_uninited=True)
+                query = contract_wallet.create_transfer_message(
+                    receiver,
+                    amount,
+                    seq,
+                )
+                boc = query["message"].to_boc(False)
+                response = self._rest.post(url="message", data={
+                    "boc": bytes_to_b64str(boc)
+                })
+                _hash = response["message_hash"]
         else:
-
-            _, _, _, contract_wallet = Wallets.from_mnemonics(
-                priv_key.split(" "), WalletVersionEnum.v3r2, 0)
-            seq = await wallet.seqno()
-
             params = {
                 "owner_address": sender,
             }
@@ -195,25 +208,12 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 payload=body,
             )
             jettons_boc = query["message"].to_boc(False)
-            resp = await self.client.send_boc(jettons_boc)
+            response = self._rest.post(url="message", data={
+                "boc": bytes_to_b64str(jettons_boc)
+            })
+            _hash = response["message_hash"]
 
-        json_resp = resp.to_json()
-        if json_resp["@type"] != "ok":
-            raise Exception("The TON network reject the transaction")
-
-        for _ in range(20):
-            sleep(10)
-            await self.client.init_tonlib()
-            wallet = await self.client.import_wallet(priv_key)
-            receipt = await wallet.get_state()
-            new_hash = receipt.last_transaction_id.to_json()["hash"]
-
-            if new_hash == old_hash:
-                continue
-
-            return new_hash
-
-        raise Exception("fail to fetch transaction hash")
+        return _hash
 
     async def get_fee(self: Self, token: str = None) -> int:
         return 50000000
