@@ -209,9 +209,17 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 "boc": bytes_to_b64str(boc),
             },
         )
-        _hash = response["message_hash"]
+        msg_hash = response["message_hash"]
         sleep(60)
-        return _hash
+        params = {
+            "msg_hash": msg_hash,
+            "direction": "in",
+        }
+        tx_info = self._rest.get(
+            url="transactionsByMessage",
+            params=params,
+        )
+        return tx_info['transactions'][0]['hash']
 
     async def get_fee(self: Self, token: str = None) -> int:
         return 50000000
