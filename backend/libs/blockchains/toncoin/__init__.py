@@ -134,8 +134,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         await self.client.init_tonlib()
         wallet = await self.client.import_wallet(priv_key)
         balance = await self.get_balance(sender)
-        receipt = await wallet.get_state()
-        old_hash = receipt.last_transaction_id.to_json()["hash"]
 
         if balance == 0:
             raise Exception("Balance is 0")
@@ -144,7 +142,10 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             raise Exception("Not enough fund")
 
         _, _, _, contract_wallet = Wallets.from_mnemonics(
-            priv_key.split(" "), WalletVersionEnum.v3r2, 0)
+            priv_key.split(" "),
+            WalletVersionEnum.v3r2,
+            0,
+        )
         seq = await wallet.seqno()
 
         if currency == "TON":
@@ -153,12 +154,15 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     to_addr=receiver,
                     amount=0,
                     seqno=seq,
-                    send_mode=128
+                    send_mode=128,
                 )
                 boc = query["message"].to_boc(False)
-                response = self._rest.post(url="message", data={
-                    "boc": bytes_to_b64str(boc)
-                })
+                response = self._rest.post(
+                    url="message",
+                    data={
+                        "boc": bytes_to_b64str(boc),
+                    },
+                )
                 _hash = response["message_hash"]
             else:
                 query = contract_wallet.create_transfer_message(
@@ -167,9 +171,12 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     seq,
                 )
                 boc = query["message"].to_boc(False)
-                response = self._rest.post(url="message", data={
-                    "boc": bytes_to_b64str(boc)
-                })
+                response = self._rest.post(
+                    url="message",
+                    data={
+                        "boc": bytes_to_b64str(boc),
+                    },
+                )
                 _hash = response["message_hash"]
         else:
             params = {
@@ -208,9 +215,12 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 payload=body,
             )
             jettons_boc = query["message"].to_boc(False)
-            response = self._rest.post(url="message", data={
-                "boc": bytes_to_b64str(jettons_boc)
-            })
+            response = self._rest.post(
+                url="message",
+                data={
+                    "boc": bytes_to_b64str(jettons_boc),
+                },
+            )
             _hash = response["message_hash"]
 
         return _hash
