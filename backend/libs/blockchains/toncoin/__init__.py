@@ -131,8 +131,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         currency: str = None,
         memo: int = None,
     ) -> str:
-        await self.client.init_tonlib()
-        wallet = await self.client.import_wallet(priv_key)
         balance = await self.get_balance(sender)
 
         if balance == 0:
@@ -146,7 +144,11 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             WalletVersionEnum.v3r2,
             0,
         )
-        seq = await wallet.seqno()
+        params = {
+            "address": sender,
+        }
+        wallet_info = self._rest.get(url="wallet", params=params)
+        seq = wallet_info['seqno']
 
         if currency == "TON":
             if balance == amount:
@@ -157,13 +159,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     send_mode=128,
                 )
                 boc = query["message"].to_boc(False)
-                response = self._rest.post(
-                    url="message",
-                    data={
-                        "boc": bytes_to_b64str(boc),
-                    },
-                )
-                _hash = response["message_hash"]
             else:
                 query = contract_wallet.create_transfer_message(
                     receiver,
@@ -171,13 +166,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     seq,
                 )
                 boc = query["message"].to_boc(False)
-                response = self._rest.post(
-                    url="message",
-                    data={
-                        "boc": bytes_to_b64str(boc),
-                    },
-                )
-                _hash = response["message_hash"]
         else:
             params = {
                 "owner_address": sender,
@@ -214,15 +202,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 seq,  # owner wallet seqno
                 payload=body,
             )
-            jettons_boc = query["message"].to_boc(False)
-            response = self._rest.post(
-                url="message",
-                data={
-                    "boc": bytes_to_b64str(jettons_boc),
-                },
-            )
-            _hash = response["message_hash"]
-
+            boc = query["message"].to_boc(False)
+        response = self._rest.post(
+            url="message",
+            data={
+                "boc": bytes_to_b64str(boc),
+            },
+        )
+        _hash = response["message_hash"]
         return _hash
 
     async def get_fee(self: Self, token: str = None) -> int:
