@@ -148,7 +148,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "address": sender,
         }
         wallet_info = self._rest.get(url="wallet", params=params)
-        seq = wallet_info['seqno']
+        seq = wallet_info.get('seqno') or 0
 
         if currency == "TON":
             if balance == amount:
