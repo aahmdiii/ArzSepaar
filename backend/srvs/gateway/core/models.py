@@ -229,6 +229,7 @@ from backend.srvs.gateway.core.settings import (
     SUMSUB_LEVEL_NAME,
     SUMSUB_SECRET_KEY,
     TELEGRAM_BOT_TOKEN,
+    TROUBLESHOOT_MINIMUM_TIMELIMIT,
 )
 from backend.srvs.gateway.core.utils import (
     random_hmac_secret,
@@ -3549,9 +3550,9 @@ class Payment(TransactionRequest):
 
         now = datetime.utcnow().replace(tzinfo=pytz.UTC)
         time_delta = now - last_deposit_time
-        if time_delta < timedelta(hours=2):
+        if time_delta < timedelta(hours=TROUBLESHOOT_MINIMUM_TIMELIMIT):
             raise TroubleshootTimeLimitError(
-                detail="A deposit was recently made. Please wait " + str(timedelta(hours=2) - time_delta)
+                detail="A deposit was recently made. Please wait " + str(timedelta(hours=TROUBLESHOOT_MINIMUM_TIMELIMIT) - time_delta)
                        + " then try again.")
 
     def troubleshoot(self: Self):
