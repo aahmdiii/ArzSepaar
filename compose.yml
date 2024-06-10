@@ -282,6 +282,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   gateway-public:
     <<: *gateway
@@ -348,6 +349,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   gateway-merchant:
     <<: *gateway
@@ -420,6 +422,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   gateway-support:
     <<: *gateway
@@ -490,6 +493,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   gateway-admin:
     <<: *gateway
@@ -558,6 +562,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   gateway-auth:
     <<: *gateway
@@ -628,6 +633,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   gateway-doc:
     <<: *gateway
@@ -691,6 +697,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   gateway-migrate:
     <<: *gateway
@@ -753,6 +760,7 @@ services:
       - KYT_MAX_ACCEPTABLE_RISK_SCORE=${KYT_MAX_ACCEPTABLE_RISK_SCORE:-0.3}
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
+      - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-2}
     profiles: [ "full", "basic" ]
   btc-api:
     <<: *blockchain-api
