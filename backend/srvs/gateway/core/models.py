@@ -2198,11 +2198,9 @@ class Invoice(PreliminaryTransaction):
                 "'fixed_rate' can not be false when 'fee_paid_by_user' is true",
             )
 
-        estimated_value = (self.amount * self.currency.coin.price) / (
-            10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
-        )
-        if estimated_value > MAX_ESTIMATED_AMOUNT:
-            raise AmountTooHigh
+        max_coin_amount = (MAX_ESTIMATED_AMOUNT * (10 ** PRICE_DECIMALS)) / self.currency.coin.price
+        if self.amount / (10 ** self.currency.coin.decimals) > max_coin_amount:
+            raise AmountTooHigh(detail=f"Amount should be less than {max_coin_amount:.6f} {self.currency.coin.name}.")
 
         super().save(*args, **kwargs)
 
