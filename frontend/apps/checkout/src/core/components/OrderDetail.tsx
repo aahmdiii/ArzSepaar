@@ -11,10 +11,10 @@ import {Separator} from '@new-zion/theme-ui';
 type Props = {
   shopName: string;
   amount: number;
-  currency:string;
-  network_token_standard?: string
+  currency?:string;
+  coin_code?: string
 };
-const OrderDetail: FC<Props> = ({ shopName, amount,currency, network_token_standard }) => {
+const OrderDetail: FC<Props> = ({ shopName, amount,currency, coin_code }) => {
   const {loading} = useContext(LoadingContext);
   return (
     <>
@@ -77,7 +77,7 @@ const OrderDetail: FC<Props> = ({ shopName, amount,currency, network_token_stand
                   sx={{ fontWeight: 400 }}
                 >
                   {currency}
-                  {` (${network_token_standard})`}
+                  {` (${coin_code})`}
                 </Typography>
               </Box>
             </Box>

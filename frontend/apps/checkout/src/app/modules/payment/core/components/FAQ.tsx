@@ -7,10 +7,10 @@ import {
 } from '@checkout/app/modules/payment/core/styled';
 import { FC, useState } from 'react';
 type Props = {
-  currency: string;
+  coin_code: string;
   network_token_standard: string
 };
-const FAQ:FC<Props> = ({currency, network_token_standard}) => {
+const FAQ:FC<Props> = ({coin_code, network_token_standard}) => {
   // ---------------------------- variables --------------------------
   const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
@@ -33,7 +33,7 @@ const FAQ:FC<Props> = ({currency, network_token_standard}) => {
       </Box>
       <Typography>
           After sending <span translate='no'>
-        {currency}
+        {coin_code}
         {network_token_standard ? ` (${network_token_standard})` : ''}
       </span>, you should wait for 30 confirmations of the
         blockchain. On average, one confirmation takes 10-60 minutes. As soon as
