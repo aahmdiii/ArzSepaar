@@ -42,6 +42,8 @@ from backend.srvs.gateway.core.settings import (
 
 class BaseShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
+    network_name = ReadOnlyField(source="currency.network.name")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
     coin_name = ReadOnlyField(source="currency.coin.name")
     currency_name = ReadOnlyField(source="currency.name")
     name = CharField(source="currency.name")
@@ -52,6 +54,8 @@ class BaseShopCurrencySerializer(BaseSerializer):
         model = ShopCurrency
         fields = [
             "currency_id",
+            "network_name",
+            "network_token_standard",
             "coin_name",
             "currency_name",
             "name",
