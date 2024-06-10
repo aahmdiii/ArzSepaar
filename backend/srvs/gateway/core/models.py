@@ -4397,10 +4397,10 @@ class Block(BaseAbstractModel):
                 },
             )
 
-        log.log("height: " + str(self.height))
-        log.log("date: " + str(self.date))
-        log.log("network: " + str(self.date))
-        log.log("active_wallets: " + str(active_wallets))
+        log.info("height: " + str(self.height))
+        log.info("date: " + str(self.date))
+        log.info("network: " + str(self.date))
+        log.info("active_wallets: " + str(active_wallets))
 
         if len(active_wallets) == 0:
             return
