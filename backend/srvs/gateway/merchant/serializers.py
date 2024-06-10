@@ -18,7 +18,7 @@ from rest_framework.fields import (
     SerializerMethodField,
     SlugField,
     URLField,
-    UUIDField,
+    UUIDField, ReadOnlyField,
 )
 from rest_framework.relations import (
     PrimaryKeyRelatedField,
@@ -224,6 +224,9 @@ class ShopTotalInvoicesDigestSerializer(Serializer):
 class ShopCurrencySerializer(BaseSerializer):
     id = UUIDField(source="currency.id", read_only=True)
     name = CharField(source="currency.name", read_only=True)
+    network_name = ReadOnlyField(source="currency.network.name")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
     popular = CharField(source="currency.popular", read_only=True)
     stable = CharField(source="currency.stable", read_only=True)
     fee = DecimalField(
@@ -244,6 +247,9 @@ class ShopCurrencySerializer(BaseSerializer):
         fields = [
             "id",
             "name",
+            "network_name",
+            "network_token_standard",
+            "coin_name",
             "popular",
             "stable",
             "active",
@@ -263,6 +269,9 @@ class InvoiceSerializer(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
+    network_name = ReadOnlyField(source="currency.network.name")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
     reference: CharField = CharField(read_only=True)
 
     class Meta:
@@ -271,6 +280,9 @@ class InvoiceSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "amount",
             "currency",
+            "network_name",
+            "network_token_standard",
+            "coin_name",
             "order_description",
             "order_id",
             "fixed_rate",
@@ -306,6 +318,9 @@ class PaymentSerializer(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
+    network_name = ReadOnlyField(source="currency.network.name")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
@@ -367,6 +382,9 @@ class PaymentSerializer(BaseSerializer):
             "status",
             "address",
             "currency",
+            "network_name",
+            "network_token_standard",
+            "coin_name",
             "amount",
             "received_amount",
             "outcome_amount",

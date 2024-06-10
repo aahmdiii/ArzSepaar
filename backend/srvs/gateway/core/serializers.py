@@ -5,7 +5,7 @@ from rest_framework.fields import (
     DictField,
     FloatField,
     IntegerField,
-    UUIDField,
+    UUIDField, ReadOnlyField,
 )
 from rest_framework.serializers import (
     ModelSerializer,
@@ -65,6 +65,9 @@ class BaseInvoiceSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     currency: CharField = CharField(source="currency.name")
+    network_name = ReadOnlyField(source="currency.network.name")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
 
     class Meta:
         model = Invoice
@@ -75,6 +78,9 @@ class BaseInvoiceSerializer(BaseSerializer):
             "order_description",
             "amount",
             "currency",
+            "network_name",
+            "network_token_standard",
+            "coin_name",
         ]
 
 

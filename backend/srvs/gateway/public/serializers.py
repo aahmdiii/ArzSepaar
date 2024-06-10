@@ -413,6 +413,9 @@ class PaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
+    network_name = ReadOnlyField(source="currency.network.name")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
     address: CharField = CharField(source="wallet.address")
     due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
     default_referral_slug: CharField = CharField(allow_null=True)
@@ -431,6 +434,9 @@ class PaymentSerializer(BaseSerializer):
             "status",
             "amount",
             "currency",
+            "network_name",
+            "network_token_standard",
+            "coin_name",
             "due_date",
             "default_referral_slug"
         ]
