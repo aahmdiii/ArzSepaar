@@ -12,7 +12,7 @@ type Props = {
   shopName: string;
   amount: number;
   currency:string;
-  network_token_standard: string
+  network_token_standard?: string
 };
 const OrderDetail: FC<Props> = ({ shopName, amount,currency, network_token_standard }) => {
   const {loading} = useContext(LoadingContext);
