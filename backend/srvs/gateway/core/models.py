@@ -159,6 +159,7 @@ from backend.libs.kyc import (
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
+from backend.libs.log import log
 from backend.libs.telegram import (
     Bot,
 )
@@ -4395,6 +4396,11 @@ class Block(BaseAbstractModel):
                     "currency_name": payment.currency.name,
                 },
             )
+
+        log.log("height: " + str(self.height))
+        log.log("date: " + str(self.date))
+        log.log("network: " + str(self.date))
+        log.log("active_wallets: " + str(active_wallets))
 
         if len(active_wallets) == 0:
             return
