@@ -45,6 +45,7 @@ class BaseShopCurrencySerializer(BaseSerializer):
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     currency_name = ReadOnlyField(source="currency.name")
     name = CharField(source="currency.name")
     currency_popular = CharField(source="currency.popular", read_only=True)
@@ -57,6 +58,7 @@ class BaseShopCurrencySerializer(BaseSerializer):
             "network_name",
             "network_token_standard",
             "coin_name",
+            "coin_code",
             "currency_name",
             "name",
             "active",
@@ -416,6 +418,7 @@ class PaymentSerializer(BaseSerializer):
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     address: CharField = CharField(source="wallet.address")
     due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
     default_referral_slug: CharField = CharField(allow_null=True)
@@ -437,6 +440,7 @@ class PaymentSerializer(BaseSerializer):
             "network_name",
             "network_token_standard",
             "coin_name",
+            "coin_code",
             "due_date",
             "default_referral_slug"
         ]
