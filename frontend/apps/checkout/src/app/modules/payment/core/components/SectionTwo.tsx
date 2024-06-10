@@ -13,8 +13,9 @@ type Props = {
   // network: string;
   address: string;
   currency: string;
+  network_token_standard: string
 };
-const SectionTwo: FC<Props> = ({ amount, currency, address }) => {
+const SectionTwo: FC<Props> = ({ amount, currency, address, network_token_standard }) => {
   const textRef = useRef<HTMLParagraphElement>(null);
   // -------------------- methods -------------------------------
   const handleCopyText = async () => {
@@ -40,7 +41,10 @@ const SectionTwo: FC<Props> = ({ amount, currency, address }) => {
         </Typography>
         <Typography variant={'mediumSemiBold'} color={'tertiary.700'}>
           {/* {`${amount} ${coin} (${network})`}*/}
-          <span translate='no'>{`${amount} ${currency}`}</span>
+          <span translate='no'>
+            {`${amount} ${currency}`}
+            {network_token_standard ? ` (${network_token_standard})` : ''}
+          </span>
         </Typography>
       </Stack>
       <Stack>

@@ -27,6 +27,8 @@ export interface IShopCurrency {
   currency_popular: string;
   currency_stable: string;
   currency_name?: string;
+  network_name: string;
+  network_token_standard: string
 }
 
 export interface IInvoice {
@@ -35,5 +37,6 @@ export interface IInvoice {
   currency: string;
   shop_name: string;
   shop_active: boolean;
+  network_token_standard: string;
   shop_currencies: IShopCurrency[];
 }

@@ -67,7 +67,7 @@ const Payment = () => {
                 onComplete={() => setPause(true)}
               />
               <Divider />
-              <FAQ currency={paymentInfo.currency} />
+              <FAQ currency={paymentInfo.currency} network_token_standard={paymentInfo.network_token_standard} />
               <Divider />
               <Footer footerText={footerText} />
             </ContentTwo>

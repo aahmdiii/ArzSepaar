@@ -72,8 +72,9 @@ const useApiHook = ({paymentInfo, setPaymentInfo, pause}: Props) => {
             amount={paymentInfo.amount}
             currency={paymentInfo.currency}
             address={paymentInfo.address}
+            network_token_standard={paymentInfo.network_token_standard}
           />
-          <WarningAlert amount={paymentInfo.amount} currency={paymentInfo.currency}/>
+          <WarningAlert amount={paymentInfo.amount} currency={paymentInfo.currency} network_token_standard={paymentInfo.network_token_standard} />
         </>
       );
     } else {

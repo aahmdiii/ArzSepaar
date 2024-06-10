@@ -52,6 +52,7 @@ const Invoice = () => {
               shopName={invoice.shop_name}
               amount={invoice.amount}
               currency={invoice.currency}
+              network_token_standard={invoice.network_token_standard}
             />
             <Stack padding={'20px'}>
               <Stack mb={'20px'}>

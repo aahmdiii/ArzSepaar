@@ -67,6 +67,7 @@ const useApiHook = ({setUrl, setCurrencies, invoice, setInvoice, setLoadingGener
               'shop_name',
               'shop_active',
               'shop_currencies',
+              'network_token_standard'
             ]);
             setLoading(false);
             if (invoiceData.shop_active) {

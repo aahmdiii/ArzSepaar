@@ -89,6 +89,10 @@ const currencyInfo: Record<string, CoinInfo> = {
     color: '#2675CA',
     img: ton,
   },
+  USDTTEP74: {
+    color: '#2675CA',
+    img: tether,
+  },
 };
 
 export default currencyInfo;

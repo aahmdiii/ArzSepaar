@@ -33,9 +33,10 @@ const CoinCardList: FC<Props> = ({currencies, onSelect, isLoadingGenerate}) => {
               <Stack>
                 <Typography variant={'largeBold'} color={'tertiary.600'}>
                   {item.coin_name}
+                  {item.network_token_standard ? `(${item.network_token_standard})` : ''}
                 </Typography>
                 <Typography variant={'smallSemiBold'} color={'tertiary.200'}>
-                  {item.name}
+                  {item.network_name}
                 </Typography>
               </Stack>
             </Box>

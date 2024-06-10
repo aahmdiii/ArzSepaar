@@ -8,8 +8,9 @@ import {
 import { FC, useState } from 'react';
 type Props = {
   currency: string;
+  network_token_standard: string
 };
-const FAQ:FC<Props> = ({currency}) => {
+const FAQ:FC<Props> = ({currency, network_token_standard}) => {
   // ---------------------------- variables --------------------------
   const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
@@ -31,7 +32,10 @@ const FAQ:FC<Props> = ({currency}) => {
         </QuestionIcon>
       </Box>
       <Typography>
-          After sending <span translate='no'>{currency}</span>, you should wait for 30 confirmations of the
+          After sending <span translate='no'>
+        {currency}
+        {network_token_standard ? ` (${network_token_standard})` : ''}
+      </span>, you should wait for 30 confirmations of the
         blockchain. On average, one confirmation takes 10-60 minutes. As soon as
         the confirmation is received, amount will be sent to you account within
         1 - 3 hours.
