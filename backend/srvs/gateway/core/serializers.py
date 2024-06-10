@@ -68,6 +68,7 @@ class BaseInvoiceSerializer(BaseSerializer):
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
 
     class Meta:
         model = Invoice
@@ -81,6 +82,7 @@ class BaseInvoiceSerializer(BaseSerializer):
             "network_name",
             "network_token_standard",
             "coin_name",
+            "coin_code",
         ]
 
 
