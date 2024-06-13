@@ -210,16 +210,31 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             },
         )
         msg_hash = response["message_hash"]
-        sleep(60)
-        params = {
-            "msg_hash": msg_hash,
-            "direction": "in",
-        }
-        tx_info = self._rest.get(
-            url="transactionsByMessage",
-            params=params,
-        )
-        return tx_info['transactions'][0]['hash']
+
+        tx_hash = None
+        for _ in range(6):
+            sleep(30)
+            params = {
+                "msg_hash": msg_hash,
+                "direction": "in",
+            }
+            try:
+                tx_info = self._rest.get(
+                    url="transactionsByMessage",
+                    params=params,
+                )
+                if not tx_info['transactions']:
+                    continue
+
+                tx_hash = tx_info['transactions'][0]['hash']
+                break
+            except Exception as e:
+                print(e)
+
+        if not tx_hash:
+            raise Exception("Failed to fetch transaction hash")
+
+        return tx_hash
 
     async def get_fee(self: Self, token: str = None) -> int:
         return 50000000
