@@ -3548,9 +3548,9 @@ class Payment(TransactionRequest):
 
         now = datetime.utcnow().replace(tzinfo=pytz.UTC)
         time_delta = now - last_deposit_time
-        if time_delta < timedelta(hours=TROUBLESHOOT_MINIMUM_TIMELIMIT):
+        if time_delta < timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT):
             raise TroubleshootTimeLimitError(
-                detail="A deposit was recently made. Please wait " + str(timedelta(hours=TROUBLESHOOT_MINIMUM_TIMELIMIT) - time_delta)
+                detail="A deposit was recently made. Please wait " + str(timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT) - time_delta)
                        + " then try again.")
 
     def troubleshoot(self: Self):
