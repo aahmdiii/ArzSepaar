@@ -85,24 +85,26 @@ class TronAdapter(BlockchainAdapterInterface):
 
     async def get_block(self: Self, *, height: int = None) -> BlockTransaction:
         try:
+            block = BlockTransaction()
             raw_block = self.client.get_block(id_or_num=height)
             block_timestamp_ms = raw_block["block_header"]["raw_data"]["timestamp"]
             block_timestamp = block_timestamp_ms / 1000
-            transactions = []
+            block.height = raw_block["block_header"]["raw_data"]["number"]
+            block.time = block_timestamp
+            block.transactions = []
+
+            if "transactions" not in raw_block:
+                return block
+
             for transaction in raw_block["transactions"]:
                 tx = self._parse_transaction(transaction)
                 if not tx:
                     continue
-                transactions.append(tx)
+                block.transactions.append(tx)
         except BlockNotFound as e:
             raise BlockNotFoundError("block not found") from e
-        else:
-            block = BlockTransaction()
-            block.height = raw_block["block_header"]["raw_data"]["number"]
-            block.time = block_timestamp
-            block.transactions = transactions
 
-            return block
+        return block
 
     async def send_tx(
         self: Self,
