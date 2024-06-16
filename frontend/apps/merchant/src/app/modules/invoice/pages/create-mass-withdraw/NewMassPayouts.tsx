@@ -10,7 +10,6 @@ import { useNavigate } from 'react-router-dom';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import readXlsxFile from 'read-excel-file';
-import { useExcelJS } from "react-use-exceljs";
 import TextField from '@mui/material/TextField';
 import TableMassPayouts from '@merchant/app/modules/invoice/pages/create-mass-withdraw/component/TableMassPayouts';
 import { useMutation } from '@tanstack/react-query';
@@ -20,17 +19,12 @@ import OTP from '@merchant/app/modules/invoice/core/components/OTP';
 import { columnsExcel, excelTemplate } from '@merchant/app/modules/invoice/core/constant';
 import { toast } from 'react-toastify';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
+import ExcelJS from 'exceljs';
 
 const NewMassPayouts: FC = () => {
-  const excel = useExcelJS({
-    filename: "template.xlsx",
-    worksheets: [
-      {
-        name: "Sheet 1",
-        columns: columnsExcel,
-      },
-    ],
-  })
+  const workbook = new ExcelJS.Workbook();
+  const worksheet = workbook.addWorksheet('Sheet1');
+  worksheet.columns = columnsExcel;
 
   const { currentShop } = useShopContext();
   const navigate = useNavigate();
@@ -41,7 +35,15 @@ const NewMassPayouts: FC = () => {
     massWithdrawals.usePostMassPayoutCreate
   );
   const handleExport = () => {
-    excel.download(excelTemplate)
+    worksheet.addRow(excelTemplate[0]);
+    workbook.xlsx.writeBuffer().then((buffer) => {
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Template';
+      link.click();
+      toast.success('Successfully downloaded');
+    });
   };
   const handleFileChange = (event: any) => {
     setReaderCsv([]);

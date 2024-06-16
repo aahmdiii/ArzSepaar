@@ -2,7 +2,7 @@ import React from 'react';
 export interface IExportExcel {
   fileName?: string,
   clickForDownload?: () => void,
-  dataForDownload?: any,
+  dataForDownload?: object[],
   isLoading?: boolean,
   columnsExcel: object[],
   setDataForDownloadExcel: any;

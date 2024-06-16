@@ -30,7 +30,7 @@ const LatestSessionTable: FC<ILatestSessionTable> = ({ latestSessions }) => {
                 {moment(row.created_at).format('MM/DD/YYYY hh:mm')}
               </TableCell>
               <TableCell align="center">{row.ip_address}</TableCell>
-              <TableCell align="center" sx={{display: isMobile ? 'none' : 'flex'}}>unknown</TableCell>
+              <TableCell align="center" sx={{display: isMobile ? 'none' : ''}}>unknown</TableCell>
               <TableCell align="center">
                 <Typography
                   color={(theme) => (theme.palette.success as ZionColor)['200']}
