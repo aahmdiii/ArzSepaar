@@ -136,9 +136,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         if balance == 0:
             raise Exception("Balance is 0")
 
-        if balance < amount:
-            raise Exception("Not enough fund")
-
         _, _, _, contract_wallet = Wallets.from_mnemonics(
             priv_key.split(" "),
             WalletVersionEnum.v3r2,
@@ -151,6 +148,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         seq = wallet_info.get('seqno') or 0
 
         if currency == "TON":
+            if balance < amount:
+                raise Exception("Not enough fund")
+
             if balance == amount:
                 query = contract_wallet.create_transfer_message(
                     to_addr=receiver,
