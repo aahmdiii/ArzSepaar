@@ -662,6 +662,10 @@ class PaymentSerializer(BaseSerializer):
         ]
 
 
+class PaymentChangeCurrencySerializer(Serializer):
+    currency: CharField = CharField(write_only=True)
+
+
 class WithdrawalSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         source="preliminary_transaction.shop",

@@ -54,6 +54,12 @@ class MultipleDeposit(APIException):
     default_code = "multiple_deposit"
 
 
+class DepositExistsError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "this payment already have deposit"
+    default_code = "deposit_exists"
+
+
 class InsufficientNativeCurrency(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "not enough native currency"
@@ -330,6 +336,12 @@ class ReferralLinkNotFound(APIException):
         "Referral link does not exist."
     )
     default_code = "referral_link_not_found"
+
+
+class InvalidChangeCurrencyError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "this change is not possible"
+    default_code = "change_not_possible"
 
 
 def handler(exc, context):

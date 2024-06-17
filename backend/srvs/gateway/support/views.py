@@ -113,6 +113,7 @@ from backend.srvs.gateway.support.serializers import (
     ManualWithdrawalSerializer,
     MemberSerializer,
     NetworkSerializer,
+    PaymentChangeCurrencySerializer,
     PaymentPrivateKeySerializer,
     PaymentSerializer,
     PosLinkSerializer,
@@ -625,6 +626,30 @@ class PaymentViewSet(ReadOnlyModelViewSet):
 
         serializer = self.get_serializer(payment)
         return Response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=PaymentChangeCurrencySerializer,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            IsSupportIPValidPermission,
+        ],
+        url_path="change-currency",
+    )
+    def change_currency(self: Self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+        payment: Payment = self.get_object()
+
+        serializer = PaymentChangeCurrencySerializer(data=self.request.data)
+        serializer.is_valid(raise_exception=True)
+
+        currency_name = serializer.validated_data["currency"]
+        payment.change_currency(currency_name=currency_name)
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class WithdrawalViewSet(ReadOnlyModelViewSet):

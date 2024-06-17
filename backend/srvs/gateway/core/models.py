@@ -166,6 +166,7 @@ from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     AlreadyDisapproved,
     AmountTooHigh,
+    DepositExistsError,
     DisabledCoin,
     Disapproved,
     DonationFieldRequired,
@@ -178,6 +179,7 @@ from backend.srvs.gateway.core.exceptions import (
     InsufficientBalance,
     InsufficientNativeCurrency,
     InvalidAddress,
+    InvalidChangeCurrencyError,
     InvalidCurrency,
     InvalidDecimals,
     InvalidInvoice,
@@ -3172,6 +3174,57 @@ class Payment(TransactionRequest):
                 "payment": str(self.id),
             }
             self.async_blockchain_client.send_transaction(transaction)
+
+    def change_currency(self: Self, currency_name: str):
+        if self.deposit_transaction:
+            raise DepositExistsError
+        from_currency: Currency = self.currency
+        to_currency: Currency = Currency.objects.filter(name=currency_name).first()
+        if not to_currency:
+            raise InvalidCurrency
+
+        if to_currency.disable:
+            raise DisabledCoin(
+                "selected currency is disable please select another coin",
+            )
+
+        if (
+            from_currency.network != to_currency.network
+            and
+            (
+                from_currency.network.native_coin.code not in ("BNB", "ETH") or
+                to_currency.network.native_coin.code not in ("BNB", "ETH")
+            )
+        ):
+            raise InvalidChangeCurrencyError
+
+        price_rate = from_currency.coin.price / to_currency.coin.price
+        decimal_rate = 10 ** (from_currency.coin.decimals - to_currency.coin.decimals)
+
+        with db_transaction.atomic():
+            self.currency = to_currency
+            self.amount = self.amount * price_rate / decimal_rate
+            self.fee = self.fee * price_rate / decimal_rate
+            self.commission = self.commission * price_rate / decimal_rate
+
+            if from_currency.network.native_coin.code in ("BNB", "ETH") and (
+                from_currency.network != to_currency.network
+            ):
+                to_wallet: Wallet = Wallet.objects.filter(
+                    address=self.wallet.address,
+                    currency=to_currency,
+                ).first()
+
+                if not to_wallet:
+                    to_wallet = Wallet.objects.create(
+                        private_key=self.wallet.private_key,
+                        address=self.wallet.address,
+                        memo=self.wallet.memo,
+                        network=to_currency.network,
+                    )
+                    self.wallet = to_wallet
+
+            self.save()
 
     def under_amount(self: Self) -> bool:
         shop_currency: ShopCurrency = ShopCurrency.objects.filter_enabled().get(
