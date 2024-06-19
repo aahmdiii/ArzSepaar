@@ -356,6 +356,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
                 op_code = None
                 body_slice = None
+                fee = int(out["fwd_fee"])
                 if len(body.bits) >= 32:
                     body_slice = body.begin_parse()
                     op_code = body_slice.load_uint(32)
@@ -370,6 +371,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                             continue
                         if sender != owner:  # FAKE Jetton Transfer
                             continue
+                        fee = 9544014 + int(out["fwd_fee"]) + int(tx['total_fees'])
                 else:  # It's native coin
                     raw_destination = Address(out["destination"])
                     receiver = raw_destination.to_str(
@@ -378,11 +380,12 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                         is_url_safe=True,
                     )
                     amount = int(out["value"]) + ihr_fee
+                    fee = int(out["fwd_fee"]) + (int(tx['total_fees']))
 
                 transaction: HeightTransaction = {
                     "hash": tx["hash"],
                     "time": int(tx["now"]),
-                    "fee": int(out["fwd_fee"]),
+                    "fee": fee,
                     "amount": amount,
                     "sender": sender,
                     "receiver": receiver,
