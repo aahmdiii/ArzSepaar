@@ -134,17 +134,19 @@ class UserAdmin(BaseUserAdmin):
     def approve_kyc(self: Self, request, queryset: QuerySet):
         user: User
         for user in queryset:
-            user.kyc_approved_at = timezone.now()
-            user.kyc_disapproved_at = None
-            user.save()
+            user.approve_kyc()
+
+    @admin.action(description="update user kyc")
+    def update_kyc(self: Self, request, queryset: QuerySet):
+        user: User
+        for user in queryset:
+            user.update_kyc()
 
     @admin.action(description="disapprove user kyc")
     def disapprove_kyc(self: Self, request, queryset: QuerySet):
         user: User
         for user in queryset:
-            user.kyc_disapproved_at = timezone.now()
-            user.kyc_approved_at = None
-            user.save()
+            user.disapprove_kyc()
 
     @admin.action(description="get user info")
     def get_user_info(self: Self, request, queryset: QuerySet):
