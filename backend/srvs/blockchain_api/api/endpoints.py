@@ -34,6 +34,7 @@ from backend.srvs.blockchain_api.api.models import (
     AdjacentTransaction,
     BalanceValidator,
     BlockValidator,
+    EnergyValidator,
     FeeValidator,
     JettonWalletValidator,
     TransactionQueryValidator,
@@ -154,7 +155,7 @@ async def get_fee(request: Request) -> Response:
 
 async def get_balance(request: Request) -> Response:
     validated = BalanceValidator(**dict(request.query_params))
-    balance = await blockchain.get_balance(validated.address)
+    balance = await blockchain.get_balance(validated.address, validated.currency)
     return JSONResponse({"balance": balance})
 
 
@@ -223,7 +224,7 @@ async def post_undelegate(request: Request) -> Response:
 
 
 async def get_energy(request: Request) -> Response:
-    validated = BalanceValidator(**dict(request.query_params))
+    validated = EnergyValidator(**dict(request.query_params))
     data = await blockchain.get_energy(validated.address)
     return JSONResponse(data)
 

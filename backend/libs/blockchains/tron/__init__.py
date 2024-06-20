@@ -286,13 +286,17 @@ class TronAdapter(BlockchainAdapterInterface):
             contract_address=CONTRACT_ADDRESSES.get(token),
         )
 
-    async def get_balance(self: Self, address: str) -> int:
+    async def get_balance(self: Self, address: str, currency: str) -> int:
         try:
-            balance = self.client.get_account_balance(address)
+            if currency == "TRX":
+                balance = self.client.get_account_balance(address)
+                return int(balance * 1000000)
+            else:
+                contract_address = CONTRACT_ADDRESSES.get(currency)
+                contract_obj: Contract = self.client.get_contract(addr=contract_address)
+                return contract_obj.functions.balanceOf(address)
         except BadAddress as e:
             raise InvalidAddress("invalid address") from e
-        else:
-            return int(balance * 1000000)
 
     def get_contract_estimate_gas(self: Self, contract_address: str) -> int:
         price = self.energy_fee

@@ -79,8 +79,8 @@ class BlockchainClient:
         data = dict(transaction) | {"private_key": priv_key}
         return self.rest.post(url="/undelegate/", data=data)
 
-    def get_balance(self: Self, address: str) -> int:
-        result = self.rest.get(url=f"/balance/?address={address}")
+    def get_balance(self: Self, address: str, currency: str) -> int:
+        result = self.rest.get(url=f"/balance/?address={address}&currency={currency}")
         return result["balance"]
 
     def get_transactions(self: Self, address: str) -> list[HeightTransaction]:

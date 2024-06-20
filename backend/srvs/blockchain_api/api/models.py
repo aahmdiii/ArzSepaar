@@ -19,8 +19,13 @@ class FeeValidator(PydanticValidator):
     token: str = None
 
 
+class EnergyValidator(PydanticValidator):
+    address: str
+
+
 class BalanceValidator(PydanticValidator):
     address: str
+    currency: str
 
 
 class TransactionQueryValidator(PydanticValidator):

@@ -165,7 +165,7 @@ class BlockchainAdapterInterface(ABC):
     async def get_simple_block(self: Self) -> Block:
         ...
 
-    async def get_balance(self: Self, address) -> int:
+    async def get_balance(self: Self, address, currency: str) -> int:
         ...
 
     async def get_energy(self, address: str) -> dict:

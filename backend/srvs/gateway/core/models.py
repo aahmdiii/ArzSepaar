@@ -3041,8 +3041,12 @@ class Payment(TransactionRequest):
 
     def collect(self: Self):
         if not self.currency.native:
+            native_currency = Currency.objects.get(
+                coin=self.currency.network.native_coin,
+            )
             native_coin_balance = self.blockchain_client.get_balance(
-                self.wallet.address,
+                address=self.wallet.address,
+                currency=native_currency.name,
             )
             use_energy = False
             if self.currency.network.native_coin.code == "TRX":
@@ -3180,7 +3184,10 @@ class Payment(TransactionRequest):
                 self.async_blockchain_client.undelegate(undelegate_transaction)
                 return
 
-        balance = self.blockchain_client.get_balance(self.wallet.address)
+        balance = self.blockchain_client.get_balance(
+            address=self.wallet.address,
+            currency=native_currency.name,
+        )
 
         if balance > 0:
             transaction = {

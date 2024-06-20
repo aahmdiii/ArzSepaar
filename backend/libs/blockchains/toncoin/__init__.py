@@ -141,7 +141,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         currency: str = None,
         memo: int = None,
     ) -> str:
-        balance = await self.get_balance(sender)
+        balance = await self.get_balance(address=sender, currency="TON")
 
         if balance == 0:
             raise Exception("Balance is 0")
@@ -332,13 +332,31 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             )
         return blocks
 
-    async def get_balance(self: Self, address) -> int:
-        params = {
-            "address": address,
-        }
-        account_info = self._rest.get(url="account", params=params)
-        balance = int(account_info["balance"])
-        return balance
+    async def get_balance(self: Self, address, currency: str) -> int:
+        if currency == "TON":
+            params = {
+                "address": address,
+            }
+            account_info = self._rest.get(url="account", params=params)
+            balance = int(account_info["balance"])
+            return balance
+        else:
+            params = {
+                "owner_address": address,
+            }
+            jetton_addresses = self._rest.get(
+                url="jetton/wallets",
+                params=params,
+            )
+            for jw in jetton_addresses["jetton_wallets"]:
+                raw_master = Address(jw["jetton"])
+                master = raw_master.to_str(
+                    is_user_friendly=True,
+                    is_bounceable=True,
+                    is_url_safe=True,
+                )
+                if master == CONTRACT_ADDRESSES[currency]:
+                    return int(jw["balance"])
 
     async def get_energy(self, address: str) -> dict:
         return await super().get_energy(address)
@@ -385,7 +403,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                             continue
                         if sender != owner:  # FAKE Jetton Transfer
                             continue
-                        fee = 9544014 + int(out["fwd_fee"]) + int(tx['total_fees'])
+                        fee = 9544014 + int(out["fwd_fee"]) + int(tx["total_fees"])
                 else:  # It's native coin
                     raw_destination = Address(out["destination"])
                     receiver = raw_destination.to_str(
@@ -394,7 +412,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                         is_url_safe=True,
                     )
                     amount = int(out["value"]) + ihr_fee
-                    fee = int(out["fwd_fee"]) + (int(tx['total_fees']))
+                    fee = int(out["fwd_fee"]) + (int(tx["total_fees"]))
 
                 transaction: HeightTransaction = {
                     "hash": tx["hash"],

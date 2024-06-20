@@ -106,6 +106,27 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "stateMutability": "nonpayable",
                 "type": "function",
             },
+            {
+                "constant": False,
+                "inputs": [
+                    {
+                        "internalType": "address",
+                        "name": "recipient",
+                        "type": "address",
+                    },
+                ],
+                "name": "balanceOf",
+                "outputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "amount",
+                        "type": "uint256",
+                    },
+                ],
+                "payable": False,
+                "stateMutability": "view",
+                "type": "function",
+            },
         ],
     )
 
@@ -377,10 +398,22 @@ class EthereumAdapter(BlockchainAdapterInterface):
         )
         return int(fee_history["baseFeePerGas"][0])
 
-    async def get_balance(self: Self, address: str) -> int:
+    async def get_balance(self: Self, address: str, currency: str) -> int:
         try:
             address = Web3.to_checksum_address(address)
-            balance = self.w3.eth.get_balance(address)
+            if not currency or currency == self.network:
+                balance = self.w3.eth.get_balance(address)
+            else:
+                contract_address = CONTRACT_ADDRESSES[self.network][currency]
+                contract_address: ChecksumAddress = self.w3.to_checksum_address(
+                    contract_address,
+                )
+                contract: Contract = self.w3.eth.contract(
+                    address=contract_address,
+                    abi=self.abi,
+                )
+                balance = contract.functions.balanceOf(address).call()
+
         except ValueError as e:
             raise InvalidAddress("invalid address") from e
         else:

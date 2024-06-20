@@ -110,7 +110,7 @@ class XRPAdapter(BlockchainAdapterInterface):
     ) -> str:
         if not memo:
             memo = 0
-        balance = await self.get_balance(address=sender)
+        balance = await self.get_balance(address=sender, currency="XRP")
         wallet = XRPWallet(priv_key, 0)
         current_validated_ledger = await get_latest_validated_ledger_sequence(
             self.asyncRPC,
@@ -188,7 +188,7 @@ class XRPAdapter(BlockchainAdapterInterface):
             _transactions.append(height_tx)
         return _transactions
 
-    async def get_balance(self: Self, address: str) -> int:
+    async def get_balance(self: Self, address: str, currency: str) -> int:
         acct_info = AccountInfo(
             account=address,
             ledger_index="validated",
