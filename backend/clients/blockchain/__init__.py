@@ -103,11 +103,11 @@ class BlockchainClient:
         result = self.rest.get(url=f"/energy/?address={address}")
         return result
 
-    def get_jetton_wallet(self,jetton_wallet_address):
+    def get_jetton_wallet(self, jetton_wallet_address):
         result = self.rest.get(url=f"/jetton/?address={jetton_wallet_address}")
         return result
 
-    def get_adjacent_transaction(self,tx_hash):
+    def get_adjacent_transaction(self, tx_hash):
         safe_tx_hash = urllib.parse.quote(tx_hash)
         result = self.rest.get(url=f"/adjacent-transaction/?tx_hash={safe_tx_hash}")
         return result

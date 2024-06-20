@@ -5,7 +5,8 @@ from rest_framework.fields import (
     DictField,
     FloatField,
     IntegerField,
-    UUIDField, ReadOnlyField,
+    ReadOnlyField,
+    UUIDField,
 )
 from rest_framework.serializers import (
     ModelSerializer,

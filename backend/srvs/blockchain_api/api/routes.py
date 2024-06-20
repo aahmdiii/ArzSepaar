@@ -3,11 +3,13 @@ from starlette.routing import (
 )
 
 from backend.srvs.blockchain_api.api.endpoints import (
+    get_adjacent_transaction,
     get_balance,
     get_block,
     get_energy,
     get_fee,
     get_height,
+    get_jeeton_wallet,
     get_ping,
     get_simple_block,
     get_simple_blocks,
@@ -16,8 +18,6 @@ from backend.srvs.blockchain_api.api.endpoints import (
     post_delegate,
     post_transaction,
     post_undelegate,
-    get_jeeton_wallet,
-    get_adjacent_transaction
 )
 
 routes = [
@@ -35,5 +35,9 @@ routes = [
     Route(path="/undelegate/", endpoint=post_undelegate, methods=["POST"]),
     Route(path="/energy/", endpoint=get_energy, methods=["GET"]),
     Route(path="/jetton/", endpoint=get_jeeton_wallet, methods=["GET"]),
-    Route(path="/adjacent-transaction/", endpoint=get_adjacent_transaction, methods=["GET"]),
+    Route(
+        path="/adjacent-transaction/",
+        endpoint=get_adjacent_transaction,
+        methods=["GET"],
+    ),
 ]

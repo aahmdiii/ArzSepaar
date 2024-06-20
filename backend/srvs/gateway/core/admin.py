@@ -82,7 +82,6 @@ from backend.srvs.gateway.core.utils import (
     random_hmac_secret,
 )
 
-
 admin.site.unregister(Group)
 
 
@@ -437,8 +436,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
     def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
         return (
-            Payment.objects
-            .select_related("preliminary_transaction__invoice")
+            Payment.objects.select_related("preliminary_transaction__invoice")
             .annotate_standard_currency()
             .annotate_transactions_list()
             .annotate_standard_amount()
@@ -1116,7 +1114,8 @@ class InternalTransactionAdmin(admin.ModelAdmin):
 
     def get_queryset(self: Self, request: HttpRequest) -> QuerySet[InternalTransaction]:
         return (
-            super().get_queryset(request)
+            super()
+            .get_queryset(request)
             .prefetch_related(
                 Prefetch(
                     "transaction_request",

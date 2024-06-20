@@ -2,11 +2,9 @@ from __future__ import (
     annotations,
 )
 
+import contextlib
 import decimal
 import time
-import pytz
-import contextlib
-
 from datetime import (
     date,
     datetime,
@@ -26,11 +24,14 @@ from random import (
 from time import (
     sleep,
 )
-from typing import NoReturn
+from typing import (
+    NoReturn,
+)
 from uuid import (
     uuid4,
 )
 
+import pytz
 import requests
 from allauth_2fa.utils import (
     get_device_base32_secret,
@@ -40,11 +41,11 @@ from django.contrib.auth.models import (
     Group,
     UserManager as BaseUserManager,
 )
-from django.contrib.postgres.fields import (
-    ArrayField,
-)
 from django.contrib.postgres.expressions import (
     ArraySubquery,
+)
+from django.contrib.postgres.fields import (
+    ArrayField,
 )
 from django.core.mail import (
     send_mail,
@@ -84,8 +85,8 @@ from django.db.models import (
     QuerySet,
     SlugField,
     SmallIntegerField,
-    Sum,
     Subquery,
+    Sum,
     TextChoices,
     TextField,
     URLField,
@@ -97,15 +98,15 @@ from django.db.models.expressions import (
     CombinedExpression,
     ExpressionWrapper,
 )
-from django.db.models.manager import (
-    BaseManager,
-)
 from django.db.models.functions import (
     Coalesce,
     Concat,
     JSONObject,
     Lower,
     Trunc,
+)
+from django.db.models.manager import (
+    BaseManager,
 )
 from django.template.loader import (
     render_to_string,
@@ -384,87 +385,96 @@ class PaymentQuerySet(QuerySet):
         )
 
     def annotate_transactions_list(self: Self) -> QuerySet:
-        txs = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-        ).annotate(
-            data=JSONObject(
-                pk=F("pk"),
-                type=F("type"),
-                hash=F("transaction_hash"),
-            ),
-        ).values_list("data")
+        txs = (
+            Transaction.objects.filter(
+                transaction_request=OuterRef("pk"),
+            )
+            .annotate(
+                data=JSONObject(
+                    pk=F("pk"),
+                    type=F("type"),
+                    hash=F("transaction_hash"),
+                ),
+            )
+            .values_list("data")
+        )
         return super().annotate(txs=ArraySubquery(txs))
 
     def annotate_standard_amount(self: Self) -> QuerySet:
         return super().annotate(
             standard_amount_=(
-                F("amount") /
-                (Value(10) ** F("currency__coin__decimals"))
+                F("amount") / (Value(10) ** F("currency__coin__decimals"))
             ),
         )
 
     def annotate_standard_received_amount(self: Self) -> QuerySet:
-        received_amount = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_COLLECT,
-            ),
-        ).annotate(
-            total=Sum("amount"),
-        ).values_list("total")
+        received_amount = (
+            Transaction.objects.filter(
+                transaction_request=OuterRef("pk"),
+                type__in=(
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_COLLECT,
+                ),
+            )
+            .annotate(
+                total=Sum("amount"),
+            )
+            .values_list("total")
+        )
 
         return super().annotate(
             standard_received_amount_=ExpressionWrapper(
-                Coalesce(Subquery(received_amount), Value(0)) /
-                (Value(10) ** F("currency__coin__decimals")),
+                Coalesce(Subquery(received_amount), Value(0))
+                / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
         )
 
     def annotate_standard_outcome_amount(self: Self) -> QuerySet:
-        outcome_amount = InternalTransaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type=InternalTransaction.Type.Deposit,
-        ).annotate(
-            total=Sum("amount"),
-        ).values_list("total")
+        outcome_amount = (
+            InternalTransaction.objects.filter(
+                transaction_request=OuterRef("pk"),
+                type=InternalTransaction.Type.Deposit,
+            )
+            .annotate(
+                total=Sum("amount"),
+            )
+            .values_list("total")
+        )
 
         return super().annotate(
             standard_outcome_amount_=ExpressionWrapper(
-                Coalesce(Subquery(outcome_amount), Value(0)) /
-                (Value(10) ** F("currency__coin__decimals")),
+                Coalesce(Subquery(outcome_amount), Value(0))
+                / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
         )
 
     def annotate_standard_fee_and_commission(self: Self) -> QuerySet:
-        deposit_txs_count = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_COLLECT,
-            ),
-        ).annotate(
-            count=Count("pk", distinct=True),
-        ).values_list("count")
+        deposit_txs_count = (
+            Transaction.objects.filter(
+                transaction_request=OuterRef("pk"),
+                type__in=(
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_COLLECT,
+                ),
+            )
+            .annotate(
+                count=Count("pk", distinct=True),
+            )
+            .values_list("count")
+        )
 
         return super().annotate(
             deposit_txs_count=Subquery(deposit_txs_count),
             standard_fee_=ExpressionWrapper(
-                (
-                    (F("fee") + F("extra_fee")) *
-                    Coalesce("deposit_txs_count", Value(1))
-                ) /
-                (Value(10) ** F("currency__coin__decimals")),
+                ((F("fee") + F("extra_fee")) * Coalesce("deposit_txs_count", Value(1)))
+                / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
             standard_commission_=ExpressionWrapper(
-                (
-                    F("commission") *
-                    Coalesce("deposit_txs_count", Value(1))
-                ) /
-                (Value(10) ** F("currency__coin__decimals")),
+                (F("commission") * Coalesce("deposit_txs_count", Value(1)))
+                / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
         )
@@ -850,9 +860,13 @@ class User(AbstractUser):
         }
 
         self_groups: list = self.groups.values_list("pk", flat=True)
-        groups_permissions = Group.objects.prefetch_related("permissions").filter(
-            id__in=self_groups,
-        ).values_list("permissions__codename", flat=True)
+        groups_permissions = (
+            Group.objects.prefetch_related("permissions")
+            .filter(
+                id__in=self_groups,
+            )
+            .values_list("permissions__codename", flat=True)
+        )
 
         view_actions = ["view"]
         change_actions = ["add", "change", "delete"]
@@ -2200,9 +2214,13 @@ class Invoice(PreliminaryTransaction):
                 "'fixed_rate' can not be false when 'fee_paid_by_user' is true",
             )
 
-        max_coin_amount = (MAX_ESTIMATED_AMOUNT * (10 ** PRICE_DECIMALS)) / self.currency.coin.price
-        if self.amount / (10 ** self.currency.coin.decimals) > max_coin_amount:
-            raise AmountTooHigh(detail=f"Amount should be less than {max_coin_amount:.6f} {self.currency.coin.name}.")
+        max_coin_amount = (
+            MAX_ESTIMATED_AMOUNT * (10**PRICE_DECIMALS)
+        ) / self.currency.coin.price
+        if self.amount / (10**self.currency.coin.decimals) > max_coin_amount:
+            raise AmountTooHigh(
+                detail=f"Amount should be less than {max_coin_amount:.6f} {self.currency.coin.name}.",
+            )
 
         super().save(*args, **kwargs)
 
@@ -3188,13 +3206,9 @@ class Payment(TransactionRequest):
                 "selected currency is disable please select another coin",
             )
 
-        if (
-            from_currency.network != to_currency.network
-            and
-            (
-                from_currency.network.native_coin.code not in ("BNB", "ETH") or
-                to_currency.network.native_coin.code not in ("BNB", "ETH")
-            )
+        if from_currency.network != to_currency.network and (
+            from_currency.network.native_coin.code not in ("BNB", "ETH")
+            or to_currency.network.native_coin.code not in ("BNB", "ETH")
         ):
             raise InvalidChangeCurrencyError
 
@@ -3603,8 +3617,10 @@ class Payment(TransactionRequest):
         time_delta = now - last_deposit_time
         if time_delta < timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT):
             raise TroubleshootTimeLimitError(
-                detail="A deposit was recently made. Please wait " + str(timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT) - time_delta)
-                       + " then try again.")
+                detail="A deposit was recently made. Please wait "
+                + str(timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT) - time_delta)
+                + " then try again.",
+            )
 
     def troubleshoot(self: Self):
         self.extract_transactions()
@@ -4256,8 +4272,7 @@ class Transaction(BaseAbstractModel):
     @property
     def dust(self: Self) -> bool:
         return (
-            self.transaction_request.fee +
-            self.transaction_request.commission
+            self.transaction_request.fee + self.transaction_request.commission
         ) > self.amount
 
     @property

@@ -19,9 +19,6 @@ from django.utils import (
 from django_filters.rest_framework import (
     DjangoFilterBackend,
 )
-# from easyaudit.models import (
-#     CRUDEvent,
-# )
 from rest_framework import (
     status,
 )
@@ -351,20 +348,28 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
 
             balances = shop.balances.filter(currency=OuterRef("currency"))
 
-            existed_currencies = self.queryset.filter(
-                shop=shop,
-                currency=Subquery(balances.values("currency")),
-            ).annotate(
-                balance=balances.values("balance"),
-            ).select_related("currency__coin")
+            existed_currencies = (
+                self.queryset.filter(
+                    shop=shop,
+                    currency=Subquery(balances.values("currency")),
+                )
+                .annotate(
+                    balance=balances.values("balance"),
+                )
+                .select_related("currency__coin")
+            )
             existed_currencies_ids = existed_currencies.values_list("id", flat=True)
 
-            not_existed_currencies = self.queryset.filter(
-                ~Q(id__in=existed_currencies_ids),
-                shop=shop,
-            ).annotate(
-                balance=Value(decimal.Decimal(0)),
-            ).select_related("currency__coin")
+            not_existed_currencies = (
+                self.queryset.filter(
+                    ~Q(id__in=existed_currencies_ids),
+                    shop=shop,
+                )
+                .annotate(
+                    balance=Value(decimal.Decimal(0)),
+                )
+                .select_related("currency__coin")
+            )
 
             return existed_currencies.union(not_existed_currencies)
 
@@ -958,7 +963,9 @@ class TransactionViewSet(ReadOnlyModelViewSet):
         "currency__name": ["exact"],
         "created_at": ["gt", "lt"],
         "block_date": ["gt", "lt"],
-        "transaction_request__preliminary_transaction__shop__owner__email": ["icontains"],
+        "transaction_request__preliminary_transaction__shop__owner__email": [
+            "icontains",
+        ],
         "transaction_request__preliminary_transaction__shop": ["exact"],
         "transaction_request__preliminary_transaction__shop__mock": ["exact"],
         "transaction_hash": ["exact"],
@@ -1060,17 +1067,6 @@ class WalletViewSet(ReadOnlyModelViewSet):
 
 
 # class EventsViewSet(ReadOnlyModelViewSet):
-#     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
-#     throttle_scope = "support"
-#     queryset = CRUDEvent.objects.all()
-#     serializer_class = EventSerializer
-#     filter_backends = [OrderingFilter, DjangoFilterBackend]
-#     filterset_fields = {
-#         "datetime": ["gt", "lt"],
-#         "user__email": ["icontains"],
-#         "object_id": ["exact"],
-#     }
-#     ordering_fields = ["-datetime"]
 
 
 class DailyTotalDepositStatsViewSet(ListModelMixin, GenericViewSet):

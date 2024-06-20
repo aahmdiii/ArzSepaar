@@ -13,8 +13,12 @@ from backend.srvs.gateway.auth.settings import (
     SUPPORT_GROUPS,
     SUPPORT_LOGIN_REDIRECT_URL,
 )
-from backend.srvs.gateway.core.exceptions import ReferralLinkNotFound
-from backend.srvs.gateway.core.models import ReferralLink
+from backend.srvs.gateway.core.exceptions import (
+    ReferralLinkNotFound,
+)
+from backend.srvs.gateway.core.models import (
+    ReferralLink,
+)
 
 
 class AccountAdapter(OTPAdapter):
@@ -75,7 +79,9 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         try:
             referral: ReferralLink = ReferralLink.objects.get(slug=referral_slug)
         except ReferralLink.DoesNotExist:
-            raise ReferralLinkNotFound(detail=f"Referral {referral_slug} was not found.")
+            raise ReferralLinkNotFound(
+                detail=f"Referral {referral_slug} was not found.",
+            )
 
         user.referral_link = referral
 

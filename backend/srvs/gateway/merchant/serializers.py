@@ -14,11 +14,12 @@ from rest_framework.fields import (
     EmailField,
     HiddenField,
     IntegerField,
+    ReadOnlyField,
     RegexField,
     SerializerMethodField,
     SlugField,
     URLField,
-    UUIDField, ReadOnlyField,
+    UUIDField,
 )
 from rest_framework.relations import (
     PrimaryKeyRelatedField,

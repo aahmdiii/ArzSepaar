@@ -16,6 +16,7 @@ from backend.srvs.ton_extractor.settings import (
     RABBIT_URL,
     WALLET_QUEUE,
 )
+
 CONTRACT_ADDRESSES: dict = {
     "USDTTEP74": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
 }
@@ -44,14 +45,16 @@ def callback(request):
     for transaction in block.transactions:
         for wallet in wallets:
             if transaction["receiver"].lower() == wallet["address"].lower():
-                currency = transaction['currency']
+                currency = transaction["currency"]
                 if not currency:
-                    jetton_wallet = blockchain.get_jetton_wallet(transaction["jetton_wallet_address"])
-                    master = jetton_wallet['master']
+                    jetton_wallet = blockchain.get_jetton_wallet(
+                        transaction["jetton_wallet_address"],
+                    )
+                    master = jetton_wallet["master"]
                     if master not in CONTRACT_ADDRESSES.values():
                         continue
                     currency = CONTRACT_ADDRESSES_REVERSED[master]
-                transaction['currency'] = currency
+                transaction["currency"] = currency
 
                 if wallet["currency_name"] != transaction["currency"]:
                     return

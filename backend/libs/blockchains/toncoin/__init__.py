@@ -10,9 +10,19 @@ from pytoniq_core import (
 from ton import (
     TonlibClient,
 )
-from tonsdk.contract.token.ft import JettonWallet
-from tonsdk.contract.wallet import Wallets, WalletVersionEnum
-from tonsdk.utils import to_nano, Address as Addr, b64str_to_bytes, bytes_to_b64str
+from tonsdk.contract.token.ft import (
+    JettonWallet,
+)
+from tonsdk.contract.wallet import (
+    Wallets,
+    WalletVersionEnum,
+)
+from tonsdk.utils import (
+    Address as Addr,
+    b64str_to_bytes,
+    bytes_to_b64str,
+    to_nano,
+)
 from typing_extensions import (
     Self,
 )
@@ -76,13 +86,13 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         info = self._rest.get(url="blocks", params=params)
         shard = int(info["blocks"][0]["shard"], 16)
         seqno = int(info["blocks"][0]["seqno"])
-        height = (shard * 10 ** 16) + seqno
+        height = (shard * 10**16) + seqno
 
         return height
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
-        shard = int(height / 10 ** 16)
-        seqno = int(height % 10 ** 16)
+        shard = int(height / 10**16)
+        seqno = int(height % 10**16)
 
         params = {
             "workchain": 0,
@@ -145,7 +155,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "address": sender,
         }
         wallet_info = self._rest.get(url="wallet", params=params)
-        seq = wallet_info.get('seqno') or 0
+        seq = wallet_info.get("seqno") or 0
 
         if currency == "TON":
             if balance < amount:
@@ -223,10 +233,10 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     url="transactionsByMessage",
                     params=params,
                 )
-                if not tx_info['transactions']:
+                if not tx_info["transactions"]:
                     continue
 
-                tx_hash = tx_info['transactions'][0]['hash']
+                tx_hash = tx_info["transactions"][0]["hash"]
                 break
             except Exception as e:
                 print(e)
@@ -293,7 +303,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         info = self._rest.get(url="blocks", params=params)
         shard = int(info["blocks"][0]["shard"], 16)
         seqno = int(info["blocks"][0]["seqno"])
-        height = (shard * 10 ** 16) + seqno
+        height = (shard * 10**16) + seqno
         time = int(datetime.datetime.now().timestamp())
         return Block(
             height=height,
@@ -312,7 +322,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         for block in info["blocks"]:
             shard = int(block["shard"], 16)
             seqno = int(block["seqno"])
-            height = (shard * 10 ** 16) + seqno
+            height = (shard * 10**16) + seqno
             time = int(datetime.datetime.now().timestamp())
             blocks.append(
                 Block(
@@ -337,7 +347,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         transactions = []
         shard = int(tx["block_ref"]["shard"], 16)
         seqno = int(tx["block_ref"]["seqno"])
-        height = (shard * 10 ** 16) + seqno
+        height = (shard * 10**16) + seqno
         jetton_wallet = None
         if not from_block:
             for out in tx["out_msgs"]:
@@ -363,7 +373,11 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
                 if op_code and body_slice:
                     jetton_wallet = Address(out["destination"]).to_str(1, 1, 0)
-                    amount, receiver, currency, master, owner = self._parse_body(body_slice, jetton_wallet, from_block)
+                    amount, receiver, currency, master, owner = self._parse_body(
+                        body_slice,
+                        jetton_wallet,
+                        from_block,
+                    )
                     if not from_block:
                         if not master:
                             continue
@@ -426,10 +440,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             if op_code and body_slice:
                 body_slice = body.begin_parse()
                 op_code = body_slice.load_uint(32)
-                if op_code != 0x7362d09c:
+                if op_code != 0x7362D09C:
                     return transactions
                 jetton_wallet = Address(in_msg["source"]).to_str(1, 1, 0)
-                amount, sender, currency, master, owner = self._parse_body(body_slice, jetton_wallet, from_block)
+                amount, sender, currency, master, owner = self._parse_body(
+                    body_slice,
+                    jetton_wallet,
+                    from_block,
+                )
                 if not from_block:
                     if master not in CONTRACT_ADDRESSES.values():
                         return transactions
@@ -474,8 +492,16 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             if len(jetton_addresses["jetton_wallets"]) == 0:
                 return None, None, None, None, None
 
-            master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(1, 1, 1)
-            owner = Address(jetton_addresses["jetton_wallets"][0]["owner"]).to_str(1, 1, 0)
+            master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(
+                1,
+                1,
+                1,
+            )
+            owner = Address(jetton_addresses["jetton_wallets"][0]["owner"]).to_str(
+                1,
+                1,
+                0,
+            )
             currency = CONTRACT_ADDRESSES_REVERSED.get(master)
 
         _ = body_slice.load_bits(64)  # ignore query_id
@@ -498,7 +524,11 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         if len(jetton_addresses["jetton_wallets"]) < 0:
             return None
 
-        master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(1, 1, 1)
+        master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(
+            1,
+            1,
+            1,
+        )
         owner = Address(jetton_addresses["jetton_wallets"][0]["owner"]).to_str(1, 1, 0)
 
         return {
@@ -515,5 +545,5 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             params=params,
         )
         return {
-            "tx_hash": adjacent_tx['transactions'][0]['hash']
+            "tx_hash": adjacent_tx["transactions"][0]["hash"],
         }

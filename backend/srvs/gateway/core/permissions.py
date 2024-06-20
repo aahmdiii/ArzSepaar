@@ -196,8 +196,7 @@ class IsOwnerOrMemberPermission(BasePermission):
         for category in permission_categories:
             category_permission = getattr(membership, category)
             if category_permission == PermissionType.CHANGE or (
-                category_permission == PermissionType.VIEW
-                and request.method == "GET"
+                category_permission == PermissionType.VIEW and request.method == "GET"
             ):
                 return True
 

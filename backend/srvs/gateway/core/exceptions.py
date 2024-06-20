@@ -316,25 +316,19 @@ class FixedRateRequiredError(APIException):
 
 class TroubleshootTimeLimitError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = (
-        "A deposit was recently made. Please wait."
-    )
+    default_detail = "A deposit was recently made. Please wait."
     default_code = "troubleshoot_time_limit"
 
 
 class NoDepositError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
-    default_detail = (
-        "No deposit has been made."
-    )
+    default_detail = "No deposit has been made."
     default_code = "no_deposit"
 
 
 class ReferralLinkNotFound(APIException):
     status_code = status.HTTP_404_NOT_FOUND
-    default_detail = (
-        "Referral link does not exist."
-    )
+    default_detail = "Referral link does not exist."
     default_code = "referral_link_not_found"
 
 

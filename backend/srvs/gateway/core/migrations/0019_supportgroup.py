@@ -3,7 +3,10 @@
 import django.contrib.auth.models
 import django.contrib.postgres.fields
 import django.db.models.deletion
-from django.db import migrations, models
+from django.db import (
+    migrations,
+    models,
+)
 
 
 class Migration(migrations.Migration):
@@ -33,7 +36,8 @@ class Migration(migrations.Migration):
                         base_field=models.GenericIPAddressField(),
                         blank=True,
                         null=True,
-                        size=None),
+                        size=None,
+                    ),
                 ),
             ],
             bases=("auth.group",),

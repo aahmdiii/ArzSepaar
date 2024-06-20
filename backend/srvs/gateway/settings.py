@@ -357,22 +357,6 @@ EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", 2)
 FACEBOOK_PIXEL_ID = env.str("FACEBOOK_PIXEL_ID", "")
 GOOGLE_ANALYTICS_GTAG_PROPERTY_ID = env.str("GOOGLE_ANALYTICS_GTAG_PROPERTY_ID", "")
 
-# Audit logs
-# DJANGO_EASY_AUDIT_WATCH_MODEL_EVENTS = env.bool("LOG_CRUD", True)
-# DJANGO_EASY_AUDIT_WATCH_AUTH_EVENTS = env.bool("LOG_AUTH", False)
-# DJANGO_EASY_AUDIT_WATCH_REQUEST_EVENTS = env.bool("LOG_REQUESTS", False)
-# DJANGO_EASY_AUDIT_REGISTERED_CLASSES = [
-#     "core.Shop",
-#     "core.ShopWallet",
-#     "core.ShopIP",
-#     "core.TransactionRequest",
-#     "core.PreliminaryTransaction",
-# ]
-
-# DJANGO_EASY_AUDIT_CRUD_DIFFERENCE_CALLBACKS = [
-#     "backend.srvs.gateway.callbacks.disable_create_logging",
-# ]
-
 # Apps
 API = {
     "RABBIT_URL": env.str("RABBIT_URL"),

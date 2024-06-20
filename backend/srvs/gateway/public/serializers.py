@@ -442,7 +442,7 @@ class PaymentSerializer(BaseSerializer):
             "coin_name",
             "coin_code",
             "due_date",
-            "default_referral_slug"
+            "default_referral_slug",
         ]
 
 

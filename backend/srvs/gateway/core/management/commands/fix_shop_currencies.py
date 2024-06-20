@@ -1,12 +1,16 @@
-from typing import NoReturn
-from typing_extensions import (
-    Self,
+from typing import (
+    NoReturn,
 )
 
 from django.core.management import (
     BaseCommand,
 )
-from django.db.models import QuerySet
+from django.db.models import (
+    QuerySet,
+)
+from typing_extensions import (
+    Self,
+)
 
 from backend.srvs.gateway.core.models import (
     Currency,
