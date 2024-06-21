@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <h1>
+            Change payment currency
+        </h1>
+        <h2>
+            Attention: Enter the currency name in the following input; for example: USDTTRC20.
+        </h2>
+        <table style="width: 80%">
+            <th>
+                Amount
+            </th>
+            <th>
+                Address
+            </th>
+            <th>
+                Currency
+            </th>
+            <tr>
+                <td>
+                    {{ payment.standard_amount }}
+                </td>
+                <td>
+                    {{ payment.address }}
+                </td>
+                <td>
+                    {{ payment.currency.name }}
+
+                </td>
+            </tr>
+            <input name="_selected_action" type="hidden" value="{{ payment.pk }}"/>
+
+        </table>
+
+        <p>
+            Destination Currency: <input name="currency" type="text"/>
+        </p>
+        <input name="action" type="hidden" value="change_currency"/>
+        <input name="apply" type="submit" value="Submit"/>
+    </form>
+{% endblock %}

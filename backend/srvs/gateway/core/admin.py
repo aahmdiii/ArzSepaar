@@ -397,6 +397,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "reference",
         "currency_name",
         "explorer_link",
+        "status",
         "rate",
         "standard_amount",
         "standard_received_amount",
@@ -429,6 +430,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "reclaim_transactions",
         "manual_collect",
         "update_status",
+        "change_currency",
     )
 
     def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
@@ -666,6 +668,35 @@ class PaymentAdmin(admin.ModelAdmin):
 
         for payment in queryset:
             payment.save()
+
+    @admin.action(description="change currency")
+    def change_currency(self: Self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(
+                request,
+                "You can select just one payment per action",
+            )
+            return None
+
+        if "apply" in request.POST:
+            try:
+                for payment in queryset:
+                    currency = request.POST["currency"]
+                    payment.change_currency(currency_name=currency)
+                self.message_user(
+                    request,
+                    f"currency of payment has been changed to {currency}",
+                )
+            except Exception as e:
+                messages.error(request, str(e))
+            else:
+                return HttpResponseRedirect(request.get_full_path())
+
+        return render(
+            request,
+            "admin/change_payment_currency.html",
+            context={"payment": queryset.first()},
+        )
 
 
 @admin.register(Conversion)
