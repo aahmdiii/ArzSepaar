@@ -5,7 +5,7 @@ import { requestApi } from '../../../../core/service';
 import moment from 'moment';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
-import { Back, ZionBaseCard, Separator } from '@new-zion/theme-ui';
+import { Back, ZionBaseCard, Separator, ZionSelect, ZionModal } from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
@@ -43,10 +43,12 @@ const DetailsPayment = () => {
     outcome_equivalent_amount: ''
   });
   const [times, setTimes] = useState<ITime[]>([]);
-
+  const [currencies, setCurrencies] = useState([]);
   const location = useLocation();
   const { mutate: getPayment,data, isLoading: paymentLoading } = useMutation(requestApi.usePaymentWithId);
+  const { mutate: getCurrencies,data: dataCurrencies, isLoading: loadingGetCurrencies  } = useMutation(requestApi.useGetCurrency);
   const { mutate: postTroubleshoot, isLoading } = useMutation(requestApi.useTroubleshoot);
+  const { mutate: changeCurrencies, isLoading: isLoadingChangeCurrencies } = useMutation(requestApi.useChangeCurrency);
   const id = location.pathname.split('/')[3];
   const troubleshoot = () => {
     postTroubleshoot({id},{
@@ -56,7 +58,24 @@ const DetailsPayment = () => {
     });
   }
 
+  const [selectOption, setSelectOption] = useState<object[]>([]);
+  const [isOpenModalOfCurrencyChange, setIsOpenModalOfCurrencyChange] = useState(false);
+  const [coinSelect, setCoinSelect] = useState('');
+
   useEffect(() => {
+    setCoinSelect(dataCurrencies?.data.results[0].name);
+    dataCurrencies?.data.results.map((item:any) => {
+      setSelectOption(prevState => [
+        ...prevState,
+        {
+          label: item.name,
+          value: item.name
+        }
+      ])
+    })
+  }, [dataCurrencies])
+
+  const getPaymentList = () => {
     getPayment(
       { id },
       {
@@ -153,6 +172,23 @@ const DetailsPayment = () => {
         },
       }
     );
+  }
+
+  const changeCurrency = () => {
+    changeCurrencies({id, body: {
+        currency: coinSelect
+      }},{
+      onSuccess: ({data}) => {
+        toast.success('Change request has sent');
+        getPaymentList();
+        setIsOpenModalOfCurrencyChange(false);
+      }
+    });
+  }
+
+  useEffect(() => {
+    getPaymentList();
+    getCurrencies()
   }, []);
 
   const title: Record<string, string> = {
@@ -197,13 +233,29 @@ const DetailsPayment = () => {
           })}
         </Box>
         <Box padding="0 20px 20px 20px">
-          <Button sx={{marginTop: 0}} onClick={()=>troubleshoot()} variant="contained">
-            {
-              isLoading ? (
-                <CircularProgress color="inherit" size={25} />
-              ) : <Typography variant="xxSmallMedium"> Troubleshoot </Typography>
-            }
-          </Button>
+          <Box display={'flex'} gap={1}>
+            <Button sx={{marginTop: 0}} onClick={()=>troubleshoot()} variant="contained">
+              {
+                isLoading ? (
+                  <CircularProgress color="inherit" size={25} />
+                ) : <Typography variant="xxSmallMedium"> Troubleshoot </Typography>
+              }
+            </Button>
+            <Button sx={{marginTop: 0}} onClick={()=>setIsOpenModalOfCurrencyChange(!isOpenModalOfCurrencyChange)} variant="contained">
+              <Typography variant="xxSmallMedium"> Currency change </Typography>
+            </Button>
+            <ZionModal setIsOpen={setIsOpenModalOfCurrencyChange} isOpen={isOpenModalOfCurrencyChange}>
+            <Box mt={2}>
+              <ZionSelect options={selectOption} callback={(event) => setCoinSelect(event as string)} value={coinSelect} />
+            </Box>
+              <Button onClick={changeCurrency} variant={'contained'} disabled={isLoadingChangeCurrencies}>
+                {isLoadingChangeCurrencies && <Box mr={2}>
+                  <CircularProgress color="inherit" size={15} />
+                </Box>}
+                Change
+              </Button>
+            </ZionModal>
+          </Box>
           <Box marginTop="60px" marginBottom="10px">
             {
               paymentLoading ? <Skeleton />

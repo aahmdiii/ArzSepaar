@@ -56,6 +56,13 @@ export const requestApi = {
     return apiService.post(`${GET_PAYMENT}${id}/troubleshoot/`);
   },
 
+  useChangeCurrency: ({ id, body }: Payload) => {
+    return apiService.post(`${GET_PAYMENT}${id}/change-currency/`, body);
+  },
+  useGetCurrency: () => {
+    return apiService.get(`currencies/?limit=99&offset=0`);
+  },
+
   useAcceptConversion: (params: Payload) =>
     apiService.post(`${GET_CONVERSION}${params.id}/approve/`, params.body),
   useDisapproveConversion: ({ id }: Params) =>
