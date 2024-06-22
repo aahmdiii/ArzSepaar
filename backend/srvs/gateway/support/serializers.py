@@ -14,6 +14,7 @@ from rest_framework.fields import (
     FloatField,
     IntegerField,
     JSONField,
+    ListField,
     ReadOnlyField,
     SerializerMethodField,
     UUIDField,
@@ -517,6 +518,20 @@ class ApproveWithdrawalSerializer(Serializer):
     private_key: CharField = CharField(max_length=5000, write_only=True)
 
 
+class PaymentTransactionSerializer(ModelSerializer):
+    id: UUIDField = UUIDField(read_only=True)
+    type: CharField = CharField(read_only=True)
+    created_at: DateTimeField = DateTimeField(read_only=True)
+
+    class Meta:
+        model = Transaction
+        fields = [
+            "id",
+            "type",
+            "created_at",
+        ]
+
+
 class PaymentSerializer(BaseSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(
         source="preliminary_transaction.shop",
@@ -605,11 +620,10 @@ class PaymentSerializer(BaseSerializer):
     multiple_at: DateTimeField = DateTimeField(read_only=True)
     delayed_at: DateTimeField = DateTimeField(read_only=True)
     resolved_at: DateTimeField = DateTimeField(read_only=True)
-    deposited_at: DateTimeField = DateTimeField(read_only=True)
-    delegated_at: DateTimeField = DateTimeField(read_only=True)
-    collected_at: DateTimeField = DateTimeField(read_only=True)
-    reclaimed_at: DateTimeField = DateTimeField(read_only=True)
-    manual_collected_at: DateTimeField = DateTimeField(read_only=True)
+    txs: PaymentTransactionSerializer = PaymentTransactionSerializer(
+        many=True,
+        read_only=True
+    )
 
     class Meta:
         model = Payment
@@ -622,11 +636,7 @@ class PaymentSerializer(BaseSerializer):
             "multiple_at",
             "delayed_at",
             "resolved_at",
-            "deposited_at",
-            "delegated_at",
-            "collected_at",
-            "reclaimed_at",
-            "manual_collected_at",
+            "txs",
             "preliminary_transaction",
             "shop",
             "shop_name",

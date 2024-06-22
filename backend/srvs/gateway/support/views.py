@@ -589,7 +589,7 @@ class SubscriptionViewSet(ReadOnlyModelViewSet):
 class PaymentViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "support"
-    queryset = Payment.objects.annotate_transactions_creation_time()
+    queryset = Payment.objects.annotate_transactions_list()
     serializer_class = PaymentSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {

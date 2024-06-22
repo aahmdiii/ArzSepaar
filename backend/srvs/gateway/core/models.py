@@ -394,8 +394,10 @@ class PaymentQuerySet(QuerySet):
                     pk=F("pk"),
                     type=F("type"),
                     hash=F("transaction_hash"),
+                    created_at=F("created_at"),
                 ),
             )
+            .order_by("created_at")
             .values_list("data")
         )
         return super().annotate(txs=ArraySubquery(txs))
@@ -477,40 +479,6 @@ class PaymentQuerySet(QuerySet):
                 / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
-        )
-
-    def annotate_transactions_creation_time(self: Self):
-        deposited_at = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type=Transaction.Type.DEPOSIT,
-        ).values("created_at")
-
-        delegated_at = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type=Transaction.Type.DELEGATE,
-        ).values("created_at")
-
-        collected_at = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type=Transaction.Type.COLLECT,
-        ).values("created_at")
-
-        reclaimed_at = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type=Transaction.Type.RECLAIM,
-        ).values("created_at")
-
-        manual_collected_at = Transaction.objects.filter(
-            transaction_request=OuterRef("pk"),
-            type=Transaction.Type.MANUAL_COLLECT,
-        ).values("created_at")
-
-        return super().annotate(
-            deposited_at=deposited_at,
-            delegated_at=delegated_at,
-            collected_at=collected_at,
-            reclaimed_at=reclaimed_at,
-            manual_collected_at=manual_collected_at,
         )
 
 
