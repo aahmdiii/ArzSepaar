@@ -3187,14 +3187,24 @@ class Payment(TransactionRequest):
         ):
             raise InvalidChangeCurrencyError
 
-        price_rate = from_currency.coin.price / to_currency.coin.price
-        decimal_rate = 10 ** (from_currency.coin.decimals - to_currency.coin.decimals)
+        price_rate = Decimal(from_currency.coin.price / to_currency.coin.price)
+        decimal_rate = Decimal(10 ** (from_currency.coin.decimals - to_currency.coin.decimals))
 
         with db_transaction.atomic():
             self.currency = to_currency
             self.amount = self.amount * price_rate / decimal_rate
             self.fee = self.fee * price_rate / decimal_rate
             self.commission = self.commission * price_rate / decimal_rate
+
+            # recalculate rate of payment
+            if hasattr(self.preliminary_transaction, "invoice"):
+                invoice = self.preliminary_transaction.invoice
+                rate = invoice.currency.coin.price / to_currency.coin.price
+                self.rate = rate
+            elif hasattr(self.preliminary_transaction, "subscription"):
+                subscription = self.preliminary_transaction.invoice
+                rate = subscription.currency.coin.price / to_currency.coin.price
+                self.rate = rate
 
             if from_currency.network.native_coin.code in ("BNB", "ETH") and (
                 from_currency.network != to_currency.network
