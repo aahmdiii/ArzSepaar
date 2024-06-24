@@ -130,6 +130,24 @@ const FilterSection: FC<IFilterPayment> = ({
           />
         </GridSection>
         <GridSection>
+          <TextField
+            placeholder="Order ID"
+            value={
+              inputValues.order_id__icontains
+            }
+            onChange={(e) =>
+              HandleInputChange(
+                {
+                  field: 'order_id__icontains',
+                  value: e.target.value,
+                  setInputValues,
+                  inputValues
+                }
+              )
+            }
+          />
+        </GridSection>
+        <GridSection>
           <ZionSelect
             options={status}
             value={inputValues.status}

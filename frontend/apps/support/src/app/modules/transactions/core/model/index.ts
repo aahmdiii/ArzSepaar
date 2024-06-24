@@ -147,6 +147,7 @@ export interface IFilterPayment {
     preliminary_transaction__shop: string | null;
     preliminary_transaction__shop__mock: boolean;
     currency__name: string;
+    order_id__icontains: string;
     wallet__address: string
   }) => void;
   inputValues: {
@@ -162,7 +163,8 @@ export interface IFilterPayment {
     preliminary_transaction__shop: string | null;
     preliminary_transaction__shop__mock: boolean;
     currency__name: string;
-    wallet__address: string
+    order_id__icontains: string;
+    wallet__address: string;
   };
   apply: () => void;
   isLoading: boolean;

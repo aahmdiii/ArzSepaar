@@ -32,6 +32,7 @@ const Payments = () => {
     preliminary_transaction__shop: shop,
     preliminary_transaction__shop__mock: false,
     currency__name: '',
+    order_id__icontains: '',
     wallet__address: ''
   });
   const [totalCount, setTotalCount] = useState(0);
@@ -75,6 +76,7 @@ const Payments = () => {
       preliminary_transaction__shop: inputValues.preliminary_transaction__shop,
       preliminary_transaction__shop__mock: inputValues.preliminary_transaction__shop__mock,
       currency__name: inputValues.currency__name,
+      order_id__icontains: inputValues.order_id__icontains,
       wallet__address: inputValues.wallet__address
     })
     setPagePayment(newPage);
@@ -93,6 +95,7 @@ const Payments = () => {
     shop: string | null,
     mock: boolean,
     currency__name: string,
+    order_id__icontains: string,
     wallet__address: string
   ) => {
     payment({
@@ -110,6 +113,7 @@ const Payments = () => {
       preliminary_transaction__shop: shop,
       preliminary_transaction__shop__mock: mock,
       currency__name,
+      order_id__icontains,
       wallet__address
     });
   };
@@ -131,12 +135,13 @@ const Payments = () => {
       preliminary_transaction__shop: '',
       preliminary_transaction__shop__mock: false,
       currency__name: '',
+      order_id__icontains: '',
       wallet__address: ''
     });
-    filterApply('', '', '', '', '', '', '', '', '', '', false, '', '');
+    filterApply('', '', '', '', '', '', '', '', '', '', false, '', '', '');
   };
   useEffect(() => {
-    filterApply('', '', '', '', '', '', '', '', '', shop, false, '', '');
+    filterApply('', '', '', '', '', '', '', '', '', shop, false, '', '', '');
   }, [shop]);
   return (
     <Box>
@@ -158,6 +163,7 @@ const Payments = () => {
               inputValues.preliminary_transaction__shop,
               inputValues.preliminary_transaction__shop__mock,
               inputValues.currency__name,
+              inputValues.order_id__icontains,
               inputValues.wallet__address
             )
           }
