@@ -759,9 +759,13 @@ class User(AbstractUser):
 
                     self.first_name = result["info"]["firstNameEn"]
                     self.last_name = result["info"]["lastNameEn"]
-                    self.language = result["lang"]
-                    self.phone = result["phone"]
                     self.country = result["info"]["country"]
+                    self.language = result["lang"]
+
+                    try:
+                        self.phone = result["phone"]
+                    except KeyError:
+                        pass
                 else:
                     self.kyc_disapproved_at = timezone.now()
                     self.status = self.Status.DISAPPROVED
