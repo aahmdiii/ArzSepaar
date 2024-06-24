@@ -558,6 +558,10 @@ class PaymentSerializer(BaseSerializer):
         read_only=True,
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
+    currency_network: CharField = CharField(
+        source="currency.network.name",
+        read_only=True,
+    )
     amount: DecimalField = DecimalField(
         source="standard_amount",
         max_digits=CRYPTO_MAX_DIGITS,
@@ -648,6 +652,7 @@ class PaymentSerializer(BaseSerializer):
             "status",
             "address",
             "currency",
+            "currency_network",
             "amount",
             "outcome_equivalent_amount",
             "received_amount",
