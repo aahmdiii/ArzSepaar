@@ -233,7 +233,7 @@
       "native_coin": [
         "BCH"
       ],
-      "hot_wallet": "qp6j6n283c8wx9vj6qc0a08m7y5m4a4ysvsqzx293u",
+      "hot_wallet": "bitcoincash:qp6j6n283c8wx9vj6qc0a08m7y5m4a4ysvsqzx293u",
       "bank_wallet": null,
       "bank_balance": null,
       "delegate_amount": null,
