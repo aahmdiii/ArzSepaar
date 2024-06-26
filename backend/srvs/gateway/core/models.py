@@ -3215,7 +3215,7 @@ class Payment(TransactionRequest):
             ):
                 to_wallet: Wallet = Wallet.objects.filter(
                     address=self.wallet.address,
-                    currency=to_currency,
+                    network=to_currency.network,
                 ).first()
 
                 if not to_wallet:
