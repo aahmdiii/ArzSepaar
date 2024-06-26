@@ -92,6 +92,7 @@ const DetailsPayment = () => {
             received_amount: '',
             outcome_amount: '',
             fixed_rate: '',
+            fee: '',
             fee_paid_by_user: '',
             commission: '',
             commission_paid_by_user: '',
@@ -113,6 +114,7 @@ const DetailsPayment = () => {
           listPayment.reference = data.reference;
           listPayment.amount = `${Separator(data.amount)} ${data.currency}`;
           listPayment.order_id = data.order_id ? data.order_id : '-';
+          listPayment.fee = data.fee;
           listPayment.order_description = data.order_description
             ? data.order_description
             : '-';
@@ -157,17 +159,12 @@ const DetailsPayment = () => {
           setDataPayment(listPayment);
           listTime.push({ label: 'Created', value: data.created_at });
           listTime.push({ label: 'Confirmed', value: data.confirmed_at });
-          listTime.push({ label: 'Rejected', value: data.rejected_at });
-          listTime.push({ label: 'Overpaid', value: data.overpaid_at });
-          listTime.push({ label: 'Underpaid', value: data.underpaid_at });
-          listTime.push({ label: 'Multiple', value: data.multiple_at });
-          listTime.push({ label: 'Delayed', value: data.delayed_at });
-          listTime.push({ label: 'Resolved', value: data.resolved_at });
-          listTime.push({ label: 'Manual collected', value: data.manual_collected_at });
-          listTime.push({ label: 'Reclaimed', value: data.reclaimed_at });
-          listTime.push({ label: 'Collected', value: data.collected_at });
-          listTime.push({ label: 'Delegated', value: data.delegated_at });
-          listTime.push({ label: 'Deposited', value: data.deposited_at });
+          data.txs.map((item:any) => {
+            listTime.push({
+              label: item.type,
+              value: item.created_at
+            })
+          })
           setTimes(listTime);
         },
       }
@@ -196,6 +193,7 @@ const DetailsPayment = () => {
     invoice_reference: 'Invoice reference',
     invoice_amount: 'Invoice amount',
     outcome_equivalent_amount: 'Outcome equivalent amount',
+    fee: 'Fee',
     amount: 'Amount',
     received_amount: 'Received amount',
     outcome_amount: 'Outcome amount',
