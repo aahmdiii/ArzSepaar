@@ -5,13 +5,22 @@ import { requestApi } from '../../../../core/service';
 import moment from 'moment';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
-import { Back, ZionBaseCard, Separator, ZionSelect, ZionModal } from '@new-zion/theme-ui';
+import {
+  Back,
+  ZionBaseCard,
+  Separator,
+  ZionSelect,
+  ZionModal,
+} from '@new-zion/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
 import { CircularProgress } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import {IPaymentData, ITime} from '@support/core/components/label-value/model';
+import {
+  IPaymentData,
+  ITime,
+} from '@support/core/components/label-value/model';
 import ProssessStepper from '@support/app/modules/transactions/page/components/payments/components/Stepper';
 
 const DetailsPayment = () => {
@@ -24,6 +33,7 @@ const DetailsPayment = () => {
     status: '',
     address: '',
     currency: '',
+    currency_network: '',
     received_amount: '',
     outcome_amount: '',
     fixed_rate: '',
@@ -43,37 +53,38 @@ const DetailsPayment = () => {
     outcome_equivalent_amount: ''
   });
   const [times, setTimes] = useState<ITime[]>([]);
-  const [currencies, setCurrencies] = useState([]);
   const location = useLocation();
-  const { mutate: getPayment,data, isLoading: paymentLoading } = useMutation(requestApi.usePaymentWithId);
-  const { mutate: getCurrencies,data: dataCurrencies, isLoading: loadingGetCurrencies  } = useMutation(requestApi.useGetCurrency);
-  const { mutate: postTroubleshoot, isLoading } = useMutation(requestApi.useTroubleshoot);
-  const { mutate: changeCurrencies, isLoading: isLoadingChangeCurrencies } = useMutation(requestApi.useChangeCurrency);
+  const {
+    mutate: getPayment,
+    data,
+    isLoading: paymentLoading,
+  } = useMutation(requestApi.usePaymentWithId);
+  const {
+    mutate: getCurrencies,
+    data: dataCurrencies,
+    isLoading: loadingGetCurrencies,
+  } = useMutation(requestApi.useGetCurrency);
+  const { mutate: postTroubleshoot, isLoading } = useMutation(
+    requestApi.useTroubleshoot
+  );
+  const { mutate: changeCurrencies, isLoading: isLoadingChangeCurrencies } =
+    useMutation(requestApi.useChangeCurrency);
   const id = location.pathname.split('/')[3];
   const troubleshoot = () => {
-    postTroubleshoot({id},{
-      onSuccess: ({data}) => {
-        toast.success('Troubleshoot request has sent')
+    postTroubleshoot(
+      { id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Troubleshoot request has sent');
+        },
       }
-    });
-  }
+    );
+  };
 
   const [selectOption, setSelectOption] = useState<object[]>([]);
-  const [isOpenModalOfCurrencyChange, setIsOpenModalOfCurrencyChange] = useState(false);
+  const [isOpenModalOfCurrencyChange, setIsOpenModalOfCurrencyChange] =
+    useState(false);
   const [coinSelect, setCoinSelect] = useState('');
-
-  useEffect(() => {
-    setCoinSelect(dataCurrencies?.data.results[0].name);
-    dataCurrencies?.data.results.map((item:any) => {
-      setSelectOption(prevState => [
-        ...prevState,
-        {
-          label: item.name,
-          value: item.name
-        }
-      ])
-    })
-  }, [dataCurrencies])
 
   const getPaymentList = () => {
     getPayment(
@@ -89,6 +100,7 @@ const DetailsPayment = () => {
             status: '',
             address: '',
             currency: '',
+            currency_network: '',
             received_amount: '',
             outcome_amount: '',
             fixed_rate: '',
@@ -124,16 +136,29 @@ const DetailsPayment = () => {
           listPayment.status = data.status;
           listPayment.shop = data.shop;
           listPayment.address = data.address && (
-            <a style={{color: 'inherit'}} href={`${data.network_explorer_url}/${data.address}/`} target="_blank">{data.address}</a>);
+            <a
+              style={{ color: 'inherit' }}
+              href={`${data.network_explorer_url}/${data.address}/`}
+              target="_blank"
+            >
+              {data.address}
+            </a>
+          );
           listPayment.received_amount = data.received_amount
             ? `${Separator(data.received_amount)} ${data.currency}`
             : '-';
-          listPayment.outcome_amount = `${Separator(data.outcome_amount)} ${data.currency}`;
+          listPayment.outcome_amount = `${Separator(data.outcome_amount)} ${
+            data.currency
+          }`;
           listPayment.fixed_rate = data.fixed_rate ? 'Enable' : 'disable';
+          listPayment.currency = data.currency;
+          listPayment.currency_network = data.currency_network;
           listPayment.fee_paid_by_user = data.fee_paid_by_user
             ? 'Enable'
             : 'disable';
-          listPayment.commission = data.commission ? `${Separator(data.commission)} ${data.currency}` : '-';
+          listPayment.commission = data.commission
+            ? `${Separator(data.commission)} ${data.currency}`
+            : '-';
           listPayment.commission_paid_by_user = data.commission_paid_by_user
             ? 'Enable'
             : 'disable';
@@ -148,7 +173,9 @@ const DetailsPayment = () => {
             ? `${Separator(data.invoice_amount)} ${data.invoice_currency}`
             : '-';
           listPayment.outcome_equivalent_amount = data.outcome_equivalent_amount
-            ? `${Separator(data.outcome_equivalent_amount)} ${data.invoice_currency}`
+            ? `${Separator(data.outcome_equivalent_amount)} ${
+                data.invoice_currency
+              }`
             : '-';
           listPayment.deposit_hash = data.deposit_hash
             ? data.deposit_hash
@@ -169,23 +196,56 @@ const DetailsPayment = () => {
         },
       }
     );
-  }
+  };
 
   const changeCurrency = () => {
-    changeCurrencies({id, body: {
-        currency: coinSelect
-      }},{
-      onSuccess: ({data}) => {
-        toast.success('Change request has sent');
-        getPaymentList();
-        setIsOpenModalOfCurrencyChange(false);
+    changeCurrencies(
+      {
+        id,
+        body: {
+          currency: coinSelect,
+        },
+      },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('Change request has sent');
+          getPaymentList();
+          setIsOpenModalOfCurrencyChange(false);
+        },
       }
+    );
+  };
+
+  useEffect(() => {
+    const filterCurrencyByNetwork = dataCurrencies?.data?.results.filter(
+      (item:{ [key:string]:string }) => {
+        if (
+          (item.network === 'Binance Smart Chain' ||
+          item.network === 'Ethereum') &&
+          (dataPayment.currency_network === 'Binance Smart Chain' ||
+          dataPayment.currency_network === 'Ethereum')
+        ) {
+          return item;
+        } else {
+          return dataPayment.currency_network === item.network;
+        }
+      }
+    );
+    filterCurrencyByNetwork?.map((item: { [key: string]: string }) => {
+      setSelectOption((prevState) => [
+        ...prevState,
+        {
+          label: item.name,
+          value: item.name,
+        },
+      ]);
     });
-  }
+    setCoinSelect(dataPayment.currency);
+  }, [dataCurrencies, dataPayment]);
 
   useEffect(() => {
     getPaymentList();
-    getCurrencies()
+    getCurrencies();
   }, []);
 
   const title: Record<string, string> = {
@@ -232,33 +292,57 @@ const DetailsPayment = () => {
         </Box>
         <Box padding="0 20px 20px 20px">
           <Box display={'flex'} gap={1}>
-            <Button sx={{marginTop: 0}} onClick={()=>troubleshoot()} variant="contained">
-              {
-                isLoading ? (
-                  <CircularProgress color="inherit" size={25} />
-                ) : <Typography variant="xxSmallMedium"> Troubleshoot </Typography>
-              }
+            <Button
+              sx={{ marginTop: 0 }}
+              onClick={() => troubleshoot()}
+              variant="contained"
+            >
+              {isLoading ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : (
+                <Typography variant="xxSmallMedium"> Troubleshoot </Typography>
+              )}
             </Button>
-            <Button sx={{marginTop: 0}} onClick={()=>setIsOpenModalOfCurrencyChange(!isOpenModalOfCurrencyChange)} variant="contained">
+            <Button
+              sx={{ marginTop: 0 }}
+              onClick={() =>
+                setIsOpenModalOfCurrencyChange(!isOpenModalOfCurrencyChange)
+              }
+              variant="contained"
+            >
               <Typography variant="xxSmallMedium"> Currency change </Typography>
             </Button>
-            <ZionModal setIsOpen={setIsOpenModalOfCurrencyChange} isOpen={isOpenModalOfCurrencyChange}>
-            <Box mt={2}>
-              <ZionSelect options={selectOption} callback={(event) => setCoinSelect(event as string)} value={coinSelect} />
-            </Box>
-              <Button onClick={changeCurrency} variant={'contained'} disabled={isLoadingChangeCurrencies}>
-                {isLoadingChangeCurrencies && <Box mr={2}>
-                  <CircularProgress color="inherit" size={15} />
-                </Box>}
+            <ZionModal
+              setIsOpen={setIsOpenModalOfCurrencyChange}
+              isOpen={isOpenModalOfCurrencyChange}
+            >
+              <Box mt={2}>
+                <ZionSelect
+                  options={selectOption}
+                  callback={(event) => setCoinSelect(event as string)}
+                  value={coinSelect}
+                />
+              </Box>
+              <Button
+                onClick={changeCurrency}
+                variant={'contained'}
+                disabled={isLoadingChangeCurrencies}
+              >
+                {isLoadingChangeCurrencies && (
+                  <Box mr={2}>
+                    <CircularProgress color="inherit" size={15} />
+                  </Box>
+                )}
                 Change
               </Button>
             </ZionModal>
           </Box>
           <Box marginTop="60px" marginBottom="10px">
-            {
-              paymentLoading ? <Skeleton />
-                : <ProssessStepper listTime={times} />
-            }
+            {paymentLoading ? (
+              <Skeleton />
+            ) : (
+              <ProssessStepper listTime={times} />
+            )}
           </Box>
         </Box>
       </ZionBaseCard>

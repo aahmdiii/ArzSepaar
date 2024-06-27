@@ -9,6 +9,7 @@ export interface IPaymentData {
   status: string;
   address: ReactNode;
   currency: string;
+  currency_network: string,
   received_amount: string;
   outcome_amount: string;
   fixed_rate: string;
