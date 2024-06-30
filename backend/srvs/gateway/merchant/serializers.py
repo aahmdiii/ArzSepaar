@@ -184,7 +184,10 @@ class ShopBalanceSerializer(Serializer):
         decimal_places=ROUND_DECIMAL,
         rounding=decimal.ROUND_DOWN,
     )
-    currency_name: CharField = CharField()
+    currency_name: ReadOnlyField = ReadOnlyField()
+    network_token_standard: ReadOnlyField = ReadOnlyField()
+    coin_name: ReadOnlyField = ReadOnlyField()
+    coin_code: ReadOnlyField = ReadOnlyField()
     value: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
@@ -273,6 +276,7 @@ class InvoiceSerializer(BaseSerializer):
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     reference: CharField = CharField(read_only=True)
 
     class Meta:
@@ -284,6 +288,7 @@ class InvoiceSerializer(BaseSerializer):
             "network_name",
             "network_token_standard",
             "coin_name",
+            "coin_code",
             "order_description",
             "order_id",
             "fixed_rate",
@@ -322,6 +327,7 @@ class PaymentSerializer(BaseSerializer):
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
@@ -386,6 +392,7 @@ class PaymentSerializer(BaseSerializer):
             "network_name",
             "network_token_standard",
             "coin_name",
+            "coin_code",
             "amount",
             "received_amount",
             "outcome_amount",
@@ -434,6 +441,9 @@ class BaseWithdrawalSerializer(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     address: CharField = CharField(
         max_length=100,
         required=True,
@@ -469,6 +479,9 @@ class BaseWithdrawalSerializer(BaseSerializer):
             "shop",
             "reference",
             "currency",
+            "network_token_standard",
+            "coin_name",
+            "coin_code",
             "amount",
             "address",
             "status",
@@ -592,10 +605,16 @@ class ConversionSerializer(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     destination_currency: CharField = CharField(
         source="destination_currency.name",
         required=True,
     )
+    destination_network_token_standard = ReadOnlyField(source="destination_currency.network.token_standard")
+    destination_coin_name = ReadOnlyField(source="destination_currency.coin.name")
+    destination_coin_code = ReadOnlyField(source="destination_currency.coin.code")
     shop: UUIDField = UUIDField(
         source="preliminary_transaction.shop",
         read_only=True,
@@ -628,7 +647,13 @@ class ConversionSerializer(BaseSerializer):
             *BaseSerializer.Meta.fields,
             "amount",
             "currency",
+            "network_token_standard",
+            "coin_name",
+            "coin_code",
             "destination_currency",
+            "destination_network_token_standard",
+            "destination_coin_name",
+            "destination_coin_code",
             "converted_amount",
             "shop",
             "reference",

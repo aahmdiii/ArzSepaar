@@ -1486,6 +1486,9 @@ class Shop(BaseAbstractModel):
                     - Coalesce(outs, decimal.Decimal(0))
                 ),
                 currency_name=F("currency__name"),
+                network_token_standard=F("currency__network__token_standard"),
+                coin_name=F("currency__coin__name"),
+                coin_code=F("currency__coin__code"),
                 coin_decimals=F("currency__coin__decimals"),
                 value=(F("balance") * F("currency__coin__price"))
                 / (10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)),
