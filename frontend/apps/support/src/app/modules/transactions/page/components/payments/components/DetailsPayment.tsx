@@ -276,7 +276,7 @@ const DetailsPayment = () => {
   };
   return (
     <Box>
-      <Back link={-1} />
+      <Back link={'/transactions'} />
       <ZionBaseCard title="Payments" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {

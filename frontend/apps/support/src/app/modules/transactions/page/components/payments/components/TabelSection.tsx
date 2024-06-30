@@ -1,5 +1,6 @@
 import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
+import Link from '@mui/material/Link';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
@@ -15,7 +16,7 @@ import Typography from '@mui/material/Typography';
 import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
-import {useNavigate} from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export type PaymentProps = {
   listPayment?: IListPayment[];
@@ -62,9 +63,9 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
             >
               <TooltipDate
                 tooltipText={item.created_at}
-                mainText={moment(new Date(item.created_at).toISOString()).format(
-                  'D MMM YYYY, hh:mma'
-                )}
+                mainText={moment(
+                  new Date(item.created_at).toISOString()
+                ).format('D MMM YYYY, hh:mma')}
               />
             </TableCell>
             <TableCell align="center" size="small">
@@ -76,9 +77,18 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
               </Typography>
             </TableCell>
             <TableCell align="center" size="small">
-              <SvgIcon onClick={() => navigate(`/transactions/payments/${item.id}`)} sx={{ width: '20 px', height: '20px', opacity: '0.6', cursor: 'pointer' }}>
-                <EyeIcon />
-              </SvgIcon>
+              <Link href={`/transactions/payments/${item.id}`} target={'_blank'}>
+                <SvgIcon
+                  sx={{
+                    width: '20 px',
+                    height: '20px',
+                    opacity: '0.6',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <EyeIcon />
+                </SvgIcon>
+              </Link>
             </TableCell>
           </TableRow>
         ))

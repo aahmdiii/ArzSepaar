@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
 
 interface ILink {
-  link: number;
+  link: number | string;
 }
 
 const Back: FC<ILink> = ({ link }) => {
@@ -20,7 +20,7 @@ const Back: FC<ILink> = ({ link }) => {
         sx={{ margin: 0 }}
         variant="text"
         size="large"
-        onClick={() => navigate(link)}
+        onClick={() => navigate(link as any)}
       >
         <ArrowLeft />
         <Typography variant="mediumSemiBold">back</Typography>
