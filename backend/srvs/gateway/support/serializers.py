@@ -618,6 +618,7 @@ class PaymentSerializer(BaseSerializer):
     type: CharField = CharField(read_only=True)
     mock: BooleanField = BooleanField(read_only=True)
     confirmed_at: DateTimeField = DateTimeField(read_only=True)
+    expired_at: DateTimeField = DateTimeField(read_only=True)
     rejected_at: DateTimeField = DateTimeField(read_only=True)
     overpaid_at: DateTimeField = DateTimeField(read_only=True)
     underpaid_at: DateTimeField = DateTimeField(read_only=True)
@@ -633,6 +634,7 @@ class PaymentSerializer(BaseSerializer):
         model = Payment
         fields = [
             *BaseSerializer.Meta.fields,
+            "expired_at",
             "confirmed_at",
             "rejected_at",
             "overpaid_at",
