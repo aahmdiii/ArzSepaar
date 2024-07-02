@@ -5,10 +5,12 @@ export interface IColorStatus {
 export const colorStatus: IColorStatus = {
   accepted: '#09BA69',
   active: '#09BA69',
+  true: '#09BA69',
   completed: '#09BA69',
   resolved: '#09BA69',
   approved: '#09BA69',
   rejected: '#ff2121',
+  false: '#ff2121',
   disapproved: '#ff2121',
   expired: '#ff2121',
   new: '#FBC132',

@@ -150,18 +150,18 @@ const DetailsPayment = () => {
           listPayment.outcome_amount = `${Separator(data.outcome_amount)} ${
             data.currency
           }`;
-          listPayment.fixed_rate = data.fixed_rate ? 'Enable' : 'disable';
+          listPayment.fixed_rate = data.fixed_rate ? 'True' : 'False';
           listPayment.currency = data.currency;
           listPayment.currency_network = data.currency_network;
           listPayment.fee_paid_by_user = data.fee_paid_by_user
-            ? 'Enable'
-            : 'disable';
+            ? 'True'
+            : 'False';
           listPayment.commission = data.commission
             ? `${Separator(data.commission)} ${data.currency}`
             : '-';
           listPayment.commission_paid_by_user = data.commission_paid_by_user
-            ? 'Enable'
-            : 'disable';
+            ? 'True'
+            : 'False';
           listPayment.rate = data.rate ? Separator(data.rate) : '-';
           listPayment.created_at = moment(
             new Date(data.created_at).toISOString()
@@ -186,6 +186,7 @@ const DetailsPayment = () => {
           setDataPayment(listPayment);
           listTime.push({ label: 'Created', value: data.created_at });
           listTime.push({ label: 'Confirmed', value: data.confirmed_at });
+          listTime.push({ label: 'Expired', value: data.expired_at });
           data.txs.map((item:any) => {
             listTime.push({
               label: item.type,

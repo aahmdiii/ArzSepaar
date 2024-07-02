@@ -42,12 +42,12 @@ const TableCommission: FC<CurrenciesList> = ({ list }) => {
                 color={
                   colorStatus[
                     item.commission_paid_by_user
-                      ? 'active'
-                      : 'inactive'.toLowerCase()
+                      ? 'true'
+                      : 'false'.toLowerCase()
                   ]
                 }
               >
-                {item.commission_paid_by_user ? 'active' : 'inactive'}
+                {item.commission_paid_by_user ? 'True' : 'False'}
               </Typography>
             </TableCell>
             <TableCell align="center" size="small">
@@ -55,11 +55,11 @@ const TableCommission: FC<CurrenciesList> = ({ list }) => {
                 variant="xxSmallMedium"
                 color={
                   colorStatus[
-                    item.fee_paid_by_user ? 'active' : 'inactive'.toLowerCase()
+                    item.fee_paid_by_user ? 'true' : 'false'.toLowerCase()
                   ]
                 }
               >
-                {item.fee_paid_by_user ? 'active' : 'inactive'}
+                {item.fee_paid_by_user ? 'True' : 'False'}
               </Typography>
             </TableCell>
             <TableCell align="center" size="small">
@@ -67,11 +67,11 @@ const TableCommission: FC<CurrenciesList> = ({ list }) => {
                 variant="xxSmallMedium"
                 color={
                   colorStatus[
-                    item.auto_convert ? 'active' : 'inactive'.toLowerCase()
+                    item.auto_convert ? 'true' : 'false'.toLowerCase()
                   ]
                 }
               >
-                {item.auto_convert ? 'active' : 'inactive'}
+                {item.auto_convert ? 'True' : 'False'}
               </Typography>
             </TableCell>
           </TableRow>

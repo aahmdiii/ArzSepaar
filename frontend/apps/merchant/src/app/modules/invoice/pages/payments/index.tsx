@@ -57,7 +57,7 @@ const Payments: FC = () => {
   }, []);
 
   const updateCreateInvoiceField = (field: string, value: string | boolean) => {
-    if (field === 'fee_paid_by_user' && typeof value === 'boolean') {
+    if ((field === 'fee_paid_by_user' || field === 'commission_paid_by_user') && typeof value === 'boolean') {
       setInvoiceField({ ...invoiceField, [field]: value, fixed_rate: value });
     } else {
       setInvoiceField({ ...invoiceField, [field]: value });
