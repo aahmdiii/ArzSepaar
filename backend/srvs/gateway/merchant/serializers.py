@@ -231,6 +231,7 @@ class ShopCurrencySerializer(BaseSerializer):
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
     coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     popular = CharField(source="currency.popular", read_only=True)
     stable = CharField(source="currency.stable", read_only=True)
     fee = DecimalField(
@@ -254,6 +255,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "network_name",
             "network_token_standard",
             "coin_name",
+            "coin_code",
             "popular",
             "stable",
             "active",
