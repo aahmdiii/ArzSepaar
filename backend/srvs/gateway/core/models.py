@@ -3697,6 +3697,25 @@ class Withdrawal(TransactionRequest):
         db_index=True,
     )
 
+    @property
+    def hotwallet_balance(self):
+        network_client: BlockchainClient = (
+            self.currency.network.blockchain_client
+        )
+        hotwallet_balance = network_client.get_balance(self.currency.network.hot_wallet, self.currency.name)
+
+        return hotwallet_balance
+
+    @property
+    def hotwallet_nativecoin_balance(self):
+        network_client: BlockchainClient = (
+            self.currency.network.blockchain_client
+        )
+        hotwallet_nativecoin_balance = network_client.get_balance(self.currency.network.hot_wallet,
+                                                                  self.currency.network.native_coin.code)
+
+        return hotwallet_nativecoin_balance
+
     def save(self: Self, *args, **kwargs):
         is_adding_shop_withdrawal = self._state.adding and self.type in (
             self.Type.WITHDRAW,

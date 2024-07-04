@@ -738,6 +738,8 @@ class WithdrawalSerializer(BaseSerializer):
             "commission",
             "mock",
             "transaction_hash",
+            "hotwallet_balance",
+            "hotwallet_nativecoin_balance"
         ]
 
 
