@@ -17,6 +17,7 @@ from backend.srvs.blockchain_requestor.settings import (
     BLOCKCHAIN_REQUESTS_QUEUE,
     GATEWAY_REQUESTS_QUEUE,
     RABBIT_URL,
+    HOTWALLET_PRIVATE_KEY,
 )
 from backend.types import (
     BankTransaction,
@@ -176,6 +177,9 @@ def callback(request: Request):
             case "send_withdraw_transaction":
                 transaction: WithdrawTransaction = request["payload"]
                 withdrawal_id = transaction["withdrawal_id"]
+
+                # Appending the hotwallet private key.
+                transaction["private_key"] = HOTWALLET_PRIVATE_KEY
 
                 result: dict | None = None
                 details = {

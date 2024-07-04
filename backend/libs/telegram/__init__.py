@@ -15,6 +15,10 @@ from typing_extensions import (
 
 
 class Bot:
+    class WithdrawalStatus:
+        AUTOAPPROVE_FAILED: str = 'AUTOAPPROVE_FAILED'
+        COMPLETED: str = 'COMPLETED'
+
     def __init__(self: Self, token: str) -> None:
         self.bot = TelegramBot(token=token)
 
@@ -30,14 +34,24 @@ class Bot:
         currency: str,
         address: str,
         chat_id: str,
+        status: str,
     ):
+        status_text = ''
+        match status:
+            case 'AUTOAPPROVE_FAILED':
+                status_text = f"{emojize(':cross_mark:')} Auto-Approve Failed for Withdrawal:\n"
+            case 'COMPLETED':
+                status_text = f"{emojize(':check_mark_button:')} Withdrawal Completed:\n"
+
         text = (
-            f"{emojize(':bank:')} Withdrawal Request:\n"
+            status_text +
             f"{emojize(':scroll:')} Reference: {reference}\n"
             f"{emojize(':bust_in_silhouette:')} User: {user_email}\n"
             f"{emojize(':shopping_cart:')} Shop: {shop}\n"
             f"{emojize(':coin:')} Amount: {amount} ({currency})\n"
             f"{emojize(':globe_with_meridians:')} Address: {address}"
         )
+
         self._send_message(text, chat_id)
         asyncio.run(self._send_message(text, chat_id))
+

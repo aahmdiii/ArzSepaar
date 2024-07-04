@@ -127,7 +127,7 @@ from rest_framework.authtoken.models import (
     Token as BaseToken,
 )
 from rest_framework.exceptions import (
-    ValidationError,
+    ValidationError, APIException,
 )
 from typing_extensions import (
     Self,
@@ -153,6 +153,7 @@ from backend.clients.crystal_intelligence import (
 from backend.clients.extractor import (
     AsyncExtractorClient,
 )
+from backend.libs.log import log
 from backend.libs.kyc import (
     KYC,
     KYCError,
@@ -213,6 +214,7 @@ from backend.srvs.gateway.core.settings import (
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
     MAX_ESTIMATED_AMOUNT,
+    HOTWALLET_AUTOWITHDRAW_LIMIT,
     MAX_NUM_REFERRAL_LINKS,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
@@ -3742,14 +3744,8 @@ class Withdrawal(TransactionRequest):
 
         super().save(*args, **kwargs)
 
-        if is_adding_shop_withdrawal:
-            InternalTransaction.add_initial_withdraw(
-                shop=self.preliminary_transaction.shop,
-                transaction_request=self,
-                amount=self.amount,
-            )
-
-            # notify support users
+        # Notify support users if status is completed.
+        if self.status == self.Status.COMPLETED:
             users = User.objects.filter(groups__name=NOTIFY_GROUP)
             user: User
             for user in users:
@@ -3765,18 +3761,69 @@ class Withdrawal(TransactionRequest):
                         currency=self.standard_currency,
                         address=self.address,
                         chat_id=user.telegram_chat_id,
+                        status=Bot.WithdrawalStatus.COMPLETED,
                     )
 
-    def approve(self: Self, hot_wallet_address: str, hot_wallet_pk: str):
+        if is_adding_shop_withdrawal:
+            InternalTransaction.add_initial_withdraw(
+                shop=self.preliminary_transaction.shop,
+                transaction_request=self,
+                amount=self.amount,
+            )
+
+            # Auto approve
+            coin_hotwallet_limit = (HOTWALLET_AUTOWITHDRAW_LIMIT * (10 ** PRICE_DECIMALS)) / self.currency.coin.price
+            if self.amount / (10 ** self.currency.coin.decimals) < coin_hotwallet_limit:
+                try:
+                    self.approve()
+                except APIException as e:
+                    log.warning(f'Auto-approve failed: {e.detail}')
+
+                    # Notify support users that auto-approve has failed.
+                    users = User.objects.filter(groups__name=NOTIFY_GROUP)
+                    user: User
+                    for user in users:
+                        if not user.telegram_chat_id:
+                            continue
+
+                        with contextlib.suppress(Exception):
+                            bot.send_withdrawal_notification(
+                                reference=self.reference,
+                                user_email=self.preliminary_transaction.shop.owner.email,
+                                shop=self.preliminary_transaction.shop.name,
+                                amount=self.standard_amount,
+                                currency=self.standard_currency,
+                                address=self.address,
+                                chat_id=user.telegram_chat_id,
+                                status=Bot.WithdrawalStatus.AUTOAPPROVE_FAILED,
+                            )
+
+
+    def approve(self: Self):
         if self.disapproved_at is not None:
             raise Disapproved
 
         if (self.approved_at is not None) and (self.failed_at is None):
             raise AlreadyApproved
 
-        network_client: AsyncBlockchainClient = (
+        async_network_client: AsyncBlockchainClient = (
             self.currency.network.async_blockchain_client
         )
+        network_client: BlockchainClient = (
+            self.currency.network.blockchain_client
+        )
+
+        hotwallet_balance = network_client.get_balance(self.currency.network.hot_wallet, self.currency.name)
+        if self.currency.native:
+            if self.amount + (2 * self.currency.fee) > hotwallet_balance:
+                raise InsufficientBalance(f"Hotwallet balance for {self.currency.name} is insufficient.")
+        else:
+            if self.amount > hotwallet_balance:
+                raise InsufficientBalance(f"Hotwallet balance for {self.currency.name} is insufficient.")
+
+            hotwallet_nativecoin_balance = network_client.get_balance(self.currency.network.hot_wallet, self.currency.network.native_coin.code)
+            if 2 * self.currency.fee > hotwallet_nativecoin_balance:
+                raise InsufficientBalance(f"Hotwallet balance for {self.currency.network.native_coin.code} is insufficient.")
 
         with db_transaction.atomic():
             self.approved_at = timezone.now()
@@ -3785,13 +3832,12 @@ class Withdrawal(TransactionRequest):
 
             transaction: WithdrawTransaction = {
                 "withdrawal_id": str(self.id),
-                "sender": hot_wallet_address,
+                "sender": self.currency.network.hot_wallet,
                 "receiver": self.address,
                 "amount": int(self.amount - self.fee),
                 "currency": self.currency.name,
-                "private_key": hot_wallet_pk,
             }
-            network_client.send_withdraw_transaction(transaction)
+            async_network_client.send_withdraw_transaction(transaction)
 
     def disapprove(self: Self):
         if (self.approved_at is not None) and (self.failed_at is None):

@@ -727,14 +727,7 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         ):
             raise WithdrawalInvalidType
 
-        serializer = ApproveWithdrawalSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        withdraw.approve(
-            hot_wallet_address=validated_data["address"],
-            hot_wallet_pk=validated_data["private_key"],
-        )
+        withdraw.approve()
 
         withdraw.moderator = get_object_or_404(User, pk=request.user.id)
         withdraw.moderated_at = timezone.now()

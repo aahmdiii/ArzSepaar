@@ -108,6 +108,15 @@ class BitcoinCashRepo(BlockchainAdapterInterface):
 
         return block
 
+    async def get_balance(self: Self, address: str, currency: str) -> int:
+        utxos = self._rest_get(f"v2/utxo/{address}")
+
+        balance = 0
+        for utxo in utxos:
+            balance += int(utxo['value'])
+
+        return balance
+
     async def send_tx(
         self: Self,
         *,

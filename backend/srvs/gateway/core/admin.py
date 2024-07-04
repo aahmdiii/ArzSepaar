@@ -882,47 +882,27 @@ class WithdrawalAdmin(admin.ModelAdmin):
 
     @admin.action(description="approve withdraw")
     def approve_withdraw(self: Self, request, queryset):
-        networks = []
         for withdraw in queryset:
-            network_name = withdraw.currency.network.name
-            if network_name not in networks:
-                networks.append(network_name)
             if withdraw.type not in (
                 Withdrawal.Type.WITHDRAW,
+                Withdrawal.Type.AFFILIATE_WITHDRAW,
                 Withdrawal.Type.MASS_WITHDRAWAL,
             ):
                 messages.error(request, "Invalid type")
                 return None
 
-        if len(networks) > 1:
-            messages.error(
+        try:
+            for withdraw in queryset:
+                withdraw.approve()
+            self.message_user(
                 request,
-                "You can select just one network per action",
+                "Withdrawal Successfully Approved",
             )
-            return None
-
-        if "apply" in request.POST:
-            try:
-                for withdraw in queryset:
-                    withdraw.approve(
-                        hot_wallet_address=request.POST["address"],
-                        hot_wallet_pk=request.POST["private_key"],
-                    )
-                self.message_user(
-                    request,
-                    "Withdraw Request Submitted",
-                )
-                return HttpResponseRedirect(request.get_full_path())
-            except AlreadyApproved as e:
-                messages.warning(request, str(e))
-            except Exception as e:
-                messages.error(request, str(e))
-
-        return render(
-            request,
-            "admin/approve_withdraw.html",
-            context={"withdraws": queryset},
-        )
+            return HttpResponseRedirect(request.get_full_path())
+        except AlreadyApproved as e:
+            messages.warning(request, str(e))
+        except Exception as e:
+            messages.error(request, str(e))
 
     @admin.action(description="disapprove withdraw")
     def disapprove_withdraw(self: Self, request, queryset: QuerySet):

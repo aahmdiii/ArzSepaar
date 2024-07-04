@@ -283,6 +283,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   gateway-public:
     <<: *gateway
@@ -350,6 +351,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   gateway-merchant:
     <<: *gateway
@@ -423,6 +425,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   gateway-support:
     <<: *gateway
@@ -494,6 +497,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   gateway-admin:
     <<: *gateway
@@ -563,6 +567,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   gateway-auth:
     <<: *gateway
@@ -634,6 +639,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   gateway-doc:
     <<: *gateway
@@ -698,6 +704,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   gateway-migrate:
     <<: *gateway
@@ -761,6 +768,7 @@ services:
       - DISABLE_KYT=${DISABLE_KYT:-false}
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
+      - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
     profiles: [ "full", "basic" ]
   btc-api:
     <<: *blockchain-api
