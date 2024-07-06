@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react';
+import React, { FC, useState, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import SummaryWidget from './components/SummaryWidget';
 import Box from '@mui/material/Box';
@@ -13,12 +13,16 @@ import StyledContainer from '@merchant/app/modules/affiliate/core/styled/top-mai
 const Dashboard: FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [url, setUrl] = useState<string>(location.pathname.split('/')[3]);
+  const [url, setUrl] = useState<string>('');
   const { t } = useTranslation();
   const changeTab = (newValue: string) => {
     setUrl(newValue);
-    navigate(`/affiliate/dashboard/${newValue}`);
+    navigate(`/affiliate/${newValue}`);
   };
+
+  useEffect(() => {
+      if (location.pathname.split('/')[2]) setUrl(location.pathname.split('/')[2])
+  }, []);
 
   return (
     <>

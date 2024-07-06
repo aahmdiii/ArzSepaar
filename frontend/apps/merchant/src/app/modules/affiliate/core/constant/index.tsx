@@ -171,13 +171,8 @@ export const maskCard = [
 
 export const listTabsItemAffiliate: IListTabsItem[] = [
   {
-    label: 'sidebar.start',
-    value: '',
-    isDisable: false,
-  },
-  {
     label: 'tabs.dashboard',
-    value: 'dashboard',
+    value: '',
     isDisable: false,
   },
   {

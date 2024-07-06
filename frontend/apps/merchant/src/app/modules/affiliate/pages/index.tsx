@@ -11,14 +11,14 @@ const Affiliate: FC = () => {
   const [url, setUrl] = useState<string>(location.pathname.split('/')[2]);
   const changeTab = (newValue: string) => {
     setUrl(newValue);
-    if (newValue === 'dashboard') {
-      navigate(`/affiliate/${newValue}/income`);
+    if (newValue === '') {
+      navigate(`/affiliate`);
     } else
       navigate(`/affiliate/${newValue}`);
   };
 
   useEffect(() => {
-    if (location.pathname.split('/')[2])
+    if (location.pathname.split('/')[2] && location.pathname.split('/')[2] === 'referral-links')
       setUrl(location.pathname.split('/')[2])
     else setUrl('')
   }, [location]);

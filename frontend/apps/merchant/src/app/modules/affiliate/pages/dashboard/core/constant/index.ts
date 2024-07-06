@@ -4,7 +4,7 @@ import {IHeaderCell} from '@merchant/core/models/TableModel';
 export const tabTableReferral: IListTabsItem[] = [
   {
     label: 'tabs.incomes',
-    value: 'income',
+    value: '',
     isDisable: false,
   },
   {

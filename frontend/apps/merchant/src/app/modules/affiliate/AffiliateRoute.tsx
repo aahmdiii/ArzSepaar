@@ -14,13 +14,12 @@ const AffiliateRoute = () => {
     <Routes>
       <Route path='withdrawal' element={<WithdrawalReferral/>} />
       <Route path='/' element={<Affiliate/>}>
-        <Route path='dashboard' element={<Dashboard />}>
-          <Route index path='income' element={<Income />} />
+        <Route path='/' element={<Dashboard />}>
+          <Route index path='/' element={<Income />} />
           <Route path='referral' element={<ReferralTable />} />
           <Route path='withdrawal-history' element={<WithdrawalHistory />} />
         </Route>
         <Route path="/referral-links" element={<ReferralLink/>} />
-        <Route path="/" element={<Start />} />
       </Route>
       <Route path='*' element={<Navigate to={'/error/404'} />} />
     </Routes>
