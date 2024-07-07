@@ -195,6 +195,8 @@ class ShopBalanceSerializer(Serializer):
     percentage = DecimalField(
         max_digits=5,
         decimal_places=2,
+        allow_null=True,
+        default=decimal.Decimal(0),
     )
 
 

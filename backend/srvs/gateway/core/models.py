@@ -1500,20 +1500,21 @@ class Shop(BaseAbstractModel):
             )
         )
 
-        total = 0
         balances_total = internal_txs_grouped_by.aggregate(total_value=Sum("value"))
-        if balances_total["total_value"]:
-            total = balances_total["total_value"]
+        total = balances_total.get("total_value")
+        if total and total > Decimal(0):
+            internal_txs_grouped_by = internal_txs_grouped_by.annotate(
+                percentage=(
+                    (F("value") * Value(99.99, output_field=DecimalField()))
+                    / Value(total, output_field=DecimalField())
+                ),
+            )
 
-        balances_result = internal_txs_grouped_by.annotate(
-            percentage=(
-                (F("value") * Value(99.99, output_field=DecimalField()))
-                / Value(total, output_field=DecimalField())
-            ),
-        )
+            internal_txs_grouped_by = internal_txs_grouped_by.order_by("-percentage")
+        else:
+            internal_txs_grouped_by = internal_txs_grouped_by.order_by("-value")
 
-        balances_result = balances_result.order_by("-percentage")
-        return balances_result
+        return internal_txs_grouped_by
 
     @property
     def affiliate_balances(self: Self):
