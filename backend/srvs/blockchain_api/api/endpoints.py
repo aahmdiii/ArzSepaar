@@ -47,7 +47,6 @@ from backend.srvs.blockchain_api.settings import (
     ENCRYPTION_SECRET,
     FEE,
     FEE_WALLET,
-    LS_INDEX,
     NETWORK,
     REST_URL,
     RPC_URL,
@@ -99,7 +98,6 @@ match NETWORK:
         blockchain = TonCoinAdapter(
             api_url=REST_URL,
             api_key=API_KEY,
-            ls_index=LS_INDEX,
         )
 
 

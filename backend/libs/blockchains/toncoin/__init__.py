@@ -7,9 +7,6 @@ from pytoniq_core import (
     Address,
     Cell,
 )
-from ton import (
-    TonlibClient,
-)
 from tonsdk.contract.token.ft import (
     JettonWallet,
 )
@@ -17,6 +14,7 @@ from tonsdk.contract.wallet import (
     Wallets,
     WalletVersionEnum,
 )
+from tonsdk.crypto import mnemonic_new
 from tonsdk.utils import (
     Address as Addr,
     b64str_to_bytes,
@@ -47,16 +45,11 @@ CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()
 
 
 class TonCoinAdapter(BlockchainAdapterInterface):
-    client = None
-
     def __init__(
         self,
         api_url: str,
         api_key: str,
-        ls_index=0,
     ) -> None:
-        self.client = TonlibClient(default_timeout=1000000000, ls_index=ls_index)
-        TonlibClient.enable_unaudited_binaries()
         headers = {
             "X-API-Key": api_key,
         }

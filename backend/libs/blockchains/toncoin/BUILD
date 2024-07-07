@@ -1,6 +1,5 @@
 python_sources(
     dependencies=[
-        "//:poetry#ton",
         "//:poetry#pytoniq-core",
         "//:poetry#typing-extensions",
         "backend/libs/networks/rest",
