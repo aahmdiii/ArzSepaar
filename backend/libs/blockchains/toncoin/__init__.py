@@ -23,6 +23,7 @@ from tonsdk.utils import (
     bytes_to_b64str,
     to_nano,
 )
+from tonsdk.crypto import mnemonic_new
 from typing_extensions import (
     Self,
 )
@@ -62,16 +63,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         self._rest = Rest(base_url=api_url, headers=headers)
 
     async def gen_wallet(self: Self) -> Wallet:
-        await self.client.init_tonlib()
-        account = await self.client.create_wallet()
-        seed = await account.export()
+        wallet_mnemonics = mnemonic_new()
+        _, _, _, wallet = Wallets.from_mnemonics(
+            wallet_mnemonics, WalletVersionEnum.v3r2, 0)
+
+        address = wallet.address.to_string(True, True, False)
+        seed = " ".join(wallet_mnemonics)
+
         wallet = Wallet()
-        address = Address(account.address)
-        address = address.to_str(
-            is_user_friendly=True,
-            is_bounceable=False,
-            is_url_safe=True,
-        )
         wallet.address = address
         wallet.private_key = seed
         return wallet
