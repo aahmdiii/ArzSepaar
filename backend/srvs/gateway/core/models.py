@@ -1357,6 +1357,7 @@ class Shop(BaseAbstractModel):
     popular_enabled: BooleanField = BooleanField(null=False, default=True)
     stable_enabled: BooleanField = BooleanField(null=False, default=True)
     other_enabled: BooleanField = BooleanField(null=False, default=True)
+    auto_withdraw: BooleanField = BooleanField(default=False)
 
     objects = ShopManager()
 
@@ -3793,7 +3794,7 @@ class Withdrawal(TransactionRequest):
 
             # Auto approve
             coin_hotwallet_limit = (HOTWALLET_AUTOWITHDRAW_LIMIT * (10 ** PRICE_DECIMALS)) / self.currency.coin.price
-            if self.amount / (10 ** self.currency.coin.decimals) < coin_hotwallet_limit:
+            if self.preliminary_transaction.shop.auto_withdraw and (self.amount / (10 ** self.currency.coin.decimals) < coin_hotwallet_limit):
                 try:
                     self.approve()
                 except APIException as e:
