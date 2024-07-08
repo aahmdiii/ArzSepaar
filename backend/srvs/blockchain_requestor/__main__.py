@@ -16,8 +16,8 @@ from backend.srvs.blockchain_requestor.settings import (
     BLOCKCHAIN_API_URL,
     BLOCKCHAIN_REQUESTS_QUEUE,
     GATEWAY_REQUESTS_QUEUE,
-    RABBIT_URL,
     HOTWALLET_PRIVATE_KEY,
+    RABBIT_URL,
 )
 from backend.types import (
     BankTransaction,

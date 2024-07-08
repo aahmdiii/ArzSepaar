@@ -127,7 +127,8 @@ from rest_framework.authtoken.models import (
     Token as BaseToken,
 )
 from rest_framework.exceptions import (
-    ValidationError, APIException,
+    APIException,
+    ValidationError,
 )
 from typing_extensions import (
     Self,
@@ -153,13 +154,15 @@ from backend.clients.crystal_intelligence import (
 from backend.clients.extractor import (
     AsyncExtractorClient,
 )
-from backend.libs.log import log
 from backend.libs.kyc import (
     KYC,
     KYCError,
 )
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
+)
+from backend.libs.log import (
+    log,
 )
 from backend.libs.telegram import (
     Bot,
@@ -210,11 +213,11 @@ from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     CRYSTAL_REQUESTS_QUEUE,
     DISABLE_KYT,
+    HOTWALLET_AUTOWITHDRAW_LIMIT,
     KYT_MAX_ACCEPTABLE_RISK_SCORE,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
     MAX_ESTIMATED_AMOUNT,
-    HOTWALLET_AUTOWITHDRAW_LIMIT,
     MAX_NUM_REFERRAL_LINKS,
     MAX_NUM_SHOPS,
     MIN_BANK_DEPOSIT_AMOUNT,
@@ -3199,7 +3202,9 @@ class Payment(TransactionRequest):
             raise InvalidChangeCurrencyError
 
         price_rate = Decimal(from_currency.coin.price / to_currency.coin.price)
-        decimal_rate = Decimal(10 ** (from_currency.coin.decimals - to_currency.coin.decimals))
+        decimal_rate = Decimal(
+            10 ** (from_currency.coin.decimals - to_currency.coin.decimals),
+        )
 
         with db_transaction.atomic():
             self.currency = to_currency
@@ -3701,20 +3706,21 @@ class Withdrawal(TransactionRequest):
 
     @property
     def hotwallet_balance(self):
-        network_client: BlockchainClient = (
-            self.currency.network.blockchain_client
+        network_client: BlockchainClient = self.currency.network.blockchain_client
+        hotwallet_balance = network_client.get_balance(
+            self.currency.network.hot_wallet,
+            self.currency.name,
         )
-        hotwallet_balance = network_client.get_balance(self.currency.network.hot_wallet, self.currency.name)
 
         return hotwallet_balance
 
     @property
     def hotwallet_nativecoin_balance(self):
-        network_client: BlockchainClient = (
-            self.currency.network.blockchain_client
+        network_client: BlockchainClient = self.currency.network.blockchain_client
+        hotwallet_nativecoin_balance = network_client.get_balance(
+            self.currency.network.hot_wallet,
+            self.currency.network.native_coin.code,
         )
-        hotwallet_nativecoin_balance = network_client.get_balance(self.currency.network.hot_wallet,
-                                                                  self.currency.network.native_coin.code)
 
         return hotwallet_nativecoin_balance
 
@@ -3793,12 +3799,16 @@ class Withdrawal(TransactionRequest):
             )
 
             # Auto approve
-            coin_hotwallet_limit = (HOTWALLET_AUTOWITHDRAW_LIMIT * (10 ** PRICE_DECIMALS)) / self.currency.coin.price
-            if self.preliminary_transaction.shop.auto_withdraw and (self.amount / (10 ** self.currency.coin.decimals) < coin_hotwallet_limit):
+            coin_hotwallet_limit = (
+                HOTWALLET_AUTOWITHDRAW_LIMIT * (10**PRICE_DECIMALS)
+            ) / self.currency.coin.price
+            if self.preliminary_transaction.shop.auto_withdraw and (
+                self.amount / (10**self.currency.coin.decimals) < coin_hotwallet_limit
+            ):
                 try:
                     self.approve()
                 except APIException as e:
-                    log.warning(f'Auto-approve failed: {e.detail}')
+                    log.warning(f"Auto-approve failed: {e.detail}")
 
                     # Notify support users that auto-approve has failed.
                     users = User.objects.filter(groups__name=NOTIFY_GROUP)
@@ -3819,7 +3829,6 @@ class Withdrawal(TransactionRequest):
                                 status=Bot.WithdrawalStatus.AUTOAPPROVE_FAILED,
                             )
 
-
     def approve(self: Self):
         if self.disapproved_at is not None:
             raise Disapproved
@@ -3830,21 +3839,31 @@ class Withdrawal(TransactionRequest):
         async_network_client: AsyncBlockchainClient = (
             self.currency.network.async_blockchain_client
         )
-        network_client: BlockchainClient = (
-            self.currency.network.blockchain_client
-        )
+        network_client: BlockchainClient = self.currency.network.blockchain_client
 
-        hotwallet_balance = network_client.get_balance(self.currency.network.hot_wallet, self.currency.name)
+        hotwallet_balance = network_client.get_balance(
+            self.currency.network.hot_wallet,
+            self.currency.name,
+        )
         if self.currency.native:
             if self.amount + (2 * self.currency.fee) > hotwallet_balance:
-                raise InsufficientBalance(f"Hotwallet balance for {self.currency.name} is insufficient.")
+                raise InsufficientBalance(
+                    f"Hotwallet balance for {self.currency.name} is insufficient.",
+                )
         else:
             if self.amount > hotwallet_balance:
-                raise InsufficientBalance(f"Hotwallet balance for {self.currency.name} is insufficient.")
+                raise InsufficientBalance(
+                    f"Hotwallet balance for {self.currency.name} is insufficient.",
+                )
 
-            hotwallet_nativecoin_balance = network_client.get_balance(self.currency.network.hot_wallet, self.currency.network.native_coin.code)
+            hotwallet_nativecoin_balance = network_client.get_balance(
+                self.currency.network.hot_wallet,
+                self.currency.network.native_coin.code,
+            )
             if 2 * self.currency.fee > hotwallet_nativecoin_balance:
-                raise InsufficientBalance(f"Hotwallet balance for {self.currency.network.native_coin.code} is insufficient.")
+                raise InsufficientBalance(
+                    f"Hotwallet balance for {self.currency.network.native_coin.code} is insufficient.",
+                )
 
         with db_transaction.atomic():
             self.approved_at = timezone.now()

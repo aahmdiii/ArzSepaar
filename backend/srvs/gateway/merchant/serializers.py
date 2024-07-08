@@ -616,7 +616,9 @@ class ConversionSerializer(BaseSerializer):
         source="destination_currency.name",
         required=True,
     )
-    destination_network_token_standard = ReadOnlyField(source="destination_currency.network.token_standard")
+    destination_network_token_standard = ReadOnlyField(
+        source="destination_currency.network.token_standard",
+    )
     destination_coin_name = ReadOnlyField(source="destination_currency.coin.name")
     destination_coin_code = ReadOnlyField(source="destination_currency.coin.code")
     shop: UUIDField = UUIDField(

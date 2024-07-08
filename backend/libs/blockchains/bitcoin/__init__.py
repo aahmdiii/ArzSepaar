@@ -168,7 +168,7 @@ class BitcoinAdapter(BlockchainAdapterInterface):
 
         balance = 0
         for utxo in utxos:
-            balance += int(utxo['value'])
+            balance += int(utxo["value"])
 
         return balance
 

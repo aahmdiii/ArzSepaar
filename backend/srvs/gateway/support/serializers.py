@@ -14,7 +14,6 @@ from rest_framework.fields import (
     FloatField,
     IntegerField,
     JSONField,
-    ListField,
     ReadOnlyField,
     SerializerMethodField,
     UUIDField,
@@ -627,7 +626,7 @@ class PaymentSerializer(BaseSerializer):
     resolved_at: DateTimeField = DateTimeField(read_only=True)
     txs: PaymentTransactionSerializer = PaymentTransactionSerializer(
         many=True,
-        read_only=True
+        read_only=True,
     )
 
     class Meta:
@@ -739,7 +738,7 @@ class WithdrawalSerializer(BaseSerializer):
             "mock",
             "transaction_hash",
             "hotwallet_balance",
-            "hotwallet_nativecoin_balance"
+            "hotwallet_nativecoin_balance",
         ]
 
 
