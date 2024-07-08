@@ -555,10 +555,16 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         params = {
             "hash": tx_hash,
         }
-        adjacent_tx = self._rest.get(
-            url="adjacentTransactions",
-            params=params,
-        )
-        return {
-            "tx_hash": adjacent_tx["transactions"][0]["hash"],
-        }
+        for _ in range(6):
+            sleep(30)
+            try:
+                adjacent_tx = self._rest.get(
+                    url="adjacentTransactions",
+                    params=params,
+                )
+                return {
+                    "tx_hash": adjacent_tx["transactions"][0]["hash"],
+                }
+            except Exception as e:
+                print(e)
+        raise Exception("Failed to get adjacent tx")
