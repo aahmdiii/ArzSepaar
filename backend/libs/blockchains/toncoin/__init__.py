@@ -137,6 +137,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         currency: str = None,
         memo: int = None,
     ) -> str:
+        tolerance = 10000
         balance = await self.get_balance(address=sender, currency="TON")
 
         if balance == 0:
@@ -154,10 +155,10 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         seq = wallet_info.get("seqno") or 0
 
         if currency == "TON":
-            if balance < amount:
+            if balance < amount - tolerance:
                 raise Exception("Not enough fund")
 
-            if balance == amount:
+            if amount - tolerance < balance < amount + tolerance:
                 query = contract_wallet.create_transfer_message(
                     to_addr=receiver,
                     amount=0,
