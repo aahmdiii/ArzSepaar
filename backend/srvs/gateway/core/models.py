@@ -3513,8 +3513,13 @@ class Payment(TransactionRequest):
                 )
                 > internal_transaction_total_amount
             ):
-                fee = self.fee
+                # update commission base on received amount for non-fixed-rate payments
                 commission = self.commission
+                if not self.fixed_rate:
+                    commission = deposits_total_amount * self.commission / self.amount
+                    self.commission = commission
+
+                fee = self.fee
                 transaction_count = transactions.count()
                 if transaction_count > 1:
                     fee += self.real_fee * (transaction_count - 1)
