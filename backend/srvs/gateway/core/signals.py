@@ -60,7 +60,12 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
 
     hooker.publish_hook(hook)
 
-    if instance.status == Payment.Status.COMPLETED:
+    if instance.status in (
+        Payment.Status.COMPLETED,
+        Payment.Status.DELAYED,
+        Payment.Status.UNDERPAID,
+        Payment.Status.OVERPAID,
+    ):
         msg_html = render_to_string(
             "merchant/payment_completed_email.html",
             {
