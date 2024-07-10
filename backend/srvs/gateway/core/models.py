@@ -1065,6 +1065,15 @@ class Network(BaseAbstractModel):
         )
 
     @property
+    def hotwallet_nativecoin_balance(self):
+        hotwallet_nativecoin_balance = self.blockchain_client.get_balance(
+            self.hot_wallet,
+            self.native_coin.code,
+        )
+
+        return hotwallet_nativecoin_balance
+
+    @property
     def standard_balance(self: Self) -> float:
         if not self.bank_balance:
             return 0
@@ -1072,6 +1081,14 @@ class Network(BaseAbstractModel):
 
     def get_balance(self: Self) -> int:
         return self.blockchain_client.get_balance(self.bank_wallet)
+
+    def get_hotwallet_balance(self, currency: str) -> int:
+        hotwallet_balance = self.blockchain_client.get_balance(
+            self.hot_wallet,
+            currency,
+        )
+
+        return hotwallet_balance
 
     def buy(
         self: Self,
@@ -1304,6 +1321,15 @@ class Currency(BaseAbstractModel):
         standard_fee = self.fee / (10**self.network.native_coin.decimals)
 
         return standard_fee * native_price
+
+    @property
+    def hotwallet_balance(self) -> int:
+        hotwallet_balance = self.network.get_hotwallet_balance(
+            self.name
+        )
+
+        return hotwallet_balance
+
 
 
 class Shop(BaseAbstractModel):
@@ -3708,26 +3734,6 @@ class Withdrawal(TransactionRequest):
         default=Status.PENDING,
         db_index=True,
     )
-
-    @property
-    def hotwallet_balance(self):
-        network_client: BlockchainClient = self.currency.network.blockchain_client
-        hotwallet_balance = network_client.get_balance(
-            self.currency.network.hot_wallet,
-            self.currency.name,
-        )
-
-        return hotwallet_balance
-
-    @property
-    def hotwallet_nativecoin_balance(self):
-        network_client: BlockchainClient = self.currency.network.blockchain_client
-        hotwallet_nativecoin_balance = network_client.get_balance(
-            self.currency.network.hot_wallet,
-            self.currency.network.native_coin.code,
-        )
-
-        return hotwallet_nativecoin_balance
 
     def save(self: Self, *args, **kwargs):
         is_adding_shop_withdrawal = self._state.adding and self.type in (

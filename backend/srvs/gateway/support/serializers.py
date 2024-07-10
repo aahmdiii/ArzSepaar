@@ -511,12 +511,6 @@ class ManualWithdrawalSerializer(Serializer):
             "fee",
         ]
 
-
-class ApproveWithdrawalSerializer(Serializer):
-    address: CharField = CharField(max_length=256, write_only=True)
-    private_key: CharField = CharField(max_length=5000, write_only=True)
-
-
 class PaymentTransactionSerializer(ModelSerializer):
     id: UUIDField = UUIDField(read_only=True)
     type: CharField = CharField(read_only=True)
@@ -741,8 +735,6 @@ class WithdrawalSerializer(BaseSerializer):
             "commission",
             "mock",
             "transaction_hash",
-            "hotwallet_balance",
-            "hotwallet_nativecoin_balance",
             "network_explorer_url",
         ]
 

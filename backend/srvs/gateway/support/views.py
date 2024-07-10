@@ -98,7 +98,6 @@ from backend.srvs.gateway.support.serializers import (
     AffiliateStatsSerializer,
     AffiliateUserSerializer,
     ApproveConversionSerializer,
-    ApproveWithdrawalSerializer,
     BuyNetworkSerializer,
     ConversionSerializer,
     CurrencySerializer,
@@ -709,7 +708,6 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=ApproveWithdrawalSerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -1028,6 +1026,30 @@ class CurrencyViewSet(ReadOnlyModelViewSet):
         "stable": ["exact"],
     }
     ordering_fields = ["created_at"]
+
+    @action(
+        methods=["get"],
+        detail=True,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            IsSupportIPValidPermission,
+        ],
+        url_name="hotwallet_balance",
+    )
+    def hotwallet_balance(self: Self, request: Request, pk=None) -> Response:
+        currency: Currency = get_object_or_404(Currency, pk=pk)
+
+        hotwallet_balance = currency.hotwallet_balance
+        hotwallet_nativecoin_balance = currency.network.hotwallet_nativecoin_balance
+
+        return Response(
+            data={
+                "hotwallet_balance": hotwallet_balance,
+                "hotwallet_nativecoin_balance": hotwallet_nativecoin_balance,
+            },
+            status=HTTP_200_OK,
+        )
 
 
 class HookViewSet(ReadOnlyModelViewSet):
