@@ -996,6 +996,9 @@ class InviteSubscriptionCustomerSerializer(Serializer):
 
 class DailyDepositCurrencySerializer(Serializer):
     currency_name = CharField()
+    coin_code = CharField()
+    coin_name = CharField()
+    network_token_standard = CharField()
     value = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,

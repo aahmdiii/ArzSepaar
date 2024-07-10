@@ -4898,6 +4898,9 @@ class Hook(BaseAbstractModel):
 class DailyCurrencyDepositViewTable(ViewTable):
     created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
     currency_name: TextField[str] = TextField()
+    coin_code: TextField[str] = TextField()
+    coin_name: TextField[str] = TextField()
+    network_token_standard: TextField[str] = TextField()
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
@@ -4942,6 +4945,9 @@ class DailyCurrencyDepositViewTable(ViewTable):
                 created_at=F("date"),
                 amount=F("standard_amount"),
                 currency_name=F("currency__name"),
+                coin_code=F("currency__coin__code"),
+                coin_name=F("currency__coin__name"),
+                network_token_standard=F("currency__network__token_standard"),
             )
             .order_by("-created_at")
         )
@@ -4958,6 +4964,9 @@ class DailyCurrencyDepositViewTable(ViewTable):
     def currencies_shares(queryset: QuerySet) -> QuerySet:
         result = queryset.values(
             "currency_name",
+            "coin_code",
+            "coin_name",
+            "network_token_standard",
         ).annotate(
             value=Sum("value", output_field=DecimalField()),
             amount=Sum("amount", output_field=DecimalField()),
