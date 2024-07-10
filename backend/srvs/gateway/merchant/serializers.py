@@ -341,6 +341,10 @@ class PaymentSerializer(BaseSerializer):
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
     address: CharField = CharField(source="wallet.address", read_only=True)
+    network_explorer_url: CharField = CharField(
+        source="currency.network.explorer_url",
+        read_only=True,
+    )
     invoice_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -392,6 +396,7 @@ class PaymentSerializer(BaseSerializer):
             "order_description",
             "status",
             "address",
+            "network_explorer_url",
             "currency",
             "network_name",
             "network_token_standard",
@@ -452,6 +457,11 @@ class BaseWithdrawalSerializer(BaseSerializer):
         max_length=100,
         required=True,
     )
+    transaction_hash: CharField = CharField(read_only=True)
+    network_explorer_url: CharField = CharField(
+        source="currency.network.explorer_url",
+        read_only=True,
+    )
     note: CharField = CharField(
         max_length=64,
         required=False,
@@ -488,6 +498,8 @@ class BaseWithdrawalSerializer(BaseSerializer):
             "coin_code",
             "amount",
             "address",
+            "transaction_hash",
+            "network_explorer_url",
             "status",
             "note",
             "fee",

@@ -717,6 +717,10 @@ class WithdrawalSerializer(BaseSerializer):
     )
     type: CharField = CharField(read_only=True)
     mock: BooleanField = BooleanField(read_only=True)
+    network_explorer_url: CharField = CharField(
+        source="currency.network.explorer_url",
+        read_only=True,
+    )
 
     class Meta:
         model = Withdrawal
@@ -739,6 +743,7 @@ class WithdrawalSerializer(BaseSerializer):
             "transaction_hash",
             "hotwallet_balance",
             "hotwallet_nativecoin_balance",
+            "network_explorer_url",
         ]
 
 
