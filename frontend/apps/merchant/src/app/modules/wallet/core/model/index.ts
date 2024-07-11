@@ -5,6 +5,8 @@ export interface IWithdrawalData {
     name: string;
     fee: number;
     price: number;
+    coin_code: string;
+    network_token_standard: string
   };
   note: string;
 }

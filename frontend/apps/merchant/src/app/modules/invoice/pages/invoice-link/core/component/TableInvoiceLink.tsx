@@ -107,7 +107,8 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
             </TableCell>
             <TableCell align="center">
               <Box display="flex" justifyContent="center">
-                {Separator(row.amount)} ({row.currency})
+                {Separator(row.amount)} {row.coin_code}
+                {row.network_token_standard && <>({row.network_token_standard})</>}
               </Box>
             </TableCell>
             <TableCell

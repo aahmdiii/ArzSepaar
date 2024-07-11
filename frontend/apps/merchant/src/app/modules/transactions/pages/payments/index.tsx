@@ -133,7 +133,7 @@ const Payments: FC = () => {
           });
           data.results.map((item: ICurrenciesItem) =>
             listItem.push({
-              label: item.name,
+              label: item.coin_code + `${item.network_token_standard ? `(${item.network_token_standard})` : ''}`,
               value: item.name,
             })
           );

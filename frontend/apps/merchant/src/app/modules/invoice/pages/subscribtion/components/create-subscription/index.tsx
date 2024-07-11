@@ -144,7 +144,7 @@ const CreateSubscription = () => {
             setListCurrency((prevState) => [
               ...prevState,
               {
-                label: item.name,
+                label: item.coin_code + `${item.network_token_standard ? `(${item.network_token_standard})` : ''}`,
                 value: item.name,
               },
             ]);

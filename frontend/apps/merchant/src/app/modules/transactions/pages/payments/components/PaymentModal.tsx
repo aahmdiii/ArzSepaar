@@ -30,7 +30,7 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve,
       typeTitle === 'fee' ||
       typeTitle === 'received_amount'
     ) {
-      return Separator(item[typeTitle]) + ` (${item.currency})`;
+      return Separator(item[typeTitle]) + ' ' + item.coin_code + `${item?.network_token_standard ? `(${item?.network_token_standard})`: ''}`;
     } else {
       return item[typeTitle]?.toString();
     }

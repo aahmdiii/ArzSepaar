@@ -24,7 +24,8 @@ const TableCurrency: FC<IData> = ({ data, isLoading }) => {
               <Box display="flex" alignItems="center">
                 <img src={currencyInfo[data[index]?.currency_name]?.img} alt="" style={{  width: '24px', height: '24px', marginRight: '5px' }}/>
                 <Typography variant="xxSmallMedium">
-                  {row.currency_name}
+                  {row.coin_code}
+                  {row.network_token_standard && `(${row.network_token_standard})`}
                 </Typography>
               </Box>
             </TableCell>

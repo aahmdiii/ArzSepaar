@@ -38,7 +38,9 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
                 {row.reference}
               </TableCell>
               <TableCell align="center">
-                {Separator(row.amount)} &nbsp;({row.currency})
+                {Separator(row.amount)} &nbsp;
+                {row.coin_code}
+                {row.network_token_standard ? `(${row.network_token_standard})` : '' }
               </TableCell>
               <TableCell
                 align="center"

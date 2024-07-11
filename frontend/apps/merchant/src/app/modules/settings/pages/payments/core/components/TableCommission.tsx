@@ -38,7 +38,8 @@ disableChange
                 <TableCell align="left" sx={{ p: 0 }}>
                   <Box display="flex" alignItems="center" gap={2}>
                     <img src={currencyInfo[row.name]?.img} alt="" style={{ width: '24px', height: '24px' }}/>
-                    {row.name}
+                    {row.coin_code}
+                    {`${row.network_token_standard ? `(${row.network_token_standard})` : ''}`}
                   </Box>
                 </TableCell>
                 <TableCell align="center">

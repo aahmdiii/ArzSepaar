@@ -2,6 +2,8 @@ export interface ITableCommissionTableCell {
   active: boolean;
   auto_convert: boolean;
   commission_paid_by_user: boolean;
+  coin_code: string;
+  network_token_standard: string;
   fee: string;
   name: string;
   popular: string;

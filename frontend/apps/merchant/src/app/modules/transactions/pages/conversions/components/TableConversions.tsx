@@ -45,10 +45,14 @@ const TableConversions: FC<ITableConversionsProps> = ({
                 align="center"
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
-                {Separator(row.amount)}&nbsp;({row.currency})
+                {Separator(row.amount)}&nbsp;
+                {row.coin_code}
+                {row.network_token_standard ? `(${row.network_token_standard})` : '' }
               </TableCell>
               <TableCell align="center">
-                {Separator(row.converted_amount)}&nbsp;({row.destination_currency})
+                {Separator(row.converted_amount)}&nbsp;
+                {row.destination_coin_code}
+                {row.destination_network_token_standard ? `(${row.network_token_standard})` : '' }
               </TableCell>
               <TableCell align="center">
                 {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}

@@ -69,7 +69,8 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                         <img style={{width: '20px', height: '20px'}} src={currencyInfo[row.currency_name]?.img} alt={row.currency_name} />
                       </Box>
                       <Typography variant="xxSmallMedium">
-                        {row.currency_name}
+                        {row.coin_code}
+                        {row.network_token_standard && `(${row.network_token_standard})`}
                       </Typography>
                     </Box>
                   </TableCell>

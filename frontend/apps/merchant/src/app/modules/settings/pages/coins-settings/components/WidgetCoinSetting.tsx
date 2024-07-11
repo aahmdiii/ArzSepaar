@@ -18,7 +18,8 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
     >
       <img src={currencyInfo[currencyItem.name]?.img} alt="" style={{  width: '26px', height: '26px' }}/>
       <Typography>
-        {currencyItem.name}
+        {currencyItem.coin_code}
+        {currencyItem.network_token_standard && `(${currencyItem.network_token_standard})`}
       </Typography>
     </CoinButton>
   )

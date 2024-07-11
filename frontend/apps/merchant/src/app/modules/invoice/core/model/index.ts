@@ -12,8 +12,11 @@ export interface IInvoiceListDto {
   order_description: null | string;
   order_id: string | null;
   reference: string;
+  coin_name: string;
+  network_token_standard?: string;
+  coin_code: string
 
-  [key: string]: string | null | boolean;
+  [key: string]: string | null | boolean | undefined;
 }
 
 export interface IResponse {

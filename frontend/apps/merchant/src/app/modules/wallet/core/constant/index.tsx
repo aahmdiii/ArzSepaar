@@ -20,6 +20,8 @@ export const headerTable:IHeaderCell[] = [
 
 export interface IIDetailTable {
   currency_name: string,
+  coin_code: string,
+  network_token_standard: string,
   icon:  ReactNode,
   balance: string;
   percentage: number;

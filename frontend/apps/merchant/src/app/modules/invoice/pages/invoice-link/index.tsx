@@ -62,6 +62,9 @@ const InvoiceLink: FC = () => {
     order_description: null,
     order_id: null,
     reference: '',
+    coin_code: '',
+    coin_name: '',
+    network_token_standard: ''
   });
   const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
   const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);

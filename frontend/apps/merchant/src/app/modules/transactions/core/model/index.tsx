@@ -1,6 +1,8 @@
 export interface IPaymentTable {
   amount: string;
   commission_paid_by_user: boolean;
+  coin_code: string;
+  network_token_standard?: string;
   created_at: string;
   currency: string;
   deposit_block_date: null | string;
@@ -21,7 +23,7 @@ export interface IPaymentTable {
   reference: string;
   status: string;
 
-  [key: string]: string | null | boolean;
+  [key: string]: string | null | boolean | undefined;
 }
 
 export interface IPaymentTableProp {
@@ -54,6 +56,8 @@ export interface IWithdrawals {
   reference__icontains: string;
   address: string;
   amount: string;
+  coin_code: string;
+  network_token_standard: string;
   commission: string;
   created_at: string;
   currency: string;
@@ -78,6 +82,10 @@ export interface ITableConversions {
   created_at: string;
   name_from: string;
   name_to: string;
+  coin_code: string;
+  network_token_standard?: string;
+  destination_network_token_standard: string;
+  destination_coin_code: string;
   id: string;
   modified_at: string;
   reference: string;
@@ -121,6 +129,8 @@ export interface IOptionItemSelectBox {
 export interface ICurrenciesItem {
   active: boolean;
   auto_convert: boolean;
+  coin_code: string;
+  network_token_standard: string;
   commission_paid_by_user: boolean;
   fee: string;
   name: string;

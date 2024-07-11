@@ -42,7 +42,7 @@ const Payments: FC = () => {
           const selectList: any = [];
           data.results.forEach((item: any) => {
             selectList.push({
-              label: item.name,
+              label: item.coin_code + `${item.network_token_standard ? `(${item.network_token_standard})` : ''}`,
               value: item.name,
             });
           });

@@ -70,6 +70,8 @@ export interface ICurrenciesItem {
   commission_paid_by_user: boolean;
   fee: string;
   name: string;
+  coin_code: string;
+  network_token_standard: string;
   popular: 'False' | 'True';
   price: string;
   stable: string;

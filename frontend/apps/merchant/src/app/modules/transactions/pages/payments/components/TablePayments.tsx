@@ -38,6 +38,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
   const [information, setInformationModal] = useState<IPaymentTable>({
     amount: '',
     commission_paid_by_user: false,
+    coin_code: '',
     created_at: '',
     currency: '',
     fee: '',
@@ -95,21 +96,24 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     <TableCell align="center">{row.reference}</TableCell>
                     <TableCell align="center">
                       {Separator(row.amount)}
-                      &nbsp; ({row.currency})
+                      &nbsp; {row.coin_code}
+                      {row.network_token_standard && `(${row.network_token_standard})`}
                     </TableCell>
                     <TableCell
                       align="center"
                       sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.received_amount)}
-                      &nbsp; ({row.currency})
+                      &nbsp; {row.coin_code}
+                      {row.network_token_standard && `(${row.network_token_standard})`}
                     </TableCell>
                     <TableCell
                       align="center"
                       sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.outcome_amount)}
-                      &nbsp; ({row.currency})
+                      &nbsp; {row.coin_code}
+                      {row.network_token_standard && `(${row.network_token_standard})`}
                     </TableCell>
                     <TableCell align="center">
                       <Typography

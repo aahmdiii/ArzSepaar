@@ -77,7 +77,7 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
               </Typography>
             </TableCell>
             <TableCell align="center" size="small">
-              <Link href={`/transactions/payments/${item.id}`} target={'_blank'}>
+              <Link href={`/transactions/payments/${item.id}`}>
                 <SvgIcon
                   sx={{
                     width: '20 px',
