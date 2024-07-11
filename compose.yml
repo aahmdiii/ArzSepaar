@@ -907,6 +907,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=btc-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - HOTWALLET_PRIVATE_KEY=${BTC_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - btc-api
@@ -918,6 +919,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=ltc-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - HOTWALLET_PRIVATE_KEY=${LTC_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - ltc-api
@@ -929,6 +931,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=doge-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - HOTWALLET_PRIVATE_KEY=${DOGE_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - doge-api
@@ -942,6 +945,7 @@ services:
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${TON_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${TON_BANK_ADDRESS?}
+      - HOTWALLET_PRIVATE_KEY=${TON_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - ton-api
@@ -953,6 +957,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=dash-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - HOTWALLET_PRIVATE_KEY=${DASH_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - dash-api
@@ -964,6 +969,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=bch-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - HOTWALLET_PRIVATE_KEY=${BCH_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - bch-api
@@ -977,6 +983,7 @@ services:
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${ETHEREUM_BANK_ADDRESS?}
+      - HOTWALLET_PRIVATE_KEY=${ETH_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - eth-api
@@ -988,6 +995,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=zec-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - HOTWALLET_PRIVATE_KEY=${ZEC_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - zec-api
@@ -1001,6 +1009,7 @@ services:
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${TRON_BANK_ADDRESS?}
+      - HOTWALLET_PRIVATE_KEY=${TRX_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - trx-api
@@ -1014,6 +1023,7 @@ services:
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
       - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
       - BANK_ADDRESS=${BSC_BANK_ADDRESS?}
+      - HOTWALLET_PRIVATE_KEY=${BNB_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - bnb-api
@@ -1025,6 +1035,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=xrp-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - HOTWALLET_PRIVATE_KEY=${XRP_HOTWALLET_PRIVATE_KEY}
     depends_on:
       - rabbit
       - xrp-api
