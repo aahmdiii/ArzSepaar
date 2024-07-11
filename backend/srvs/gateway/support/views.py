@@ -1035,13 +1035,13 @@ class CurrencyViewSet(ReadOnlyModelViewSet):
             CustomDjangoModelPermission,
             IsSupportIPValidPermission,
         ],
-        url_name="hotwallet_balance",
+        url_path="hotwallet-balance",
     )
     def hotwallet_balance(self: Self, request: Request, pk=None) -> Response:
         currency: Currency = get_object_or_404(Currency, pk=pk)
 
-        hotwallet_balance = currency.hotwallet_balance
-        hotwallet_nativecoin_balance = currency.network.hotwallet_nativecoin_balance
+        hotwallet_balance = currency.standard_hotwallet_balance
+        hotwallet_nativecoin_balance = currency.network.standard_hotwallet_nativecoin_balance
 
         return Response(
             data={

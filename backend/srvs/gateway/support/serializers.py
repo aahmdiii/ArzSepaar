@@ -699,6 +699,9 @@ class WithdrawalSerializer(BaseSerializer):
         source="currency.name",
         read_only=True,
     )
+    currency_id: ReadOnlyField = ReadOnlyField(
+        source="currency.id"
+    )
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=6,
@@ -726,6 +729,7 @@ class WithdrawalSerializer(BaseSerializer):
             "shop_name",
             "owner_email",
             "currency",
+            "currency_id",
             "amount",
             "address",
             "type",
