@@ -3746,7 +3746,12 @@ class Withdrawal(TransactionRequest):
                         f"insufficient balance for {self.currency.name}",
                     )
             elif self.type == self.Type.AFFILIATE_WITHDRAW:
-                if self.amount > self.preliminary_transaction.shop.affiliate_balance():
+                affiliate_balance = 0
+                if self.currency.name == "USDTTRC20":
+                    affiliate_balance = (
+                        self.preliminary_transaction.shop.affiliate_balance()
+                    )
+                if self.amount > affiliate_balance:
                     raise InsufficientBalance(
                         "insufficient Affiliation balance",
                     )
