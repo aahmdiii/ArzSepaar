@@ -71,4 +71,7 @@ export const requestApi = {
     apiService.post(`${GET_WITHDRAWAL}${params.id}/approve/`, params.body),
   useDisapproveWithdrawal: ({ id }: Params) =>
     apiService.post(`${GET_WITHDRAWAL}${id}/disapprove/`),
+  useGetHotWallet: ({ id }: Params) => {
+    return apiService.get(`currencies/${id}/hotwallet-balance/`)
+  }
 };

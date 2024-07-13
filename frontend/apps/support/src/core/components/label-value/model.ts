@@ -35,7 +35,8 @@ export interface ILabelValue {
   fontSize?: string,
   isEdit?: boolean,
   setOpen?: (value: boolean) => void,
-  isLoading: boolean
+  isLoading: boolean,
+  network_explorer_url?: string
 }
 
 export interface ITime {

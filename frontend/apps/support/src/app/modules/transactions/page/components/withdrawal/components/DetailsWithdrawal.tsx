@@ -18,6 +18,7 @@ const DetailsWithdrawal = () => {
     currency: '',
     fee: '',
     commission: '',
+    network_explorer_url: '',
     address: '',
     type: '',
     status: '',
@@ -25,17 +26,20 @@ const DetailsWithdrawal = () => {
     owner_email: '',
     shop_name: '',
     shop: '',
+    currency_id: '',
     transaction_hash: ''
   });
   const location = useLocation();
   const { mutate: getWithdrawal, isLoading } = useMutation(requestApi.useWithdrawalWithId);
+  const id = location.pathname.split('/')[3];
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [postData, setPostData] = useState<any>({
     address: '',
     private_key: '',
   });
-  const id = location.pathname.split('/')[3];
+  const { mutate: getHotWallet, data: hotWalletData } = useMutation(requestApi.useGetHotWallet);
+
   const navigate = useNavigate();
   useEffect(() => {
     getWithdrawal(
@@ -49,10 +53,12 @@ const DetailsWithdrawal = () => {
             fee: '',
             commission: '',
             address: '',
+            network_explorer_url: '',
             type: '',
             status: '',
             created_at: '',
             owner_email: '',
+            currency_id:'',
             shop_name: '',
             shop: '',
             transaction_hash: ''
@@ -66,18 +72,25 @@ const DetailsWithdrawal = () => {
           listWithdrawal.fee = Separator(data.fee);
           listWithdrawal.commission = Separator(data.commission);
           listWithdrawal.address = data.address;
+          listWithdrawal.currency_id = data.currency_id;
           listWithdrawal.type = data.type;
           listWithdrawal.status = data.status;
           listWithdrawal.created_at = data.created_at;
           listWithdrawal.shop_name = data.shop_name;
           listWithdrawal.owner_email = data.owner_email;
           listWithdrawal.shop = data.shop;
+          listWithdrawal.network_explorer_url = data.network_explorer_url;
           listWithdrawal.transaction_hash = data.transaction_hash;
           setDataWithdrawal(listWithdrawal);
+          getHotWallet({ id: data.currency_id });
         },
       }
     );
   }, []);
+
+  useEffect(() => {
+    console.log(hotWalletData?.data.hotwallet_balance, 'hotWalletData');
+  }, [hotWalletData]);
 
   const title: Record<string, string> = {
     reference: 'Reference',
@@ -157,6 +170,7 @@ const DetailsWithdrawal = () => {
                 label={title[key]}
                 value={dataWithdrawal[key as keyof typeof dataWithdrawal]}
                 isLoading={isLoading}
+                network_explorer_url={dataWithdrawal.network_explorer_url}
               />
             );
           })}
@@ -189,29 +203,26 @@ const DetailsWithdrawal = () => {
         setIsOpen={setIsOpen}
         isOpen={isOpen}
         title="Approve withdrawal"
-        minWidth="400px"
+        minWidth="500px"
       >
         <Box mt="10px">
           <Box>
-            <TextField
-              placeholder="address"
-              value={postData.address}
-              onChange={(event) =>
-                withdrawDataChange('address', event.target.value)
-              }
-            />
-          </Box>
-          <Box mt="10px">
-            <TextField
-              placeholder="private key"
-              value={postData.private_key}
-              onChange={(event) =>
-                withdrawDataChange('private_key', event.target.value)
-              }
-            />
+            <Typography variant={'large'}>
+              Hot wallet balance
+            </Typography>
+            <br/>
+            <Typography variant={'large'}>
+              &nbsp;
+              Currency: {hotWalletData?.data.hotwallet_balance} {dataWithdrawal.currency}
+            </Typography>
+            <br/>
+            <Typography variant={'large'}>
+              &nbsp;
+              Native coin: {hotWalletData?.data.hotwallet_nativecoin_balance}
+            </Typography>
           </Box>
           <Button variant="contained" onClick={() => accept()}>
-            submit
+            Submit
           </Button>
         </Box>
       </ZionModal>

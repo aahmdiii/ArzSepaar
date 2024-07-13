@@ -1,15 +1,27 @@
-import {FC} from 'react';
+import { FC } from 'react';
 import Typography from '@mui/material/Typography';
 import Skeleton from '@mui/material/Skeleton';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {ILabelValue} from '../label-value/model';
+import Link from '@mui/material/Link';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { ILabelValue } from '../label-value/model';
 import Button from '@mui/material/Button';
-import {IDataTransaction} from '@support/app/modules/blockchain-transactions/core/model';
 
-const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen, isLoading}) => {
+const LabelValue: FC<ILabelValue> = ({
+  label,
+  value,
+  isEdit,
+  setOpen,
+  isLoading,
+  network_explorer_url
+}) => {
   return (
-    <Box display="flex" flexDirection="column" mb="15px" justifyContent="space-between">
+    <Box
+      display="flex"
+      flexDirection="column"
+      mb="15px"
+      justifyContent="space-between"
+    >
       <Box
         display="flex"
         width={{ xs: '100%', lg: '60%' }}
@@ -20,9 +32,7 @@ const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen, isLoading})
         <Box>
           <Typography
             variant="xxSmallBold"
-            color={(theme) =>
-              (theme.palette.tertiary as ZionColor)['100']
-            }
+            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
           >
             {label}
           </Typography>
@@ -35,28 +45,42 @@ const LabelValue: FC<ILabelValue> = ({label, value, isEdit, setOpen, isLoading})
           alignItems="center"
           gap={1}
         >
-          <Typography
-            variant="xxSmallMedium"
-            color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
-            }
-            sx={{ lineBreak: 'anywhere' }}
-          >
-            {isLoading ? <Skeleton width="150px" /> : value}
-          </Typography>
-          {
-            isEdit && setOpen && (
-              <Box>
-                <Button sx={{marginTop: 0}} onClick={() => setOpen(true)}>
-                  Edit
-                </Button>
-              </Box>
-            )
-          }
+          {label === 'Address' ? (
+            <Link
+              href={network_explorer_url}
+            >
+              <Typography
+                variant="xxSmallMedium"
+                color={(theme) =>
+                  (theme.palette.primary as ZionColor)['contrastText']
+                }
+                sx={{ lineBreak: 'anywhere' }}
+              >
+              {isLoading ? <Skeleton width="150px" /> : value}
+              </Typography>
+            </Link>
+            ) : (
+            <Typography
+              variant="xxSmallMedium"
+              color={(theme) =>
+                (theme.palette.primary as ZionColor)['contrastText']
+              }
+              sx={{ lineBreak: 'anywhere' }}
+            >
+              {isLoading ? <Skeleton width="150px" /> : value}
+            </Typography>
+          )}
+          {isEdit && setOpen && (
+            <Box>
+              <Button sx={{ marginTop: 0 }} onClick={() => setOpen(true)}>
+                Edit
+              </Button>
+            </Box>
+          )}
         </Box>
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 export default LabelValue;
