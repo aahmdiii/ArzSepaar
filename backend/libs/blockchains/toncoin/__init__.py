@@ -50,11 +50,13 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         self,
         api_url: str,
         api_key: str,
+        tolerance: int,
     ) -> None:
         headers = {
             "X-API-Key": api_key,
         }
         self._rest = Rest(base_url=api_url, headers=headers)
+        self.tolerance = tolerance
 
     async def gen_wallet(self: Self) -> Wallet:
         wallet_mnemonics = mnemonic_new()
@@ -137,7 +139,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         currency: str = None,
         memo: int = None,
     ) -> str:
-        tolerance = 10000
+        tolerance = self.tolerance
         balance = await self.get_balance(address=sender, currency="TON")
 
         if balance == 0:

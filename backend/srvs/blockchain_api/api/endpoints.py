@@ -51,6 +51,7 @@ from backend.srvs.blockchain_api.settings import (
     REST_URL,
     RPC_URL,
     SYMBOL,
+    TON_TOLERANCE,
     WITNESS_TYPE,
 )
 from backend.types import (
@@ -98,6 +99,7 @@ match NETWORK:
         blockchain = TonCoinAdapter(
             api_url=REST_URL,
             api_key=API_KEY,
+            tolerance=TON_TOLERANCE
         )
 
 
