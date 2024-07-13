@@ -47,7 +47,7 @@ const LabelValue: FC<ILabelValue> = ({
         >
           {label === 'Address' ? (
             <Link
-              href={network_explorer_url}
+              href={`${network_explorer_url}/${value}`}
             >
               <Typography
                 variant="xxSmallMedium"
