@@ -338,6 +338,12 @@ class InvalidChangeCurrencyError(APIException):
     default_code = "change_not_possible"
 
 
+class UnableToSendMessage(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Unable to send message to this phone number."
+    default_code = "unable_to_send_message"
+
+
 class InvalidShopWalletForWithdrawalError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "entered address is not valid"

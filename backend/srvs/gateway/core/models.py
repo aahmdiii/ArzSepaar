@@ -154,6 +154,7 @@ from backend.clients.crystal_intelligence import (
 from backend.clients.extractor import (
     AsyncExtractorClient,
 )
+from backend.libs.log import log
 from backend.libs.kyc import (
     KYC,
     KYCError,
@@ -161,11 +162,14 @@ from backend.libs.kyc import (
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
-from backend.libs.log import (
-    log,
-)
+from backend.libs.redis import RedisAdapter
 from backend.libs.telegram import (
     Bot,
+)
+from backend.srvs.gateway.auth.settings import (
+    TWILIO_ACCOUNT_SID,
+    TWILIO_AUTH_TOKEN,
+    TWILIO_PHONE_NUMBER,
 )
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
@@ -204,6 +208,7 @@ from backend.srvs.gateway.core.exceptions import (
     TroubleshootTimeLimitError,
     UnavailableNetwork,
     UnderMinimumAcceptedAmount,
+    UnableToSendMessage,
 )
 from backend.srvs.gateway.core.settings import (
     ADDRESS_API_URL,
@@ -253,10 +258,19 @@ from backend.types import (
     TransactionType,
     WithdrawTransaction,
 )
+from backend.srvs.gateway.core.settings import (
+    REDIS_URL
+)
+from backend.libs.twilio import (
+    TwilioAdapter,
+    TwilioSendMessageError
+)
+
 
 # region declarations
 
-
+twilio = TwilioAdapter(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER)
+redis = RedisAdapter(url=REDIS_URL)
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
 async_crystal = AsyncCrystalIntelligenceClient(
     rabbit_url=RABBIT_URL,
@@ -599,6 +613,7 @@ class BaseAbstractModel(Model):
 class User(AbstractUser):
     class Status(TextChoices):
         NEW: str = "NEW"
+        GREETINGS: str = "GREETINGS"
         CREATED: str = "CREATED"
         PENDING: str = "PENDING"
         APPROVED: str = "APPROVED"
@@ -636,6 +651,10 @@ class User(AbstractUser):
         to="Shop",
         on_delete=RESTRICT,
         related_name="default_shop_users",
+        null=True,
+        blank=True,
+    )
+    greetings_at: DateTimeField[datetime] = DateTimeField(
         null=True,
         blank=True,
     )
@@ -780,6 +799,31 @@ class User(AbstractUser):
                 self.status = self.Status.PENDING
 
         self.save()
+
+    def send_phone_otp(self: Self, phone: str):
+        code = randint(100000, 999999)
+
+        try:
+            twilio.send(body=f'Hi there! Welcome to Zion. Your verification code is {code}.', to=phone)
+        except TwilioSendMessageError as e:
+            raise UnableToSendMessage(f"Unable to send message to {phone}.")
+
+        redis.set(f"user:{self.id}", {
+            "phone": phone,
+            "code": code,
+        }, expire=120)
+
+    def verify_phone_otp(self: Self, verification_code: int) -> bool:
+        user_details = redis.get(f"user:{self.id}")
+
+        if user_details is None:
+            # The verification code has expired.
+            return False
+
+        if verification_code == user_details["code"]:
+            return True
+
+        return False
 
     def verify_otp(self: Self, token):
         devices = self._get_otp_devices()
@@ -1345,6 +1389,7 @@ class Shop(BaseAbstractModel):
     )
     active: BooleanField[bool] = BooleanField(default=True)
     webhook_url: URLField[str] = URLField(null=True, blank=True)
+    website_link: URLField[str] = URLField(null=True, blank=True)
     underpaid_threshold: DecimalField[Decimal] = DecimalField(
         max_digits=PERCENTAGE_MAX_DIGITS,
         decimal_places=PERCENTAGE_DECIMAL_PLACES,

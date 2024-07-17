@@ -8,13 +8,19 @@ from django.http import (
     HttpResponseForbidden,
     HttpResponseRedirect,
 )
+from django.utils import (
+    timezone,
+)
 from django.shortcuts import (
     get_object_or_404,
     render,
+    redirect,
 )
+from django.views import View
 from django.views.decorators.http import (
     require_GET,
 )
+
 from typing_extensions import (
     Self,
 )
@@ -22,8 +28,12 @@ from typing_extensions import (
 from backend.libs.kyc import (
     KYC,
 )
+from backend.libs.redis import RedisAdapter
 from backend.srvs.gateway.auth.forms import (
     UserRegisterForm,
+    UserGreetingsForm,
+    PhoneVerificationForm,
+    PhoneEnterForm,
 )
 from backend.srvs.gateway.auth.settings import (
     SIGNUP_URL,
@@ -32,12 +42,15 @@ from backend.srvs.gateway.auth.settings import (
     SUMSUB_LEVEL_NAME,
     SUMSUB_SECRET_KEY,
     WEBSITE_FIRST_PAGE,
+    MERCHANT_LOGIN_REDIRECT_URL,
+    REDIS_URL,
 )
 from backend.srvs.gateway.core.exceptions import (
     ReferralLinkNotFound,
 )
 from backend.srvs.gateway.core.models import (
     ReferralLink,
+    User,
 )
 
 kyc = KYC(
@@ -46,6 +59,8 @@ kyc = KYC(
     base_url=SUMSUB_BASE_URL,
     level_name=SUMSUB_LEVEL_NAME,
 )
+
+redis = RedisAdapter(url=REDIS_URL)
 
 
 class SignUpView(AllAuthSignUpView):
@@ -70,6 +85,90 @@ class SignUpView(AllAuthSignUpView):
         initial["referral_email"] = referral.shop.owner.email
 
         return initial
+
+
+class GreetingsIntroView(View):
+    template_name = 'account/greetings_intro.html'
+
+    def get(self, request):
+        return render(request, self.template_name)
+
+
+class GreetingsOneView(View):
+    template_name = 'account/greetings_one.html'
+
+    def get(self, request):
+        form = UserGreetingsForm()
+        context = {
+            "form": form
+        }
+        return render(request, self.template_name, context)
+
+    def post(self, request):
+        form = UserGreetingsForm(data=request.POST)
+        if form.is_valid():
+            form.save(request)
+            return redirect("greetings_two")
+
+        return self.get(request)
+
+
+class GreetingsTwoView(View):
+    template_name = 'account/greetings_two.html'
+
+    def get(self, request):
+        form = PhoneEnterForm()
+        context = {
+            "form": form
+        }
+        return render(request, self.template_name, context)
+
+    def post(self, request):
+        user = User.objects.get(id=request.user.id)
+
+        form = PhoneEnterForm(data=request.POST)
+        if form.is_valid():
+            user.send_phone_otp(str(form.cleaned_data["phone"]))
+            return redirect("greetings_three")
+
+        return self.get(request)
+
+
+class GreetingsThreeView(View):
+    template_name = 'account/greetings_three.html'
+
+    def get(self, request):
+        form = PhoneVerificationForm()
+        context = {
+            "form": form,
+            "verification_failed": False
+        }
+        return render(request, self.template_name, context)
+
+    def post(self, request):
+        user = User.objects.get(id=request.user.id)
+
+        form = PhoneVerificationForm(data=request.POST)
+        if form.is_valid():
+            verified = user.verify_phone_otp(form.cleaned_data["verification_code"])
+            if not verified:
+                context = {
+                    "form": form,
+                    "verification_failed": True,
+                }
+
+                return render(request, self.template_name, context)
+
+            user_details = redis.get(f"user:{user.id}")
+
+            user.phone = user_details["phone"]
+            user.greetings_at = timezone.now()
+            user.status = User.Status.GREETINGS
+            user.save()
+
+            return redirect(MERCHANT_LOGIN_REDIRECT_URL)
+
+        return self.get(request)
 
 
 @require_GET

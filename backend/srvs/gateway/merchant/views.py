@@ -76,6 +76,7 @@ from backend.srvs.gateway.core.permissions import (
     IsOwnerOrMemberPermission,
     WithKYCPermission,
     WithOTPPermission,
+    HasDoneGreetingsPermission,
 )
 from backend.srvs.gateway.core.serializers import (
     EmptySerializer,
@@ -143,7 +144,7 @@ class UserViewSet(
 
 class SessionViewSet(ReadOnlyModelViewSet):
     queryset = Session.objects.all()
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasDoneGreetingsPermission]
     throttle_scope = "merchant"
     serializer_class = SessionSerializer
     filter_backends = [OrderingFilter, DjangoFilterBackend]
@@ -161,7 +162,7 @@ class ShopViewSet(
     UpdateModelMixin,
     GenericViewSet,
 ):
-    permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+    permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
     queryset = Shop.objects.all()
     throttle_scope = "merchant"
     serializer_class = ShopSerializer
@@ -200,6 +201,7 @@ class ShopViewSet(
         permission_classes=[
             IsAuthenticated,
             IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
         ],
         url_path="total-deposits-summary",
         serializer_class=ShopTotalInvoicesDigestSerializer,
@@ -223,6 +225,7 @@ class ShopViewSet(
         permission_classes=[
             IsAuthenticated,
             IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
         ],
         url_path="balance",
     )
@@ -240,6 +243,7 @@ class ShopViewSet(
         permission_classes=[
             IsAuthenticated,
             IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
         ],
         url_path="affiliate-balance",
     )
@@ -257,6 +261,7 @@ class ShopViewSet(
         permission_classes=[
             IsAuthenticated,
             IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
         ],
         url_path="estimated-balance",
     )
@@ -275,6 +280,7 @@ class ShopViewSet(
         permission_classes=[
             IsAuthenticated,
             IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
         ],
         url_path="affiliate-stats",
     )
@@ -307,7 +313,7 @@ class ShopViewSet(
         DestroyModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = ShopToken.objects.all()
         throttle_scope = "merchant"
         serializer_class = ShopTokenSerializer
@@ -333,7 +339,7 @@ class ShopViewSet(
         DestroyModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Member.objects.all()
         throttle_scope = "merchant"
         serializer_class = MemberSerializer
@@ -363,7 +369,7 @@ class ShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Invoice.objects.all()
         throttle_scope = "merchant"
         serializer_class = InvoiceSerializer
@@ -393,7 +399,7 @@ class ShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = DonationLink.objects.all()
         throttle_scope = "merchant"
         serializer_class = DonationLinkSerializer
@@ -416,7 +422,7 @@ class ShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = PosLink.objects.all()
         throttle_scope = "merchant"
         serializer_class = PosLinkSerializer
@@ -439,7 +445,7 @@ class ShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Subscription.objects.all()
         throttle_scope = "merchant"
         serializer_class = SubscriptionSerializer
@@ -501,7 +507,7 @@ class ShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = MassWithdrawal.objects.all()
         throttle_scope = "merchant"
         serializer_class = MassWithdrawalSerializer
@@ -530,7 +536,7 @@ class ShopViewSet(
             return self.queryset.filter(shop=shop)
 
     class DailyCurrenciesDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = DailyCurrencyDepositViewTable.objects.all()
         throttle_scope = "merchant"
         serializer_class = DailyDepositCurrencySerializer
@@ -563,6 +569,7 @@ class ShopViewSet(
         permission_classes = [
             IsAuthenticated,
             IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
         ]
         queryset = DailyDepositViewTable.objects.all()
         throttle_scope = "merchant"
@@ -580,7 +587,7 @@ class ShopViewSet(
             return self.queryset.filter(shop=shop)
 
     class MonthlyDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = MonthlyDepositViewTable.objects.all()
         throttle_scope = "merchant"
         serializer_class = PeriodicallyDepositSerializer
@@ -597,7 +604,7 @@ class ShopViewSet(
             return self.queryset.filter(shop=shop)
 
     class AffiliateDepositViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = AffiliateDepositsViewTable.objects.all()
         throttle_scope = "merchant"
         serializer_class = AffiliateDepositSerializer
@@ -617,7 +624,7 @@ class ShopViewSet(
             return self.queryset.filter(shop=shop)
 
     class AffiliateReferralViewSet(ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = AffiliateReferralViewTable.objects.all()
         throttle_scope = "merchant"
         serializer_class = AffiliateReferralSerializer
@@ -640,7 +647,7 @@ class ShopViewSet(
         RetrieveModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Payment.objects.all()
         throttle_scope = "merchant"
         serializer_class = PaymentSerializer
@@ -681,7 +688,7 @@ class ShopViewSet(
             return Response(status=HTTP_204_NO_CONTENT)
 
     class ConversionsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Conversion.objects.all()
         throttle_scope = "merchant"
         serializer_class = ConversionSerializer
@@ -701,7 +708,7 @@ class ShopViewSet(
             return self.queryset.filter(preliminary_transaction__shop=shop)
 
     class WithdrawalsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Withdrawal.objects.all()
         throttle_scope = "merchant"
         serializer_class = WithdrawalSerializer
@@ -740,7 +747,7 @@ class ShopViewSet(
         ListModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Withdrawal.objects.all()
         throttle_scope = "merchant"
         serializer_class = AffiliateWithdrawalSerializer
@@ -781,7 +788,7 @@ class ShopViewSet(
         DestroyModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = ReferralLink.objects.all()
         throttle_scope = "merchant"
         serializer_class = ReferralLinkSerializer
@@ -803,7 +810,7 @@ class ShopViewSet(
             return Response(status=HTTP_204_NO_CONTENT)
 
     class ShopCurrencyViewSet(ListModelMixin, UpdateModelMixin, GenericViewSet):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = ShopCurrency.objects.filter_enabled()
         throttle_scope = "merchant"
         serializer_class = ShopCurrencySerializer
@@ -834,7 +841,7 @@ class ShopViewSet(
         DestroyModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = ShopWallet.objects.all()
         throttle_scope = "merchant"
         serializer_class = ShopWalletSerializer
@@ -866,7 +873,7 @@ class ShopViewSet(
         DestroyModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = ShopIP.objects.all()
         throttle_scope = "merchant"
         serializer_class = ShopIPSerializer
@@ -895,7 +902,7 @@ class ShopViewSet(
         RetrieveModelMixin,
         GenericViewSet,
     ):
-        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission]
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Hook.objects.all()
         throttle_scope = "merchant"
         serializer_class = HookSerializer

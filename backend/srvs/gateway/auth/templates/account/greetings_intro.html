@@ -1,0 +1,10 @@
+{% extends "account/base.html" %}
+{% load static %}
+{% load account %}
+{% block title %} Greetings {% endblock %}
+{% block content %}
+  <h1>Hi!</h1>
+  We are pleased to see you at Zion Payment and offer you to go through<br>
+  4 simple steps to start working with the service.<br>
+  <button><a href="{% url 'greetings_one' %}">Start</a></button>
+{% endblock %}

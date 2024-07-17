@@ -17,6 +17,10 @@ from backend.srvs.gateway.auth.views import (
     google_tags_view,
     kyc_view,
     referral_view,
+    GreetingsIntroView,
+    GreetingsOneView,
+    GreetingsTwoView,
+    GreetingsThreeView,
 )
 
 urlpatterns = [
@@ -47,4 +51,9 @@ urlpatterns = [
     re_path(r"kyc/?$", kyc_view, name="kyc"),
     re_path(r"google_tags/?$", google_tags_view, name="google_tags"),
     re_path(r"google_analytics/?$", google_analytics_view, name="google_analytics"),
+    re_path(r"greetings/intro/?$", GreetingsIntroView.as_view(), name="greetings_intro"),
+    re_path(r"greetings/one/?$", GreetingsOneView.as_view(), name="greetings_one"),
+    re_path(r"greetings/two/?$", GreetingsTwoView.as_view(), name="greetings_two"),
+    re_path(r"greetings/three/?$", GreetingsThreeView.as_view(), name="greetings_three"),
+
 ]

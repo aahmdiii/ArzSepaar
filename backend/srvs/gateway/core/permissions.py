@@ -237,6 +237,15 @@ class WithKYCPermission(BasePermission):
         return is_verified
 
 
+class HasDoneGreetingsPermission(BasePermission):
+    message = "This action requires the user to have completed the greeting steps. Permission denied."
+
+    def has_permission(self: Self, request: Request, view: APIView) -> bool:
+        user: User = User.objects.get(id=request.user.id)
+        has_done_greeting = user.greetings_at is not None
+        return has_done_greeting
+
+
 class IsIPValidPermission(BasePermission):
     message = "This action needs a valid ip address. Invalid IP."
 
