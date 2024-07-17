@@ -190,6 +190,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidInvoice,
     InvalidKYC,
     InvalidPaymentStatus,
+    InvalidShopWalletForWithdrawalError,
     InvalidTransactionHash,
     MultipleDeposit,
     NoDepositError,
@@ -1324,7 +1325,6 @@ class Currency(BaseAbstractModel):
         standard_hotwallet_balance = hotwallet_balance / (10**self.coin.decimals)
 
         return standard_hotwallet_balance
-
 
 
 class Shop(BaseAbstractModel):
@@ -3757,6 +3757,17 @@ class Withdrawal(TransactionRequest):
                     )
             else:
                 raise ValueError("invalid type")
+
+            address = self.address
+            shop_wallet: ShopWallet = ShopWallet.objects.filter(
+                address=address,
+                shop=self.preliminary_transaction.shop,
+                currency=self.currency,
+            ).first()
+
+            if not shop_wallet:
+                raise InvalidShopWalletForWithdrawalError
+
             self.fee = self.currency.calculated_fee
             self.commission = 0
 

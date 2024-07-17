@@ -338,6 +338,12 @@ class InvalidChangeCurrencyError(APIException):
     default_code = "change_not_possible"
 
 
+class InvalidShopWalletForWithdrawalError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "entered address is not valid"
+    default_code = "invalid_address_for_withdrawal"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,
