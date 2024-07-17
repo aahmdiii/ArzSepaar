@@ -1,5 +1,5 @@
-import React, {FC} from 'react';
-import {ZionModal} from '@new-zion/theme-ui';
+import React, { FC } from 'react';
+import { ZionModal } from '@new-zion/theme-ui';
 import {
   IPaymentModal,
   IPaymentTable,
@@ -12,14 +12,15 @@ import {
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
 import moment from 'moment/moment';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {useTranslation} from 'react-i18next';
-import {Separator} from '@new-zion/theme-ui';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { useTranslation } from 'react-i18next';
+import { Separator } from '@new-zion/theme-ui';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import Link from '@mui/material/Link';
 
-const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve, loading}) => {
-  const {t} = useTranslation();
+const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve, loading }) => {
+  const { t } = useTranslation();
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
@@ -30,8 +31,21 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve,
       typeTitle === 'fee' ||
       typeTitle === 'received_amount'
     ) {
-      return Separator(item[typeTitle]) + ' ' + item.coin_code + `${item?.network_token_standard ? `(${item?.network_token_standard})`: ''}`;
-    } else {
+      return Separator(item[typeTitle]) + ' ' + item.coin_code + `${item?.network_token_standard ? `(${item?.network_token_standard})` : ''}`;
+    } else if (typeTitle === 'address') {
+      return (
+        <Link sx={{color: 'inherit'}} href={`${item?.network_explorer_url}/${item?.address}`} target="_blank" rel="noopener noreferrer">
+          {item?.address}
+        </Link>
+      );
+    }
+    else if (typeTitle === 'deposit_hash') {
+      return (
+        <Link sx={{color: 'inherit'}} href={`${item?.network_explorer_url}/${item?.deposit_hash}`} target="_blank" rel="noopener noreferrer">
+          {item?.deposit_hash}
+        </Link>
+      );
+    }else {
       return item[typeTitle]?.toString();
     }
   };
@@ -48,9 +62,10 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve,
           {fieldOrderTransactionModal.map((item: string) => {
             return (
               <Box
+                key={item} // Added key to avoid React warning
                 display="flex"
                 width="100%"
-                flexDirection={{xs: 'column', md: 'row'}}
+                flexDirection={{ xs: 'column', md: 'row' }}
                 justifyContent="space-between"
                 marginTop="7px"
               >
@@ -83,7 +98,7 @@ const PaymentModal: FC<IPaymentModal> = ({setIsOpen, isOpen, listTable, resolve,
             );
           })}
           <Box>
-            <Button variant="contained" sx={{marginBottom: '5px'}} onClick={() => resolve()}>
+            <Button variant="contained" sx={{ marginBottom: '5px' }} onClick={() => resolve()}>
               {loading ? (
                 <CircularProgress size={20} color="inherit" />
               ) : (<Typography>{t('transactions.resolve')}</Typography>)

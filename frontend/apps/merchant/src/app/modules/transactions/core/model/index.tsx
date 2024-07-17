@@ -22,6 +22,7 @@ export interface IPaymentTable {
   received_amount: string;
   reference: string;
   status: string;
+  network_explorer_url: string;
 
   [key: string]: string | null | boolean | undefined;
 }

@@ -45,7 +45,7 @@ const LabelValue: FC<ILabelValue> = ({
           alignItems="center"
           gap={1}
         >
-          {label === 'Address' ? (
+          {label === 'Address' || label === 'Transaction hash' ? (
             <Link
               href={`${network_explorer_url}/${value}`}
             >
