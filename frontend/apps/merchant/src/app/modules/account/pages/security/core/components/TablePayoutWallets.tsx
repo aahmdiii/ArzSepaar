@@ -40,7 +40,10 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
             <>
               {payoutWalletsList?.map((row) => (
                 <TableRow key={row.currency}>
-                  <TableCell align="left">{row.currency}</TableCell>
+                  <TableCell align="left">
+                    {row.coin_code}
+                    {row.network_token_standard ? `(${row.network_token_standard})`: ''}
+                  </TableCell>
                   <TableCell align="center">{row.address}</TableCell>
                   <TableCell align="center" size="small">
                     <Box>

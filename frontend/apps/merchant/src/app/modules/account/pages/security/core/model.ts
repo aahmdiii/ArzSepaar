@@ -34,6 +34,8 @@ export interface IDeletedItem {
 export interface IShopWallets {
   shop?: string,
   currency: string,
+  coin_code: string,
+  network_token_standard: string,
   address: string,
   created_at?: string,
   token?: string,
