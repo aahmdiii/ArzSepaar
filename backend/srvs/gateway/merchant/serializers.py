@@ -1035,6 +1035,8 @@ class AffiliateDepositSerializer(Serializer):
 class ShopWalletSerializer(WithOTPSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     currency: CharField = CharField(source="currency.name", required=True)
+    coin_code: CharField = ReadOnlyField(source="currency.coin.code")
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
 
     class Meta:
         model = ShopWallet
@@ -1043,6 +1045,8 @@ class ShopWalletSerializer(WithOTPSerializer):
             *BaseSerializer.Meta.fields,
             "shop",
             "currency",
+            "coin_code",
+            "network_token_standard",
             "address",
         ]
         read_only_fields = [
