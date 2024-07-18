@@ -1033,7 +1033,6 @@ class CurrencyViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            IsSupportIPValidPermission,
         ],
         url_path="hotwallet-balance",
     )
