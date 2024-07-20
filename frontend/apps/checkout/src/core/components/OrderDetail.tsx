@@ -77,7 +77,7 @@ const OrderDetail: FC<Props> = ({ shopName, amount,currency, coin_code }) => {
                   sx={{ fontWeight: 400 }}
                 >
                   {currency}
-                  {` (${coin_code})`}
+                  {coin_code && ` (${coin_code})`}
                 </Typography>
               </Box>
             </Box>

@@ -75,7 +75,7 @@ const Details: FC = () => {
     transaction_hash: 'Transaction hash',
     amount: 'Amount',
     currency: 'Currency',
-    fee: 'Fee',
+    fee: 'Network fee',
   };
 
   return (

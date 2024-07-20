@@ -97,7 +97,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     <TableCell align="center">
                       {Separator(row.amount)}
                       &nbsp; {row.coin_code}
-                      {row.network_token_standard && `(${row.network_token_standard})`}
+                      {row.network_token_standard && ` (${row.network_token_standard})`}
                     </TableCell>
                     <TableCell
                       align="center"
@@ -105,7 +105,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     >
                       {Separator(row.received_amount)}
                       &nbsp; {row.coin_code}
-                      {row.network_token_standard && `(${row.network_token_standard})`}
+                      {row.network_token_standard && ` (${row.network_token_standard})`}
                     </TableCell>
                     <TableCell
                       align="center"
@@ -113,7 +113,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     >
                       {Separator(row.outcome_amount)}
                       &nbsp; {row.coin_code}
-                      {row.network_token_standard && `(${row.network_token_standard})`}
+                      {row.network_token_standard && ` (${row.network_token_standard})`}
                     </TableCell>
                     <TableCell align="center">
                       <Typography

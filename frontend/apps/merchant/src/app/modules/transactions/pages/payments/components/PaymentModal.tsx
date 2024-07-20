@@ -31,7 +31,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve
       typeTitle === 'fee' ||
       typeTitle === 'received_amount'
     ) {
-      return Separator(item[typeTitle]) + ' ' + item.coin_code + `${item?.network_token_standard ? `(${item?.network_token_standard})` : ''}`;
+      return Separator(item[typeTitle]) + ' ' + item.coin_code + `${item?.network_token_standard ? ` (${item?.network_token_standard})` : ''}`;
     } else if (typeTitle === 'address') {
       return (
         <Link sx={{color: 'inherit'}} href={`${item?.network_explorer_url}/${item?.address}`} target="_blank" rel="noopener noreferrer">

@@ -81,7 +81,7 @@ const DetailsConversion = () => {
     shop_name: 'Shop name',
     owner_email: 'Owner email',
     shop: 'Shop id',
-    commission: 'Commission',
+    commission: 'Zion commission',
     type: 'Type',
     status: 'Status',
     created_at: 'Created at',

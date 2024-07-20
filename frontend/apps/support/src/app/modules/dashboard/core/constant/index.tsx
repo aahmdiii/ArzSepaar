@@ -13,6 +13,6 @@ export const headerTable: IHeaderCell[] = [
 
 export const headerTableRange: IHeaderCell[] = [
   { id: '1', label: 'Network', textAlign: 'left' },
-  { id: '2', label: 'Fee', textAlign: 'left' },
-  { id: '3', label: 'Fee percentage', textAlign: 'left' },
+  { id: '2', label: 'Network fee', textAlign: 'left' },
+  { id: '3', label: 'Network fee percentage', textAlign: 'left' },
 ];

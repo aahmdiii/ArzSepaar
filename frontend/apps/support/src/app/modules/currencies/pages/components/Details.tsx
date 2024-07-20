@@ -62,7 +62,7 @@ const Details = () => {
     id: 'Id',
     coin: 'Coin',
     network: 'Network',
-    fee: 'Fee',
+    fee: 'Network fee',
     disable: 'Disable',
     price: 'Price',
     created_at: 'Created at',

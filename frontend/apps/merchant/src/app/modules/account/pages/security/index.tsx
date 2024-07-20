@@ -183,7 +183,7 @@ const Security: FC = () => {
             setCurrencyList((prevState) => [
               ...prevState,
               {
-                label: item.coin_code + `${item.network_token_standard ? `(${item.network_token_standard})` : ''}`,
+                label: item.coin_code + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
                 value: item.name,
               },
             ]);

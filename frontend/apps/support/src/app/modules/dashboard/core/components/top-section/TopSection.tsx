@@ -48,7 +48,7 @@ const TopSection: FC<Top> = ({
             </Box>
           </StyledWidget>
           <WidgetCard
-            title="Fee"
+            title="Network fee"
             value={fee?.toFixed(6)}
             isLoading={dailyNetworkLoading}
             percent="+0"
@@ -62,7 +62,7 @@ const TopSection: FC<Top> = ({
           marginTop="20px"
         >
           <WidgetCard
-            title="Commission"
+            title="Zion commission"
             value={commission?.toFixed(6)}
             isLoading={dailyNetworkLoading}
             percent="+0"

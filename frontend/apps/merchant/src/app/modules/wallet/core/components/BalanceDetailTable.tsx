@@ -70,7 +70,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                       </Box>
                       <Typography variant="xxSmallMedium">
                         {row.coin_code}
-                        {row.network_token_standard && `(${row.network_token_standard})`}
+                        {row.network_token_standard && ` (${row.network_token_standard})`}
                       </Typography>
                     </Box>
                   </TableCell>

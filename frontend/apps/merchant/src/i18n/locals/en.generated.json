@@ -89,7 +89,7 @@
         "commission": " transaction fee",
         "eachTransaction": "",
         "all": "AML",
-        "zionCryptorush": "Accept and send crypto payments with a 0.5% fee!",
+        "zionCryptorush": "Accept and send crypto payments with a 0.5% Network fee!",
         "yourTransactionFee": "Start with a 2-week trial of our service, then continue accepting payments with a 0.5% fee for a full 3 months! To join the promotion, contact our manager.",
         "monthsFeeFree": "3 Months Fee Free",
         "startWithZion": "Start with Zion for free and only from the 4th month onwards you pay 0.5% transaction fees.",
@@ -277,7 +277,7 @@
         "description": "This section allows you to see all the transactions made by your customers and your own transactions when using conversions and withdraw your income.",
         "moreDescription": "Learn more about transactions.",
         "payinHash": "Transaction hash",
-        "fee": "Fee",
+        "fee": "Network fee",
         "rate": "Rate",
         "depositHash": "Deposit hash",
         "resolve": "Resolve",
@@ -467,7 +467,7 @@
         }
     },
     "footer": {
-        "commission": "Commission",
+        "commission": "Zion commission",
         "referral": "Referral program",
         "privacy": "Privacy policy",
         "terms": "Terms of use",

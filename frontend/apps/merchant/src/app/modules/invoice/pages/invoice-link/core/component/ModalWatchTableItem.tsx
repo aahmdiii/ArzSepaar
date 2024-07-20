@@ -25,7 +25,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
     } else if (typeTitle === 'amount') {
-      return Separator(item[typeTitle]) + ' ' + item.coin_code +  `(${item.network_token_standard ? item.network_token_standard : ''})`;
+      return Separator(item[typeTitle]) + ' ' + item.coin_code +  ` (${item.network_token_standard ? item.network_token_standard : ''})`;
     } else {
       return item[typeTitle]?.toString();
     }

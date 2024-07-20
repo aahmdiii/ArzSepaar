@@ -36,7 +36,8 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
               <Box display={'flex'} alignItems={'center'}>
                   <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '28px', height: '28px', margin: 'auto' }}/>
                 <Typography>
-                  {item.currency_name}
+                  {item.coin_code}
+                  {item.network_token_standard && ` (${item.network_token_standard})`}
                 </Typography>
               </Box>
             </MenuItem>

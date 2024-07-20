@@ -106,7 +106,7 @@ const Withdrawal: FC = () => {
           data?.results?.map((coinName: any) => {
             listCoins.push({
               value: coinName,
-              label: coinName.coin_code + `${coinName.network_token_standard ? `(${coinName.network_token_standard})` : ''}`,
+              label: coinName.coin_code + `${coinName.network_token_standard ? ` (${coinName.network_token_standard})` : ''}`,
             });
           });
           setCurrencyList(listCoins);
@@ -235,7 +235,7 @@ const Withdrawal: FC = () => {
                   {ValidatePrice(availableCoin?.balance)}
                   &nbsp;
                   {withdrawData.currency.coin_code}
-                  {`${withdrawData.currency.network_token_standard ? `(${withdrawData.currency.network_token_standard})` : ''}`}
+                  {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`}
                   &nbsp; ≈ &nbsp;
                   {ValidatePrice(priceAvailable ?? 0)}$
                 </Typography>
@@ -307,7 +307,7 @@ const Withdrawal: FC = () => {
                   {withdrawData.currency.fee}
                   &nbsp;
                   {withdrawData.currency.coin_code}
-                  {`${withdrawData.currency.network_token_standard ? `(${withdrawData.currency.network_token_standard})` : ''}`}
+                  {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`}
                   ({price?.toFixed(6)}$)
                 </Typography>
               ) : (
@@ -359,7 +359,7 @@ const Withdrawal: FC = () => {
               {withdrawData.currency.fee}
               &nbsp;
               {withdrawData.currency.coin_code}
-              {`${withdrawData.currency.network_token_standard ? `(${withdrawData.currency.network_token_standard})` : ''}`}
+              {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`}
               ({price?.toFixed(6)}$)
             </Typography>
           ) : (
@@ -382,7 +382,7 @@ const Withdrawal: FC = () => {
               {ValidatePrice(withdrawData.amount - withdrawData.currency.fee)}
               &nbsp;
               {withdrawData.currency.coin_code}
-              {`${withdrawData.currency.network_token_standard ? `(${withdrawData.currency.network_token_standard})` : ''}`} (
+              {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`} (
               {ValidatePrice(
                 Number(
                   (

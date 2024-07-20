@@ -1,5 +1,5 @@
 import React, {FC, ReactNode, useEffect, useState} from 'react';
-import { DateSelect, FilterContainer, ZionSelect, } from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ZionSelect } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -133,7 +133,7 @@ const Payments: FC = () => {
           });
           data.results.map((item: ICurrenciesItem) =>
             listItem.push({
-              label: item.coin_code + `${item.network_token_standard ? `(${item.network_token_standard})` : ''}`,
+              label: item.coin_code + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
               value: item.name,
             })
           );

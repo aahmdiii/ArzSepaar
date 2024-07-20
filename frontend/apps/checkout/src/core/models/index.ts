@@ -22,6 +22,7 @@ export type GeneratePaymentParam = {
 export interface IShopCurrency {
   currency_id: string;
   coin_name: string;
+  coin_code?: string;
   active?: boolean;
   name: string;
   currency_popular: string;
