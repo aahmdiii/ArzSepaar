@@ -55,5 +55,4 @@ urlpatterns = [
     re_path(r"greetings/one/?$", GreetingsOneView.as_view(), name="greetings_one"),
     re_path(r"greetings/two/?$", GreetingsTwoView.as_view(), name="greetings_two"),
     re_path(r"greetings/three/?$", GreetingsThreeView.as_view(), name="greetings_three"),
-
 ]
