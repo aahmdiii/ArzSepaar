@@ -895,6 +895,9 @@ class SubscriptionSerializer(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     shop: UUIDField = UUIDField(read_only=True)
     customers_count: IntegerField = IntegerField(
         source="existing_customers_count",
@@ -911,6 +914,9 @@ class SubscriptionSerializer(BaseSerializer):
             "reference",
             "interval_day",
             "currency",
+            "network_token_standard",
+            "coin_name",
+            "coin_code",
             "amount",
             "title",
             "order_id",
@@ -1035,7 +1041,8 @@ class AffiliateDepositSerializer(Serializer):
 class ShopWalletSerializer(WithOTPSerializer):
     shop: PrimaryKeyRelatedField = PrimaryKeyRelatedField(read_only=True)
     currency: CharField = CharField(source="currency.name", required=True)
-    coin_code: CharField = ReadOnlyField(source="currency.coin.code")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
 
     class Meta:
@@ -1046,6 +1053,7 @@ class ShopWalletSerializer(WithOTPSerializer):
             "shop",
             "currency",
             "coin_code",
+            "coin_name",
             "network_token_standard",
             "address",
         ]
