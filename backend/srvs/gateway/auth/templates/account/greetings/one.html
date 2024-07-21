@@ -1,0 +1,27 @@
+{% extends "account/base.html" %}
+{% load static %}
+{% load account %}
+
+{% block title %} Step One {% endblock %}
+
+{% block styles %}
+    <link href="{% static 'greetings/style/one.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+  <div class="medium-content-wrapper">
+    <h1 class="header">Details</h1>
+    <form
+      method="POST"
+      action="{% url 'greetings_one' %}"
+      enctype="multipart/form-data"
+    >
+      {% csrf_token %}
+      {{ form }}
+      <button class="submit-button">
+        Submit
+      </button>
+    </form>
+  </div>
+
+{% endblock %}

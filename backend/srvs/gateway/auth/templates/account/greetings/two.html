@@ -1,0 +1,22 @@
+{% extends "account/base.html" %}
+{% load static %}
+{% load account %}
+
+{% block title %} Step Two {% endblock %}
+
+{% block styles %}
+    <link href="{% static 'greetings/style/two.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+  <div class="medium-content-wrapper">
+    <h1 class="header">Contact Info</h1>
+    <form method="POST" action="{% url 'greetings_two' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form }}
+      <button class="submit-button">
+        Send the code
+      </button>
+    </form>
+  </div>
+{% endblock %}

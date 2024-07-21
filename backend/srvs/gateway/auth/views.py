@@ -88,14 +88,14 @@ class SignUpView(AllAuthSignUpView):
 
 
 class GreetingsIntroView(View):
-    template_name = 'account/greetings_intro.html'
+    template_name = 'account/greetings/intro.html'
 
     def get(self, request):
         return render(request, self.template_name)
 
 
 class GreetingsOneView(View):
-    template_name = 'account/greetings_one.html'
+    template_name = 'account/greetings/one.html'
 
     def get(self, request):
         form = UserGreetingsForm()
@@ -114,7 +114,7 @@ class GreetingsOneView(View):
 
 
 class GreetingsTwoView(View):
-    template_name = 'account/greetings_two.html'
+    template_name = 'account/greetings/two.html'
 
     def get(self, request):
         form = PhoneEnterForm()
@@ -135,7 +135,7 @@ class GreetingsTwoView(View):
 
 
 class GreetingsThreeView(View):
-    template_name = 'account/greetings_three.html'
+    template_name = 'account/greetings/three.html'
 
     def get(self, request):
         form = PhoneVerificationForm()

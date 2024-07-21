@@ -1,0 +1,25 @@
+{% extends "account/base.html" %}
+{% load static %}
+{% load account %}
+
+{% block title %} Step Three {% endblock %}
+
+{% block styles %}
+    <link href="{% static 'greetings/style/three.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+  <div class="medium-content-wrapper">
+    {% if verification_failed %}
+      <h5>
+        Verification failed
+      </h5>
+    {% endif %}
+    <h1 class="header">Verify</h1>
+    <form method="POST" action="{% url 'greetings_three' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form }}
+      <button class="submit-button">Finish</button>
+    </form>
+  </div>
+{% endblock %}

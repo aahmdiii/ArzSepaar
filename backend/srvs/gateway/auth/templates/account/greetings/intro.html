@@ -1,0 +1,22 @@
+{% extends "account/base.html" %}
+{% load static %}
+{% load account %}
+
+{% block title %} Greetings {% endblock %}
+
+{% block styles %}
+    <link href="{% static 'greetings/style/intro.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+  <div class="medium-content-wrapper">
+    <h1 class="header">Hi!</h1>
+    <p class="first-line-caption">We are pleased to see you at <strong>Zion Payment</strong> and offer you to go through</p>
+    <strong>4 simple steps to start working with the service</strong>
+    <button class="submit-button">
+      <a class="link" href="{% url 'greetings_one' %}">
+        Start
+      </a>
+    </button>
+  </div>
+{% endblock %}
