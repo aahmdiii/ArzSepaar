@@ -112,6 +112,8 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
         source="currency.coin.code",
         read_only=True,
     )
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
     network_name: CharField = CharField(
         source="currency.network.name",
         read_only=True,
@@ -142,6 +144,8 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
             "order_id",
             "order_description",
             "status",
+            "network_token_standard",
+            "coin_name",
             "coin_code",
             "network_name",
             "amount",
@@ -182,6 +186,8 @@ class DonationGeneratePayment(BaseSerializer):
         source="currency.coin.code",
         read_only=True,
     )
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
     network_name: CharField = CharField(
         source="currency.network.name",
         read_only=True,
@@ -208,7 +214,9 @@ class DonationGeneratePayment(BaseSerializer):
             "donation_phone",
             "donation_social_link",
             "status",
+            "network_token_standard",
             "coin_code",
+            "coin_name",
             "network_name",
             "amount",
             "fee",
@@ -253,6 +261,9 @@ class PosGeneratePayment(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
 
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(
@@ -280,6 +291,9 @@ class PosGeneratePayment(BaseSerializer):
             "id",
             "address",
             "currency",
+            "network_token_standard",
+            "coin_name",
+            "coin_code",
             "reference",
             "status",
             "amount",
@@ -325,6 +339,8 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
         read_only=True,
     )
     coin: CharField = CharField(source="currency.coin.code", read_only=True)
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
     network: CharField = CharField(
         source="currency.network.name",
         read_only=True,
@@ -354,6 +370,8 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
             "reference",
             "status",
             "coin",
+            "network_token_standard",
+            "coin_name",
             "network",
             "currency",
             "amount",
@@ -483,6 +501,9 @@ class SubscriptionSerializer(BaseShopInfoSerializer):
         decimal_places=ROUND_DECIMAL,
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
+    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_name = ReadOnlyField(source="currency.coin.name")
+    coin_code = ReadOnlyField(source="currency.coin.code")
     active: BooleanField = BooleanField(read_only=True)
 
     class Meta:
@@ -492,6 +513,9 @@ class SubscriptionSerializer(BaseShopInfoSerializer):
             *BaseShopInfoSerializer.Meta.fields,
             "amount",
             "currency",
+            "network_token_standard",
+            "coin_name",
+            "coin_code",
             "active",
         ]
 
@@ -520,6 +544,9 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         source="subscription.currency.name",
         required=True,
     )
+    network_token_standard = ReadOnlyField(source="subscription.currency.network.token_standard")
+    coin_name = ReadOnlyField(source="subscription.currency.coin.name")
+    coin_code = ReadOnlyField(source="subscription.currency.coin.code")
     subscription_active: BooleanField = BooleanField(
         source="subscription.active",
         read_only=True,
@@ -534,6 +561,9 @@ class SubscriptionCustomerSerializer(BaseSerializer):
             "shop_currencies",
             "amount",
             "currency",
+            "network_token_standard",
+            "coin_name",
+            "coin_code",
             "email",
             "subscription_active",
         ]
