@@ -2964,7 +2964,13 @@ class Payment(TransactionRequest):
     def real_fee(self: Self) -> int:
         currency: Currency = self.currency
         if currency.native:
-            fee = self.transactions.get(type=Transaction.Type.COLLECT).fee or 0
+            fee = Transaction.objects.filter(
+                transaction_request=self,
+                type=Transaction.Type.COLLECT,
+            ).aggregate(
+                total_fee=Sum("fee"),
+            )["total_fee"] or 0
+
             return fee
         else:
             last_deposit: Transaction = (
@@ -2976,34 +2982,75 @@ class Payment(TransactionRequest):
             )
             if not last_deposit:
                 return 0
-            delegate: Transaction = self.transactions.get(
-                type=Transaction.Type.DELEGATE,
+
+            total_fee = self.transactions.filter(
+                type__in=(
+                    Transaction.Type.DELEGATE,
+                    Transaction.Type.COLLECT,
+                    Transaction.Type.RECLAIM
+                ),
                 block_date__gt=last_deposit.block_date,
-            )
-            delegate_fee = delegate.fee or 0
+            ).aggregate(
+                total_fee=Sum("fee"),
+            )["total_fee"]
 
-            reclaim: Transaction = self.transactions.get(
-                type=Transaction.Type.RECLAIM,
-                block_date__gt=last_deposit.block_date,
-            )
-            reclaim_fee = reclaim.fee or 0
-            native_coin_price = reclaim.price or currency.network.native_coin.price
+            native_coin_price = currency.network.native_coin.price
+            coin_price = currency.coin.price
 
-            collect: Transaction = self.transactions.get(
-                type=Transaction.Type.COLLECT,
-                block_date__gt=last_deposit.block_date,
-            )
-            collect_fee = collect.fee or 0
-            coin_price = collect.price or currency.coin.price
-
-            fee = delegate_fee + reclaim_fee + collect_fee
-
-            fee = fee / 10**currency.network.native_coin.decimals
+            fee = total_fee / 10**currency.network.native_coin.decimals
             fee = fee * 10**currency.coin.decimals
             native_rate = native_coin_price / coin_price
             fee = int(decimal.Decimal(fee) * native_rate)
 
             return fee
+
+    @property
+    def standard_fee_difference(self: Self) -> float:
+        fee_difference = self.fee - self.real_fee
+        return self.standardize_crypto(fee_difference)
+
+    @property
+    def standard_real_fee(self: Self) -> float:
+        return self.standardize_crypto(
+            self.real_fee,
+        )
+
+    @property
+    def affiliate_deposit_amount_in_self_currency(self: Self) -> int:  # it's not standard
+        origin_total_affiliate_value = InternalTransaction.objects.filter(
+            transaction_request=self,
+            type=InternalTransaction.Type.Affiliate,
+        ).aggregate(
+            total_value=Sum(
+                ExpressionWrapper(
+                    F("amount") * F("currency__coin__price") /
+                    (10 ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS))),
+                    output_field=DecimalField(),
+                ),
+            ),
+        )["total_value"] or Decimal(0)
+
+        return int(
+            origin_total_affiliate_value / self.currency.coin.price * (
+                10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+            )
+        )
+
+    @property
+    def profit(self: Self) -> int:
+        if not self.confirmed_at:
+            return 0
+
+        return (
+            self.commission - self.affiliate_deposit_amount_in_self_currency +
+            self.fee - self.real_fee
+        )
+
+    @property
+    def standard_profit(self: Self) -> float:
+        return self.standardize_crypto(
+            self.profit,
+        )
 
     @property
     def standard_due_date(self):

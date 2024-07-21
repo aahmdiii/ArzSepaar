@@ -620,6 +620,21 @@ class PaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
     )
+    profit: DecimalField = DecimalField(
+        source="standard_profit",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    real_fee: DecimalField = DecimalField(
+        source="standard_real_fee",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
+    fee_difference: DecimalField = DecimalField(
+        source="standard_fee_difference",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+    )
     deposit_hash: CharField = CharField(read_only=True)
     deposit_kyt_score: CharField = CharField(
         source="deposit_transaction.kyt_risk_score",
@@ -686,8 +701,11 @@ class PaymentSerializer(BaseSerializer):
             "outcome_equivalent_amount",
             "received_amount",
             "outcome_amount",
+            "profit",
             "fixed_rate",
             "fee",
+            "real_fee",
+            "fee_difference",
             "fee_paid_by_user",
             "commission",
             "commission_paid_by_user",
