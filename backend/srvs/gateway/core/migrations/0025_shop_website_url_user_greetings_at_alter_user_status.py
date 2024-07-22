@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('core', '0023_alter_referrallink_page'),
+        ('core', '0024_shop_auto_withdraw'),
     ]
 
     operations = [
