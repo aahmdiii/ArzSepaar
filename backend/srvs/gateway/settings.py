@@ -422,7 +422,7 @@ SHARED = {
     "SUMSUB_BASE_URL": env.str("SUMSUB_BASE_URL", "https://api.sumsub.com"),
     "SUMSUB_LEVEL_NAME": env.str("SUMSUB_LEVEL_NAME", "production_1"),
     "TELEGRAM_BOT_URL": env.str("TELEGRAM_BOT_URL", "INVALID_URL"),
-    "REDIS_URL": env.str("REDIS_URL"),
+    "REDIS_URL": env.str("REDIS_URL", "redis://redis:6379/0"),
     "TWILIO_ACCOUNT_SID": env.str("TWILIO_ACCOUNT_SID", ""),
     "TWILIO_AUTH_TOKEN": env.str("TWILIO_AUTH_TOKEN", ""),
     "TWILIO_PHONE_NUMBER": env.str("TWILIO_PHONE_NUMBER", ""),
