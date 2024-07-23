@@ -110,7 +110,7 @@ class GreetingsOneView(View):
             form.save(request)
             return redirect("greetings_two")
 
-        return self.get(request)
+        return render(request, self.template_name, {"form": form})
 
 
 class GreetingsTwoView(View):
@@ -131,7 +131,7 @@ class GreetingsTwoView(View):
             user.send_phone_otp(str(form.cleaned_data["phone"]))
             return redirect("greetings_three")
 
-        return self.get(request)
+        return render(request, self.template_name, {"form": form})
 
 
 class GreetingsThreeView(View):
@@ -167,7 +167,7 @@ class GreetingsThreeView(View):
 
             return redirect(MERCHANT_LOGIN_REDIRECT_URL)
 
-        return self.get(request)
+        return render(request, self.template_name, {"form": form})
 
 
 @require_GET
