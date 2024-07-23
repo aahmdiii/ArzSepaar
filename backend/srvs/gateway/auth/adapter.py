@@ -7,7 +7,7 @@ from allauth.socialaccount.adapter import (
 from allauth_2fa.adapter import (
     OTPAdapter,
 )
-from django.shortcuts import resolve_url
+from django.urls import reverse
 
 from backend.srvs.gateway.auth.settings import (
     MERCHANT_LOGIN_REDIRECT_URL,
@@ -31,7 +31,7 @@ class AccountAdapter(OTPAdapter):
             return SUPPORT_LOGIN_REDIRECT_URL
 
         if user.greetings_at is None:
-            return resolve_url("greetings_intro" + "/")
+            return reverse("greetings_intro")
 
         return MERCHANT_LOGIN_REDIRECT_URL
 
