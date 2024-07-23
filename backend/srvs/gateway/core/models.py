@@ -700,6 +700,17 @@ class User(AbstractUser):
         self.email = self.email.lower()
         adding = self._state.adding
 
+        if self.greetings_at is not None:
+            self.status = User.Status.GREETINGS
+        if self.kyc_created_at is not None:
+            self.status = User.Status.CREATED
+        if self.kyc_pending_at is not None:
+            self.status = User.Status.PENDING
+        if self.kyc_approved_at is not None:
+            self.status = User.Status.APPROVED
+        if self.kyc_disapproved_at is not None:
+            self.status = User.Status.DISAPPROVED
+
         with db_transaction.atomic():
             if adding:
                 shop: Shop = Shop.objects.create(name="default", owner=self)
@@ -741,32 +752,28 @@ class User(AbstractUser):
         match details["type"]:
             case "applicantCreated":
                 self.kyc_created_at = timezone.now()
-                self.status = self.Status.CREATED
             case "applicantPending":
                 self.kyc_pending_at = timezone.now()
-                self.status = self.Status.PENDING
             case "applicantReviewed" | "applicantWorkflowCompleted":
                 if details["reviewResult"]["reviewAnswer"] == "GREEN":
                     self.kyc_applicant_id = details["applicantId"]
                     self.kyc_approved_at = timezone.now()
-                    self.status = self.Status.APPROVED
+                    self.kyc_disapproved_at = None
                     self.update_kyc()
                 else:
                     self.kyc_disapproved_at = timezone.now()
-                    self.status = self.Status.DISAPPROVED
+                    self.kyc_approved_at = None
         self.save()
 
     def approve_kyc(self):
         self.kyc_approved_at = timezone.now()
         self.kyc_disapproved_at = None
-        self.status = self.Status.APPROVED
 
         self.save()
 
     def disapprove_kyc(self):
         self.kyc_disapproved_at = timezone.now()
         self.kyc_approved_at = None
-        self.status = self.Status.DISAPPROVED
 
         self.save()
 
@@ -780,23 +787,19 @@ class User(AbstractUser):
             case "completed":
                 if result["review"]["reviewResult"]["reviewAnswer"] == "GREEN":
                     self.kyc_approved_at = timezone.now()
-                    self.status = self.Status.APPROVED
+                    self.kyc_disapproved_at = None
 
                     self.first_name = result["info"]["firstNameEn"]
                     self.last_name = result["info"]["lastNameEn"]
                     self.country = result["info"]["country"]
                     self.language = result["lang"]
-
-                    try:
+                    if "phone" in result:
                         self.phone = result["phone"]
-                    except KeyError:
-                        pass
                 else:
                     self.kyc_disapproved_at = timezone.now()
-                    self.status = self.Status.DISAPPROVED
+                    self.kyc_approved_at = None
             case "init" | "onHold" | "pending":
                 self.kyc_pending_at = timezone.now()
-                self.status = self.Status.PENDING
 
         self.save()
 

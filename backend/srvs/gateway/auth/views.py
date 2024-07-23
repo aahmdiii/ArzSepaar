@@ -163,7 +163,6 @@ class GreetingsThreeView(View):
 
             user.phone = user_details["phone"]
             user.greetings_at = timezone.now()
-            user.status = User.Status.GREETINGS
             user.save()
 
             return redirect(MERCHANT_LOGIN_REDIRECT_URL)
