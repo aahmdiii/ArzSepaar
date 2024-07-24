@@ -14,8 +14,9 @@
     <form method="POST" action="{% url 'greetings_two' %}" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form }}
+      <span>Click the button to go to your personal account and start working with the Zion Payment service.</span>
       <button class="submit-button">
-        Send the code
+        Finish
       </button>
     </form>
   </div>

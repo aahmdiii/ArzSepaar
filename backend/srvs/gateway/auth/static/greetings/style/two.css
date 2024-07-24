@@ -1,6 +1,6 @@
 .medium-content-wrapper {
     width: 30%;
-    min-width: 250px;
+    min-width: 350px;
     margin: 0 auto;
     padding: 40px 20px;
 
@@ -10,6 +10,9 @@
 
     text-align: center;
     line-height: 25px;
+
+    font-size: 16px;
+    font-weight: 500;
 
     background-color: #ffffff;
     border: 1px solid #e7e5e4;
@@ -29,6 +32,13 @@
     align-items: center;
 
     width: 100%;
+
+    text-align: justify;
+}
+
+.medium-content-wrapper > form > label, span {
+    margin: 0 0 15px 0;
+    padding: 0 35px;
 }
 
 .medium-content-wrapper input {
@@ -45,12 +55,13 @@
 }
 
 .submit-button {
+    width: 87%;
     min-width: 150px;
     border: none;
     outline: none;
     border-radius: 8px;
 
-    background-color: #65b567;
+    background-color: #09BA69;
     display: flex;
     justify-content: center;
 
@@ -59,7 +70,7 @@
     color: white;
     font-weight: 100;
 
-    padding: 10px 15px;
+    padding: 20px 25px;
     margin: 0;
 }
 

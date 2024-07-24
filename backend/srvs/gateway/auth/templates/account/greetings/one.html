@@ -10,7 +10,7 @@
 
 {% block content %}
   <div class="medium-content-wrapper">
-    <h1 class="header">Details</h1>
+    <h1 class="header">Information</h1>
     <form
       method="POST"
       action="{% url 'greetings_one' %}"
@@ -19,7 +19,7 @@
       {% csrf_token %}
       {{ form }}
       <button class="submit-button">
-        Submit
+        Continue
       </button>
     </form>
   </div>

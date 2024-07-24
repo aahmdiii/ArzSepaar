@@ -72,9 +72,37 @@ class UserRegisterForm(SignupForm):
 
 
 class UserGreetingsForm(Form):
-    shop_name = CharField(required=True, validators=[REGEX_VALIDATOR])
-    country = CharField(required=True)
-    website = CharField(required=True)
+    shop_name = CharField(
+        required=True,
+        validators=[REGEX_VALIDATOR],
+        label='Enter the name of your store',
+        help_text="This name will be displayed in the created invoices.<br/><span>* Required field</span>",
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Name*',
+            'class': 'shop_name_input',
+        })
+    )
+    country = CharField(
+        required=True,
+        label='Choose your jurisdiction country',
+        help_text="If you have any questions about the legal aspects "
+                  "of using the crypto gateway in your country, our "
+                  "managers will be happy to help you.",
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Country',
+            'class': 'country_input',
+        })
+    )
+    website = CharField(
+        required=True,
+        label='Provide a link to your project or website',
+        help_text="This will help us better understand your "
+                  "business and offer the most suitable solutions.",
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Link',
+            'class': 'link_input',
+        })
+    )
 
     def save(self: Self, request):
         user = User.objects.get(id=request.user.id)
@@ -88,7 +116,15 @@ class UserGreetingsForm(Form):
 
 
 class PhoneEnterForm(Form):
-    phone = PhoneNumberField(required=True)
+    phone = PhoneNumberField(
+        required=True,
+        label='To enhance security and promptly resolve '
+              'financial issues, we ask you to confirm '
+              'your phone number.',
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Phone number',
+        })
+    )
 
 
 class PhoneVerificationForm(Form):
