@@ -33,7 +33,7 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
         >
           {donation?.shop_currencies.map((item, index) => (
             <MenuItem value={item.name} key={index}>
-              <Box display={'flex'} alignItems={'center'}>
+              <Box display={'flex'} alignItems={'center'} gap={1}>
                   <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '28px', height: '28px', margin: 'auto' }}/>
                 <Typography>
                   {item.coin_code}

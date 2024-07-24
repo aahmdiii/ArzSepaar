@@ -120,6 +120,8 @@ export interface IWithdrawalData {
   amount: number;
   currency: {
     name: string;
+    coin_code?: string;
+    network_token_standard?: string;
     fee: number;
     price: number;
   };

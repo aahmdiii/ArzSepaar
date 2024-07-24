@@ -102,7 +102,7 @@ const WithdrawalReferral: FC = () => {
             currencies.map((coinName: any) => {
               listCoins.push({
                 value: coinName,
-                label: coinName.name,
+                label: coinName.coin_code + `${coinName.network_token_standard ? ` (${coinName.network_token_standard})` : ''}`,
               });
               setCurrencyList(listCoins);
             });
@@ -137,7 +137,7 @@ const WithdrawalReferral: FC = () => {
           data?.results?.map((coinName: any) => {
             listCoins.push({
               value: coinName,
-              label: coinName.name,
+              label: coinName.coin_code + `${coinName.network_token_standard ? ` (${coinName.network_token_standard})` : ''}`,
             });
           });
           setCurrencyList(listCoins);
@@ -264,7 +264,8 @@ const WithdrawalReferral: FC = () => {
                   {t('wallet.available')}: &nbsp;
                   {ValidPrice(availableCoin?.balance)}
                   &nbsp;
-                  {withdrawData.currency.name}
+                  {withdrawData.currency.coin_code}
+                  {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}
                   &nbsp; ≈ &nbsp;
                   {ValidPrice(priceAvailable ?? 0)}$
                 </Typography>
@@ -335,7 +336,9 @@ const WithdrawalReferral: FC = () => {
                 >
                   {withdrawData.currency.fee}
                   &nbsp;
-                  {withdrawData.currency.name} ({price?.toFixed(6)}$)
+                  {withdrawData.currency.coin_code}
+                  {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard}) ` : ''}
+                  ({price?.toFixed(6)}$)
                 </Typography>
               ) : (
                 <Skeleton variant="text" animation="wave" />
@@ -385,7 +388,9 @@ const WithdrawalReferral: FC = () => {
               {t('wallet.networkFee')}: &nbsp;
               {withdrawData.currency.fee}
               &nbsp;
-              {withdrawData.currency.name} ({price?.toFixed(6)}$)
+              {withdrawData.currency.coin_code}
+              {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard}) ` : ''}
+              ({price?.toFixed(6)}$)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />
@@ -406,7 +411,9 @@ const WithdrawalReferral: FC = () => {
             >
               {ValidPrice(withdrawData.amount - withdrawData.currency.fee)}
               &nbsp;
-              {withdrawData.currency.name} (
+              {withdrawData.currency.coin_code}
+              {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard}) ` : ''}
+              (
               {ValidPrice(
                 Number(
                   (

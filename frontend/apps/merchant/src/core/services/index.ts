@@ -73,6 +73,7 @@ export const catcherServerApi = (error: unknown) => {
       break;
     }
     case 403: {
+      if (window.location.pathname.split('/')[2] !== '403')
       window.location.replace(`${window.location.origin}/error/403`);
       if (error.response.data.detail) {
         toast.error(error.response.data.detail);
