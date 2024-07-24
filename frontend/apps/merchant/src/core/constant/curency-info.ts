@@ -81,6 +81,10 @@ const currencyInfo: Record<string, CoinInfo> = {
     color: '#2675CA',
     img: usdCoin,
   },
+  USDCBEP20: {
+    color: '#2675CA',
+    img: usdCoin,
+  },
   ZEC: {
     color: '#E5AB24',
     img: zcash,
