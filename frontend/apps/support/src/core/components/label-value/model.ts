@@ -27,6 +27,9 @@ export interface IPaymentData {
   deposit_kyt_score: string;
   network_explorer_url: string;
   outcome_equivalent_amount: string;
+  real_fee: string;
+  profit: string;
+  fee_difference: string;
 }
 export interface ILabelValue {
   label: string,
