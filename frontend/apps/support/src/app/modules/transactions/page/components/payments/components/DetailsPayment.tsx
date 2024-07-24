@@ -50,7 +50,10 @@ const DetailsPayment = () => {
     shop: '',
     deposit_kyt_score: '',
     network_explorer_url: '',
-    outcome_equivalent_amount: ''
+    outcome_equivalent_amount: '',
+    real_fee: '',
+    profit: '',
+    fee_difference: ''
   });
   const [times, setTimes] = useState<ITime[]>([]);
   const location = useLocation();
@@ -120,6 +123,9 @@ const DetailsPayment = () => {
             deposit_kyt_score: '',
             network_explorer_url: '',
             outcome_equivalent_amount: '',
+            real_fee: '',
+            profit: '',
+            fee_difference: ''
           };
 
           const listTime = [];
@@ -153,6 +159,9 @@ const DetailsPayment = () => {
           listPayment.fixed_rate = data.fixed_rate ? 'True' : 'False';
           listPayment.currency = data.currency;
           listPayment.currency_network = data.currency_network;
+          listPayment.real_fee = data.real_fee;
+          listPayment.fee_difference = data.fee_difference;
+          listPayment.profit = data.profit;
           listPayment.fee_paid_by_user = data.fee_paid_by_user
             ? 'True'
             : 'False';
@@ -255,6 +264,9 @@ const DetailsPayment = () => {
     invoice_amount: 'Invoice amount',
     outcome_equivalent_amount: 'Outcome equivalent amount',
     fee: 'Network fee',
+    real_fee: 'Real fee',
+    fee_difference: 'Fee difference',
+    profit: 'Profit',
     amount: 'Amount',
     received_amount: 'Received amount',
     outcome_amount: 'Outcome amount',
