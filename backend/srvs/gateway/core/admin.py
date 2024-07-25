@@ -305,7 +305,10 @@ class ShopTokenAdmin(admin.ModelAdmin):
         "key",
         "created",
     )
-    search_fields = ("shop",)
+    search_fields = (
+        "shop__name",
+        "shop__owner__email",
+    )
     ordering = ("created",)
 
 
@@ -330,7 +333,11 @@ class MemberAdmin(admin.ModelAdmin):
         "affiliate_programs",
         "shop_settings",
     )
-    search_fields = ("user", "shop")
+    search_fields = (
+        "user__email",
+        "shop__name",
+        "shop__owner__email",
+    )
     ordering = ("created_at",)
 
 
