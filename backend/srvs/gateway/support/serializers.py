@@ -868,7 +868,7 @@ class ConversionSerializer(BaseSerializer):
             "coin_code",
             "converted_amount",
             "destination_currency",
-            "destination_token_standard",
+            "destination_network_token_standard",
             "destination_coin_name",
             "destination_coin_code",
             "commission",
