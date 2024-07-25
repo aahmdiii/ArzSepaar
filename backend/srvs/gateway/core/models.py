@@ -2995,7 +2995,7 @@ class Payment(TransactionRequest):
                 block_date__gt=last_deposit.block_date,
             ).aggregate(
                 total_fee=Sum("fee"),
-            )["total_fee"]
+            )["total_fee"] or 0
 
             native_coin_price = currency.network.native_coin.price
             coin_price = currency.coin.price
