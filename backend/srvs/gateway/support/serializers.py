@@ -366,7 +366,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "currency_id",
             "coin_name",
             "coin_code",
-            "network_token_standard"
+            "network_token_standard",
             "currency_name",
             "currency_popular",
             "currency_stable",
