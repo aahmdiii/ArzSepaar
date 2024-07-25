@@ -238,7 +238,7 @@ class WithKYCPermission(BasePermission):
 
 
 class HasDoneGreetingsPermission(BasePermission):
-    message = "This action requires the user to have completed the greeting steps. Permission denied."
+    message = "Please complete your additional information after login."
 
     def has_permission(self: Self, request: Request, view: APIView) -> bool:
         user: User = User.objects.get(id=request.user.id)
