@@ -92,6 +92,8 @@ class UserAdmin(BaseUserAdmin):
     _fieldsets[1][1]["fields"] += ("kyc_approved_at",)
     _fieldsets[1][1]["fields"] += ("kyc_disapproved_at",)
     _fieldsets[1][1]["fields"] += ("status",)
+    _fieldsets[1][1]["fields"] += ("greetings_at",)
+
     fieldsets = _fieldsets
 
     _list_display = BaseUserAdmin.list_display
