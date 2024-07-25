@@ -35,7 +35,6 @@ from backend.srvs.gateway.core.models import (
 REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
 
 
-
 class UserRegisterForm(SignupForm):
     captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
     referral = forms.UUIDField(

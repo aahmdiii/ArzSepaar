@@ -10,13 +10,18 @@
 
 {% block content %}
   <div class="medium-content-wrapper">
+    {% if send_message_failed %}
+      <h5>
+        Unable to send message to {{ phone_number }}
+      </h5>
+    {% endif %}
     <h1 class="header">Contact Info</h1>
     <form method="POST" action="{% url 'greetings_two' %}" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form }}
       <span>Click the button to go to your personal account and start working with the Zion Payment service.</span>
       <button class="submit-button">
-        Finish
+        Send code
       </button>
     </form>
   </div>

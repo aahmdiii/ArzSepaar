@@ -47,6 +47,7 @@ from backend.srvs.gateway.auth.settings import (
 )
 from backend.srvs.gateway.core.exceptions import (
     ReferralLinkNotFound,
+    UnableToSendMessage,
 )
 from backend.srvs.gateway.core.models import (
     ReferralLink,
@@ -128,7 +129,16 @@ class GreetingsTwoView(View):
 
         form = PhoneEnterForm(data=request.POST)
         if form.is_valid():
-            user.send_phone_otp(str(form.cleaned_data["phone"]))
+            try:
+                user.send_phone_otp(str(form.cleaned_data["phone"]))
+            except UnableToSendMessage:
+                context = {
+                    "form": form,
+                    "send_message_failed": True,
+                    "phone_number": form.cleaned_data["phone"]
+                }
+                return render(request, self.template_name, context)
+
             return redirect("greetings_three")
 
         return render(request, self.template_name, {"form": form})
@@ -141,7 +151,6 @@ class GreetingsThreeView(View):
         form = PhoneVerificationForm()
         context = {
             "form": form,
-            "verification_failed": False
         }
         return render(request, self.template_name, context)
 
