@@ -127,7 +127,13 @@ class PhoneEnterForm(Form):
 
 
 class PhoneVerificationForm(Form):
-    verification_code = IntegerField(required=True, min_value=0)
+    verification_code = IntegerField(
+        required=True,
+        min_value=0,
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Verification code',
+        }),
+    )
 
 
 class UserLoginForm(LoginForm):
