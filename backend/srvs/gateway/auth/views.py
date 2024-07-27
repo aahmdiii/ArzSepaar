@@ -106,9 +106,10 @@ class GreetingsOneView(View):
         return render(request, self.template_name, context)
 
     def post(self, request):
-        form = UserGreetingsForm(data=request.POST)
+        user = self.request.user
+        form = UserGreetingsForm(instance=user, data=request.POST)
         if form.is_valid():
-            form.save(request)
+            form.save()
             return redirect("greetings_two")
 
         return render(request, self.template_name, {"form": form})

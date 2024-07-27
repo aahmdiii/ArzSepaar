@@ -22,7 +22,12 @@ from django.core.exceptions import (
     ValidationError,
 )
 from django.core.validators import RegexValidator
-from django.forms import CharField, Form, IntegerField
+from django.forms import (
+    CharField,
+    Form,
+    IntegerField,
+    ModelForm,
+)
 from typing_extensions import (
     Self,
 )
@@ -70,7 +75,7 @@ class UserRegisterForm(SignupForm):
         return user
 
 
-class UserGreetingsForm(Form):
+class UserGreetingsForm(ModelForm):
     shop_name = CharField(
         required=True,
         validators=[REGEX_VALIDATOR],
@@ -103,9 +108,16 @@ class UserGreetingsForm(Form):
         })
     )
 
-    def save(self: Self, request):
-        user = User.objects.get(id=request.user.id)
+    class Meta:
+        model = User
+        fields = [
+            "shop_name",
+            "country",
+            "website",
+        ]
 
+    def save(self: Self, commit=True):
+        user = self.instance
         user.default_shop.name = self.cleaned_data.get("shop_name")
         user.country = self.cleaned_data.get("country")
         user.default_shop.website_link = self.cleaned_data.get("website")
