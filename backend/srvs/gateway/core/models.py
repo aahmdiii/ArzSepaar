@@ -392,7 +392,7 @@ class TransactionRequestManager(BaseManager.from_queryset(TransactionRequestQuer
 
 
 class PaymentQuerySet(QuerySet):
-    def annotate_standard_currency(self: Self) -> QuerySet:
+    def annotate_currency(self: Self) -> QuerySet:
         return super().annotate(
             currency_name=Concat(
                 F("currency__coin__code"),
@@ -402,6 +402,17 @@ class PaymentQuerySet(QuerySet):
                 ),
                 output_field=CharField(),
             ),
+            currency_=F("currency__name"),
+            network_=F("currency__network__name"),
+            network_token_standard_=F("currency__network__token_standard"),
+            coin_name_=F("currency__coin__name"),
+            coin_code_=F("currency__coin__code"),
+        )
+
+    def annotate_address_and_explorer_link(self: Self) -> QuerySet:
+        return super().annotate(
+            wallet_address_=F("wallet__address"),
+            network_explorer_url_=F("currency__network__explorer_url"),
         )
 
     def annotate_transactions_list(self: Self) -> QuerySet:
@@ -422,10 +433,31 @@ class PaymentQuerySet(QuerySet):
         )
         return super().annotate(txs=ArraySubquery(txs))
 
+    def annotate_deposit_detail(self: Self) -> QuerySet:
+        deposits = (
+            Transaction.objects.filter(
+                transaction_request=OuterRef("pk"),
+                type=Transaction.Type.DEPOSIT,
+            )
+            .order_by("created_at")
+        )
+        return super().annotate(
+            deposit_hash_=Subquery(deposits.values_list("transaction_hash")[:1]),
+            deposit_block_date_=Subquery(deposits.values_list("block_date")[:1]),
+        )
+
     def annotate_standard_amount(self: Self) -> QuerySet:
         return super().annotate(
             standard_amount_=(
                 F("amount") / (Value(10) ** F("currency__coin__decimals"))
+            ),
+        )
+
+    def annotate_invoice_standard_amount(self: Self) -> QuerySet:
+        return super().annotate(
+            invoice_standard_amount_=(
+                F("preliminary_transaction__invoice__amount") /
+                (Value(10) ** F("currency__coin__decimals"))
             ),
         )
 
@@ -499,6 +531,34 @@ class PaymentQuerySet(QuerySet):
                 / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
+        )
+
+    def annotate_preliminary_reference(self: Self) -> QuerySet:
+        return super().annotate(
+            preliminary_reference_=F("preliminary_transaction__reference"),
+            preliminary_model_=Case(
+                When(
+                    preliminary_transaction__invoice__isnull=False,
+                    then=Value("INVOICE"),
+                ),
+                When(
+                    preliminary_transaction__donationlink__isnull=False,
+                    then=Value("DONATION"),
+                ),
+                When(
+                    preliminary_transaction__subscription__isnull=False,
+                    then=Value("SUBSCRIPTION"),
+                ),
+                When(
+                    preliminary_transaction__poslink__isnull=False,
+                    then=Value("POS"),
+                ),
+                When(
+                    preliminary_transaction__masswithdrawal__isnull=False,
+                    then=Value("MASSWITHDRAWAL"),
+                ),
+                default=Value("DIRECT"),
+            )
         )
 
 

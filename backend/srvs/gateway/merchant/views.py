@@ -674,7 +674,17 @@ class ShopViewSet(
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]
             shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
-            return self.queryset.filter(preliminary_transaction__shop=shop)
+            return (
+                Payment.objects
+                .annotate_standard_received_amount()
+                .annotate_standard_outcome_amount()
+                .annotate_standard_fee_and_commission()
+                .annotate_invoice_standard_amount()
+                .annotate_address_and_explorer_link()
+                .annotate_deposit_detail()
+                .annotate_preliminary_reference()
+                .filter(preliminary_transaction__shop=shop)
+            )
 
         @action(
             methods=["post"],

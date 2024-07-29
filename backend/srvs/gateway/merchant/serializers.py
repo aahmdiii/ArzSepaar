@@ -328,10 +328,10 @@ class PaymentSerializer(BaseSerializer):
         required=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
-    network_name = ReadOnlyField(source="currency.network.name")
-    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
-    coin_name = ReadOnlyField(source="currency.coin.name")
-    coin_code = ReadOnlyField(source="currency.coin.code")
+    network_name = ReadOnlyField(source="network_")
+    network_token_standard = ReadOnlyField(source="network_token_standard_")
+    coin_name = ReadOnlyField(source="coin_name_")
+    coin_code = ReadOnlyField(source="coin_code_")
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
@@ -340,24 +340,25 @@ class PaymentSerializer(BaseSerializer):
 
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
-    address: CharField = CharField(source="wallet.address", read_only=True)
+    address: CharField = CharField(source="wallet_address_", read_only=True)
     network_explorer_url: CharField = CharField(
-        source="currency.network.explorer_url",
+        source="network_explorer_url_",
         read_only=True,
     )
     invoice_amount: DecimalField = DecimalField(
+        source="invoice_standard_amount_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
     received_amount: DecimalField = DecimalField(
-        source="standard_received_amount",
+        source="standard_received_amount_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
     outcome_amount: DecimalField = DecimalField(
-        source="standard_outcome_amount",
+        source="standard_outcome_amount_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
@@ -367,23 +368,29 @@ class PaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
-    deposit_hash: CharField = CharField(read_only=True)
-    deposit_block_date: DateTimeField = DateTimeField(read_only=True)
+    deposit_hash: CharField = CharField(source="deposit_hash_", read_only=True)
+    deposit_block_date: DateTimeField = DateTimeField(
+        source="deposit_block_date_",
+        read_only=True,
+    )
     fee: DecimalField = DecimalField(
-        source="standard_fee",
+        source="standard_fee_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
     commission: DecimalField = DecimalField(
-        source="standard_commission",
+        source="standard_commission_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
     )
-    preliminary_model: CharField = CharField(read_only=True)
+    preliminary_model: CharField = CharField(
+        source="preliminary_model_",
+        read_only=True,
+    )
     preliminary_reference: CharField = CharField(
-        source="preliminary_transaction.reference",
+        source="preliminary_reference_",
         read_only=True,
     )
 

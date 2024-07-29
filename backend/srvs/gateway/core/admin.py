@@ -445,7 +445,7 @@ class PaymentAdmin(admin.ModelAdmin):
     def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
         return (
             Payment.objects.select_related("preliminary_transaction__invoice")
-            .annotate_standard_currency()
+            .annotate_currency()
             .annotate_transactions_list()
             .annotate_standard_amount()
             .annotate_standard_received_amount()
