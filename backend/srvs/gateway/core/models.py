@@ -470,6 +470,7 @@ class PaymentQuerySet(QuerySet):
                     Transaction.Type.MANUAL_COLLECT,
                 ),
             )
+            .values("transaction_request_id")
             .annotate(
                 total=Sum("amount"),
             )
@@ -513,6 +514,7 @@ class PaymentQuerySet(QuerySet):
                     Transaction.Type.MANUAL_COLLECT,
                 ),
             )
+            .values("transaction_request_id")
             .annotate(
                 count=Count("pk", distinct=True),
             )
