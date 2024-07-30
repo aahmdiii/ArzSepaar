@@ -78,13 +78,16 @@ class UserRegisterForm(SignupForm):
 class UserGreetingsForm(ModelForm):
     shop_name = CharField(
         required=True,
-        validators=[REGEX_VALIDATOR],
+        validators=[RegexValidator("^[a-zA-Z1-9 ]{2,32}$")],
         label='Enter the name of your store',
         help_text="This name will be displayed in the created invoices.<br/><span>* Required field</span>",
         widget=forms.TextInput(attrs={
             'placeholder': 'Name*',
             'class': 'shop_name_input',
-        })
+        }),
+        error_messages={
+            "invalid": "Allowed characters are alphabets, numbers and space."
+        }
     )
     country = CharField(
         required=True,
