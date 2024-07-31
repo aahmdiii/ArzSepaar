@@ -1,4 +1,4 @@
-.medium-content-wrapper {
+.medium-content-wrapper:not(br) {
     width: 30%;
     min-width: 350px;
     margin: 0 auto;
@@ -38,6 +38,14 @@
     justify-self: start;
 }
 
+.medium-content-wrapper > form br {
+    height: 0;
+    line-height: 25px;
+
+    display: flex;
+    justify-self: start;
+}
+
 .medium-content-wrapper > form > input[class$='_input'] {
     border-radius: 5px;
     background-color: #f3f4f6;
@@ -45,17 +53,26 @@
     border: none;
     padding: 16px;
     font-family: 'montserrat', sans-serif;
-    margin-bottom: 1rem;
 }
 
-.medium-content-wrapper > form > input[class$='_input'] + br + span.helptext {
-    margin: -35px 0 30px 0;
+.medium-content-wrapper > form > input[class$='_input']:has(+ .errorlist) {
+    margin-bottom: 0 !important;
+    border: 3px red solid;
+    background-color: #ffe9e9;
+}
+
+.medium-content-wrapper > form > span.helptext {
+    margin: 10px 0 15px 0;
 
     font-size: 14px;
     font-weight: 400;
     text-align: justify;
 
     color: #475569;
+}
+
+.medium-content-wrapper > form > span.helptext:last-of-type {
+    margin: 10px 0 0 0;
 }
 
 .medium-content-wrapper > form > input[class$='_input'] + br + span.helptext:first-of-type > span {
@@ -78,10 +95,5 @@
     font-weight: 100;
 
     padding: 20px 25px;
-    margin: 0;
-}
-
-.errorlist {
-    color: #ff001e;
-    text-align: left;
+    margin: 1.5rem 0 0 0;
 }

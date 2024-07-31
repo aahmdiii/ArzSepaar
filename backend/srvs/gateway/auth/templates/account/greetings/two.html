@@ -18,7 +18,13 @@
     <h1 class="header">Contact Info</h1>
     <form method="POST" action="{% url 'greetings_two' %}" enctype="multipart/form-data">
       {% csrf_token %}
-      {{ form }}
+      <span class="helptext">
+        To enhance security and promptly resolve
+        financial issues, we ask you to confirm
+        your phone number.
+      </span>
+      {{ form.phone }}
+      {{ form.phone.errors }}
       <span>Click the button to go to your personal account and start working with the Zion Payment service.</span>
       <button class="submit-button">
         Send code

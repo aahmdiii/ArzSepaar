@@ -18,7 +18,9 @@
     <h1 class="header">Verify</h1>
     <form method="POST" action="{% url 'greetings_three' %}" enctype="multipart/form-data">
       {% csrf_token %}
-      {{ form }}
+      {{ form.verification_code.label }}
+      {{ form.verification_code }}
+      {{ form.verification_code.errors }}
       <button class="submit-button">Finish</button>
     </form>
   </div>

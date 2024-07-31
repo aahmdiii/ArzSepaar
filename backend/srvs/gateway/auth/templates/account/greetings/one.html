@@ -17,7 +17,25 @@
       enctype="multipart/form-data"
     >
       {% csrf_token %}
-      {{ form }}
+      {{ form.shop_name.label }}
+      {{ form.shop_name }}
+      {{ form.shop_name.errors }}
+      <span class="helptext">This name will be displayed in the created invoices.</span>
+      {{ form.country.label }}
+      {{ form.country }}
+      {{ form.country.errors }}
+      <span class="helptext">
+        If you have any questions about the legal aspects
+        of using the crypto gateway in your country, our
+        managers will be happy to help you.
+      </span>
+      {{ form.website.label }}
+      {{ form.website }}
+      {{ form.website.errors }}
+      <span class="helptext">
+        This will help us better understand your
+        business and offer the most suitable solutions.
+      </span>
       <button class="submit-button">
         Continue
       </button>

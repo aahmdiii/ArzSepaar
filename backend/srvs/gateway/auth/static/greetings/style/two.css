@@ -74,7 +74,16 @@
     margin: 0;
 }
 
+.medium-content-wrapper > form > input:has(+ .errorlist) {
+    margin-bottom: 0 !important;
+    border: 3px red solid;
+    background-color: #ffe9e9;
+}
+
 .errorlist {
     color: #ff001e;
     text-align: left;
+
+    margin: 1rem 0 1rem 0 !important;
+    padding: 0 !important;
 }
