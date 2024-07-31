@@ -426,4 +426,7 @@ SHARED = {
     "TWILIO_ACCOUNT_SID": env.str("TWILIO_ACCOUNT_SID", "twilio"),
     "TWILIO_AUTH_TOKEN": env.str("TWILIO_AUTH_TOKEN", "twilio"),
     "TWILIO_PHONE_NUMBER": env.str("TWILIO_PHONE_NUMBER", "twilio"),
+    "PROSTOR_API_URL": env.str("PROSTOR_API_URL", "https://api.prostor-sms.ru/"),
+    "PROSTOR_API_USERNAME": env.str("PROSTOR_API_USERNAME", "prostor"),
+    "PROSTOR_API_PASSWORD": env.str("PROSTOR_API_PASSWORD", "prostor"),
 }

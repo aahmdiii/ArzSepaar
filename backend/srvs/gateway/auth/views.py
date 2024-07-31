@@ -130,8 +130,9 @@ class GreetingsTwoView(View):
 
         form = PhoneEnterForm(data=request.POST)
         if form.is_valid():
+            phone = form.cleaned_data["phone"]
             try:
-                user.send_phone_otp(str(form.cleaned_data["phone"]))
+                user.send_phone_otp(phone)
             except UnableToSendMessage:
                 context = {
                     "form": form,

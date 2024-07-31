@@ -30,7 +30,9 @@ from typing import (
 from uuid import (
     uuid4,
 )
-
+from phonenumber_field.phonenumber import (
+    PhoneNumber,
+)
 import pytz
 import requests
 from allauth_2fa.utils import (
@@ -162,6 +164,10 @@ from backend.libs.kyc import (
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
+from backend.libs.prostor import (
+    ProstorAdapter,
+    ProstorSendMessageError,
+)
 from backend.libs.redis import RedisAdapter
 from backend.libs.telegram import (
     Bot,
@@ -235,6 +241,9 @@ from backend.srvs.gateway.core.settings import (
     PERCENTAGE_MAX_DIGITS,
     PRICE_DECIMALS,
     PRICE_MAX_DIGITS,
+    PROSTOR_API_URL,
+    PROSTOR_API_USERNAME,
+    PROSTOR_API_PASSWORD,
     RABBIT_URL,
     REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
@@ -270,6 +279,11 @@ from backend.libs.twilio import (
 # region declarations
 
 twilio = TwilioAdapter(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER)
+prostor = ProstorAdapter(
+    api_url=PROSTOR_API_URL,
+    username=PROSTOR_API_USERNAME,
+    password=PROSTOR_API_PASSWORD,
+)
 redis = RedisAdapter(url=REDIS_URL)
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
 async_crystal = AsyncCrystalIntelligenceClient(
@@ -865,16 +879,27 @@ class User(AbstractUser):
 
         self.save()
 
-    def send_phone_otp(self: Self, phone: str):
+    def send_phone_otp(self: Self, phone: PhoneNumber):
         code = randint(100000, 999999)
+        message = f"Hi there! Welcome to Zion. Your verification code is {code}."
 
-        try:
-            twilio.send(body=f'Hi there! Welcome to Zion. Your verification code is {code}.', to=phone)
-        except TwilioSendMessageError as e:
-            raise UnableToSendMessage(f"Unable to send message to {phone}.")
+        if phone.country_code and str(phone.country_code) == "7":  # Russia country code
+            try:
+                prostor.send(body=message, to=str(phone))
+            except ProstorSendMessageError:
+                raise UnableToSendMessage(
+                    f"Unable to send message to {phone} with prosto.",
+                )
+        else:
+            try:
+                twilio.send(body=message, to=str(phone))
+            except TwilioSendMessageError:
+                raise UnableToSendMessage(
+                    f"Unable to send message to {phone} with twilio",
+                )
 
         redis.set(f"user:{self.id}", {
-            "phone": phone,
+            "phone": str(phone),
             "code": code,
         }, expire=120)
 
