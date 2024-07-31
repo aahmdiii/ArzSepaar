@@ -3096,6 +3096,9 @@ class Payment(TransactionRequest):
 
     @property
     def standard_fee_difference(self: Self) -> float:
+        if not self.confirmed_at:
+            return 0
+
         fee_difference = self.fee - self.real_fee
         return self.standardize_crypto(fee_difference)
 
