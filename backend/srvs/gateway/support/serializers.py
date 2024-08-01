@@ -156,6 +156,7 @@ class ShopSerializer(BaseSerializer):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
         read_only=True,
+        normalize_output=True,
     )
     mock: BooleanField = BooleanField(read_only=True)
 
@@ -215,6 +216,7 @@ class ReferralLinkSerializer(ShopSubResourceSerializer):
         max_digits=20,
         decimal_places=2,
         read_only=True,
+        normalize_output=True,
     )
     page: CharField = CharField(read_only=True)
     slug: CharField = CharField(read_only=True)
@@ -384,6 +386,7 @@ class InvoiceSerializer(BaseInvoiceSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -462,6 +465,7 @@ class SubscriptionSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -510,6 +514,7 @@ class ManualWithdrawalSerializer(Serializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -590,24 +595,28 @@ class PaymentSerializer(BaseSerializer):
         source="standard_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     received_amount: DecimalField = DecimalField(
         source="standard_received_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     outcome_amount: DecimalField = DecimalField(
         source="standard_outcome_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     outcome_equivalent_amount: DecimalField = DecimalField(
         source="standard_outcome_equivalent_amount",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     fixed_rate: BooleanField = BooleanField(read_only=True)
     fee_paid_by_user: BooleanField = BooleanField(read_only=True)
@@ -615,25 +624,30 @@ class PaymentSerializer(BaseSerializer):
     rate: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     invoice_amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     profit: DecimalField = DecimalField(
         source="standard_profit",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     real_fee: DecimalField = DecimalField(
         source="standard_real_fee",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     fee_difference: DecimalField = DecimalField(
         source="standard_fee_difference",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     deposit_hash: CharField = CharField(read_only=True)
     deposit_kyt_score: CharField = CharField(
@@ -647,12 +661,14 @@ class PaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_commission",
         read_only=True,
+        normalize_output=True,
     )
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         source="standard_fee",
         read_only=True,
+        normalize_output=True,
     )
     type: CharField = CharField(read_only=True)
     mock: BooleanField = BooleanField(read_only=True)
@@ -743,6 +759,7 @@ class WithdrawalSerializer(BaseSerializer):
         decimal_places=6,
         source="standard_amount",
         read_only=True,
+        normalize_output=True,
     )
     status: CharField = CharField(
         source="get_status_display",
@@ -761,11 +778,13 @@ class WithdrawalSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=6,
         source="standard_fee",
+        normalize_output=True,
     )
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         source="standard_commission",
+        normalize_output=True,
     )
     type: CharField = CharField(read_only=True)
     mock: BooleanField = BooleanField(read_only=True)
@@ -819,6 +838,7 @@ class ConversionSerializer(BaseSerializer):
         decimal_places=6,
         source="standard_amount",
         read_only=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(
         source="currency.name",
@@ -832,6 +852,7 @@ class ConversionSerializer(BaseSerializer):
         decimal_places=6,
         source="standard_converted_amount",
         read_only=True,
+        normalize_output=True,
     )
     destination_currency: CharField = CharField(
         source="destination_currency.name",
@@ -845,6 +866,7 @@ class ConversionSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_commission",
         read_only=True,
+        normalize_output=True,
     )
     status: CharField = CharField(
         source="get_status_display",
@@ -895,12 +917,14 @@ class TransactionSerializer(BaseSerializer):
         decimal_places=6,
         source="standard_amount",
         read_only=True,
+        normalize_output=True,
     )
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         source="standard_fee",
         read_only=True,
+        normalize_output=True,
     )
     type: CharField = CharField(read_only=True)
     mock: BooleanField = BooleanField(read_only=True)
@@ -960,12 +984,14 @@ class CurrencySerializer(ModelSerializer):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=4,
         read_only=True,
+        normalize_output=True,
     )
     price = DecimalField(
         source="coin.standard_price",
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=4,
         read_only=True,
+        normalize_output=True,
     )
 
     class Meta:
@@ -1026,10 +1052,12 @@ class TotalCurrencyDepositStatsSerializer(Serializer):
     percentage: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     value: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
 
 
@@ -1038,10 +1066,12 @@ class TotalPreliminaryDepositStatsSerializer(Serializer):
     percentage: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     value: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
 
 
@@ -1055,14 +1085,17 @@ class TotalNetworkStatsSerializer(Serializer):
     fee = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     fee_percentage = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     commission = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
 
 
@@ -1072,4 +1105,5 @@ class TotalBalanceStatsSerializer(Serializer):
     value: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )

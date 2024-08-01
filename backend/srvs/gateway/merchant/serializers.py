@@ -191,12 +191,14 @@ class ShopBalanceSerializer(Serializer):
     value: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     percentage = DecimalField(
         max_digits=5,
         decimal_places=2,
         allow_null=True,
         default=decimal.Decimal(0),
+        normalize_output=True,
     )
 
 
@@ -212,18 +214,22 @@ class ShopTotalInvoicesDigestSerializer(Serializer):
     all_time = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     last_month = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     last_week = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     today = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
 
 
@@ -241,12 +247,14 @@ class ShopCurrencySerializer(BaseSerializer):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     price = DecimalField(
         source="currency.coin.standard_price",
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
 
     class Meta:
@@ -275,6 +283,7 @@ class InvoiceSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_name = ReadOnlyField(source="currency.network.name")
@@ -326,6 +335,7 @@ class PaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_name = ReadOnlyField(source="network_")
@@ -350,23 +360,27 @@ class PaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     received_amount: DecimalField = DecimalField(
         source="standard_received_amount_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     outcome_amount: DecimalField = DecimalField(
         source="standard_outcome_amount_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     rate: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     deposit_hash: CharField = CharField(source="deposit_hash_", read_only=True)
     deposit_block_date: DateTimeField = DateTimeField(
@@ -378,12 +392,14 @@ class PaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     commission: DecimalField = DecimalField(
         source="standard_commission_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     preliminary_model: CharField = CharField(
         source="preliminary_model_",
@@ -455,6 +471,7 @@ class BaseWithdrawalSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -485,12 +502,14 @@ class BaseWithdrawalSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_fee",
         read_only=True,
+        normalize_output=True,
     )
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         source="standard_commission",
         read_only=True,
+        normalize_output=True,
     )
 
     class Meta:
@@ -626,6 +645,7 @@ class ConversionSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -650,6 +670,7 @@ class ConversionSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_converted_amount",
         read_only=True,
+        normalize_output=True,
     )
     status: CharField = CharField(read_only=True)
     fee: DecimalField = DecimalField(
@@ -657,12 +678,14 @@ class ConversionSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_fee",
         read_only=True,
+        normalize_output=True,
     )
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         source="standard_commission",
         read_only=True,
+        normalize_output=True,
     )
     type: CharField = CharField(read_only=True)
 
@@ -724,14 +747,17 @@ class AffiliateStatsSerializer(Serializer):
     balance: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     total: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     expected: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     referral_count: IntegerField = IntegerField()
     referral_link: CharField = CharField()
@@ -744,6 +770,7 @@ class AffiliateReferralSerializer(Serializer):
     total_amount: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
 
 
@@ -763,6 +790,7 @@ class ReferralLinkSerializer(ModelSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
+        normalize_output=True,
     )
     registrations_count: IntegerField = IntegerField(read_only=True)
     visited_count: IntegerField = IntegerField(read_only=True)
@@ -900,6 +928,7 @@ class SubscriptionSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -1015,14 +1044,17 @@ class DailyDepositCurrencySerializer(Serializer):
     value = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
     percentage = DecimalField(
         max_digits=5,
         decimal_places=2,
+        normalize_output=True,
     )
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=6,
+        normalize_output=True,
     )
 
 
@@ -1031,6 +1063,7 @@ class PeriodicallyDepositSerializer(Serializer):
     amount = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
+        normalize_output=True,
     )
 
 
@@ -1040,6 +1073,7 @@ class AffiliateDepositSerializer(Serializer):
     estimated_amount: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     email: CharField = CharField()
     level: IntegerField = IntegerField()

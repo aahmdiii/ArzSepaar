@@ -123,12 +123,14 @@ class InvoiceGeneratePaymentSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
+        normalize_output=True,
     )
     fee: DecimalField = DecimalField(
         source="standard_fee",
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
+        normalize_output=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
     due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
@@ -175,6 +177,7 @@ class DonationGeneratePayment(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     reference: CharField = CharField(read_only=True)
@@ -197,6 +200,7 @@ class DonationGeneratePayment(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
+        normalize_output=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
     due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
@@ -259,6 +263,7 @@ class PosGeneratePayment(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -275,11 +280,13 @@ class PosGeneratePayment(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
+        normalize_output=True,
     )
     standard_amount: DecimalField = DecimalField(
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
+        normalize_output=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
     due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
@@ -350,6 +357,7 @@ class SubscriptionCustomerGeneratePayment(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
         read_only=True,
+        normalize_output=True,
     )
     address: CharField = CharField(source="wallet.address", read_only=True)
     email: CharField = CharField(
@@ -431,6 +439,7 @@ class PaymentSerializer(BaseSerializer):
         source="standard_amount",
         decimal_places=ROUND_DECIMAL,
         max_digits=CRYPTO_MAX_DIGITS,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
     network_name = ReadOnlyField(source="currency.network.name")
@@ -499,6 +508,7 @@ class SubscriptionSerializer(BaseShopInfoSerializer):
         read_only=True,
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -539,6 +549,7 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         decimal_places=ROUND_DECIMAL,
         source="subscription.standard_amount",
         required=True,
+        normalize_output=True,
     )
     currency: CharField = CharField(
         source="subscription.currency.name",
