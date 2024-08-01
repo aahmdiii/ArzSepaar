@@ -33,14 +33,23 @@ logging.basicConfig(
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    user_id = context.args[0]
-    if not user_id:
-        text = "A valid user_id is needed to subscribe to notifier."
+    invalid_user_id_msg = (
+        "This action is not allowed! "
+        "Please use the register link in support panel to start."
+    )
+    if context.args:
+        user_id = context.args[0]
+        if not user_id:
+            text = invalid_user_id_msg
+            await update.message.reply_text(text)
+            return
+    else:
+        text = invalid_user_id_msg
         await update.message.reply_text(text)
         return
 
     chat_id = update.effective_chat.id
-    text = f"We will validate your user_id [{user_id}] and notify you."
+    text = f"This user id has been registered in Zion bot: [{user_id}]."
     await update.message.reply_text(text)
 
     details = {

@@ -349,6 +349,35 @@ class UserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
+    def send_withdrawal_notification(
+        self: Self,
+        *,
+        reference: str,
+        user_email: str,
+        shop_name: str,
+        standard_amount: Decimal,
+        standard_currency: str,
+        address: str,
+        status: str,
+    ) -> None:
+        users = self.filter(groups__name=NOTIFY_GROUP)
+        user: User
+        for user in users:
+            if not user.telegram_chat_id:
+                continue
+
+            with contextlib.suppress(Exception):
+                bot.send_withdrawal_notification(
+                    reference=reference,
+                    user_email=user_email,
+                    shop=shop_name,
+                    amount=standard_amount,
+                    currency=standard_currency,
+                    address=address,
+                    chat_id=user.telegram_chat_id,
+                    status=status,
+                )
+
 
 class NetworkManager(Manager):
     def get_by_natural_key(self: Self, name: str) -> Model:
@@ -3980,23 +4009,15 @@ class Withdrawal(TransactionRequest):
 
         # Notify support users if status is completed.
         if self.status == self.Status.COMPLETED:
-            users = User.objects.filter(groups__name=NOTIFY_GROUP)
-            user: User
-            for user in users:
-                if not user.telegram_chat_id:
-                    continue
-
-                with contextlib.suppress(Exception):
-                    bot.send_withdrawal_notification(
-                        reference=self.reference,
-                        user_email=self.preliminary_transaction.shop.owner.email,
-                        shop=self.preliminary_transaction.shop.name,
-                        amount=self.standard_amount,
-                        currency=self.standard_currency,
-                        address=self.address,
-                        chat_id=user.telegram_chat_id,
-                        status=Bot.WithdrawalStatus.COMPLETED,
-                    )
+            User.objects.send_withdrawal_notification(
+                reference=self.reference,
+                user_email=self.preliminary_transaction.shop.owner.email,
+                shop_name=self.preliminary_transaction.shop.name,
+                standard_amount=self.standard_amount,
+                standard_currency=self.standard_currency,
+                address=self.address,
+                status=Bot.WithdrawalStatus.COMPLETED,
+            )
 
         if is_adding_shop_withdrawal:
             InternalTransaction.add_initial_withdraw(
@@ -4018,23 +4039,31 @@ class Withdrawal(TransactionRequest):
                     log.warning(f"Auto-approve failed: {e.detail}")
 
                     # Notify support users that auto-approve has failed.
-                    users = User.objects.filter(groups__name=NOTIFY_GROUP)
-                    user: User
-                    for user in users:
-                        if not user.telegram_chat_id:
-                            continue
+                    User.objects.send_withdrawal_notification(
+                        reference=self.reference,
+                        user_email=self.preliminary_transaction.shop.owner.email,
+                        shop_name=self.preliminary_transaction.shop.name,
+                        standard_amount=self.standard_amount,
+                        standard_currency=self.standard_currency,
+                        address=self.address,
+                        status=Bot.WithdrawalStatus.AUTOAPPROVE_FAILED,
+                    )
 
-                        with contextlib.suppress(Exception):
-                            bot.send_withdrawal_notification(
-                                reference=self.reference,
-                                user_email=self.preliminary_transaction.shop.owner.email,
-                                shop=self.preliminary_transaction.shop.name,
-                                amount=self.standard_amount,
-                                currency=self.standard_currency,
-                                address=self.address,
-                                chat_id=user.telegram_chat_id,
-                                status=Bot.WithdrawalStatus.AUTOAPPROVE_FAILED,
-                            )
+            if (
+                self.approved_at is None and
+                self.failed_at is None and
+                not self.preliminary_transaction.shop.auto_withdraw
+            ):
+                # Notify support users that an approving withdrawal need action.
+                User.objects.send_withdrawal_notification(
+                    reference=self.reference,
+                    user_email=self.preliminary_transaction.shop.owner.email,
+                    shop_name=self.preliminary_transaction.shop.name,
+                    standard_amount=self.standard_amount,
+                    standard_currency=self.standard_currency,
+                    address=self.address,
+                    status=Bot.WithdrawalStatus.AUTOAPPROVE_DISABLED,
+                )
 
     def approve(self: Self):
         if self.disapproved_at is not None:

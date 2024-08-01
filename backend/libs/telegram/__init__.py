@@ -16,7 +16,9 @@ from typing_extensions import (
 
 class Bot:
     class WithdrawalStatus:
+        NEW_APPROVING: str = "NEW_APPROVING"
         AUTOAPPROVE_FAILED: str = "AUTOAPPROVE_FAILED"
+        AUTOAPPROVE_DISABLED: str = "AUTOAPPROVE_DISABLED"
         COMPLETED: str = "COMPLETED"
 
     def __init__(self: Self, token: str) -> None:
@@ -41,6 +43,10 @@ class Bot:
             case "AUTOAPPROVE_FAILED":
                 status_text = (
                     f"{emojize(':cross_mark:')} Auto-Approve Failed for Withdrawal:\n"
+                )
+            case "AUTOAPPROVE_DISABLED":
+                status_text = (
+                    f"{emojize(':cross_mark:')} This Withdrawal needs approving:\n"
                 )
             case "COMPLETED":
                 status_text = (
