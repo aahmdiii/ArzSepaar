@@ -26,9 +26,10 @@ class ProstorAdapter:
         params = {
             "phone": to,
             "text": body,
+            "sender": "ZionPayment",
         }
         try:
-            self.rest.get(url="send/", params=params)
+            self.rest.get(url="messages/v2/send/", params=params)
         except JSONDecodeError:
             pass
         except Exception:
