@@ -113,6 +113,22 @@ const FilterSection: FC<IFilterPayment> = ({
         </GridSection>
         <GridSection>
           <TextField
+            placeholder="Invoice id"
+            value={inputValues.preliminary_transaction}
+            onChange={(e) =>
+              HandleInputChange(
+                {
+                  field: 'preliminary_transaction',
+                  value: e.target.value,
+                  setInputValues,
+                  inputValues
+                }
+              )
+            }
+          />
+        </GridSection>
+        <GridSection>
+          <TextField
             placeholder="Shop ID"
             value={
               inputValues.preliminary_transaction__shop

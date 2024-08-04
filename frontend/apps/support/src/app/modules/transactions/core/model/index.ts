@@ -142,6 +142,7 @@ export interface IFilterPayment {
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;
+    preliminary_transaction: string;
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
@@ -158,6 +159,7 @@ export interface IFilterPayment {
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;
+    preliminary_transaction: string;
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;

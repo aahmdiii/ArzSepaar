@@ -27,6 +27,7 @@ const Payments = () => {
     reference__icontains: '',
     type: '',
     transactions__transaction_hash__icontains: '',
+    preliminary_transaction: '',
     created_at__gt: '',
     created_at__lt: '',
     preliminary_transaction__shop: shop,
@@ -90,6 +91,7 @@ const Payments = () => {
     email: string,
     reference: string,
     transactionHash: string,
+    invoiceId: string,
     createdAtLt: string,
     createdAtGt: string,
     shop: string | null,
@@ -103,6 +105,7 @@ const Payments = () => {
       offset: 0,
       fee_paid_by_user: feePaidByUser,
       fixed_rate: fixesRate,
+      preliminary_transaction: invoiceId,
       status,
       preliminary_transaction__shop__owner__email__icontains: email,
       reference__icontains: reference,
@@ -134,14 +137,15 @@ const Payments = () => {
       created_at__gt: '',
       preliminary_transaction__shop: '',
       preliminary_transaction__shop__mock: false,
+      preliminary_transaction: '',
       currency__name: '',
       order_id__icontains: '',
       wallet__address: ''
     });
-    filterApply('', '', '', '', '', '', '', '', '', '', false, '', '', '');
+    filterApply('', '', '', '', '', '', '', '', '', '', '', false, '', '', '');
   };
   useEffect(() => {
-    filterApply('', '', '', '', '', '', '', '', '', shop, false, '', '', '');
+    filterApply('', '', '', '', '', '', '', '', '', '', shop, false, '', '', '');
   }, [shop]);
   return (
     <Box>
@@ -158,6 +162,7 @@ const Payments = () => {
               inputValues.preliminary_transaction__shop__owner__email__icontains,
               inputValues.reference__icontains,
               inputValues.transactions__transaction_hash__icontains,
+              inputValues.preliminary_transaction,
               inputValues.created_at__lt,
               inputValues.created_at__gt,
               inputValues.preliminary_transaction__shop,
