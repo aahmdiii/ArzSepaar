@@ -91,6 +91,14 @@ class BaseShopInfoSerializer(ModelSerializer):
 
 
 class InvoiceSerializer(BaseInvoiceSerializer, BaseShopInfoSerializer):
+    amount: DecimalField = DecimalField(
+        source="standard_amount",
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
+    )
+
     class Meta(BaseInvoiceSerializer.Meta):
         fields = [
             *BaseInvoiceSerializer.Meta.fields,
