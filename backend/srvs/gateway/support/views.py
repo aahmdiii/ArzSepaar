@@ -593,6 +593,7 @@ class PaymentViewSet(ReadOnlyModelViewSet):
     filter_backends = [OrderingFilter, DjangoFilterBackend]
     filterset_fields = {
         "preliminary_transaction": ["exact"],
+        "preliminary_transaction__reference": ["exact"],
         "preliminary_transaction__shop__owner__email": ["icontains"],
         "preliminary_transaction__shop": ["exact"],
         "preliminary_transaction__shop__mock": ["exact"],
