@@ -10,6 +10,9 @@ from django.db.models import (
     Subquery,
     Value,
 )
+from django.db.models.signals import (
+    post_save,
+)
 from django.shortcuts import (
     get_object_or_404,
 )
@@ -653,6 +656,25 @@ class PaymentViewSet(ReadOnlyModelViewSet):
 
         currency_name = serializer.validated_data["currency"]
         payment.change_currency(currency_name=currency_name)
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+        ],
+        url_path="trigger-hook",
+    )
+    def trigger_hook(self: Self, request: Request, pk=None) -> Response:
+        _ = request
+        del request
+        payment: Payment = self.get_object()
+
+        post_save.send(Payment, instance=payment, created=False)
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 

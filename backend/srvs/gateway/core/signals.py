@@ -6,6 +6,7 @@ from django.core.mail import (
 )
 from django.db.models.signals import (
     post_save,
+    pre_save,
 )
 from django.dispatch import (
     receiver,
@@ -59,6 +60,11 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     }
 
     hooker.publish_hook(hook)
+
+
+@receiver(pre_save, sender=Payment)
+def send_payment_email(sender: Payment, instance, **kwargs):
+    shop: Shop = instance.preliminary_transaction.shop
 
     if instance.status in (
         Payment.Status.COMPLETED,

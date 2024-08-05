@@ -20,6 +20,9 @@ from django.db.models import (
     Prefetch,
     QuerySet,
 )
+from django.db.models.signals import (
+    post_save,
+)
 from django.http import (
     HttpRequest,
     HttpResponseRedirect,
@@ -439,6 +442,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "reclaim_transactions",
         "manual_collect",
         "update_status",
+        "trigger_hook",
         "change_currency",
     )
 
@@ -677,6 +681,14 @@ class PaymentAdmin(admin.ModelAdmin):
 
         for payment in queryset:
             payment.save()
+
+    @admin.action(description="trigger hook")
+    def trigger_hook(self: Self, request, queryset: QuerySet):
+        _ = request
+        del request
+
+        for payment in queryset:
+            post_save.send(Payment, instance=payment, created=False)
 
     @admin.action(description="change currency")
     def change_currency(self: Self, request, queryset):
