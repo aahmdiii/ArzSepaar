@@ -119,6 +119,7 @@ export interface IFieldInput {
   offset: number;
   created_at__gt: string;
   created_at__lt: string;
+  order_id__icontains: string;
 }
 
 export interface IOptionItemSelectBox {

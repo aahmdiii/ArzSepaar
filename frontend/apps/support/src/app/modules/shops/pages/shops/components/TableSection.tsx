@@ -59,7 +59,7 @@ const TableSection: FC<List> = ({ listShops }) => {
       },
       {
         label: 'Payments',
-        link: '/transactions/payments?shop=' + id,
+        link: '/transactions/?shop=' + id,
       },
       {
         label: 'Withdrawals',

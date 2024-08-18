@@ -56,6 +56,7 @@ const Payments: FC = () => {
     offset: 0,
     created_at__gt: '',
     created_at__lt: '',
+    order_id__icontains: '',
   });
   const [countPage, setCountPage] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -115,6 +116,7 @@ const Payments: FC = () => {
       limit: 10,
       created_at__gt: '',
       created_at__lt: '',
+      order_id__icontains: ''
     });
     setCurrentPage(1);
     getPaymentsTransactions(undefined);
@@ -166,6 +168,7 @@ const Payments: FC = () => {
           fee_paid_by_user: fieldInput.fee_paid_by_user,
           created_at__gt: fieldInput.created_at__gt,
           created_at__lt: fieldInput.created_at__lt,
+          order_id__icontains: fieldInput.order_id__icontains
         },
       },
       {
@@ -201,6 +204,7 @@ const Payments: FC = () => {
           fee_paid_by_user: fieldInput.fee_paid_by_user,
           created_at__gt: fieldInput.created_at__gt,
           created_at__lt: fieldInput.created_at__lt,
+          order_id__icontains: fieldInput.order_id__icontains
         },
       },
       {
@@ -297,6 +301,18 @@ const Payments: FC = () => {
                   setFieldInput({
                     ...fieldInput,
                     wallet__address__icontains: event.target.value,
+                  })
+                }
+              />
+            </GridSection>
+            <GridSection>
+              <TextField
+                placeholder={t('transactions.orderId')}
+                value={fieldInput.order_id__icontains}
+                onChange={(event) =>
+                  setFieldInput({
+                    ...fieldInput,
+                    order_id__icontains: event.target.value,
                   })
                 }
               />
