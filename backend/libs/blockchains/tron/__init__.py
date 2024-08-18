@@ -263,9 +263,6 @@ class TronAdapter(BlockchainAdapterInterface):
         args_bytes = bytes.fromhex(args)
         types = ["address", "uint256"]
         to, amount = trx_abi.decode_abi(types, args_bytes)
-        if fee == 0:
-            energy_usage_total = transaction.get("energy_usage_total") or 0
-            fee = energy_usage_total * self.energy_fee
 
         return {
             "hash": hash_,
