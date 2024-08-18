@@ -412,10 +412,7 @@ class TronAdapter(BlockchainAdapterInterface):
                 tx["fee"] = (
                     tx_info["receipt"].get("energy_usage_total", 0) * self.energy_fee
                 )
-            if type == "UnDelegateResourceContract":
-                tx["fee"] = 100000
-            if type == "DelegateResourceContract":
-                tx["fee"] = 1100001
+
         tx["height"] = tx_info["blockNumber"]
         tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
 

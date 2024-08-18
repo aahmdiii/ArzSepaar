@@ -429,4 +429,5 @@ SHARED = {
     "PROSTOR_API_URL": env.str("PROSTOR_API_URL", "https://api.prostor-sms.ru/"),
     "PROSTOR_API_USERNAME": env.str("PROSTOR_API_USERNAME", "prostor"),
     "PROSTOR_API_PASSWORD": env.str("PROSTOR_API_PASSWORD", "prostor"),
+    "TRON_API_URL": env.str("TRON_API_URL", "http:trx-api"),
 }
