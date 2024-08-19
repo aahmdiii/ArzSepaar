@@ -232,9 +232,6 @@ class TronAdapter(BlockchainAdapterInterface):
             if contract["type"] == "UnDelegateResourceContract":
                 sender = to_base58check_address(value["receiver_address"])
                 receiver = to_base58check_address(value["owner_address"])
-                fee = 100000
-            if contract["type"] == "DelegateResourceContract":
-                fee = 1100001
 
             return {
                 "hash": hash_,
