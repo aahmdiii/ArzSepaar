@@ -40,7 +40,7 @@ const Withdrawal: FC = () => {
   const { mutate: postWithdrawal, isLoading: generateLoading } = useMutation(
     walletApi.postWithdrawal
   );
-  const { mutate: getBalance, data: balance } = useMutation(
+  const { mutate: getBalance, data: balance, isLoading: balanceLoading } = useMutation(
     walletApi.useGetBalanceAvailable
   );
   const { mutate: getCurrencies } = useMutation(walletApi.useGetCurrencies);
@@ -97,7 +97,6 @@ const Withdrawal: FC = () => {
         },
       }
     );
-    getBalance({ id: currentShop?.id as string });
     getCurrencies(
       { id: currentShop?.id as string },
       {
@@ -110,6 +109,7 @@ const Withdrawal: FC = () => {
             });
           });
           setCurrencyList(listCoins);
+          getBalance({ id: currentShop?.id as string });
           setWithDrawData((prevDate) => ({
             ...prevDate,
             currency: data?.results[0],
@@ -120,7 +120,7 @@ const Withdrawal: FC = () => {
     );
   }, []);
 
-  function ValidatePrice (value: number) {
+  const validatePrice = (value: number) =>  {
     if (value > 0) {
       return value;
     }
@@ -151,7 +151,7 @@ const Withdrawal: FC = () => {
     });
     if (dataBalance) {
       setPriceAvailable(
-        ValidatePrice(dataBalance[0]?.balance) * withdrawData.currency.price
+        validatePrice(dataBalance[0]?.balance) * withdrawData.currency.price
       );
       setAvailableCoin(dataBalance[0]);
     }
@@ -232,12 +232,12 @@ const Withdrawal: FC = () => {
                   }
                 >
                   {t('wallet.available')}: &nbsp;
-                  {ValidatePrice(availableCoin?.balance)}
+                  {!balanceLoading && validatePrice(availableCoin?.balance)}
                   &nbsp;
                   {withdrawData.currency.coin_code}
                   {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`}
                   &nbsp; ≈ &nbsp;
-                  {ValidatePrice(priceAvailable ?? 0)}$
+                  {!balanceLoading && validatePrice(priceAvailable ?? 0)}$
                 </Typography>
               ) : (
                 <Skeleton variant="text" animation="wave" />
@@ -379,11 +379,11 @@ const Withdrawal: FC = () => {
               marginTop="5px"
               sx={{ lineBreak: 'anywhere' }}
             >
-              {ValidatePrice(withdrawData.amount - withdrawData.currency.fee)}
+              {!balanceLoading && validatePrice(withdrawData.amount - withdrawData.currency.fee)}
               &nbsp;
               {withdrawData.currency.coin_code}
               {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`} (
-              {ValidatePrice(
+              {!balanceLoading && validatePrice(
                 Number(
                   (
                     (withdrawData.amount - withdrawData.currency.fee) *
