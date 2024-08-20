@@ -95,9 +95,14 @@ shop_router.register(
     basename="merchant_conversions",
 )
 shop_router.register(
-    r"withdrawals",
+    r"withdrawals-with-otp",
     ShopViewSet.WithdrawalsViewSet,
     basename="merchant_withdrawals",
+)
+shop_router.register(
+    r"withdrawals",
+    ShopViewSet.WithdrawalApiViewSet,
+    basename="merchant_withdrawals_api",
 )
 shop_router.register(
     r"affiliate-withdrawals",
@@ -174,4 +179,9 @@ basic_shop_router.register(
     r"payments",
     ShopViewSet.PaymentsViewSet,
     basename="merchant_payments",
+)
+basic_shop_router.register(
+    r"withdrawals",
+    ShopViewSet.WithdrawalApiViewSet,
+    basename="merchant_withdrawals_api",
 )

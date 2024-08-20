@@ -526,11 +526,10 @@ class BaseWithdrawalSerializer(BaseSerializer):
         ]
 
 
-class WithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
+class WithdrawalSerializer(BaseWithdrawalSerializer):
     class Meta(BaseWithdrawalSerializer.Meta):
         fields = [
             *BaseWithdrawalSerializer.Meta.fields,
-            *WithOTPSerializer.Meta.fields,
         ]
 
     def create(self: Self, validated_data):
@@ -554,6 +553,14 @@ class WithdrawalSerializer(BaseWithdrawalSerializer, WithOTPSerializer):
         amount = validated_data.pop("standard_amount")
         validated_data["amount"] = amount * 10**currency.coin.decimals
         return super().create(validated_data)
+
+
+class WithdrawalSerializerWithOTP(WithdrawalSerializer, WithOTPSerializer):
+    class Meta(BaseWithdrawalSerializer.Meta):
+        fields = [
+            *BaseWithdrawalSerializer.Meta.fields,
+            *WithOTPSerializer.Meta.fields,
+        ]
 
 
 class AffiliateWithdrawalSerializer(

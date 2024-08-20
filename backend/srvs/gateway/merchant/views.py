@@ -110,6 +110,7 @@ from backend.srvs.gateway.merchant.serializers import (
     SubscriptionSerializer,
     UserContactUs,
     UserSerializer,
+    WithdrawalSerializerWithOTP,
     WithdrawalSerializer,
 )
 
@@ -713,7 +714,7 @@ class ShopViewSet(
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
         queryset = Withdrawal.objects.all()
         throttle_scope = "merchant"
-        serializer_class = WithdrawalSerializer
+        serializer_class = WithdrawalSerializerWithOTP
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
             "currency__name": ["exact"],
@@ -730,6 +731,44 @@ class ShopViewSet(
                 permission_classes += [
                     WithKYCPermission,
                     WithOTPPermission,
+                ]
+
+            return [permission() for permission in permission_classes]
+
+        def get_queryset(self: Self) -> QuerySet:
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return self.queryset.filter(
+                preliminary_transaction__shop=shop,
+                type=Withdrawal.Type.WITHDRAW,
+            )
+
+    class WithdrawalApiViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
+        permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]
+        queryset = Withdrawal.objects.all()
+        throttle_scope = "merchant"
+        serializer_class = WithdrawalSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "currency__name": ["exact"],
+            "reference": ["icontains"],
+            "address": ["icontains"],
+            "status": ["exact"],
+            "created_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at"]
+
+        def get_authenticators(self: Self):
+            authentication_classes = list(self.authentication_classes)
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
+
+        def get_permissions(self: Self) -> list[BasePermission]:
+            permission_classes: list = self.permission_classes.copy()
+            if self.action == "create":
+                permission_classes += [
+                    WithKYCPermission,
                     IsIPValidPermission,
                 ]
 
