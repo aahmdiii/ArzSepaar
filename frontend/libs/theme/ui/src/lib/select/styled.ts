@@ -1,6 +1,7 @@
 import styled from '@mui/material/styles/styled';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
+import InputLabel from '@mui/material/InputLabel';
 // @ts-ignore
 import CheckedIcon from '../../../../../assets/src/svg/check-icon.svg?url';
 import { ZionColor } from '@mui/material/styles/createPalette';
@@ -57,3 +58,28 @@ export const MenuProps = {
     },
   },
 };
+
+export const CustomMultiSelected = styled(MenuItem)(() => ({
+  '&.Mui-selected': {
+    background: 'transparent',
+  },
+  '&.Mui-selected::before': {
+    content: '""',
+    position: 'absolute',
+    top: '50%',
+    right: '8px',
+    transform: 'translateY(-50%)',
+    width: '16px',
+    height: '16px',
+    display: 'block',
+    background: `url(${CheckedIcon}) no-repeat center center`,
+    backgroundSize: 'contain',
+  },
+}));
+
+export const CustomInputLabel = styled(InputLabel)(() => ({
+  transform: 'translate(14px, 10px) scale(1)',
+  '&.Mui-focused': {
+  color: 'black !important'
+  }
+}))

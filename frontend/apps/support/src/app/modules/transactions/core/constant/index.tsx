@@ -79,7 +79,6 @@ export const typeConversion = [
 ];
 
 export const status = [
-  { value: '', label: 'All Status' },
   { value: 'PENDING', label: 'Pending' },
   { value: 'CONFIRMING', label: 'Confirming' },
   { value: 'EXPIRED', label: 'Expired' },

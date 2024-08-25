@@ -111,7 +111,7 @@ export interface IFieldInput {
   reference__icontains: string;
   transactions__transaction_hash__icontains: string;
   wallet__address__icontains: string;
-  status: string;
+  status__in: string[];
   fixed_rate: string | null;
   currency__name: string;
   fee_paid_by_user: string;
@@ -120,6 +120,7 @@ export interface IFieldInput {
   created_at__gt: string;
   created_at__lt: string;
   order_id__icontains: string;
+  preliminary_transaction__id: string,
 }
 
 export interface IOptionItemSelectBox {

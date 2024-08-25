@@ -23,7 +23,9 @@ const Payments = () => {
     fee_paid_by_user: '',
     fixed_rate: '',
     status: '',
+    status__in: [],
     preliminary_transaction__shop__owner__email__icontains: '',
+    preliminary_transaction__shop__name__icontains: '',
     reference__icontains: '',
     type: '',
     transactions__transaction_hash__icontains: '',
@@ -66,6 +68,7 @@ const Payments = () => {
       offset,
       type: inputValues.type,
       status: inputValues.status,
+      status__in: inputValues.status__in.join(','),
       fee_paid_by_user: inputValues.fee_paid_by_user,
       fixed_rate: inputValues.fixed_rate,
       preliminary_transaction__shop__owner__email__icontains: inputValues.preliminary_transaction__shop__owner__email__icontains,
@@ -86,9 +89,11 @@ const Payments = () => {
   const filterApply = (
     type: string,
     status: string,
+    status_in: string[],
     feePaidByUser: string,
     fixesRate: string,
     email: string,
+    shopName: string,
     reference: string,
     transactionHash: string,
     invoiceId: string,
@@ -107,7 +112,9 @@ const Payments = () => {
       fixed_rate: fixesRate,
       preliminary_transaction: invoiceId,
       status,
+      status__in: status_in.join(','),
       preliminary_transaction__shop__owner__email__icontains: email,
+      preliminary_transaction__shop__name__icontains: shopName,
       reference__icontains: reference,
       type,
       transactions__transaction_hash__icontains: transactionHash,
@@ -129,7 +136,9 @@ const Payments = () => {
       fee_paid_by_user: '',
       fixed_rate: '',
       status: '',
+      status__in: [],
       preliminary_transaction__shop__owner__email__icontains: '',
+      preliminary_transaction__shop__name__icontains: '',
       reference__icontains: '',
       type: '',
       transactions__transaction_hash__icontains: '',
@@ -142,10 +151,10 @@ const Payments = () => {
       order_id__icontains: '',
       wallet__address: ''
     });
-    filterApply('', '', '', '', '', '', '', '', '', '', '', false, '', '', '');
+    filterApply('', '',[],'', '', '', '', '', '', '', '', '', '', false, '', '', '');
   };
   useEffect(() => {
-    filterApply('', '', '', '', '', '', '', '', '', '', shop, false, '', '', '');
+    filterApply('', '',[],'', '', '', '', '', '', '', '', '', '', false, '', '', '');
   }, [shop]);
   return (
     <Box>
@@ -157,9 +166,11 @@ const Payments = () => {
             filterApply(
               inputValues.type,
               inputValues.status,
+              inputValues.status__in,
               inputValues.fee_paid_by_user,
               inputValues.fixed_rate,
               inputValues.preliminary_transaction__shop__owner__email__icontains,
+              inputValues.preliminary_transaction__shop__name__icontains,
               inputValues.reference__icontains,
               inputValues.transactions__transaction_hash__icontains,
               inputValues.preliminary_transaction,

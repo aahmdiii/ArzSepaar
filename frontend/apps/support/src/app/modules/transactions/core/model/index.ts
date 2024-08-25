@@ -138,7 +138,9 @@ export interface IFilterPayment {
     fee_paid_by_user: string;
     fixed_rate: string;
     status: string;
+    status__in: any;
     preliminary_transaction__shop__owner__email__icontains: string;
+    preliminary_transaction__shop__name__icontains:string,
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;
@@ -154,8 +156,9 @@ export interface IFilterPayment {
   inputValues: {
     fee_paid_by_user: string;
     fixed_rate: string;
-    status: string;
+    status__in: any;
     preliminary_transaction__shop__owner__email__icontains: string;
+    preliminary_transaction__shop__name__icontains:string;
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;

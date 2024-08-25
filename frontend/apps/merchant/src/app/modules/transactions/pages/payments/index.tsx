@@ -1,9 +1,9 @@
-import React, {FC, ReactNode, useEffect, useState} from 'react';
-import { DateSelect, FilterContainer, ZionSelect } from '@new-zion/theme-ui';
+import React, { FC, ReactNode, useEffect, useState } from 'react';
+import { DateSelect, FilterContainer, ZionMultiSelect, ZionSelect } from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import {
   feePaidByUser,
   paymentsTransactionsFixedRate,
@@ -16,13 +16,13 @@ import {
   IOptionItemSelectBox,
   IPaymentTable,
 } from '@merchant/app/modules/transactions/core/model';
-import {useMutation} from '@tanstack/react-query';
-import {transactions} from '@merchant/app/modules/transactions/core/services';
+import { useMutation } from '@tanstack/react-query';
+import { transactions } from '@merchant/app/modules/transactions/core/services';
 import Pagination from '@mui/material/Pagination';
-import {useShopContext} from '@merchant/core/context/ShopProvider';
+import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {IGridSection} from '@merchant/app/modules/invoice/core/model';
+import { ZionColor } from '@mui/material/styles/createPalette';
+import { IGridSection } from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
@@ -30,6 +30,19 @@ import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 export interface IGridContainer {
   children: ReactNode;
 }
+
+const options = [
+  'Oliver Hansen',
+  'Van Henry',
+  'April Tucker',
+  'Ralph Hubbard',
+  'Omar Alexander',
+  'Carlos Abbott',
+  'Miriam Wagner',
+  'Bradley Wilkerson',
+  'Virginia Andrews',
+  'Kelly Snyder',
+];
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -43,12 +56,12 @@ const Payments: FC = () => {
   const { currentShop } = useShopContext();
   const [paymentList, setPaymentList] = useState<IPaymentTable[]>([]);
   const [columnExcel, setColumnExcel] = useState<object[]>([]);
-  const { createColumn } = createColumnExcel({ setColumnExcel } );
+  const { createColumn } = createColumnExcel({ setColumnExcel });
   const [fieldInput, setFieldInput] = useState<IFieldInput>({
     reference__icontains: '',
     transactions__transaction_hash__icontains: '',
     wallet__address__icontains: '',
-    status: '',
+    status__in: [],
     fixed_rate: '',
     currency__name: '',
     fee_paid_by_user: '',
@@ -57,6 +70,7 @@ const Payments: FC = () => {
     created_at__gt: '',
     created_at__lt: '',
     order_id__icontains: '',
+    preliminary_transaction__id: '',
   });
   const [countPage, setCountPage] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -89,15 +103,16 @@ const Payments: FC = () => {
     );
   };
 
-
   const applyFilter = () => {
     setFieldInput((prevFilterField) => {
-      const newFilterField = {
-        ...prevFilterField,
+      const { status__in, ...newFilterField } = prevFilterField;
+      const updatedFilterField = {
+        ...newFilterField,
         offset: 0,
+        status__in: fieldInput.status__in.join(','),
       };
-      getPaymentsTransactions(newFilterField);
-      return newFilterField;
+      getPaymentsTransactions(updatedFilterField);
+      return prevFilterField;
     });
     setCurrentPage(1);
   };
@@ -108,7 +123,7 @@ const Payments: FC = () => {
       reference__icontains: '',
       transactions__transaction_hash__icontains: '',
       wallet__address__icontains: '',
-      status: '',
+      status__in: [],
       fixed_rate: '',
       currency__name: '',
       fee_paid_by_user: '',
@@ -116,7 +131,8 @@ const Payments: FC = () => {
       limit: 10,
       created_at__gt: '',
       created_at__lt: '',
-      order_id__icontains: ''
+      order_id__icontains: '',
+      preliminary_transaction__id: '',
     });
     setCurrentPage(1);
     getPaymentsTransactions(undefined);
@@ -135,7 +151,13 @@ const Payments: FC = () => {
           });
           data.results.map((item: ICurrenciesItem) =>
             listItem.push({
-              label: item.coin_code + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+              label:
+                item.coin_code +
+                `${
+                  item.network_token_standard
+                    ? ` (${item.network_token_standard})`
+                    : ''
+                }`,
               value: item.name,
             })
           );
@@ -162,22 +184,25 @@ const Payments: FC = () => {
           transactions__transaction_hash__icontains:
             fieldInput.transactions__transaction_hash__icontains,
           wallet__address__icontains: fieldInput.wallet__address__icontains,
-          status: fieldInput.status,
+          status_in: fieldInput.status__in.join(','),
           fixed_rate: fieldInput.fixed_rate,
           currency__name: fieldInput.currency__name,
           fee_paid_by_user: fieldInput.fee_paid_by_user,
           created_at__gt: fieldInput.created_at__gt,
           created_at__lt: fieldInput.created_at__lt,
-          order_id__icontains: fieldInput.order_id__icontains
+          order_id__icontains: fieldInput.order_id__icontains,
+          preliminary_transaction__id: fieldInput.preliminary_transaction__id,
         },
       },
       {
         onSuccess: (data) => {
-          const excelData = data.data.results.map((item:any) => {
-            return ({
+          const excelData = data.data.results.map((item: any) => {
+            return {
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-            })
+              created_at: moment(item.created_at).format(
+                'DD MMM YYYY, hh:mm a'
+              ),
+            };
           });
           setExcelData(excelData);
         },
@@ -198,23 +223,28 @@ const Payments: FC = () => {
           transactions__transaction_hash__icontains:
             fieldInput.transactions__transaction_hash__icontains,
           wallet__address__icontains: fieldInput.wallet__address__icontains,
-          status: fieldInput.status,
+          status_in: fieldInput.status__in.join(','),
           fixed_rate: fieldInput.fixed_rate,
           currency__name: fieldInput.currency__name,
           fee_paid_by_user: fieldInput.fee_paid_by_user,
           created_at__gt: fieldInput.created_at__gt,
           created_at__lt: fieldInput.created_at__lt,
-          order_id__icontains: fieldInput.order_id__icontains
+          order_id__icontains: fieldInput.order_id__icontains,
+          preliminary_transaction__id: fieldInput.preliminary_transaction__id,
         },
       },
       {
         onSuccess: (data) => {
-          const pafData = data.data.results.map((item:any) => {
-            return ({
+          const pafData = data.data.results.map((item: any) => {
+            return {
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
-            })
+              created_at: moment(item.created_at).format(
+                'DD MMM YYYY, hh:mm a'
+              ),
+              modified_at: moment(item.modified_at).format(
+                'DD MMM YYYY, hh:mm a'
+              ),
+            };
           });
           setDataDownloadPdf(pafData);
         },
@@ -222,17 +252,14 @@ const Payments: FC = () => {
     );
   };
 
-
   const acceptedDatePicker = () => {
     if (datePickerState.length > 0) {
       setFieldInput((prevState) => ({
         ...prevState,
-        created_at__gt: moment
-        (datePickerState[0]?.toString())
+        created_at__gt: moment(datePickerState[0]?.toString())
           .startOf('day')
           .format(),
-        created_at__lt: moment
-        (datePickerState[1]?.toString())
+        created_at__lt: moment(datePickerState[1]?.toString())
           .endOf('day')
           .format(),
       }));
@@ -241,12 +268,19 @@ const Payments: FC = () => {
 
   const resetDatePicker = () => {
     setDatePickerState([]);
-    setFieldInput(prevState => ({
+    setFieldInput((prevState) => ({
       ...prevState,
       created_at__gt: '',
-      created_at__lt: ''
-    }))
-  }
+      created_at__lt: '',
+    }));
+  };
+
+  const handleStatusChange = (newStatus:any) => {
+    setFieldInput((prev) => ({
+      ...prev,
+      status__in: newStatus,
+    }));
+  };
 
   return (
     <Box>
@@ -317,16 +351,23 @@ const Payments: FC = () => {
                 }
               />
             </GridSection>
-            <Grid item xs={12} lg={5} xl={3.5}>
-              <ZionSelect
-                options={paymentsTransactionsStatus}
-                value={fieldInput.status}
-                callback={(e) =>
+            <GridSection>
+              <TextField
+                placeholder={t('transactions.invoiceId')}
+                value={fieldInput.preliminary_transaction__id}
+                onChange={(event) =>
                   setFieldInput({
                     ...fieldInput,
-                    status: e as string,
+                    preliminary_transaction__id: event.target.value,
                   })
                 }
+              />
+            </GridSection>
+            <Grid item xs={12} lg={12} xl={3.5}>
+              <ZionMultiSelect
+                options={paymentsTransactionsStatus}
+                selectedStatus={fieldInput.status__in}
+                setSelectedStatus={handleStatusChange}
               />
             </Grid>
             <GridSection>
@@ -401,12 +442,14 @@ const Payments: FC = () => {
           disabled={loadingData}
           onChange={(event, page) => {
             setFieldInput((prevFilterField) => {
-              const newFilterField = {
-                ...prevFilterField,
+              const { status__in, ...newFilterField } = prevFilterField;
+              const updatedFilterField = {
+                ...newFilterField,
                 offset: (page - 1) * 10,
+                status__in: fieldInput.status__in.join(','),
               };
-              getPaymentsTransactions(newFilterField);
-              return newFilterField;
+              getPaymentsTransactions(updatedFilterField);
+              return prevFilterField;
             });
             setCurrentPage(page);
           }}

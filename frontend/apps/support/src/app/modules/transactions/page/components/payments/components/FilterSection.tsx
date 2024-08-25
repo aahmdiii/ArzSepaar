@@ -1,8 +1,8 @@
 import React, { FC, useState, useEffect } from 'react';
 import {
   DateSelect,
-  FilterContainer,
-  ZionSelect,
+  FilterContainer, ZionMultiSelect,
+  ZionSelect
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -59,6 +59,15 @@ const FilterSection: FC<IFilterPayment> = ({
       }
     );
   }, []);
+
+  const handleStatusChange = (newStatus:any) => {
+    // @ts-ignore
+    setInputValues((prev) => ({
+      ...prev,
+      status__in: newStatus,
+    }));
+  }
+
   return (
     <FilterContainer
       isExport={false}
@@ -83,6 +92,15 @@ const FilterSection: FC<IFilterPayment> = ({
             value={inputValues.preliminary_transaction__shop__owner__email__icontains}
             onChange={(e) =>
               HandleInputChange({ field: 'preliminary_transaction__shop__owner__email__icontains', value: e.target.value, setInputValues, inputValues })
+            }
+          />
+        </GridSection>
+        <GridSection>
+          <TextField
+            placeholder="Shop name "
+            value={inputValues.preliminary_transaction__shop__name__icontains}
+            onChange={(e) =>
+              HandleInputChange({ field: 'preliminary_transaction__shop__name__icontains', value: e.target.value, setInputValues, inputValues })
             }
           />
         </GridSection>
@@ -164,11 +182,7 @@ const FilterSection: FC<IFilterPayment> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
-            options={status}
-            value={inputValues.status}
-            callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}
-          />
+          <ZionMultiSelect options={status} selectedStatus={inputValues.status__in} setSelectedStatus={handleStatusChange} />
         </GridSection>
         <GridSection>
           <ZionSelect

@@ -275,6 +275,7 @@
     "transactions": {
         "walletAddress": "Wallet address",
         "orderId": "Order id",
+        "invoiceId": "Invoice ID",
         "description": "This section allows you to see all the transactions made by your customers and your own transactions when using conversions and withdraw your income.",
         "moreDescription": "Learn more about transactions.",
         "payinHash": "Transaction hash",

@@ -1,6 +1,7 @@
 import {MuiTheme} from './lib/theme-ui';
 import WidgetCard from './lib/widget-card';
 import ZionSelect from './lib/select';
+import ZionMultiSelect from './lib/select/MultiSelect';
 import ZionSwitch from './lib/switch';
 import Search from './lib/search';
 import ResultSearch from './lib/result-search';
@@ -40,6 +41,7 @@ export {
   MuiTheme,
   WidgetCard,
   ZionSelect,
+  ZionMultiSelect,
   ZionCheckbox,
   ZionSwitch,
   Search,
