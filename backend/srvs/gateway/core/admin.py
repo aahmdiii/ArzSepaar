@@ -432,6 +432,12 @@ class PaymentAdmin(admin.ModelAdmin):
         HaveATransactionFilter,
         "status",
     )
+    raw_id_fields = (
+        "preliminary_transaction",
+        "moderator",
+        "wallet",
+        "subscription_customer",
+    )
     search_fields = ("id", "wallet__address", "reference")
     ordering = ("-created_at",)
     actions = (
@@ -1058,6 +1064,7 @@ class TransactionAdmin(admin.ModelAdmin):
     actions = [
         "extract_price",
     ]
+    raw_id_fields = ("transaction_request", )
 
     def transaction_request_link(self: Self, obj):
         if hasattr(obj.transaction_request, "payment"):
