@@ -26,9 +26,17 @@
       {{ form.phone }}
       {{ form.phone.errors }}
       <span>Click the button to go to your personal account and start working with the Zion Payment service.</span>
-      <button class="submit-button">
+      <button class="submit-button" onclick="sendCode();">
         Send code
       </button>
     </form>
   </div>
+{% endblock %}
+
+{% block js %}
+    <script defer>
+        function sendCode() {
+            dataLayer.push({'event':'greetings_sms_FORM_SENT_ZP'});
+        }
+    </script>
 {% endblock %}
