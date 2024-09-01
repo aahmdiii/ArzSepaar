@@ -231,9 +231,12 @@ class CurrencyViewSet(ModelViewSet):
         )
         for currency in currencies:
             blockchain = currency.blockchain_client
-            fee_amount = blockchain.get_fee(currency.name.upper())
-            currency.fee = fee_amount
-            currency.save()
+            try:
+                fee_amount = blockchain.get_fee(currency.name.upper())
+                currency.fee = fee_amount
+                currency.save()
+            except Exception as e:
+                logging.warning(e)
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
