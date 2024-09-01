@@ -525,7 +525,6 @@ class ShopViewSet(
                 permission_classes += [
                     WithKYCPermission,
                     WithOTPPermission,
-                    IsIPValidPermission,
                 ]
 
             return [permission() for permission in permission_classes]
@@ -808,7 +807,6 @@ class ShopViewSet(
                 permission_classes += [
                     WithKYCPermission,
                     WithOTPPermission,
-                    IsIPValidPermission,
                 ]
 
             return [permission() for permission in permission_classes]
