@@ -27,6 +27,7 @@ from backend.types import (
     Request,
     WithdrawTransaction,
 )
+from backend.types.exceptions import NetworkError
 
 gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
@@ -65,8 +66,23 @@ def callback(request: Request):
             case "send_transaction":
                 transaction: PrivateTransaction = request["payload"]
                 result = send_transaction(blockchain, transaction)
-                sleep(20)
-                new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+
+                new_transaction = None
+                for _ in range(4):
+                    try:
+                        new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
+                    except NetworkError:
+                        sleep(15)
+                    else:
+                        break
+
+                if new_transaction is None:
+                    log.info(
+                        f"Transaction has not been found {result['tx_hash']} "
+                        f"for payment with id: {transaction["payment"]}"
+                    )
+                    return
+
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
