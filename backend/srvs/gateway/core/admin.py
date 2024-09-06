@@ -234,7 +234,7 @@ class ShopAdmin(admin.ModelAdmin):
         "created_at",
     )
     list_filter = ("active",)
-    search_fields = ("name",)
+    search_fields = ("name", "owner__email")
     ordering = ("name",)
 
     actions = [

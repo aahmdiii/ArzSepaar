@@ -1432,7 +1432,7 @@ class Currency(BaseAbstractModel):
 
 class Shop(BaseAbstractModel):
     name: TextField[str] = TextField(
-        validators=[REGEX_VALIDATOR],
+        validators=[RegexValidator("^[a-zA-Z1-9 ]{2,32}$")],
     )
     owner: ForeignKey[User] = ForeignKey(
         to=User,
