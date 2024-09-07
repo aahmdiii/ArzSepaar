@@ -247,6 +247,7 @@ from backend.srvs.gateway.core.settings import (
     RABBIT_URL,
     REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
+    SHOP_NAME_REGEX_VALIDATOR_STRING,
     SUMSUB_APP_TOKEN,
     SUMSUB_BASE_URL,
     SUMSUB_LEVEL_NAME,
@@ -305,6 +306,7 @@ live_coin_watch = LiveCoinWatchAdapter(
     price_decimals=PRICE_DECIMALS,
 )
 REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
+SHOP_NAME_REGEX_VALIDATOR = RegexValidator(SHOP_NAME_REGEX_VALIDATOR_STRING)
 kyc = KYC(
     secret_key=SUMSUB_SECRET_KEY,
     app_token=SUMSUB_APP_TOKEN,
@@ -1432,7 +1434,7 @@ class Currency(BaseAbstractModel):
 
 class Shop(BaseAbstractModel):
     name: TextField[str] = TextField(
-        validators=[RegexValidator("^[a-zA-Z1-9 ]{2,32}$")],
+        validators=[SHOP_NAME_REGEX_VALIDATOR],
     )
     owner: ForeignKey[User] = ForeignKey(
         to=User,

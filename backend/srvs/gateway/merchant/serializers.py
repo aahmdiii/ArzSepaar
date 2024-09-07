@@ -71,6 +71,7 @@ from backend.srvs.gateway.core.serializers import (
 from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     PRICE_MAX_DIGITS,
+    SHOP_NAME_REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
 )
 
@@ -102,7 +103,7 @@ class ShopTokenSerializer(ModelSerializer):
 
 class ShopSerializer(BaseSerializer):
     owner = HiddenField(default=CurrentUserDefault())
-    name: RegexField = RegexField("^[a-zA-Z1-9 ]{2,32}$", required=False)
+    name: RegexField = RegexField(SHOP_NAME_REGEX_VALIDATOR_STRING, required=False,)
     active: BooleanField = BooleanField(required=False)
     webhook_url: URLField = URLField(max_length=500, required=False)
     auto_convert_currency_name = CharField(
