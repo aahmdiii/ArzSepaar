@@ -978,6 +978,7 @@ class CurrencySerializer(ModelSerializer):
     coin: CharField = CharField(source="coin.code", read_only=True)
     network_token_standard = ReadOnlyField(source="network.token_standard")
     coin_name = ReadOnlyField(source="coin.name")
+    coin_code = ReadOnlyField(source="coin.code")
     network: CharField = CharField(source="network.name", read_only=True)
     fee = DecimalField(
         source="original_fee",
@@ -1001,6 +1002,7 @@ class CurrencySerializer(ModelSerializer):
             "name",
             "coin",
             "coin_name",
+            "coin_code",
             "network_token_standard",
             "network",
             "fee",
