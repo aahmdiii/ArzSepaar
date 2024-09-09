@@ -9,6 +9,7 @@ import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTranslation } from 'react-i18next';
 import { ITableCommission } from '@merchant/app/modules/settings/core/model';
+import { changeCoinCode } from '@new-zion/helper';
 
 
 const TableCommission: FC<ITableCommission> = ({
@@ -38,7 +39,7 @@ disableChange
                 <TableCell align="left" sx={{ p: 0 }}>
                   <Box display="flex" alignItems="center" gap={2}>
                     <img src={currencyInfo[row.name]?.img} alt="" style={{ width: '24px', height: '24px' }}/>
-                    {row.coin_code}
+                    {changeCoinCode(row.coin_code)}
                     {`${row.network_token_standard ? ` (${row.network_token_standard})` : ''}`}
                   </Box>
                 </TableCell>

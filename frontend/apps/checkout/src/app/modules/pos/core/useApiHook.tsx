@@ -18,6 +18,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import Button from '@mui/material/Button';
 import { initialPos, posDtoOut } from '@checkout/app/modules/pos/core/constant';
 import currencyInfo from '@checkout/core/constant/curency-info';
+import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   setStep: React.Dispatch<React.SetStateAction<number>>;
@@ -150,7 +151,7 @@ const useApiHook = ({ setStep }: Props) => {
             <MenuItem value={item.name} key={index}>
               <Box display={'flex'} alignItems={'center'} gap={2}>
                 <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '28px', height: '28px', marginLeft: 0.5  }}/>
-                {item.coin_code}
+                {changeCoinCode(item.coin_code as string)}
                 {item.network_token_standard && ` (${item.network_token_standard})`}
               </Box>
             </MenuItem>

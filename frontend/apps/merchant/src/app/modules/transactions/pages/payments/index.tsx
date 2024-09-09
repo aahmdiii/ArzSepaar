@@ -26,6 +26,7 @@ import { IGridSection } from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
+import { changeCoinCode } from '@new-zion/helper';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -152,7 +153,7 @@ const Payments: FC = () => {
           data.results.map((item: ICurrenciesItem) =>
             listItem.push({
               label:
-                item.coin_code +
+                changeCoinCode(item.coin_code) +
                 `${
                   item.network_token_standard
                     ? ` (${item.network_token_standard})`

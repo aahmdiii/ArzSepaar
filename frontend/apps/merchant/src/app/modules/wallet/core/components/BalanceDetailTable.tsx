@@ -12,6 +12,7 @@ import {ZionColor} from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 import {Separator} from '@new-zion/theme-ui';
 import {PercentBox, ZionWrapper} from '@merchant/core/styles';
+import { changeCoinCode } from '@new-zion/helper';
 
 export interface IBalanceDetailTable {
   dataTable: IIDetailTable[];
@@ -69,7 +70,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                         <img style={{width: '20px', height: '20px'}} src={currencyInfo[row.currency_name]?.img} alt={row.currency_name} />
                       </Box>
                       <Typography variant="xxSmallMedium">
-                        {row.coin_code}
+                        {changeCoinCode(row.coin_code)}
                         {row.network_token_standard && ` (${row.network_token_standard})`}
                       </Typography>
                     </Box>

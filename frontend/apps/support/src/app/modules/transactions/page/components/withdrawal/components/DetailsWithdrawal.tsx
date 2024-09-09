@@ -10,6 +10,7 @@ import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { changeCoinCode } from '@new-zion/helper';
 
 const DetailsWithdrawal = () => {
   const [dataWithdrawal, setDataWithdrawal] = useState({
@@ -68,7 +69,7 @@ const DetailsWithdrawal = () => {
           ).format('D MMM YYYY, hh:mma');
           listWithdrawal.reference = data.reference;
           listWithdrawal.amount = Separator(data.amount);
-          listWithdrawal.currency = data.currency;
+          listWithdrawal.currency = changeCoinCode(data.currency);
           listWithdrawal.fee = Separator(data.fee);
           listWithdrawal.commission = Separator(data.commission);
           listWithdrawal.address = data.address;

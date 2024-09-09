@@ -21,6 +21,7 @@ import TableCreateSubscription
 import {IOptionSelect} from '@merchant/app/modules/settings/core/model';
 import {toast} from 'react-toastify';
 import CircularProgress from '@mui/material/CircularProgress';
+import { changeCoinCode } from '@new-zion/helper';
 
 export interface IFieldSubscription {
   title: string;
@@ -144,7 +145,7 @@ const CreateSubscription = () => {
             setListCurrency((prevState) => [
               ...prevState,
               {
-                label: item.coin_code + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+                label: changeCoinCode(item.coin_code) + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
                 value: item.name,
               },
             ]);

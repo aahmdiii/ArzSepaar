@@ -18,6 +18,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import {Separator} from '@new-zion/theme-ui';
+import { changeCoinCode } from '@new-zion/helper';
 
 export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
   invoiceList,
@@ -107,7 +108,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
             </TableCell>
             <TableCell align="center">
               <Box display="flex" justifyContent="center">
-                {Separator(row.amount)} {row.coin_code}
+                {Separator(row.amount)} {changeCoinCode(row.coin_code)}
                 {row.network_token_standard && <> ({row.network_token_standard})</>}
               </Box>
             </TableCell>

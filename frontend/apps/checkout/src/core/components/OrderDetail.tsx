@@ -7,6 +7,7 @@ import Divider from '@mui/material/Divider';
 import {LoadingContext} from '@checkout/core/context/Loading';
 import Skeleton from '@mui/material/Skeleton';
 import {Separator} from '@new-zion/theme-ui';
+import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   shopName: string;
@@ -77,7 +78,7 @@ const OrderDetail: FC<Props> = ({ shopName, amount,currency, coin_code }) => {
                   sx={{ fontWeight: 400 }}
                 >
                   {currency}
-                  {coin_code && ` (${coin_code})`}
+                  {coin_code && ` (${changeCoinCode(coin_code)})`}
                 </Typography>
               </Box>
             </Box>

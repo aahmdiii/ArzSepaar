@@ -16,6 +16,7 @@ import {IGridSection} from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment/moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
+import { changeCoinCode } from '@new-zion/helper';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -113,11 +114,11 @@ const Conversions: FC = () => {
           });
           data.results.map((item: ICurrenciesItem) => {
             listItemCurrencyFrom.push({
-              label: item.coin_code + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+              label: changeCoinCode(item.coin_code) + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
               value: item.name,
             });
             listItemCurrencyTo.push({
-              label: item.coin_code + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+              label: changeCoinCode(item.coin_code) + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
               value: item.name,
             });
           });

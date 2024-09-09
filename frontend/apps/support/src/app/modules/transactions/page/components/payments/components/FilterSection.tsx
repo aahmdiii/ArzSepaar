@@ -21,6 +21,7 @@ import {mock} from '@support/core/constant/Mock';
 import {ICurrenciesItem, IOptionItemSelectBox} from '@merchant/app/modules/transactions/core/model';
 import {requestApi} from '@support/app/modules/transactions/core/service';
 import { useMutation } from '@tanstack/react-query';
+import { changeCoinCode } from '@new-zion/helper';
 
 const FilterSection: FC<IFilterPayment> = ({
   closeFilter,
@@ -50,7 +51,7 @@ const FilterSection: FC<IFilterPayment> = ({
           });
           data.results.map((item: ICurrenciesItem) =>
             listItem.push({
-              label: item.name,
+              label: changeCoinCode(item.name),
               value: item.name,
             })
           );

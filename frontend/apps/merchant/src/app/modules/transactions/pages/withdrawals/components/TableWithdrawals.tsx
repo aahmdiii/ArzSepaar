@@ -12,6 +12,7 @@ import moment from 'moment';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {Separator} from '@new-zion/theme-ui';
+import { changeCoinCode } from '@new-zion/helper';
 
 const TableWithdrawals: FC<IWithdrawalsProps> = ({
   withdrawals,
@@ -39,7 +40,7 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
               </TableCell>
               <TableCell align="center">
                 {Separator(row.amount)} &nbsp;
-                {row.coin_code}
+                {changeCoinCode(row.coin_code)}
                 {row.network_token_standard ? ` (${row.network_token_standard})` : '' }
               </TableCell>
               <TableCell

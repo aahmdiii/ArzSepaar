@@ -23,6 +23,7 @@ import {
 } from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
+import { changeCoinCode } from '@new-zion/helper';
 
 const Withdrawal: FC = () => {
   const { mutate: getPayoutWallets } = useMutation(
@@ -105,7 +106,7 @@ const Withdrawal: FC = () => {
           data?.results?.map((coinName: any) => {
             listCoins.push({
               value: coinName,
-              label: coinName.coin_code + `${coinName.network_token_standard ? ` (${coinName.network_token_standard})` : ''}`,
+              label: changeCoinCode(coinName.coin_code) + `${coinName.network_token_standard ? ` (${coinName.network_token_standard})` : ''}`,
             });
           });
           setCurrencyList(listCoins);
@@ -234,7 +235,7 @@ const Withdrawal: FC = () => {
                   {t('wallet.available')}: &nbsp;
                   {!balanceLoading && validatePrice(availableCoin?.balance)}
                   &nbsp;
-                  {withdrawData.currency.coin_code}
+                  {changeCoinCode(withdrawData.currency.coin_code)}
                   {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`}
                   &nbsp; ≈ &nbsp;
                   {!balanceLoading && validatePrice(priceAvailable ?? 0)}$
@@ -306,7 +307,7 @@ const Withdrawal: FC = () => {
                 >
                   {withdrawData.currency.fee}
                   &nbsp;
-                  {withdrawData.currency.coin_code}
+                  {changeCoinCode(withdrawData.currency.coin_code)}
                   {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`}
                   ({price?.toFixed(6)}$)
                 </Typography>
@@ -358,7 +359,7 @@ const Withdrawal: FC = () => {
               {t('wallet.networkFee')}: &nbsp;
               {withdrawData.currency.fee}
               &nbsp;
-              {withdrawData.currency.coin_code}
+              {changeCoinCode(withdrawData.currency.coin_code)}
               {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`}
               ({price?.toFixed(6)}$)
             </Typography>
@@ -381,7 +382,7 @@ const Withdrawal: FC = () => {
             >
               {!balanceLoading && validatePrice(withdrawData.amount - withdrawData.currency.fee)}
               &nbsp;
-              {withdrawData.currency.coin_code}
+              {changeCoinCode(withdrawData.currency.coin_code)}
               {`${withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}`} (
               {!balanceLoading && validatePrice(
                 Number(

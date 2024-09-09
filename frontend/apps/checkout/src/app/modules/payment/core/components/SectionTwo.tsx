@@ -6,6 +6,7 @@ import Button from '@mui/material/Button';
 import CopyIcon from '@new-zion/assets/svg/copy.svg';
 import Box from '@mui/material/Box';
 import { toast } from 'react-toastify';
+import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   amount: number;
@@ -42,7 +43,7 @@ const SectionTwo: FC<Props> = ({ amount, coin_code, address, network_token_stand
         <Typography variant={'mediumSemiBold'} color={'tertiary.700'}>
           {/* {`${amount} ${coin} (${network})`}*/}
           <span translate='no'>
-            {`${amount} ${coin_code}`}
+            {`${amount} ${changeCoinCode(coin_code)}`}
             {network_token_standard ? ` (${network_token_standard})` : ''}
           </span>
         </Typography>

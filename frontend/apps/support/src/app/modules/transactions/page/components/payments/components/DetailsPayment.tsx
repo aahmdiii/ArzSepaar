@@ -22,6 +22,7 @@ import {
   ITime,
 } from '@support/core/components/label-value/model';
 import ProssessStepper from '@support/app/modules/transactions/page/components/payments/components/Stepper';
+import { changeCoinCode } from '@new-zion/helper';
 
 const DetailsPayment = () => {
   const [dataPayment, setDataPayment] = useState<IPaymentData>({
@@ -130,7 +131,7 @@ const DetailsPayment = () => {
 
           const listTime = [];
           listPayment.reference = data.reference;
-          listPayment.amount = `${Separator(data.amount)} ${data.currency}`;
+          listPayment.amount = `${Separator(data.amount)} ${changeCoinCode(data.currency)}`;
           listPayment.order_id = data.order_id ? data.order_id : '-';
           listPayment.fee = data.fee;
           listPayment.order_description = data.order_description
@@ -151,10 +152,10 @@ const DetailsPayment = () => {
             </a>
           );
           listPayment.received_amount = data.received_amount
-            ? `${Separator(data.received_amount)} ${data.currency}`
+            ? `${Separator(data.received_amount)} ${changeCoinCode(data.currency)}`
             : '-';
           listPayment.outcome_amount = `${Separator(data.outcome_amount)} ${
-            data.currency
+            changeCoinCode(data.currency)
           }`;
           listPayment.fixed_rate = data.fixed_rate ? 'True' : 'False';
           listPayment.currency = data.currency;
@@ -179,11 +180,11 @@ const DetailsPayment = () => {
             ? data.invoice_reference
             : '-';
           listPayment.invoice_amount = data.invoice_amount
-            ? `${Separator(data.invoice_amount)} ${data.invoice_currency}`
+            ? `${Separator(data.invoice_amount)} ${changeCoinCode(data.invoice_currency)}`
             : '-';
           listPayment.outcome_equivalent_amount = data.outcome_equivalent_amount
             ? `${Separator(data.outcome_equivalent_amount)} ${
-                data.invoice_currency
+              changeCoinCode(data.invoice_currency)
               }`
             : '-';
           listPayment.deposit_hash = data.deposit_hash

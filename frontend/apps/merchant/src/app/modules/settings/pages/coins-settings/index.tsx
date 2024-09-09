@@ -9,6 +9,7 @@ import {ICurrenciesItem} from '@merchant/core/models';
 import {toast} from 'react-toastify';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import { IPayloadUpdateShop } from '@merchant/app/modules/settings/core/model';
+import { changeCoinCode } from '@new-zion/helper';
 
 const CoinsSettings:FC = ()  => {
   const { currentShop, setCurrentShop } = useShopContext();
@@ -64,17 +65,20 @@ const CoinsSettings:FC = ()  => {
   useEffect(() => {
     currencies.forEach((item) => {
       if (item.stable === 'True') {
+        item.coin_code = changeCoinCode(item.coin_code);
         setStableCoin((prevState) => [
           ...prevState,
           item
         ])
       }if (item.popular === 'True') {
+        item.coin_code = changeCoinCode(item.coin_code);
         setPopularCoin((prevState) => [
           ...prevState,
           item
         ])
       }
       if (item.popular === 'False' && item.stable === 'False') {
+        item.coin_code = changeCoinCode(item.coin_code);
         setOtherCoin((prevState) => [
           ...prevState,
           item

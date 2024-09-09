@@ -6,6 +6,7 @@ import {
   QuestionIcon,
 } from '@checkout/app/modules/payment/core/styled';
 import { FC, useState } from 'react';
+import { changeCoinCode } from '@new-zion/helper';
 type Props = {
   coin_code: string;
   network_token_standard: string
@@ -33,7 +34,7 @@ const FAQ:FC<Props> = ({coin_code, network_token_standard}) => {
       </Box>
       <Typography>
           After sending <span translate='no'>
-        {coin_code}
+        {changeCoinCode(coin_code)}
         {network_token_standard ? ` (${network_token_standard})` : ''}
       </span>, you should wait for 30 confirmations of the
         blockchain. On average, one confirmation takes 10-60 minutes. As soon as

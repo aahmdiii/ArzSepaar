@@ -24,6 +24,7 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {useMutation} from '@tanstack/react-query';
 import {transactions} from '@merchant/app/modules/transactions/core/services';
 import {toast} from 'react-toastify';
+import { changeCoinCode } from '@new-zion/helper';
 
 const TablePayments: FC<IPaymentTableProp> = ({
   paymentsList,
@@ -96,7 +97,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     <TableCell align="center">{row.reference}</TableCell>
                     <TableCell align="center">
                       {Separator(row.amount)}
-                      &nbsp; {row.coin_code}
+                      &nbsp; {changeCoinCode(row.coin_code)}
                       {row.network_token_standard && ` (${row.network_token_standard})`}
                     </TableCell>
                     <TableCell
@@ -104,7 +105,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                       sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.received_amount)}
-                      &nbsp; {row.coin_code}
+                      &nbsp; {changeCoinCode(row.coin_code)}
                       {row.network_token_standard && ` (${row.network_token_standard})`}
                     </TableCell>
                     <TableCell
@@ -112,7 +113,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                       sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.outcome_amount)}
-                      &nbsp; {row.coin_code}
+                      &nbsp; {changeCoinCode(row.coin_code)}
                       {row.network_token_standard && ` (${row.network_token_standard})`}
                     </TableCell>
                     <TableCell align="center">
