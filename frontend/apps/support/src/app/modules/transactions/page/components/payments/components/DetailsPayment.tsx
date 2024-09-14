@@ -70,6 +70,8 @@ const DetailsPayment = () => {
   } = useMutation(requestApi.useGetCurrency);
   const { mutate: postTroubleshoot, isLoading } = useMutation(
     requestApi.useTroubleshoot
+  );  const { mutate: postTriggerHook, isLoading: isLoadingTriggerHook } = useMutation(
+    requestApi.useTriggerHook
   );
   const { mutate: changeCurrencies, isLoading: isLoadingChangeCurrencies } =
     useMutation(requestApi.useChangeCurrency);
@@ -80,6 +82,16 @@ const DetailsPayment = () => {
       {
         onSuccess: ({ data }) => {
           toast.success('Troubleshoot request has sent');
+        },
+      }
+    );
+  };
+  const triggerHook = () => {
+    postTriggerHook(
+      { id },
+      {
+        onSuccess: ({ data }) => {
+          toast.success('trigger hook request has sent');
         },
       }
     );
@@ -325,6 +337,17 @@ const DetailsPayment = () => {
               variant="contained"
             >
               <Typography variant="xxSmallMedium"> Currency change </Typography>
+            </Button>
+            <Button
+              sx={{ marginTop: 0 }}
+              onClick={() => triggerHook()}
+              variant="contained"
+            >
+              {isLoadingTriggerHook ? (
+                <CircularProgress color="inherit" size={25} />
+              ) : (
+                <Typography variant="xxSmallMedium"> Trigger hook </Typography>
+              )}
             </Button>
             <ZionModal
               setIsOpen={setIsOpenModalOfCurrencyChange}

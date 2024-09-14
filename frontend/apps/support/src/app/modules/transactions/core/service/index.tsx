@@ -55,6 +55,9 @@ export const requestApi = {
   useTroubleshoot: ({ id }: Params) => {
     return apiService.post(`${GET_PAYMENT}${id}/troubleshoot/`);
   },
+  useTriggerHook: ({ id }: Params) => {
+    return apiService.post(`${GET_PAYMENT}${id}/trigger-hook/`);
+  },
 
   useChangeCurrency: ({ id, body }: Payload) => {
     return apiService.post(`${GET_PAYMENT}${id}/change-currency/`, body);
