@@ -309,6 +309,8 @@ class InvoiceSerializer(BaseSerializer):
             "fee_paid_by_user",
             "commission_paid_by_user",
             "reference",
+            "payment_url",
+            "cancel_url",
         ]
 
     def create(self: Self, validated_data):
@@ -433,6 +435,8 @@ class PaymentSerializer(BaseSerializer):
             "preliminary_model",
             "preliminary_reference",
             "invoice_amount",
+            "payment_url",
+            "cancel_url",
         ]
 
     def create(self: Self, validated_data):
@@ -876,6 +880,8 @@ class DonationLinkSerializer(BaseSerializer):
             "visited_count",
             "transactions_count",
             "active",
+            "payment_url",
+            "cancel_url",
         ]
 
     def create(self: Self, validated_data):
@@ -896,6 +902,8 @@ class PosLinkSerializer(BaseSerializer):
             "reference",
             "shop",
             "slug",
+            "payment_url",
+            "cancel_url",
         ]
 
     def create(self: Self, validated_data):
@@ -961,6 +969,8 @@ class SubscriptionSerializer(BaseSerializer):
             "active",
             "customers",
             "customers_count",
+            "payment_url",
+            "cancel_url",
         ]
 
     def create(self: Self, validated_data):

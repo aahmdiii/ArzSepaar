@@ -2242,6 +2242,8 @@ class PreliminaryTransaction(BaseAbstractModel):
         related_name="invoices",
         db_index=True,
     )
+    success_url: URLField = URLField(null=True, blank=True)
+    cancel_url: URLField = URLField(null=True, blank=True)
 
     def save(self: Self, *args, **kwargs):
         if self._state.adding and not self.shop.active:
@@ -2854,6 +2856,8 @@ class Payment(TransactionRequest):
     delayed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     resolved_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     hot_wallet: TextField[str] = TextField()
+    success_url: URLField = URLField(null=True, blank=True)
+    cancel_url: URLField = URLField(null=True, blank=True)
 
     objects = PaymentManager()
 
@@ -3444,6 +3448,12 @@ class Payment(TransactionRequest):
                 raise DisabledCoin(
                     "selected currency is disable please select another coin",
                 )
+
+            if self.preliminary_transaction.success_url:
+                self.success_url = self.preliminary_transaction.success_url
+
+            if self.preliminary_transaction.cancel_url:
+                self.cancel_url = self.preliminary_transaction.cancel_url
 
             if hasattr(self.preliminary_transaction, "donationlink"):
                 donation: DonationLink = self.preliminary_transaction.donationlink
