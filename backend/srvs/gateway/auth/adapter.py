@@ -39,6 +39,10 @@ class AccountAdapter(OTPAdapter):
         if request.user.groups.filter(name__in=SUPPORT_GROUPS).exists():
             return SUPPORT_LOGIN_REDIRECT_URL
 
+        user = User.objects.get(id=request.user.id)
+        if user.greetings_at is None:
+            return reverse("greetings_intro")
+
         return MERCHANT_LOGIN_REDIRECT_URL
 
 
