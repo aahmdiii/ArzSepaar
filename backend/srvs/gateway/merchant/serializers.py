@@ -309,7 +309,7 @@ class InvoiceSerializer(BaseSerializer):
             "fee_paid_by_user",
             "commission_paid_by_user",
             "reference",
-            "payment_url",
+            "success_url",
             "cancel_url",
         ]
 
@@ -435,7 +435,7 @@ class PaymentSerializer(BaseSerializer):
             "preliminary_model",
             "preliminary_reference",
             "invoice_amount",
-            "payment_url",
+            "success_url",
             "cancel_url",
         ]
 
@@ -880,7 +880,7 @@ class DonationLinkSerializer(BaseSerializer):
             "visited_count",
             "transactions_count",
             "active",
-            "payment_url",
+            "success_url",
             "cancel_url",
         ]
 
@@ -902,7 +902,7 @@ class PosLinkSerializer(BaseSerializer):
             "reference",
             "shop",
             "slug",
-            "payment_url",
+            "success_url",
             "cancel_url",
         ]
 
@@ -969,7 +969,7 @@ class SubscriptionSerializer(BaseSerializer):
             "active",
             "customers",
             "customers_count",
-            "payment_url",
+            "success_url",
             "cancel_url",
         ]
 

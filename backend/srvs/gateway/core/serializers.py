@@ -205,6 +205,12 @@ class PaymentSerializer(BaseSerializer):
             "fee_paid_by_user",
             "coin_code",
             "currency_name",
+            "success_url",
+            "cancel_url",
+        ]
+        read_only_fields = [
+            "success_url",
+            "cancel_url",
         ]
 
 
