@@ -19,6 +19,11 @@ class CoinMarketCapError(Exception):
 
 
 class CoinMarketCapAdapter:
+    currency_mapper: dict[str, str] = {
+        "BSC-USD": "USDT",
+        "BSC-USDC": "USDC",
+    }
+
     def __init__(
         self,
         api_url: str,
@@ -32,8 +37,10 @@ class CoinMarketCapAdapter:
         self.price_decimals = price_decimals
 
     def get_currency_price(self: Self, currency: str) -> int:
-        if currency in ("USDT", "BSC-USD"):
+        if currency in ("USD",):
             return 1 * (10**self.price_decimals)
+        elif currency in self.currency_mapper.keys():
+            currency = self.currency_mapper[currency]
 
         try:
             currency_with_price = self.rest.get(
@@ -41,13 +48,13 @@ class CoinMarketCapAdapter:
                 params={
                     "symbol": currency,
                     "amount": 1,
-                    "convert": "USDT",
+                    "convert": "USD",
                 },
             )
         except HTTPError as e:
             raise CoinMarketCapError(str(e)) from e
 
-        currency_ = currency_with_price["data"][0]["quote"]["USDT"]
+        currency_ = currency_with_price["data"][0]["quote"]["USD"]
         price_ = currency_["price"]
         sleep(1)
 

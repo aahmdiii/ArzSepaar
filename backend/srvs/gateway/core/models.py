@@ -199,6 +199,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidDecimals,
     InvalidInvoice,
     InvalidKYC,
+    InvalidPaymentCurrencyError,
     InvalidPaymentStatus,
     InvalidShopWalletForWithdrawalError,
     InvalidTransactionHash,
@@ -1337,6 +1338,8 @@ class Currency(BaseAbstractModel):
     network: ForeignKey[Network] = ForeignKey(
         to=Network,
         on_delete=RESTRICT,
+        null=True,
+        blank=True,
     )
     fee: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -3440,8 +3443,8 @@ class Payment(TransactionRequest):
         return min_amount > self.amount
 
     def save(self: Self, *args, **kwargs):
+        currency: Currency = self.currency
         if self._state.adding:
-            currency: Currency = self.currency
             self.hot_wallet = self.currency.network.hot_wallet
 
             if currency.disable:
@@ -3592,6 +3595,9 @@ class Payment(TransactionRequest):
                 raise AmountTooHigh
 
             self.wallet = currency.network.get_wallet()
+
+        if currency.network is None:
+            raise InvalidPaymentCurrencyError
 
         self.update_status()
         super().save()

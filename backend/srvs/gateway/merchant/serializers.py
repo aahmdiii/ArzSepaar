@@ -237,8 +237,11 @@ class ShopTotalInvoicesDigestSerializer(Serializer):
 class ShopCurrencySerializer(BaseSerializer):
     id = UUIDField(source="currency.id", read_only=True)
     name = CharField(source="currency.name", read_only=True)
-    network_name = ReadOnlyField(source="currency.network.name")
-    network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    network_name = ReadOnlyField(source="currency.network.name", allow_null=True)
+    network_token_standard = ReadOnlyField(
+        source="currency.network.token_standard",
+        allow_null=True,
+    )
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     popular = CharField(source="currency.popular", read_only=True)

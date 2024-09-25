@@ -21,6 +21,12 @@ class LiveCoinWatchError(Exception):
 
 
 class LiveCoinWatchAdapter:
+    coin_mapper: dict[str, str] = {
+        "TON": "TONCOIN",
+        "BSC-USD": "USDT",
+        "BSC-USDC": "USDC",
+    }
+
     def __init__(
         self,
         api_url: str,
@@ -34,8 +40,10 @@ class LiveCoinWatchAdapter:
         self.price_decimals = price_decimals
 
     def get_currency_price_history(self: Self, coin: str, time: int) -> int:
-        if coin == "USDT":
+        if coin == "USD":
             return 1 * (10**self.price_decimals)
+        elif coin in self.coin_mapper.keys():
+            coin = self.coin_mapper[coin]
 
         data = self.rest.post(
             url="/coins/single/history",
@@ -43,7 +51,7 @@ class LiveCoinWatchAdapter:
                 "code": coin,
                 "start": time - 500000,
                 "end": time + 500000,
-                "currency": "USDT",
+                "currency": "USD",
             },
         )
 
@@ -53,10 +61,10 @@ class LiveCoinWatchAdapter:
         return price_
 
     def get_currency_price(self: Self, coin: str) -> int:
-        if coin == "USDT":
+        if coin == "USD":
             return 1 * (10**self.price_decimals)
-        if coin == "TON":
-            coin = "TONCOIN"
+        elif coin in self.coin_mapper.keys():
+            coin = self.coin_mapper[coin]
 
         now_in_utc = int(datetime.datetime.now(pytz.utc).timestamp())
         start = (
@@ -70,7 +78,7 @@ class LiveCoinWatchAdapter:
                     "code": coin,
                     "start": start,
                     "end": end,
-                    "currency": "USDT",
+                    "currency": "USD",
                 },
             )
         except HTTPError as e:

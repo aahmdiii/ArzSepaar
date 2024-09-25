@@ -350,6 +350,12 @@ class InvalidShopWalletForWithdrawalError(APIException):
     default_code = "invalid_address_for_withdrawal"
 
 
+class InvalidPaymentCurrencyError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Payment currency could not be fiat."
+    default_code = "invalid_payment_currency"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,
