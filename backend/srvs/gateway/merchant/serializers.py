@@ -186,6 +186,7 @@ class ShopBalanceSerializer(Serializer):
         rounding=decimal.ROUND_DOWN,
     )
     currency_name: ReadOnlyField = ReadOnlyField()
+    currency_disable: ReadOnlyField = ReadOnlyField(allow_null=True)
     network_token_standard: ReadOnlyField = ReadOnlyField()
     coin_name: ReadOnlyField = ReadOnlyField()
     coin_code: ReadOnlyField = ReadOnlyField()
@@ -193,6 +194,7 @@ class ShopBalanceSerializer(Serializer):
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
         normalize_output=True,
+        allow_null=True,
     )
     percentage = DecimalField(
         max_digits=5,

@@ -1563,7 +1563,7 @@ class Shop(BaseAbstractModel):
     def estimated_balance(self: Self) -> dict:
         internal_txs: QuerySet[
             InternalTransaction
-        ] = InternalTransaction.objects.filter(shop=self.id)
+        ] = InternalTransaction.objects.filter(shop=self.id, currency__disable=False)
         internal_txs_annotated = InternalTransaction.annotate_estimated_value(
             internal_txs,
         )
@@ -1601,7 +1601,10 @@ class Shop(BaseAbstractModel):
     def balances(self: Self):
         internal_txs: QuerySet[
             InternalTransaction
-        ] = InternalTransaction.objects.filter(shop=self.id)
+        ] = InternalTransaction.objects.filter(
+            shop=self.id,
+            currency__disable=False,
+        )
 
         ins = Sum(
             (F("amount")),
@@ -1622,6 +1625,7 @@ class Shop(BaseAbstractModel):
                     - Coalesce(outs, decimal.Decimal(0))
                 ),
                 currency_name=F("currency__name"),
+                currency_disable=F("currency__disable"),
                 network_token_standard=F("currency__network__token_standard"),
                 coin_name=F("currency__coin__name"),
                 coin_code=F("currency__coin__code"),
@@ -1654,7 +1658,7 @@ class Shop(BaseAbstractModel):
     def affiliate_balances(self: Self):
         internal_txs: QuerySet[
             InternalTransaction
-        ] = InternalTransaction.objects.filter(shop=self.id)
+        ] = InternalTransaction.objects.filter(shop=self.id, currency__disable=False)
         ins = Sum(
             (F("amount") / 10 ** F("currency__coin__decimals")),
             filter=Q(type=InternalTransaction.Type.Affiliate),
@@ -1671,6 +1675,7 @@ class Shop(BaseAbstractModel):
                 Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))
             ),
             currency_name=F("currency__name"),
+            currency_disable=F("currency__disable"),
         )
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by
