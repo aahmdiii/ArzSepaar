@@ -3860,6 +3860,8 @@ class Payment(TransactionRequest):
             self.reclaim()
             return
 
+        self.extract_internal_transactions()
+
 
 class Withdrawal(TransactionRequest):
     class Status(TextChoices):
@@ -4650,6 +4652,20 @@ class Transaction(BaseAbstractModel):
                 else:
                     # send deposit transaction for kyt
                     self.send_deposit_for_kyt()
+
+            elif self.type == self.type.DELEGATE:
+                super().save(*args, **kwargs)
+
+                payment = self.transaction_request.payment
+                if payment.status == Payment.Status.MULTIPLE:
+                    payment.extract_internal_transactions()
+
+            elif self.type == self.type.COLLECT:
+                super().save(*args, **kwargs)
+
+                payment = self.transaction_request.payment
+                if payment.status == Payment.Status.MULTIPLE and self.currency.native:
+                    payment.extract_internal_transactions()
             else:
                 super().save(*args, **kwargs)
         else:
