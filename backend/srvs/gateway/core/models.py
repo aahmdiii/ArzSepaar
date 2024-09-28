@@ -3449,6 +3449,9 @@ class Payment(TransactionRequest):
 
     def save(self: Self, *args, **kwargs):
         currency: Currency = self.currency
+        if currency.network is None:
+            raise InvalidPaymentCurrencyError
+
         if self._state.adding:
             self.hot_wallet = self.currency.network.hot_wallet
 
@@ -3600,9 +3603,6 @@ class Payment(TransactionRequest):
                 raise AmountTooHigh
 
             self.wallet = currency.network.get_wallet()
-
-        if currency.network is None:
-            raise InvalidPaymentCurrencyError
 
         self.update_status()
         super().save()
