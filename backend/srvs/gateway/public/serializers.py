@@ -460,6 +460,8 @@ class PaymentSerializer(BaseSerializer):
     address: CharField = CharField(source="wallet.address")
     due_date: DateTimeField = DateTimeField(source="standard_due_date", read_only=True)
     default_referral_slug: CharField = CharField(allow_null=True)
+    success_url: CharField = CharField(allow_null=True, read_only=True)
+    cancel_url: CharField = CharField(allow_null=True, read_only=True)
 
     class Meta:
         model = Payment
@@ -481,6 +483,8 @@ class PaymentSerializer(BaseSerializer):
             "coin_code",
             "due_date",
             "default_referral_slug",
+            "success_url",
+            "cancel_url",
         ]
 
 
