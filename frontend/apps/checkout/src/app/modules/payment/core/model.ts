@@ -32,6 +32,8 @@ export type PaymentInfoType= {
   amount: number;
   due_date: string;
   default_referral_slug?: string;
-  network_token_standard: string
+  network_token_standard: string;
+  success_url: string | null;
+  cancel_url: string | null;
 }
 
