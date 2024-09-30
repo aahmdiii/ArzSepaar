@@ -356,6 +356,12 @@ class InvalidPaymentCurrencyError(APIException):
     default_code = "invalid_payment_currency"
 
 
+class FiatMustNotHaveNetworkError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Fiat currency must not have network."
+    default_code = "fiat_must_not_have_network"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,

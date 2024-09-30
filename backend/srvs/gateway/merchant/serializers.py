@@ -190,6 +190,7 @@ class ShopBalanceSerializer(Serializer):
     network_token_standard: ReadOnlyField = ReadOnlyField()
     coin_name: ReadOnlyField = ReadOnlyField()
     coin_code: ReadOnlyField = ReadOnlyField()
+    currency_fiat: ReadOnlyField = ReadOnlyField()
     value: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
@@ -248,6 +249,7 @@ class ShopCurrencySerializer(BaseSerializer):
     coin_code = ReadOnlyField(source="currency.coin.code")
     popular = CharField(source="currency.popular", read_only=True)
     stable = CharField(source="currency.stable", read_only=True)
+    fiat = CharField(source="currency.fiat", read_only=True)
     fee = DecimalField(
         source="currency.standard_fee",
         max_digits=PRICE_MAX_DIGITS,
@@ -276,6 +278,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "stable",
             "active",
             "auto_convert",
+            "fiat",
             "commission_paid_by_user",
             "fee_paid_by_user",
             "fee",

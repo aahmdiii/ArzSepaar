@@ -354,6 +354,7 @@ class ShopCurrencySerializer(BaseSerializer):
     currency_name = ReadOnlyField(source="currency.name")
     currency_popular = CharField(source="currency.popular", read_only=True)
     currency_stable = CharField(source="currency.stable", read_only=True)
+    currency_fiat = CharField(source="currency.fiat", read_only=True)
     balance: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -372,6 +373,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "currency_name",
             "currency_popular",
             "currency_stable",
+            "currency_fiat",
             "shop",
             "active",
             "auto_convert",

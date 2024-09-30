@@ -336,6 +336,7 @@ class ShopViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
             "currency__name": ["icontains"],
             "currency__popular": ["exact"],
             "currency__stable": ["exact"],
+            "currency__fiat": ["exact"],
             "active": ["exact"],
             "auto_convert": ["exact"],
             "fee_paid_by_user": ["exact"],

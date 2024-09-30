@@ -189,6 +189,7 @@ from backend.srvs.gateway.core.exceptions import (
     DuplicateSubscriptionCustomerException,
     DuplicateTransaction,
     DustTransaction,
+    FiatMustNotHaveNetworkError,
     FixedRateRequiredError,
     GeneratePreliminaryForDeactivatedShop,
     InsufficientBalance,
@@ -1349,6 +1350,7 @@ class Currency(BaseAbstractModel):
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
     popular: BooleanField[bool] = BooleanField(default=False, null=False)
     stable: BooleanField[bool] = BooleanField(default=False, null=False)
+    fiat: BooleanField[bool] = BooleanField(default=False)
 
     objects = CurrencyManager()
 
@@ -1360,6 +1362,10 @@ class Currency(BaseAbstractModel):
 
     def save(self: Self, *args: list, **kwargs: dict) -> NoReturn:
         adding = self._state.adding
+
+        if not (self.fiat and self.network is None):
+            raise FiatMustNotHaveNetworkError
+
         super().save(*args, **kwargs)
 
         if adding:
@@ -1626,6 +1632,7 @@ class Shop(BaseAbstractModel):
                 ),
                 currency_name=F("currency__name"),
                 currency_disable=F("currency__disable"),
+                currency_fiat=F("currency__fiat"),
                 network_token_standard=F("currency__network__token_standard"),
                 coin_name=F("currency__coin__name"),
                 coin_code=F("currency__coin__code"),
@@ -1676,6 +1683,7 @@ class Shop(BaseAbstractModel):
             ),
             currency_name=F("currency__name"),
             currency_disable=F("currency__disable"),
+            currency_fiat=F("currency__fiat"),
         )
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by

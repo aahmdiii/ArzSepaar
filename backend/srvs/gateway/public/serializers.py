@@ -43,6 +43,7 @@ from backend.srvs.gateway.core.settings import (
 class BaseShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     network_name = ReadOnlyField(source="currency.network.name", allow_null=True)
+    fiat = ReadOnlyField(source="currency.fiat")
     network_token_standard = ReadOnlyField(
         source="currency.network.token_standard",
         allow_null=True,
@@ -60,6 +61,7 @@ class BaseShopCurrencySerializer(BaseSerializer):
             "currency_id",
             "network_name",
             "network_token_standard",
+            "fiat",
             "coin_name",
             "coin_code",
             "currency_name",

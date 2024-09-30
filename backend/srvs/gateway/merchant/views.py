@@ -854,7 +854,9 @@ class ShopViewSet(
         throttle_scope = "merchant"
         serializer_class = ShopCurrencySerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
-        filterset_fields = {}
+        filterset_fields = {
+            "currency__fiat": ["exact"],
+        }
         ordering_fields = ["created_at"]
 
         def get_queryset(self: Self) -> QuerySet:
