@@ -1,0 +1,26 @@
+{% extends "account/base.html" %}
+{% load static %}
+
+{% block title %} Authentication Failure {% endblock %}
+
+{% block content %}
+
+    <div class="main-content-container">
+        <div class="password-reset-done-container">
+            <div class="dialog-container">
+                <h1>Authentication Failure</h1>
+                <br>
+                <p>
+                    An error occurred in authentication due to security reasons.
+                    Please log in again.
+                </p>
+            </div>
+            <div class="redirect-section-wrapper">
+                <a class="redirect-link" href="{% url 'account_login' %}">
+                    Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
