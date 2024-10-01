@@ -213,7 +213,9 @@ class InvoiceViewSet(ModelViewSet):
 
 
 class CurrencyViewSet(ModelViewSet):
-    queryset = Currency.objects.select_related("network__native_coin")
+    queryset = Currency.objects.filter(
+        network__isnull=False,
+    ).select_related("network__native_coin")
     serializer_class = CurrencySerializer
 
     @action(

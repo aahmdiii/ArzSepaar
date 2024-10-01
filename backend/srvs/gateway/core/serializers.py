@@ -143,8 +143,14 @@ class CoinSerializer(BaseSerializer):
 
 class CurrencySerializer(ModelSerializer):
     coin_code: CharField = CharField(source="coin.code")
-    network_name: CharField = CharField(source="network.name")
-    native_coin: CharField = CharField(source="network.native_coin.code")
+    network_name: CharField = CharField(
+        source="network.name",
+        allow_null=True,
+    )
+    native_coin: CharField = CharField(
+        source="network.native_coin.code",
+        allow_null=True,
+    )
 
     class Meta:
         model = Currency

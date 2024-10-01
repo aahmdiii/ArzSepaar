@@ -1379,7 +1379,9 @@ class Currency(BaseAbstractModel):
 
     @property
     def standard_name(self: Self) -> str:
-        token_standard = self.network.token_standard
+        token_standard = None
+        if self.network:
+            token_standard = self.network.token_standard
 
         standard_name = self.coin.code
         if token_standard and self.coin.code != self.network.native_coin.code:
