@@ -25,6 +25,7 @@ export interface IShopCurrency {
   coin_code?: string;
   active?: boolean;
   name: string;
+  fiat?: boolean;
   currency_popular: string;
   currency_stable: string;
   currency_name?: string;
