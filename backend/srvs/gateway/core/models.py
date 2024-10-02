@@ -4663,14 +4663,14 @@ class Transaction(BaseAbstractModel):
                     # send deposit transaction for kyt
                     self.send_deposit_for_kyt()
 
-            elif self.type == self.type.DELEGATE:
+            elif self.type == self.Type.DELEGATE:
                 super().save(*args, **kwargs)
 
                 payment = self.transaction_request.payment
                 if payment.status == Payment.Status.MULTIPLE:
                     payment.extract_internal_transactions()
 
-            elif self.type == self.type.COLLECT:
+            elif self.type == self.Type.COLLECT:
                 super().save(*args, **kwargs)
 
                 payment = self.transaction_request.payment
