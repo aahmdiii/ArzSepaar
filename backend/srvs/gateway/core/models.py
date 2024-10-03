@@ -3695,6 +3695,7 @@ class Payment(TransactionRequest):
                 pass
         self.save()
 
+    @db_transaction.atomic
     def extract_internal_transactions(self: Self):
         transactions = self.transactions.filter(
             type__in=(

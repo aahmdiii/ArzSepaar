@@ -1,3 +1,5 @@
+import contextlib
+
 from django.contrib.auth.signals import (
     user_logged_in,
 )
@@ -81,14 +83,15 @@ def send_payment_email(sender: Payment, instance, **kwargs):
                 "amount": instance.standard_amount,
             },
         )
-        send_mail(
-            subject=f"Payment {instance.reference} Completed!",
-            from_email=EMAIL_HOST_USER,
-            message="",
-            html_message=msg_html,
-            recipient_list=[shop.owner.email],
-            fail_silently=False,
-        )
+        with contextlib.suppress(Exception):
+            send_mail(
+                subject=f"Payment {instance.reference} Completed!",
+                from_email=EMAIL_HOST_USER,
+                message="",
+                html_message=msg_html,
+                recipient_list=[shop.owner.email],
+                fail_silently=False,
+            )
 
 
 def get_client_ip(request):
