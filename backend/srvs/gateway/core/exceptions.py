@@ -362,6 +362,12 @@ class FiatMustNotHaveNetworkError(APIException):
     default_code = "fiat_must_not_have_network"
 
 
+class NonFiatMustHaveNetworkError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Currencies except fiat must have network."
+    default_code = "non_fiat_must_have_network"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,

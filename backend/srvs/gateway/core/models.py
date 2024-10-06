@@ -206,6 +206,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidTransactionHash,
     MultipleDeposit,
     NoDepositError,
+    NonFiatMustHaveNetworkError,
     OTPNotEnabledException,
     PaymentNotConverted,
     ServiceUnavailable,
@@ -1363,8 +1364,11 @@ class Currency(BaseAbstractModel):
     def save(self: Self, *args: list, **kwargs: dict) -> NoReturn:
         adding = self._state.adding
 
-        if not (self.fiat and self.network is None):
+        if self.fiat and self.network is not None:
             raise FiatMustNotHaveNetworkError
+
+        if (not self.fiat) and self.network is None:
+            raise NonFiatMustHaveNetworkError
 
         super().save(*args, **kwargs)
 
