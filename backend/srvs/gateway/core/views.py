@@ -228,9 +228,7 @@ class CurrencyViewSet(ModelViewSet):
         _ = request
         del request
 
-        currencies = Currency.objects.filter(
-            disable=False,
-        )
+        currencies = Currency.objects.filter(disable=False, fiat=False)
         for currency in currencies:
             blockchain = currency.blockchain_client
             try:
