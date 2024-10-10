@@ -665,7 +665,7 @@ class ShopViewSet(
             "fee_paid_by_user": ["exact"],
             "created_at": ["gt", "lt"],
         }
-        ordering_fields = ["created_at"]
+        ordering_fields = ["created_at", "modified_at"]
 
         def get_authenticators(self: Self):
             authentication_classes = list(self.authentication_classes)
