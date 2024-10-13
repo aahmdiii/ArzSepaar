@@ -664,6 +664,7 @@ class ShopViewSet(
             "fixed_rate": ["exact"],
             "fee_paid_by_user": ["exact"],
             "created_at": ["gt", "lt"],
+            "modified_at": ["gt", "lt"],
         }
         ordering_fields = ["created_at", "modified_at"]
 
