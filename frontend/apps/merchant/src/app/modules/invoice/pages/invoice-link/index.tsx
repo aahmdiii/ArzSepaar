@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import {
   DateSelect,
   FilterContainer,
-  ZionBaseCard,
+  ZionBaseCard, ZionSelect
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -23,6 +23,7 @@ import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import moment from 'moment';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
+import { orderingForInvoice } from '@merchant/app/modules/invoice/pages/invoice-link/core/constant';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -48,6 +49,7 @@ const InvoiceLink: FC = () => {
     offset: 0,
     created_at__gt: '',
     created_at__lt: '',
+    ordering: '-created_at'
   });
   const [countInvoice, setCountInvoice] = useState<number>(0);
   const [informationModal, setInformationModal] = useState<IInvoiceListDto>({
@@ -109,6 +111,7 @@ const InvoiceLink: FC = () => {
       order_id__icontains: '',
       created_at__lt: '',
       created_at__gt: '',
+      ordering: '-created_at',
       offset: 0,
       limit: 10,
     });
@@ -131,6 +134,7 @@ const InvoiceLink: FC = () => {
           offset: null,
           reference__icontains: filterField.reference__icontains,
           order_id__icontains: filterField.order_id__icontains,
+          ordering: filterField.ordering,
           created_at__gt: filterField.created_at__gt,
           created_at__lt: filterField.created_at__lt,
         },
@@ -160,6 +164,7 @@ const InvoiceLink: FC = () => {
           offset: null,
           reference__icontains: filterField.reference__icontains,
           order_id__icontains: filterField.order_id__icontains,
+          ordering: filterField.ordering,
           created_at__gt: filterField.created_at__gt,
           created_at__lt: filterField.created_at__lt,
         },
@@ -247,6 +252,18 @@ const InvoiceLink: FC = () => {
                       setFilterField({
                         ...filterField,
                         reference__icontains: event.target.value,
+                      })
+                    }
+                  />
+                </GridContainer>
+                <GridContainer>
+                  <ZionSelect
+                    options={orderingForInvoice}
+                    value={filterField.ordering}
+                    callback={(e) =>
+                      setFilterField({
+                        ...filterField,
+                        ordering: e as string,
                       })
                     }
                   />

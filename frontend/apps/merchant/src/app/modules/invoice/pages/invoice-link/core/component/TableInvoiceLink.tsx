@@ -148,6 +148,12 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
+              {moment(row.modified_at).format('DD MMM YYYY, hh:mm a')}
+            </TableCell>
+            <TableCell
+              align="center"
+              sx={{ display: isMobile ? 'none' : 'table-cell' }}
+            >
               {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
@@ -166,7 +172,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
       ) : isMobile ? (
         <TableRowsLoader rowsNum={10} column={4} />
       ) : (
-        <TableRowsLoader rowsNum={10} column={6} />
+        <TableRowsLoader rowsNum={10} column={7} />
       )}
     </TableList>
   );

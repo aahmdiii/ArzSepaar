@@ -27,6 +27,11 @@ export const headerInvoiceTableTable: IHeaderCell[] = [
     textAlign: 'center',
   },
   {
+    id: 'modified_at',
+    label: "Modified at",
+    textAlign: 'center'
+  },
+  {
     id: '5',
     label: 'global.createdAt',
     textAlign: 'center',
