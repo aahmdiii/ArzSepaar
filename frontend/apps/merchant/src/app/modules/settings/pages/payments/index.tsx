@@ -191,7 +191,14 @@ const Payments: FC = () => {
       { id: currentShop?.id as string },
       {
         onSuccess: ({ data }) => {
-          setCurrenciesList(data.results);
+          data.results.map((item:ITableCommissionTableCell) => {
+            if (!JSON.parse(item.fiat.toLocaleLowerCase())) {
+              setCurrenciesList((prevState) => [
+                ...prevState,
+                item
+              ]);
+            }
+          })
         },
       }
     );

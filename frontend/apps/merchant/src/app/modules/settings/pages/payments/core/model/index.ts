@@ -5,6 +5,7 @@ export interface ITableCommissionTableCell {
   coin_code: string;
   network_token_standard: string;
   fee: string;
+  fiat: string;
   name: string;
   popular: string;
   price: string;

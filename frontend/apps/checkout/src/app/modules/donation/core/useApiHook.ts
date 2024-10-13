@@ -52,7 +52,7 @@ const useApiHook = ({ setDonation, formData }: Props) => {
             setLoading(false);
             if (data.shop_active) {
               const currenciesActive = data.shop_currencies.filter(
-                (item: IShopCurrency) => item.active
+                (item: IShopCurrency) => item.active && !item.fiat
               );
               setDonation({ ...data, shop_currencies: currenciesActive });
             } else {
