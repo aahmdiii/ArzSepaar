@@ -643,7 +643,6 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
-            IsSupportIPValidPermission,
         ],
         url_path="change-currency",
     )
