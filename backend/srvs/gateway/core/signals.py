@@ -30,7 +30,7 @@ from backend.srvs.gateway.core.settings import (
     RABBIT_URL,
 )
 from backend.srvs.gateway.merchant.serializers import (
-    PaymentSerializer,
+    PaymentHookSerializer,
 )
 from backend.srvs.gateway.settings import (
     EMAIL_HOST_USER,
@@ -48,7 +48,7 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
     if instance.method == Payment.Method.MOCK:
         return
 
-    serializer = PaymentSerializer(instance=instance)
+    serializer = PaymentHookSerializer(instance=instance)
 
     shop: Shop = instance.preliminary_transaction.shop
     if not shop.webhook_url:

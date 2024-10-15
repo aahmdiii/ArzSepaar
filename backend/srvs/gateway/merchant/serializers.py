@@ -340,7 +340,150 @@ class InvoiceSerializer(BaseSerializer):
         return super().create(validated_data)
 
 
-class PaymentSerializer(BaseSerializer):
+class BasePaymentSerializer(BaseSerializer):
+    class Meta:
+        model = Payment
+
+    def create(self: Self, validated_data):
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
+        validated_data["currency"] = currency
+
+        validated_data[
+            "preliminary_transaction"
+        ] = PreliminaryTransaction.objects.create(
+            shop=Shop.objects.get(
+                id=self.context["view"].kwargs["shop_pk"],
+            ),
+        )
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10**currency.coin.decimals
+
+        validated_data["type"] = Payment.Type.PAYMENT
+        return super().create(validated_data)
+
+
+class PaymentSerializer(BasePaymentSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+        normalize_output=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+    network_name = ReadOnlyField(source="network_")
+    network_token_standard = ReadOnlyField(source="network_token_standard_")
+    coin_name = ReadOnlyField(source="coin_name_")
+    coin_code = ReadOnlyField(source="coin_code_")
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+    order_id: CharField = CharField(default=None)
+    order_description: CharField = CharField(default=None)
+
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(read_only=True)
+    address: CharField = CharField(source="wallet_address_", read_only=True)
+    network_explorer_url: CharField = CharField(
+        source="network_explorer_url_",
+        read_only=True,
+    )
+    invoice_amount: DecimalField = DecimalField(
+        source="invoice_standard_amount_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    received_amount: DecimalField = DecimalField(
+        source="standard_received_amount_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    outcome_amount: DecimalField = DecimalField(
+        source="standard_outcome_amount_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    deposit_hash: CharField = CharField(source="deposit_hash_", read_only=True)
+    deposit_block_date: DateTimeField = DateTimeField(
+        source="deposit_block_date_",
+        read_only=True,
+    )
+    fee: DecimalField = DecimalField(
+        source="standard_fee_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    commission: DecimalField = DecimalField(
+        source="standard_commission_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    preliminary_model: CharField = CharField(
+        source="preliminary_model_",
+        read_only=True,
+    )
+    preliminary_reference: CharField = CharField(
+        source="preliminary_reference_",
+        read_only=True,
+    )
+
+    class Meta:
+        model = Payment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "address",
+            "network_explorer_url",
+            "currency",
+            "network_name",
+            "network_token_standard",
+            "coin_name",
+            "coin_code",
+            "amount",
+            "received_amount",
+            "outcome_amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "rate",
+            "deposit_hash",
+            "deposit_block_date",
+            "fee",
+            "commission",
+            "preliminary_model",
+            "preliminary_reference",
+            "invoice_amount",
+            "success_url",
+            "cancel_url",
+        ]
+
+
+class PaymentHookSerializer(BasePaymentSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
@@ -446,29 +589,6 @@ class PaymentSerializer(BaseSerializer):
             "success_url",
             "cancel_url",
         ]
-
-    def create(self: Self, validated_data):
-        currency_name = validated_data.pop("currency").pop("name")
-        try:
-            currency: Currency = Currency.objects.get(name=currency_name)
-        except Currency.DoesNotExist:
-            raise CurrencyDoesNotExist
-
-        validated_data["currency"] = currency
-
-        validated_data[
-            "preliminary_transaction"
-        ] = PreliminaryTransaction.objects.create(
-            shop=Shop.objects.get(
-                id=self.context["view"].kwargs["shop_pk"],
-            ),
-        )
-
-        amount = validated_data.pop("standard_amount")
-        validated_data["amount"] = amount * 10**currency.coin.decimals
-
-        validated_data["type"] = Payment.Type.PAYMENT
-        return super().create(validated_data)
 
 
 class BaseWithdrawalSerializer(BaseSerializer):
