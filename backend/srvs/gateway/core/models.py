@@ -539,6 +539,7 @@ class PaymentQuerySet(QuerySet):
                 transaction_request=OuterRef("pk"),
                 type=InternalTransaction.Type.Deposit,
             )
+            .values("transaction_request_id")
             .annotate(
                 total=Sum("amount"),
             )
