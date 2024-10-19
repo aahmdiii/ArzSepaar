@@ -59,7 +59,7 @@ from typing_extensions import (
 
 from backend.srvs.gateway.core.exceptions import (
     ConversionInvalidType,
-    EmptyPayment,
+    NoManualCollectTransactionFoundError,
     WithdrawalInvalidType,
 )
 from backend.srvs.gateway.core.models import (
@@ -491,54 +491,6 @@ class InvoiceViewSet(ReadOnlyModelViewSet):
     }
     ordering_fields = ["created_at"]
 
-    @action(
-        methods=["get"],
-        detail=True,
-        serializer_class=PaymentPrivateKeySerializer,
-        permission_classes=[
-            IsAuthenticated,
-            CustomDjangoModelPermission,
-            IsSupportIPValidPermission,
-        ],
-        url_path="private-key",
-    )
-    def private_key(self: Self, request: Request, pk) -> Response:
-        _ = request
-        del request
-
-        invoice: Invoice = get_object_or_404(self.get_queryset(), pk=pk)
-        if not hasattr(invoice, "transaction_requests"):
-            raise EmptyPayment
-        payment: Payment = invoice.transaction_requests.first()
-        result_serializer = PaymentPrivateKeySerializer(instance=payment)
-        return Response(result_serializer.data, status=status.HTTP_200_OK)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        url_path="manual-collect",
-        permission_classes=[
-            IsAuthenticated,
-            CustomDjangoModelPermission,
-            IsSupportIPValidPermission,
-        ],
-        serializer_class=ManualCollectPayment,
-    )
-    def manual_collect(self: Self, request: Request, pk) -> Response:
-        invoice: Invoice = get_object_or_404(self.get_queryset(), pk=pk)
-
-        serializer = ManualCollectPayment(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        payment: Payment = invoice.transaction_requests.first()
-        transaction = payment.manual_collect(validated_data["tx_hash"])
-        if not transaction:
-            return Response(status=status.HTTP_404_NOT_FOUND)
-
-        response_serializer = TransactionSerializer(instance=transaction)
-        return Response(data=response_serializer.data)
-
 
 class DonationLinkViewSet(ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
@@ -677,6 +629,33 @@ class PaymentViewSet(ReadOnlyModelViewSet):
         post_save.send(Payment, instance=payment, created=False)
 
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="manual-collect",
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+        ],
+        serializer_class=ManualCollectPayment,
+    )
+    def manual_collect(self: Self, request: Request, pk) -> Response:
+        payment: Payment = self.get_object()
+
+        serializer = ManualCollectPayment(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        transaction = payment.manual_collect(
+            validated_data["tx_hash"],
+            validated_data["extra_fee"],
+        )
+        if not transaction:
+            raise NoManualCollectTransactionFoundError
+
+        response_serializer = TransactionSerializer(instance=transaction)
+        return Response(data=response_serializer.data)
 
 
 class WithdrawalViewSet(ReadOnlyModelViewSet):

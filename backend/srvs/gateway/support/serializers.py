@@ -493,7 +493,11 @@ class SubscriptionSerializer(BaseSerializer):
 
 
 class ManualCollectPayment(Serializer):
-    tx_hash: CharField = CharField(max_length=256, write_only=True)
+    tx_hash: CharField = CharField(max_length=256)
+    extra_fee: DecimalField = DecimalField(
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+    )
 
 
 class ApproveConversionSerializer(Serializer):

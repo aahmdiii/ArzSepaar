@@ -368,6 +368,12 @@ class NonFiatMustHaveNetworkError(APIException):
     default_code = "non_fiat_must_have_network"
 
 
+class NoManualCollectTransactionFoundError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Manual transaction does not found error."
+    default_code = "no_manual_transaction_found_error"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,
