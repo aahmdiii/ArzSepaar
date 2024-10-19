@@ -3740,6 +3740,16 @@ class Payment(TransactionRequest):
             else:
                 continue
 
+            # handle triggering for smart contract deposits after manual fixing
+            # we can't save their deposit, so we must trigger manual collect for them
+            if transaction_type != TransactionType.DEPOSIT:
+                deposit_transaction = Transaction.objects.filter(
+                    transaction_request_id=self.id,
+                    type=Transaction.Type.DEPOSIT,
+                )
+                if not deposit_transaction.exists():
+                    raise NoDepositError
+
             try:
                 currency = Currency.objects.get(name=tx["currency"])
                 transaction = Transaction(
