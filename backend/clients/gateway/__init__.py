@@ -186,10 +186,10 @@ class GatewayClient:
             transaction,
         )
 
-    def create_binance_withdraw(self: Self, transaction: dict) -> dict:
+    def create_htx_withdraw(self: Self, transaction: dict) -> dict:
         return self.rest.post(
             url=f"conversions/{transaction['conversion_id']}/"
-            "create-binance-withdraw/",
+            "create-htx-withdraw/",
             data=transaction,
         )
 
@@ -201,15 +201,15 @@ class GatewayClient:
             },
         )
 
-    def update_binance_withdraw_id_and_verify(
+    def update_htx_withdraw_id_and_verify(
         self: Self,
         payload: dict,
     ) -> None:
         self.rest.post(
             url=f"conversions/{payload['conversion_id']}/"
-            "update-binance-withdraw-id-and-verify/",
+            "update-htx-withdraw-id-and-verify/",
             data={
-                "binance_withdraw_id": payload["binance_withdraw_id"],
+                "htx_withdraw_id": payload["htx_withdraw_id"],
             },
         )
 
@@ -298,9 +298,9 @@ class GatewayClient:
         url = f"withdrawals/{withdrawal_id}/mark-withdrawal-pending/"
         self.rest.post(url=url, data={})
 
-    def binance_withdraw(self: Self, conversion_id: str) -> dict:
+    def htx_withdraw(self: Self, conversion_id: str) -> dict:
         return self.rest.post(
-            url=f"conversions/{conversion_id}/binance-withdraw/",
+            url=f"conversions/{conversion_id}/htx-withdraw/",
         )
 
     def mark_conversion_failed(self, *, conversion_id: str) -> None:
@@ -451,14 +451,14 @@ class AsyncGatewayClient:
             },
         )
 
-    def update_convert_and_withdraw_from_binance(
+    def update_convert_and_withdraw_from_htx(
         self: Self,
         conversion_id: str,
         amount: float,
     ) -> None:
         self.rabbit.publish(
             {
-                "function": "update_convert_and_withdraw_from_binance",
+                "function": "update_convert_and_withdraw_from_htx",
                 "payload": {
                     "conversion_id": conversion_id,
                     "amount": amount,
@@ -466,26 +466,25 @@ class AsyncGatewayClient:
             },
         )
 
-    def update_conversion_binance_withdraw_id_and_verify_withdraw(
+    def update_conversion_htx_withdraw_id_and_verify_withdraw(
         self: Self,
-        binance_withdraw_id: str,
+        htx_withdraw_id: str,
         conversion_id: str,
     ) -> None:
         self.rabbit.publish(
             {
-                "function": "update_conversion_binance_"
-                "withdraw_id_and_verify_withdraw",
+                "function": "update_conversion_htx_withdraw_id_and_verify_withdraw",
                 "payload": {
-                    "binance_withdraw_id": binance_withdraw_id,
+                    "htx_withdraw_id": htx_withdraw_id,
                     "conversion_id": conversion_id,
                 },
             },
         )
 
-    def create_binance_withdraw(self: Self, transaction: dict) -> None:
+    def create_htx_withdraw(self: Self, transaction: dict) -> None:
         self.rabbit.publish(
             {
-                "function": "create_binance_withdraw",
+                "function": "create_htx_withdraw",
                 "payload": transaction,
             },
         )

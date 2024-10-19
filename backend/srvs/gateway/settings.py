@@ -370,6 +370,8 @@ API = {
         "TEST_ENVIRONMENT_TOKEN_AUTHENTICATION",
     ),
     "BINANCE_API_URL": env.str("BINANCE_API_URL"),
+    "HTX_API_URL": env.str("HTX_API_URL", ""),
+    "HTX_QUEUE": env.str("HTX_QUEUE", "htx-requests"),
     "MIN_CONVERTABLE_AMOUNT": env.int("MIN_CONVERTABLE_AMOUNT", 30),
     "MIN_BANK_DEPOSIT_AMOUNT": env.int("MIN_BANK_DEPOSIT_AMOUNT", 10),
     "MAX_NUM_SHOPS": env.int("MAX_NUM_SHOPS", 10),

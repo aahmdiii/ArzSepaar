@@ -736,7 +736,7 @@ class ConversionAdmin(admin.ModelAdmin):
         "currency",
         "converted",
         "converted_amount",
-        "binance_withdraw_id",
+        "htx_withdraw_id",
         "destination_currency",
         "transfer_transaction",
         "fee",
@@ -771,31 +771,21 @@ class ConversionAdmin(admin.ModelAdmin):
             )
             return None
 
-        if "apply" in request.POST:
-            try:
-                for conversion in queryset:
-                    conversion: Conversion = conversion
-                    conversion.approve(
-                        hot_wallet_address=request.POST["address"],
-                        hot_wallet_pk=request.POST["private_key"],
-                    )
-                self.message_user(
-                    request,
-                    "Conversion Request Submitted",
-                )
-                return HttpResponseRedirect(request.get_full_path())
-            except AlreadyApproved as e:
-                messages.warning(request, str(e))
-            except BinanceConnectionError:
-                messages.error(request, "Binance connection error")
-            except Exception as e:
-                messages.error(request, str(e))
-
-        return render(
-            request,
-            "admin/approve_conversion.html",
-            context={"conversions": queryset},
-        )
+        try:
+            for conversion in queryset:
+                conversion: Conversion = conversion
+                conversion.approve()
+            self.message_user(
+                request,
+                "Conversion Request Submitted",
+            )
+            return HttpResponseRedirect(request.get_full_path())
+        except AlreadyApproved as e:
+            messages.warning(request, str(e))
+        except BinanceConnectionError:
+            messages.error(request, "Binance connection error")
+        except Exception as e:
+            messages.error(request, str(e))
 
     @admin.action(description="disapprove conversion")
     def disapprove_conversion(self: Self, request, queryset: QuerySet):

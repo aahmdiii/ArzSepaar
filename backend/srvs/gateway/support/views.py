@@ -100,7 +100,6 @@ from backend.srvs.gateway.core.serializers import (
 from backend.srvs.gateway.support.serializers import (
     AffiliateStatsSerializer,
     AffiliateUserSerializer,
-    ApproveConversionSerializer,
     BuyNetworkSerializer,
     ConversionSerializer,
     CurrencySerializer,
@@ -826,7 +825,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=ApproveConversionSerializer,
+        serializer_class=EmptySerializer,
         permission_classes=[
             IsAuthenticated,
             CustomDjangoModelPermission,
@@ -839,14 +838,7 @@ class ConversionViewSet(ReadOnlyModelViewSet):
         if conversion.type != Conversion.Type.MANUAL_CONVERT:
             raise ConversionInvalidType
 
-        serializer = ApproveConversionSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        validated_data = serializer.validated_data
-
-        conversion.approve(
-            hot_wallet_address=validated_data["address"],
-            hot_wallet_pk=validated_data["private_key"],
-        )
+        conversion.approve()
 
         conversion.moderator = get_object_or_404(User, pk=request.user.id)
         conversion.moderated_at = timezone.now()

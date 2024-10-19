@@ -1,0 +1,400 @@
+import base64
+from datetime import (
+    datetime,
+    UTC as UTC_TIMEZONE,
+)
+from urllib.parse import (
+    urlparse,
+    quote,
+)
+import hashlib
+import hmac
+from typing_extensions import (
+    Self,
+)
+
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.rest import (
+    Rest,
+)
+from backend.types import HTXOrderType
+
+
+class HTXConnectionError(Exception):
+    pass
+
+
+class HTXStatusError(Exception):
+    pass
+
+
+class HTXAdapter:
+    params = {
+        "SignatureVersion": "2",
+        "SignatureMethod": "HmacSHA256",
+    }
+
+    def __init__(
+        self: Self,
+        api_url: str,
+        api_key: str,
+        api_secret: str,
+        account_id: str,
+        proxy: str = None,
+    ) -> None:
+        self.api_url = api_url
+        self.api_key = api_key
+        self.api_secret = api_secret
+        self.account_id = account_id
+
+        self.rest = Rest(base_url=api_url, proxy=proxy)
+
+    def _create_signature(self, method: str, endpoint: str, time: str, query_params: dict = {}) -> str:
+        host = urlparse(self.api_url).hostname
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": time,
+            **query_params,
+        }
+
+        keys = sorted(params.keys())
+        query_str = '&'.join(['%s=%s' % (key, quote(params[key], safe='')) for key in keys])
+
+        payload = '%s\n%s\n%s\n%s' % (method, host, endpoint, query_str)
+        encoded_payload = payload.encode('utf-8')
+
+        secret_key = self.api_secret.encode('utf-8')
+        dig = hmac.new(
+            secret_key,
+            msg=encoded_payload,
+            digestmod=hashlib.sha256,
+        ).digest()
+
+        return base64.b64encode(dig).decode()
+
+    def account(self) -> dict:
+        endpoint = "/v1/account/accounts"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        signature = self._create_signature(
+            "GET",
+            endpoint,
+            now,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+        }
+
+        try:
+            resp = self.rest.get(
+                url=endpoint,
+                params=params,
+            )
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+        status = resp["status"]
+        if status != "ok":
+            raise HTXStatusError(resp)
+
+        return resp
+
+    def order(
+        self,
+        symbol: str,
+        amount: float,
+        order_type: HTXOrderType,
+        client_order_id: str,
+    ) -> dict:
+        endpoint = "/v1/order/orders/place"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        signature = self._create_signature(
+            "POST",
+            endpoint,
+            now,
+        )
+
+        body = {
+            "account-id": self.account_id,
+            "symbol": symbol,
+            "amount": amount,
+            "type": order_type,
+            "source": "spot-api",
+            "client-order-id": client_order_id,
+        }
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+        }
+
+        try:
+            resp = self.rest.post(
+                url=endpoint,
+                data=body,
+                params=params,
+            )
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+
+        status = resp["status"]
+        if status != "ok":
+            raise HTXStatusError(resp)
+
+        return {"order_id": resp["data"]}
+
+    def get_order(self, client_order_id: str) -> dict:
+        endpoint = "/v1/order/orders/getClientOrder"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        query_params = {"clientOrderId": client_order_id}
+
+        signature = self._create_signature(
+            "GET",
+            endpoint,
+            now,
+            query_params,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+            **query_params,
+        }
+
+        try:
+            resp = self.rest.get(
+                url=endpoint,
+                params=params,
+            )
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+
+        status = resp["status"]
+        if status != "ok":
+            raise HTXStatusError(resp)
+
+        data = resp["data"]
+
+        return {
+            "type": data["type"],
+            "amount": float(data["amount"]),
+            "fee": float(data["field-fees"]),
+            "state": data["state"],
+            "filled-cash-amount": float(data["field-cash-amount"]),
+            "filled-amount": float(data["field-amount"]),
+        }
+
+    def get_withdrawal(self, client_order_id: str) -> dict:
+        endpoint = f"/v1/query/withdraw/{client_order_id}"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        signature = self._create_signature(
+            "GET",
+            endpoint,
+            now,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+        }
+
+        try:
+            resp = self.rest.get(
+                url=endpoint,
+                params=params,
+            )
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+
+        status = resp["status"]
+        if status != "ok":
+            raise HTXStatusError(resp)
+
+        data = resp["data"]
+
+        chain: str = data["chain"]
+        currency: str = data["currency"]
+        network_token = chain.replace(currency, "")
+
+        return {
+            "address": data["address"],
+            "from_address": data["from-address"],
+            "order-id": data["client-order-id"],
+            "tx_hash": data["tx-hash"],
+            "type": data["type"],
+            "currency": currency,
+            "network_token": network_token,
+            "fee": data["fee"],
+            "state": data["state"],
+            "amount": data["amount"],
+            "time": data["created-at"],
+        }
+
+    def create_withdrawal(
+        self,
+        address: str,
+        currency: str,
+        amount: float,
+        chain: str,
+        client_order_id: str,
+
+    ) -> dict | None:
+        endpoint = "/v1/dw/withdraw/api/create"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        signature = self._create_signature(
+            "POST",
+            endpoint,
+            now,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+        }
+
+        if chain == "erc20usdt":
+            chain = "usdterc20"
+
+        body = {
+            "address": address,
+            "currency": currency,
+            "amount": amount,
+            "chain": chain,
+            "client-order-id": client_order_id,
+        }
+
+        try:
+            resp = self.rest.post(
+                url=endpoint,
+                data=body,
+                params=params,
+            )
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+
+        status = resp["status"]
+        if status != "ok":
+            raise HTXStatusError(resp)
+
+        return {"withdrawal_id": resp["data"]}
+
+    def get_deposit_address(self, currency: str, network: str) -> dict | None:
+        endpoint = "/v2/account/deposit/address"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        query_params = {"currency": currency}
+
+        signature = self._create_signature(
+            "GET",
+            endpoint,
+            now,
+            query_params,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+            **query_params,
+        }
+
+        try:
+            resp = self.rest.get(url=endpoint, params=params)
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+
+        status = resp["code"]
+        if status != 200:
+            raise HTXStatusError(resp)
+
+        chain = currency
+        if network:
+            chain = f"{network}{currency}"
+
+        if chain == "erc20usdt":
+            chain = "usdterc20"
+
+        data = resp["data"]
+        address = None
+        for deposit_address in data:
+            if deposit_address["chain"] == chain:
+                address = deposit_address["address"]
+                break
+
+        if address is None:
+            raise HTXConnectionError("address does not found for this network")
+
+        return {"address": address}
+
+    def get_deposit(self, currency: str, tx_hash: str) -> dict | None:
+        endpoint = "/v1/query/deposit-withdraw"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        query_params = {
+            "type": "deposit",
+            "currency": currency,
+            "size": "500",
+        }
+
+        signature = self._create_signature(
+            "GET",
+            endpoint,
+            now,
+            query_params,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+            **query_params,
+        }
+
+        try:
+            resp = self.rest.get(url=endpoint, params=params)
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+
+        status = resp["status"]
+        if status != "ok":
+            raise HTXStatusError(resp)
+
+        data = resp["data"]
+        deposit = None
+        for deposit_data in data:
+            if deposit_data["tx-hash"] == tx_hash:
+                deposit = deposit_data
+                break
+
+        if deposit is None:
+            raise HTXConnectionError("deposit does not found with this tx-hash")
+
+        return {
+            "currency": deposit["currency"],
+            "chain": deposit["chain"],
+            "tx-hash": deposit["tx-hash"],
+            "amount": deposit["amount"],
+            "address": deposit["address"],
+            "state": deposit["state"],
+        }

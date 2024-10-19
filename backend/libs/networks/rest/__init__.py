@@ -15,8 +15,9 @@ class Rest(BaseHttpClient):
         *,
         base_url: str = None,
         headers: dict = None,
+        proxy: str = None,
     ) -> None:
-        super().__init__(base_url=base_url, headers=headers)
+        super().__init__(base_url=base_url, headers=headers, proxy=proxy)
 
     def _request(
         self,
@@ -48,7 +49,20 @@ class Rest(BaseHttpClient):
     def get(self: Self, *, url: str, params: dict = None) -> dict:
         return self._request(method="get", url=url, params=params)
 
-    def post(self: Self, *, url: str, data: dict = None, headers: dict = None) -> dict:
+    def post(
+        self: Self,
+        *,
+        url: str,
+        data: dict = None,
+        headers: dict = None,
+        params: dict = None,
+    ) -> dict:
         _headers = headers or {}
         _headers = _headers | {"content-type": "application/json"}
-        return self._request(method="post", url=url, data=data, headers=_headers)
+        return self._request(
+            method="post",
+            url=url,
+            data=data,
+            headers=_headers,
+            params=params,
+        )

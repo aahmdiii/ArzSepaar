@@ -317,18 +317,18 @@ class ConversionUpdateTransferTransactionSerializer(Serializer):
     transfer_id: UUIDField = UUIDField(required=True)
 
 
-class ConversionUpdateBinanceWithdrawIdSerializer(Serializer):
-    binance_withdraw_id: CharField = CharField(required=True)
+class ConversionUpdateHTXWithdrawIdSerializer(Serializer):
+    htx_withdraw_id: CharField = CharField(required=True)
 
 
-class CreateBinanceWithdrawSerializer(Serializer):
+class CreateHTXWithdrawSerializer(Serializer):
     receiver: CharField = CharField(required=True)
     amount: FloatField = FloatField(required=True)
     coin: CharField = CharField(required=True)
     sender: CharField = CharField(required=True)
     hash: CharField = CharField(required=True)
     time: CharField = CharField(required=True)
-    network: CharField = CharField(required=True)
+    network_token: CharField = CharField(required=True)
     fee: FloatField = FloatField(required=True, allow_null=True)
 
 

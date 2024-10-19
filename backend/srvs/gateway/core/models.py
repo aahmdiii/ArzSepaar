@@ -156,6 +156,10 @@ from backend.clients.crystal_intelligence import (
 from backend.clients.extractor import (
     AsyncExtractorClient,
 )
+from backend.clients.htx import (
+    HTXClient,
+    AsyncHTXClient,
+)
 from backend.libs.log import log
 from backend.libs.kyc import (
     KYC,
@@ -229,6 +233,8 @@ from backend.srvs.gateway.core.settings import (
     CRYSTAL_REQUESTS_QUEUE,
     DISABLE_KYT,
     HOTWALLET_AUTOWITHDRAW_LIMIT,
+    HTX_API_URL,
+    HTX_QUEUE,
     KYT_MAX_ACCEPTABLE_RISK_SCORE,
     LIVE_COIN_WATCH_API_KEY,
     LIVE_COIN_WATCH_API_URL,
@@ -295,6 +301,8 @@ async_crystal = AsyncCrystalIntelligenceClient(
     queue=CRYSTAL_REQUESTS_QUEUE,
 )
 binance = BinanceClient(BINANCE_API_URL)
+htx = HTXClient(HTX_API_URL)
+async_htx = AsyncHTXClient(rabbit_url=RABBIT_URL, queue=HTX_QUEUE)
 AFFILIATION_REWARD_RATE = {
     1: Decimal(0.4),
     2: Decimal(0.09),
@@ -4290,7 +4298,7 @@ class Conversion(TransactionRequest):
 
     converted: BooleanField[bool] = BooleanField(default=False)
     converted_amount: FloatField[float] = FloatField(default=0)
-    binance_withdraw_id: CharField[float] = CharField(
+    htx_withdraw_id: CharField[float] = CharField(
         null=True,
         max_length=120,
         blank=True,
@@ -4350,45 +4358,45 @@ class Conversion(TransactionRequest):
     def convert(self: Self):
         if not hasattr(self, "transfer_transaction"):
             raise TransferToBinanceNotFound(
-                detail="transfer to binance not found",
+                detail="transfer to htx not found",
             )
 
-        async_binance.convert(
-            conversion_id=str(self.pk),
+        async_htx.convert(
+            client_order_id=str(self.pk),
             origin_coin_code=self.currency.coin.code,
             destination_coin_code=self.destination_currency.coin.code,
             amount=float(self.amount / 10**self.currency.coin.decimals),
         )
 
-    def binance_withdraw(self: Self):
+    def htx_withdraw(self: Self):
         if not self.converted:
-            raise PaymentNotConverted(detail="transfer to binance not found")
+            raise PaymentNotConverted(detail="transfer to htx not found")
 
-        async_binance.withdraw_and_update_conversion(
-            conversion_id=str(self.pk),
+        async_htx.withdraw_and_update_conversion(
+            client_order_id=str(self.pk),
             coin_code=self.destination_currency.coin.code,
-            native_coin_code=self.destination_currency.network.native_coin.code,
+            network_token=self.destination_currency.network.token_standard,
             amount=float(self.converted_amount),
             address=self.destination_currency.network.hot_wallet,
         )
 
-    def verify_binance_withdraw(self: Self):
-        async_binance.verify_withdraw(withdraw_order_id=str(self.pk))
+    def verify_htx_withdraw(self: Self):
+        async_htx.verify_withdraw(client_order_id=str(self.pk))
 
-    def create_binance_withdraw(
+    def create_htx_withdraw(
         self,
         receiver: str,
         amount: float,
         coin: str,
         sender: str,
         hash_: str,
-        time: str,
-        network: str,
+        time: int,
+        network_token: str,
         fee: float,
     ):
         currency: Currency = Currency.objects.get(
             coin__code=coin,
-            network__native_coin__code=network,
+            network__token_standard=network_token,
         )
 
         transaction: Transaction = Transaction()
@@ -4398,8 +4406,8 @@ class Conversion(TransactionRequest):
         transaction.amount = int(amount * 10**currency.coin.decimals)
         transaction.fee = int(fee * 10**currency.coin.decimals)
         transaction.transaction_hash = hash_
-        transaction.block_date = datetime.fromisoformat(time)
-        transaction.type = Transaction.Type.BINANCE_WITHDRAW
+        transaction.block_date = datetime.fromtimestamp(time)
+        transaction.type = Transaction.Type.HTX_WITHDRAW
         transaction.transaction_request = self
         transaction.save()
 
@@ -4436,7 +4444,7 @@ class Conversion(TransactionRequest):
 
         return transaction
 
-    def approve(self: Self, hot_wallet_address: str, hot_wallet_pk: str):
+    def approve(self: Self):
         if self.disapproved_at is not None:
             raise Disapproved
 
@@ -4452,16 +4460,15 @@ class Conversion(TransactionRequest):
             self.failed_at = None
             self.save()
 
-            receiver: str = binance.get_deposit_address(
+            receiver: str = htx.get_deposit_address(
                 coin_code=self.currency.coin.code,
-                network_name=self.currency.network.native_coin.code,
+                network_token=self.currency.network.token_standard,
             )
             transaction = {
-                "sender": hot_wallet_address,
+                "sender": self.currency.network.hot_wallet,
                 "receiver": receiver,
                 "amount": int(self.amount),
                 "currency": self.currency.name,
-                "private_key": hot_wallet_pk,
                 "conversion_id": str(self.pk),
             }
             network_client.send_conversion_transaction(transaction)
@@ -4584,6 +4591,7 @@ class Transaction(BaseAbstractModel):
         WITHDRAW: str = "WITHDRAW"
         MANUAL_WITHDRAW: str = "MANUAL_WITHDRAW"
         BINANCE_WITHDRAW: str = "BINANCE_WITHDRAW"
+        HTX_WITHDRAW: str = "HTX_WITHDRAW"
 
     transaction_request: ForeignKey[TransactionRequest] = ForeignKey(
         TransactionRequest,

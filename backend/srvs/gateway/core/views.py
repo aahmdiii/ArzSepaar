@@ -62,10 +62,10 @@ from backend.srvs.gateway.core.serializers import (
     BlockSerializer,
     CoinSerializer,
     ConversionSerializer,
-    ConversionUpdateBinanceWithdrawIdSerializer,
     ConversionUpdateConvertedSerializer,
+    ConversionUpdateHTXWithdrawIdSerializer,
     ConversionUpdateTransferTransactionSerializer,
-    CreateBinanceWithdrawSerializer,
+    CreateHTXWithdrawSerializer,
     CreateConversionTransferSerializer,
     CurrencySerializer,
     EmptySerializer,
@@ -358,51 +358,51 @@ class ConversionViewSet(ModelViewSet):
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=ConversionUpdateBinanceWithdrawIdSerializer,
-        url_path="update-binance-withdraw-id-and-verify",
+        serializer_class=ConversionUpdateHTXWithdrawIdSerializer,
+        url_path="update-htx-withdraw-id-and-verify",
     )
-    def update_binance_withdraw_id_and_verify(
+    def update_htx_withdraw_id_and_verify(
         self: Self,
         request: Request,
         pk=None,
     ) -> Response:
-        serializer = ConversionUpdateBinanceWithdrawIdSerializer(
+        serializer = ConversionUpdateHTXWithdrawIdSerializer(
             data=request.data,
         )
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
         conversion: Conversion = Conversion.objects.get(pk=pk)
-        conversion.binance_withdraw_id = validated_data["binance_withdraw_id"]
+        conversion.htx_withdraw_id = validated_data["htx_withdraw_id"]
         conversion.save()
 
-        conversion.verify_binance_withdraw()
+        conversion.verify_htx_withdraw()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(
         methods=["post"],
         detail=True,
-        serializer_class=CreateBinanceWithdrawSerializer,
-        url_path="create-binance-withdraw",
+        serializer_class=CreateHTXWithdrawSerializer,
+        url_path="create-htx-withdraw",
     )
-    def create_binance_withdraw(
+    def create_htx_withdraw(
         self: Self,
         request: Request,
         pk=None,
     ) -> Response:
-        serializer = CreateBinanceWithdrawSerializer(data=request.data)
+        serializer = CreateHTXWithdrawSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         validated_data = serializer.validated_data
 
         conversion: Conversion = Conversion.objects.get(pk=pk)
-        conversion.create_binance_withdraw(
+        conversion.create_htx_withdraw(
             receiver=validated_data["receiver"],
             amount=validated_data["amount"],
             coin=validated_data["coin"],
             sender=validated_data["sender"],
             hash_=validated_data["hash"],
             time=validated_data["time"],
-            network=validated_data["network"],
+            network_token=validated_data["network_token"],
             fee=validated_data["fee"],
         )
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -444,14 +444,14 @@ class ConversionViewSet(ModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="binance-withdraw",
+        url_path="htx-withdraw",
     )
-    def binance_withdraw(self: Self, request: Request, pk=None) -> Response:
+    def htx_withdraw(self: Self, request: Request, pk=None) -> Response:
         _ = request
         del request
 
         conversion: Conversion = Conversion.objects.get(pk=pk)
-        conversion.binance_withdraw()
+        conversion.htx_withdraw()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(

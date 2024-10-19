@@ -25,15 +25,22 @@ def _request(
     data: str = None,
     params: dict = None,
     headers: dict = None,
+    proxy: str = None,
 ) -> Response:
-    resp = request(
-        method=method,
-        url=url,
-        data=data,
-        headers=headers,
-        timeout=TIMEOUT,
-        params=params,
-    )
+    kwargs = {
+        "data": data,
+        "headers": headers,
+        "timeout": TIMEOUT,
+        "params": params,
+    }
+    if proxy is not None:
+        proxies = {
+            "http": proxy,
+            "https": proxy,
+        }
+        kwargs["proxies"] = proxies
+
+    resp = request(method=method, url=url, **kwargs)
     if not resp.ok:
         err = HTTPError()
         err.strerror = resp.text
@@ -58,8 +65,10 @@ class BaseHttpClient:
         *,
         base_url: str = None,
         headers: dict = None,
+        proxy: str = None,
     ) -> None:
         self.base_url = base_url
+        self.proxy = proxy
         if headers:
             self.headers |= headers
 
@@ -84,6 +93,7 @@ class BaseHttpClient:
             data=data,
             params=params,
             headers=_headers,
+            proxy=self.proxy,
         )
 
 

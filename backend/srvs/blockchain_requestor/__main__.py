@@ -228,7 +228,7 @@ def callback(request: Request):
                 }
                 try:
                     result = blockchain.send_transaction(
-                        priv_key=payload["private_key"],
+                        priv_key=HOTWALLET_PRIVATE_KEY,
                         transaction=_transaction,
                     )
                     gateway.mark_conversion_pending(details=details)
@@ -248,7 +248,7 @@ def callback(request: Request):
                             transaction=new_transaction,
                         )
                         log.info(
-                            f"Binance transaction has been send {tx_hash}",
+                            f"HTX transaction has been send {tx_hash}",
                         )
                     except Exception:
                         log.error(

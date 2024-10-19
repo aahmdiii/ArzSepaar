@@ -207,3 +207,8 @@ class TransferAssetBankDeposit(TypedDict):
 class ConfirmTransferAssetBankDeposit(TypedDict):
     bank_deposit_id: str
     binance_withdraw_id: str
+
+
+class HTXOrderType(StrEnum):
+    SELL = "sell-market"
+    BUY = "buy-market"
