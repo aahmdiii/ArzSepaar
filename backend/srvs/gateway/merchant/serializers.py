@@ -483,6 +483,89 @@ class PaymentSerializer(BasePaymentSerializer):
         ]
 
 
+class PaymentExportSerializer(BasePaymentSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount_",
+        normalize_output=True,
+        read_only=True,
+    )
+    network_token_standard = ReadOnlyField(source="network_token_standard_")
+    invoice_network_token_standard = ReadOnlyField(source="invoice_network_token_standard_")
+    coin_code = ReadOnlyField(source="coin_code_")
+    invoice_coin_code = ReadOnlyField(source="invoice_coin_code_")
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+    order_id: CharField = CharField(default=None)
+    order_description: CharField = CharField(default=None)
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(read_only=True)
+    address: CharField = CharField(source="wallet_address_", read_only=True)
+    invoice_amount: DecimalField = DecimalField(
+        source="invoice_standard_amount_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    received_amount: DecimalField = DecimalField(
+        source="standard_received_amount_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    outcome_amount: DecimalField = DecimalField(
+        source="standard_outcome_amount_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    deposit_hash: CharField = CharField(source="deposit_hash_", read_only=True)
+    fee: DecimalField = DecimalField(
+        source="standard_fee_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    commission: DecimalField = DecimalField(
+        source="standard_commission_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+
+    class Meta:
+        model = Payment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "address",
+            "network_token_standard",
+            "coin_code",
+            "amount",
+            "received_amount",
+            "outcome_amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "deposit_hash",
+            "fee",
+            "commission",
+            "invoice_amount",
+            "invoice_network_token_standard",
+            "invoice_coin_code"
+        ]
+
+
 class PaymentHookSerializer(BasePaymentSerializer):
     amount: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,

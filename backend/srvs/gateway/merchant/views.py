@@ -95,6 +95,7 @@ from backend.srvs.gateway.merchant.serializers import (
     InvoiceSerializer,
     MassWithdrawalSerializer,
     MemberSerializer,
+    PaymentExportSerializer,
     PaymentSerializer,
     PeriodicallyDepositSerializer,
     PosLinkSerializer,
@@ -700,6 +701,48 @@ class ShopViewSet(
             payment: Payment = get_object_or_404(self.get_queryset(), pk=pk)
             payment.resolve()
             return Response(status=HTTP_204_NO_CONTENT)
+
+    class PaymentExportViewSet(
+        ListModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
+        ]
+        queryset = Payment.objects.all()
+        throttle_scope = "merchant"
+        serializer_class = PaymentExportSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "created_at": ["gt", "lt"],
+            "modified_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at", "modified_at"]
+
+        def get_authenticators(self: Self):
+            authentication_classes = list(self.authentication_classes)
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
+
+        def get_queryset(self: Self) -> QuerySet:
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return (
+                Payment.objects
+                .annotate_standard_amount()
+                .annotate_standard_received_amount()
+                .annotate_standard_outcome_amount()
+                .annotate_standard_fee_and_commission()
+                .annotate_invoice_standard_amount()
+                .annotate_address_and_explorer_link()
+                .annotate_deposit_detail()
+                .annotate_preliminary_reference()
+                .annotate_currency()
+                .filter(preliminary_transaction__shop=shop)
+            )
 
     class ConversionsViewSet(CreateModelMixin, ListModelMixin, GenericViewSet):
         permission_classes = [IsAuthenticated, IsOwnerOrMemberPermission, HasDoneGreetingsPermission]

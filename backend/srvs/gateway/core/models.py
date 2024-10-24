@@ -515,6 +515,12 @@ class PaymentQuerySet(QuerySet):
                 F("preliminary_transaction__invoice__amount") /
                 (Value(10) ** F("currency__coin__decimals"))
             ),
+            invoice_coin_code_=(
+                F("preliminary_transaction__invoice__currency__coin__code")
+            ),
+            invoice_network_token_standard_=(
+                F("preliminary_transaction__invoice__currency__network__token_standard")
+            ),
         )
 
     def annotate_standard_received_amount(self: Self) -> QuerySet:

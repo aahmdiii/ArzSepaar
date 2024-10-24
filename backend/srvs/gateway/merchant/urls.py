@@ -85,6 +85,11 @@ shop_router.register(
     basename="merchant_payments",
 )
 shop_router.register(
+    r"payments-export",
+    ShopViewSet.PaymentExportViewSet,
+    basename="merchant_payments_export",
+)
+shop_router.register(
     r"invoices",
     ShopViewSet.InvoicesViewSet,
     basename="merchant_invoices",
