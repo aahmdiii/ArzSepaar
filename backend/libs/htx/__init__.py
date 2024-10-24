@@ -198,13 +198,16 @@ class HTXAdapter:
         }
 
     def get_withdrawal(self, client_order_id: str) -> dict:
-        endpoint = f"/v1/query/withdraw/{client_order_id}"
+        endpoint = f"/v1/query/withdraw/client-order-id"
         now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        query_params = {"clientOrderId": client_order_id}
 
         signature = self._create_signature(
             "GET",
             endpoint,
             now,
+            query_params,
         )
 
         params = self.params.copy()
@@ -212,6 +215,7 @@ class HTXAdapter:
             "AccessKeyId": self.api_key,
             "Timestamp": now,
             "Signature": signature,
+            **query_params,
         }
 
         try:
@@ -234,7 +238,7 @@ class HTXAdapter:
 
         return {
             "address": data["address"],
-            "from_address": data["from-address"],
+            "from_address": data.get("from-address", ""),
             "order-id": data["client-order-id"],
             "tx_hash": data["tx-hash"],
             "type": data["type"],

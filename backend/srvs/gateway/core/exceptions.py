@@ -374,6 +374,12 @@ class NoManualCollectTransactionFoundError(APIException):
     default_code = "no_manual_transaction_found_error"
 
 
+class NoHTXWithdrawalTransactionFoundError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Withdrawal transaction does not found."
+    default_code = "no_withdrawal_transaction_found_error"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,

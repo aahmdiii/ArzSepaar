@@ -322,14 +322,7 @@ class ConversionUpdateHTXWithdrawIdSerializer(Serializer):
 
 
 class CreateHTXWithdrawSerializer(Serializer):
-    receiver: CharField = CharField(required=True)
-    amount: FloatField = FloatField(required=True)
-    coin: CharField = CharField(required=True)
-    sender: CharField = CharField(required=True)
     hash: CharField = CharField(required=True)
-    time: CharField = CharField(required=True)
-    network_token: CharField = CharField(required=True)
-    fee: FloatField = FloatField(required=True, allow_null=True)
 
 
 class CreateConversionTransferSerializer(Serializer):

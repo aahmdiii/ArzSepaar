@@ -211,6 +211,7 @@ from backend.srvs.gateway.core.exceptions import (
     MultipleDeposit,
     NoDepositError,
     NonFiatMustHaveNetworkError,
+    NoHTXWithdrawalTransactionFoundError,
     OTPNotEnabledException,
     PaymentNotConverted,
     ServiceUnavailable,
@@ -1423,6 +1424,7 @@ class Currency(BaseAbstractModel):
         decimal_places=CRYPTO_DECIMAL_PLACES,
         default=0,
     )
+    htx_withdrawal_fee: FloatField[float] = FloatField(default=0)
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
     popular: BooleanField[bool] = BooleanField(default=False, null=False)
     stable: BooleanField[bool] = BooleanField(default=False, null=False)
@@ -4379,40 +4381,36 @@ class Conversion(TransactionRequest):
             raise PaymentNotConverted(detail="transfer to htx not found")
 
         async_htx.withdraw_and_update_conversion(
-            client_order_id=str(self.pk),
+            client_order_id=self.reference,
             coin_code=self.destination_currency.coin.code,
             network_token=self.destination_currency.network.token_standard,
-            amount=float(self.converted_amount),
+            amount=float(
+                self.converted_amount - self.destination_currency.htx_withdrawal_fee
+            ),
             address=self.destination_currency.network.hot_wallet,
         )
 
     def verify_htx_withdraw(self: Self):
-        async_htx.verify_withdraw(client_order_id=str(self.pk))
+        async_htx.verify_withdraw(client_order_id=self.reference)
 
-    def create_htx_withdraw(
-        self,
-        receiver: str,
-        amount: float,
-        coin: str,
-        sender: str,
-        hash_: str,
-        time: int,
-        network_token: str,
-        fee: float,
-    ):
-        currency: Currency = Currency.objects.get(
-            coin__code=coin,
-            network__token_standard=network_token,
-        )
+    def create_htx_withdraw(self, hash: str):
+        blockchain_client: BlockchainClient = self.destination_currency.blockchain_client
+        transactions: list = blockchain_client.get_transaction(hash)
+        if not transactions:
+            raise NoHTXWithdrawalTransactionFoundError
+
+        transaction: dict = transactions[0]
+
+        currency: Currency = Currency.objects.get(name=transaction["currency"])
 
         transaction: Transaction = Transaction()
-        transaction.sender = sender
-        transaction.receiver = receiver
+        transaction.sender = transaction["sender"]
+        transaction.receiver = transaction["receiver"]
         transaction.currency = currency
-        transaction.amount = int(amount * 10**currency.coin.decimals)
-        transaction.fee = int(fee * 10**currency.coin.decimals)
-        transaction.transaction_hash = hash_
-        transaction.block_date = datetime.fromtimestamp(time)
+        transaction.amount = transaction["currency"]
+        transaction.fee = transaction["fee"]
+        transaction.transaction_hash = hash
+        transaction.block_date = datetime.fromtimestamp(transaction["time"])
         transaction.type = Transaction.Type.HTX_WITHDRAW
         transaction.transaction_request = self
         transaction.save()

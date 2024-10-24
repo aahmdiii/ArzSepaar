@@ -395,16 +395,7 @@ class ConversionViewSet(ModelViewSet):
         validated_data = serializer.validated_data
 
         conversion: Conversion = Conversion.objects.get(pk=pk)
-        conversion.create_htx_withdraw(
-            receiver=validated_data["receiver"],
-            amount=validated_data["amount"],
-            coin=validated_data["coin"],
-            sender=validated_data["sender"],
-            hash_=validated_data["hash"],
-            time=validated_data["time"],
-            network_token=validated_data["network_token"],
-            fee=validated_data["fee"],
-        )
+        conversion.create_htx_withdraw(hash=validated_data["hash"])
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     @action(

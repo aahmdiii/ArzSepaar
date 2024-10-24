@@ -149,27 +149,28 @@ services:
     ports:
       - "127.0.0.1:3000:80"
     profiles: [ "full", "basic" ]
-  binance-api:
+  htx-api:
     <<: *common
-    image: ${REGISTRY_URL}/binance-api:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/htx-api:${DEV_IMAGE_TAG}
     environment:
-      - API_KEY=${BINANCE_API_KEY?}
-      - SECRET_KEY=${BINANCE_SECRET_KEY?}
-      - TEST_API_KEY=${BINANCE_TEST_API_KEY}
-      - TEST_SECRET_KEY=${BINANCE_TEST_SECRET_KEY}
-      - AVAILABLE_CURRENCIES="BTCUSDT"
+      - API_KEY=${HTX_API_KEY?}
+      - API_SECRET=${HTX_API_SECRET?}
+      - HTX_ACCOUNT_ID=${HTX_ACCOUNT_ID?}
     profiles: [ "full" ]
-  binance-requestor:
+  htx-requestor:
     <<: *common
-    image: ${REGISTRY_URL}/binance-requestor:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/htx-requestor:${DEV_IMAGE_TAG}
     environment:
-      - BINANCE_API_URL=http://binance-api
+      - BINANCE_API_URL=http://htx-api
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BINANCE_REQUESTS_QUEUE=binance-requests
+      - HTX_REQUESTS_QUEUE=htx-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests
+      - VERIFY_DELAY=${VERIFY_DELAY:-60}
+      - ORDER_DELAY=${ORDER_DELAY:-60}
+      - WITHDRAW_DELAY=${WITHDRAW_DELAY:-30}
     depends_on:
       - rabbit
-      - binance-api
+      - htx-api
     profiles: [ "full" ]
   crystal-api:
     <<: *common
@@ -288,6 +289,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   gateway-public:
     <<: *gateway
@@ -360,6 +363,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   gateway-merchant:
     <<: *gateway
@@ -438,6 +443,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   gateway-support:
     <<: *gateway
@@ -514,6 +521,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   gateway-admin:
     <<: *gateway
@@ -588,6 +597,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   gateway-auth:
     <<: *gateway
@@ -667,6 +678,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   gateway-doc:
     <<: *gateway
@@ -736,6 +749,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   gateway-migrate:
     <<: *gateway
@@ -804,6 +819,8 @@ services:
       - ENABLE_DEBUG_TOOLBAR=${ENABLE_DEBUG_TOOLBAR:-false}
       - TROUBLESHOOT_MINIMUM_TIMELIMIT=${TROUBLESHOOT_MINIMUM_TIMELIMIT:-7200}
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
+      - HTX_API_URL=${HTX_API_URL:-http://htx-api}
+      - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
     profiles: [ "full", "basic" ]
   btc-api:
     <<: *blockchain-api

@@ -482,10 +482,15 @@ class AsyncGatewayClient:
         )
 
     def create_htx_withdraw(self: Self, transaction: dict) -> None:
+        payload = {
+            "hash": transaction["hash"],
+            "conversion_id": transaction["conversion_id"],
+        }
+
         self.rabbit.publish(
             {
                 "function": "create_htx_withdraw",
-                "payload": transaction,
+                "payload": payload,
             },
         )
 

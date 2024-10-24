@@ -96,17 +96,30 @@ def callback(request):
             log.info(f"sleep {VERIFY_DELAY} for verify withdraw")
             sleep(VERIFY_DELAY)
 
-            result = htx.get_withdrawal(client_order_id=payload["client_order_id"])
-            log.info(f"retrieve htx withdrawal data {result}")
+            client_order_id = payload["client_order_id"]
+
+            withdrawal_tx_hash = None
+            for _ in range(5):
+                result = htx.get_withdrawal(client_order_id=client_order_id)
+
+                state = result["state"]
+                tx_hash = result["tx_hash"]
+
+                if state == "confirmed" and tx_hash is not None:
+                    withdrawal_tx_hash = result["tx_hash"]
+                elif state == "canceled":
+                    log.info(f"withdrawal is canceled: {client_order_id}")
+                    return
+
+                if withdrawal_tx_hash is not None:
+                    break
+
+            if withdrawal_tx_hash is None:
+                log.info(f"withdrawal is not confirmed yet: {client_order_id}")
+                return
+
             transaction = {
-                "receiver": result["address"],
-                "amount": result["amount"],
-                "coin": result["currency"],
-                "sender": result["from_address"],
-                "hash": result["tx_hash"],
-                "time": result["time"],
-                "network_token": result["network_token"],
-                "fee": result["fee"],
+                "hash": withdrawal_tx_hash,
                 "conversion_id": payload["client_order_id"],
             }
             gateway.create_htx_withdraw(transaction)

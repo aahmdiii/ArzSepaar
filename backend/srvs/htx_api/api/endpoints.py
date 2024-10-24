@@ -1,3 +1,5 @@
+import decimal
+
 from starlette.requests import (
     Request,
 )
@@ -19,7 +21,6 @@ from backend.srvs.htx_api.api.models import (
     OrderValidator,
     GetOrderValidator,
 )
-from backend.srvs.htx_api.api.utils import htx_quantize
 from backend.srvs.htx_api.settings import (
     API_KEY,
     BASE_URL,
@@ -118,7 +119,7 @@ async def convert(request: Request) -> Response:
             validated.destination_coin,
         ).lower()
 
-        amount = htx_quantize(origin_coin, validated.amount)
+        amount = validated.amount
 
         if origin_coin == "usdt":
             htx.order(
@@ -169,7 +170,11 @@ async def convert(request: Request) -> Response:
             )
             log.info(message)
 
-            order_filled_amount = htx_quantize("usdt", amount - fee)
+            order_filled_amount = decimal.Decimal(amount - fee)
+            order_filled_amount = order_filled_amount.quantize(
+                decimal.Decimal("0.00000001"),
+                rounding=decimal.ROUND_DOWN,
+            )
 
             htx.order(
                 symbol=f"{destination_coin}usdt",
