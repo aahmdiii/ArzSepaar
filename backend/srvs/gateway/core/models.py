@@ -192,7 +192,6 @@ from backend.srvs.gateway.core.exceptions import (
     Duplicate,
     DuplicateSubscriptionCustomerException,
     DuplicateTransaction,
-    DustManualCollectTransactionError,
     DustTransaction,
     FiatMustNotHaveNetworkError,
     FixedRateRequiredError,
@@ -3267,7 +3266,6 @@ class Payment(TransactionRequest):
 
         return payment
 
-    @db_transaction.atomic
     def manual_collect(self: Self, tx_hash: str, extra_fee: int):
         txs_info = self.blockchain_client.get_transaction(tx_hash)
 
@@ -3297,11 +3295,6 @@ class Payment(TransactionRequest):
                 self.method = TransactionRequest.Method.MANUAL
                 self.expired_at = None
                 self.extra_fee = extra_fee * (10**self.currency.coin.decimals)
-                self.fee = 0
-
-                if self.extra_fee + self.commission > transaction.amount:
-                    raise DustManualCollectTransactionError
-
                 self.save()
 
                 return transaction
@@ -4935,6 +4928,12 @@ class Block(BaseAbstractModel):
                             if tx["height"] == transaction_.height:
                                 if not payment.fixed_rate:
                                     payment.fee = payment.real_fee
+
+                                if transaction_.type == Transaction.Type.MANUAL_COLLECT:
+                                    payment.fee = (
+                                        payment.currency.calculated_fee
+                                        + payment.extra_fee
+                                    )
 
                                 payment.extract_internal_transactions()
                             else:
