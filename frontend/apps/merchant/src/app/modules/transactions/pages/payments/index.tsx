@@ -181,6 +181,9 @@ const Payments: FC = () => {
     useMutation(transactions.useGetPaymentsForExport);
 
   const [excelData, setExcelData] = useState();
+  const formatAmount = (amount:string, coinCode:string, networkTokenStandard:string):string => {
+    return `${amount} ${changeCoinCode(coinCode)}${networkTokenStandard ? ` (${networkTokenStandard})` : ''}`;
+  };
   const downloadExcel = () => {
     getPaymentForExportExcel(
       {
@@ -205,16 +208,18 @@ const Payments: FC = () => {
       {
         onSuccess: (data) => {
           const excelData = data.data.results.map((item: any) => {
+            const formattedReceivedAmount = formatAmount(item.received_amount, item.coin_code, item.network_token_standard);
             return {
               ...item,
-              amount: item.amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              received_amount: item.received_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              outcome_amount: item.outcome_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              commission: item.commission + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              fee: item.fee + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              created_at: moment(item.created_at).format(
-                'DD MMM YYYY, hh:mm a'
-              ),
+              amount: formatAmount(item.amount, item.coin_code, item.network_token_standard),
+              received_amount: formattedReceivedAmount,
+              outcome_amount: formatAmount(item.outcome_amount, item.coin_code, item.network_token_standard),
+              commission: formatAmount(item.commission, item.coin_code, item.network_token_standard),
+              fee: formatAmount(item.fee, item.coin_code, item.network_token_standard),
+              order_description: item.order_description ? item.order_description : '-',
+              network_explorer_url: item.network_explorer_url ? item.network_explorer_url : '-',
+              invoice_amount: `${item.invoice_amount || 0}`,
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
             };
           });
           setExcelData(excelData);
@@ -250,18 +255,17 @@ const Payments: FC = () => {
         onSuccess: (data) => {
           const pdfData = data.data.results.map((item: any) => {
             return {
-              ...item,
-              amount: item.amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              received_amount: item.received_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              outcome_amount: item.outcome_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              commission: item.commission + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              fee: item.fee + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              created_at: moment(item.created_at).format(
-                'DD MMM YYYY, hh:mm a'
-              ),
-              modified_at: moment(item.modified_at).format(
-                'DD MMM YYYY, hh:mm a'
-              ),
+              reference: item.reference,
+              amount: formatAmount(item.amount, item.coin_code, item.network_token_standard),
+              received_amount: formatAmount(item.received_amount, item.coin_code, item.network_token_standard),
+              outcome_amount: formatAmount(item.outcome_amount, item.coin_code, item.network_token_standard),
+              commission: formatAmount(item.commission, item.coin_code, item.network_token_standard),
+              fee: formatAmount(item.fee, item.coin_code, item.network_token_standard),
+              invoice_amount: `${item.invoice_amount || 0}`,
+              order_description: item.order_description ? item.order_description : '-',
+              network_explorer_url: item.network_explorer_url ? item.network_explorer_url : '-',
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a')
             };
           });
           setDataDownloadPdf(pdfData);
