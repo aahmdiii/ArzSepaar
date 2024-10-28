@@ -716,6 +716,16 @@ class ShopViewSet(
         serializer_class = PaymentExportSerializer
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
+            "preliminary_transaction__reference": ["exact"],
+            "preliminary_transaction__id": ["exact"],
+            "reference": ["icontains"],
+            "wallet__address": ["icontains"],
+            "order_id": ["icontains"],
+            "transactions__transaction_hash": ["icontains"],
+            "status": ["exact", "in"],
+            "currency__name": ["exact"],
+            "fixed_rate": ["exact"],
+            "fee_paid_by_user": ["exact"],
             "created_at": ["gt", "lt"],
             "modified_at": ["gt", "lt"],
         }
