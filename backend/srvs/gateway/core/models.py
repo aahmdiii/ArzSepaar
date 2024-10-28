@@ -3757,7 +3757,7 @@ class Payment(TransactionRequest):
 
             # handle triggering for smart contract deposits after manual fixing
             # we can't save their deposit, so we must trigger manual collect for them
-            if transaction_type != TransactionType.DEPOSIT:
+            if transaction_type != Transaction.Type.DEPOSIT:
                 deposit_transaction = Transaction.objects.filter(
                     transaction_request_id=self.id,
                     type=Transaction.Type.DEPOSIT,
