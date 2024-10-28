@@ -206,7 +206,6 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidKYC,
     InvalidPaymentCurrencyError,
     InvalidPaymentStatus,
-    InvalidShopWalletForWithdrawalError,
     InvalidTransactionHash,
     MultipleDeposit,
     NoDepositError,
@@ -4038,16 +4037,6 @@ class Withdrawal(TransactionRequest):
                     )
             else:
                 raise ValueError("invalid type")
-
-            address = self.address
-            shop_wallet: ShopWallet = ShopWallet.objects.filter(
-                address=address,
-                shop=self.preliminary_transaction.shop,
-                currency=self.currency,
-            ).first()
-
-            if not shop_wallet:
-                raise InvalidShopWalletForWithdrawalError
 
             self.fee = self.currency.calculated_fee
             self.commission = 0

@@ -39,6 +39,7 @@ from typing_extensions import (
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
     DuplicateSubscriptionCustomerException,
+    InvalidShopWalletForWithdrawalError,
     SelfUserNotAllowed,
     UserDoesNotExist,
 )
@@ -777,6 +778,21 @@ class WithdrawalSerializerWithOTP(WithdrawalSerializer, WithOTPSerializer):
             *BaseWithdrawalSerializer.Meta.fields,
             *WithOTPSerializer.Meta.fields,
         ]
+
+    @db_transaction.atomic
+    def create(self: Self, validated_data):
+        instance = super().create(validated_data)
+
+        shop_wallet: ShopWallet = ShopWallet.objects.filter(
+            address=instance.address,
+            shop=instance.preliminary_transaction.shop,
+            currency=instance.currency,
+        ).first()
+
+        if not shop_wallet:
+            raise InvalidShopWalletForWithdrawalError
+
+        return instance
 
 
 class AffiliateWithdrawalSerializer(
