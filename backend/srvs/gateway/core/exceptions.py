@@ -368,6 +368,12 @@ class NonFiatMustHaveNetworkError(APIException):
     default_code = "non_fiat_must_have_network"
 
 
+class DustManualCollectTransactionError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Entered extra fee makes this transaction dust."
+    default_code = "dust_manual_collect_transaction"
+
+
 class NoManualCollectTransactionFoundError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Manual transaction does not found error."
