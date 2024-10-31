@@ -228,7 +228,7 @@ class ConversionSerializer(BaseSerializer):
             "currency",
             "converted",
             "converted_amount",
-            "binance_withdraw_id",
+            "htx_withdraw_id",
             "destination_currency",
             "transfer_transaction",
             "amount",

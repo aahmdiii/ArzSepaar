@@ -696,11 +696,6 @@ class BaseWithdrawalSerializer(BaseSerializer):
         source="currency.network.explorer_url",
         read_only=True,
     )
-    note: CharField = CharField(
-        max_length=1000,
-        required=False,
-        allow_blank=True,
-    )
     shop: UUIDField = UUIDField(
         source="preliminary_transaction.shop",
         read_only=True,
@@ -737,7 +732,6 @@ class BaseWithdrawalSerializer(BaseSerializer):
             "transaction_hash",
             "network_explorer_url",
             "status",
-            "note",
             "fee",
             "commission",
         ]
@@ -773,10 +767,17 @@ class WithdrawalSerializer(BaseWithdrawalSerializer):
 
 
 class WithdrawalSerializerWithOTP(WithdrawalSerializer, WithOTPSerializer):
+    note: CharField = CharField(
+        max_length=1000,
+        required=False,
+        allow_blank=True,
+    )
+
     class Meta(BaseWithdrawalSerializer.Meta):
         fields = [
             *BaseWithdrawalSerializer.Meta.fields,
             *WithOTPSerializer.Meta.fields,
+            "note",
         ]
 
     @db_transaction.atomic
