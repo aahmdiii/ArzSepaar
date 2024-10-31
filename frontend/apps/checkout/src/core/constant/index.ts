@@ -27,6 +27,7 @@ export const listTabsInvoice: InvoiceTabType[] = [
 export const initialInvoice: IInvoice = {
   id: '',
   amount: 0,
+  amount_value: 0,
   currency: '',
   shop_name: '',
   shop_active: true,

@@ -17,7 +17,7 @@ import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 const ReferralTable: FC = () => {
   const { currentShop } = useShopContext();
   const [referralData, setReferralData] = useState<IReferralTable[]>();
-  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const [columnExcel, setColumnExcel] = useState<{ [key:string]: string }[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);

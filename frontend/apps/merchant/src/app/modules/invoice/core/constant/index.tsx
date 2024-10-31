@@ -133,7 +133,6 @@ export const excelTemplate = [
   {
     currency:'USDTTRC20',
     address: 'TUivsSe6HwsRShfvNscryGkyVDSbr3NVG4',
-    memo: '715270187',
     amount: '2728.02',
   },
 ];
@@ -148,11 +147,6 @@ export const columnsExcel= [
     header: "Address",
     key: "address",
     width: 100,
-  },
-  {
-    header: "Memo",
-    key: "memo",
-    width: 40,
   },
   {
     header: "Amount",
@@ -174,14 +168,9 @@ export const dataHeaderTableMassPayout: IHeaderCell[] = [
     textAlign: 'left',
   },
   {
-    id: 'memo',
-    label: 'massWithdrawal.memo',
-    textAlign: 'left',
-  },
-  {
     id: 'amount',
     label: 'global.amount',
-    textAlign: 'right',
+    textAlign: 'left',
   },
 ];
 export const dataHeaderTableCreateSubscription: IHeaderCell[] = [

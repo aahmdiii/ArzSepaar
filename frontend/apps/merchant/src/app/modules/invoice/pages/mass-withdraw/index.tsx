@@ -22,6 +22,7 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import moment from 'moment/moment';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
+import formatExcelData from '@merchant/app/modules/invoice/pages/mass-withdraw/hooks/useExcelData';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -49,7 +50,7 @@ const MassPayouts: FC = () => {
     created_at__lt: '',
   });
   const [totalCount, setTotalCount] = useState(0);
-  const [ columnExcel, setColumnExcel ] = useState<object[]>([]);
+  const [columnExcel, setColumnExcel] = useState<{ [key:string]: string }[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel } );
   const {
     mutate: getMassWithdrawal,
@@ -64,7 +65,7 @@ const MassPayouts: FC = () => {
         onSuccess: ({ data }) => {
           setMassWithdrawalList(data.results);
           if (data.count > 0) {
-            createColumn(data.results[0]);
+            createColumn(formatExcelData(data.results)[0]);
           }
           if (data) {
             setPageCount(Math.ceil(data.count / 10));
@@ -169,13 +170,7 @@ const MassPayouts: FC = () => {
       },
       {
         onSuccess: (data) => {
-          const excelData = data.data.results.map((item:any) => {
-            return ({
-              ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-            })
-          });
-          setExcelData(excelData);
+          setExcelData(formatExcelData(data?.data?.results));
         },
       }
     );
@@ -199,7 +194,8 @@ const MassPayouts: FC = () => {
           const pdfData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at).utc().format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.created_at).utc().format('DD MMM YYYY, hh:mm a'),
             })
           });
           setDataDownloadPdf(pdfData);

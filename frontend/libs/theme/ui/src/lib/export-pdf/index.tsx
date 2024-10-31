@@ -28,10 +28,7 @@ const ExportPdf: FC<IExportPDF> = ({
     });
     doc.setFontSize(12);
     doc.text('', 0, 0);
-    const removeExtraColumn = ['deposit_hash', 'network_token_standard', 'coin_code', 'preliminary_reference', 'preliminary_model'];
-    const columns = Object.keys(data[0]).filter(
-      key => !removeExtraColumn.includes(key)
-    );
+    const columns = Object.keys(data[0]);
     const rows = data.map((item: any) => Object.values(item));
     const styles = {};
     const headStyles = {

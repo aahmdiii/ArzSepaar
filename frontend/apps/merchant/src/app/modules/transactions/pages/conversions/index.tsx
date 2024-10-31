@@ -29,7 +29,7 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
 const Conversions: FC = () => {
   const { currentShop } = useShopContext();
   const [isShowDatePickerAllTime, setShowDatePickerAllTime] = useState(true);
-  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const [columnExcel, setColumnExcel] = useState<{ [key:string]: string }[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [fieldInput, setFieldInput] = useState({
     status: '',

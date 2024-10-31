@@ -56,7 +56,7 @@ const Payments: FC = () => {
   const { t } = useTranslation();
   const { currentShop } = useShopContext();
   const [paymentList, setPaymentList] = useState<IPaymentTable[]>([]);
-  const [columnExcel, setColumnExcel] = useState<object[]>([]);
+  const [columnExcel, setColumnExcel] = useState<{ [key:string]: string }[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel });
   const [fieldInput, setFieldInput] = useState<IFieldInput>({
     reference__icontains: '',
@@ -76,17 +76,13 @@ const Payments: FC = () => {
   const [countPage, setCountPage] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
+  const removeExtraColumn = ['id', 'network_token_standard', 'coin_code', 'network_explorer_url', 'deposit_block_date', 'network_name', 'coin_name','preliminary_reference', 'preliminary_model', 'success_url', 'cancel_url'];
   const {
     mutate: getTransactions,
     isLoading: loadingData,
     data,
   } = useMutation(transactions.useGetPayments);
 
-  const {
-    mutate: getTransactionsForExport,
-    isLoading: loadingDataForExport,
-    data: dataForExport,
-  } = useMutation(transactions.useGetPaymentsForExport);
   const { mutate: getCurrencies } = useMutation(
     transactions.useGetCurrenciesShop
   );
@@ -195,7 +191,7 @@ const Payments: FC = () => {
           transactions__transaction_hash__icontains:
             fieldInput.transactions__transaction_hash__icontains,
           wallet__address__icontains: fieldInput.wallet__address__icontains,
-          status_in: fieldInput.status__in.join(','),
+          status__in: fieldInput.status__in.join(','),
           fixed_rate: fieldInput.fixed_rate,
           currency__name: fieldInput.currency__name,
           fee_paid_by_user: fieldInput.fee_paid_by_user,
@@ -211,15 +207,10 @@ const Payments: FC = () => {
             const formattedReceivedAmount = formatAmount(item.received_amount, item.coin_code, item.network_token_standard);
             return {
               ...item,
-              amount: formatAmount(item.amount, item.coin_code, item.network_token_standard),
-              received_amount: formattedReceivedAmount,
-              outcome_amount: formatAmount(item.outcome_amount, item.coin_code, item.network_token_standard),
-              commission: formatAmount(item.commission, item.coin_code, item.network_token_standard),
-              fee: formatAmount(item.fee, item.coin_code, item.network_token_standard),
               order_description: item.order_description ? item.order_description : '-',
-              network_explorer_url: item.network_explorer_url ? item.network_explorer_url : '-',
               invoice_amount: `${item.invoice_amount || 0}`,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at).utc(true).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).utc(true).format('DD MMM YYYY, hh:mm a')
             };
           });
           setExcelData(excelData);
@@ -241,7 +232,7 @@ const Payments: FC = () => {
           transactions__transaction_hash__icontains:
             fieldInput.transactions__transaction_hash__icontains,
           wallet__address__icontains: fieldInput.wallet__address__icontains,
-          status_in: fieldInput.status__in.join(','),
+          status__in: fieldInput.status__in.join(','),
           fixed_rate: fieldInput.fixed_rate,
           currency__name: fieldInput.currency__name,
           fee_paid_by_user: fieldInput.fee_paid_by_user,
@@ -254,18 +245,17 @@ const Payments: FC = () => {
       {
         onSuccess: (data) => {
           const pdfData = data.data.results.map((item: any) => {
+            const filteredItem = Object.keys(item).reduce((acc: any, key: string) => {
+              if (!removeExtraColumn.includes(key)) {
+                acc[key] = item[key];
+              }
+              return acc;
+            }, {});
             return {
-              reference: item.reference,
-              amount: formatAmount(item.amount, item.coin_code, item.network_token_standard),
-              received_amount: formatAmount(item.received_amount, item.coin_code, item.network_token_standard),
-              outcome_amount: formatAmount(item.outcome_amount, item.coin_code, item.network_token_standard),
-              commission: formatAmount(item.commission, item.coin_code, item.network_token_standard),
-              fee: formatAmount(item.fee, item.coin_code, item.network_token_standard),
-              invoice_amount: `${item.invoice_amount || 0}`,
+              ...filteredItem,
               order_description: item.order_description ? item.order_description : '-',
-              network_explorer_url: item.network_explorer_url ? item.network_explorer_url : '-',
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a')
+              created_at: moment(item.created_at).utc(true).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).utc(true).format('DD MMM YYYY, hh:mm a')
             };
           });
           setDataDownloadPdf(pdfData);
@@ -304,6 +294,12 @@ const Payments: FC = () => {
     }));
   };
 
+  useEffect(() => {
+    const filteredColumns = columnExcel.filter((itemColumn) =>
+      !removeExtraColumn.includes(itemColumn.key)
+    );
+    setColumnExcel(filteredColumns);
+  }, [columnExcel]);
   return (
     <Box>
       <StyledContainer>
