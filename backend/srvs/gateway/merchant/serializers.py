@@ -250,7 +250,7 @@ class ShopCurrencySerializer(BaseSerializer):
     coin_code = ReadOnlyField(source="currency.coin.code")
     popular = CharField(source="currency.popular", read_only=True)
     stable = CharField(source="currency.stable", read_only=True)
-    fiat = CharField(source="currency.fiat", read_only=True)
+    fiat = BooleanField(source="currency.fiat", read_only=True)
     fee = DecimalField(
         source="currency.standard_fee",
         max_digits=PRICE_MAX_DIGITS,
