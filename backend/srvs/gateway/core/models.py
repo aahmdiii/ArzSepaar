@@ -510,6 +510,15 @@ class PaymentQuerySet(QuerySet):
             ),
         )
 
+    def annotate_standard_value(self: Self) -> QuerySet:
+        return super().annotate(
+            standard_value=(
+                F("amount") * F("currency__coin__price") /
+                (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS))
+                 )
+            ),
+        )
+
     def annotate_invoice_standard_amount(self: Self) -> QuerySet:
         return super().annotate(
             invoice_standard_amount_=(
@@ -2438,6 +2447,10 @@ class Invoice(PreliminaryTransaction):
     def standard_amount(self: Self) -> float:
         return float(self.amount / (10**self.currency.coin.decimals))
 
+    @property
+    def standard_amount_value(self: Self) -> float:
+        return Decimal(self.standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
+
     @staticmethod
     def generate_mock(shop: Shop) -> Invoice:
         invoice: Invoice = Invoice()
@@ -2539,6 +2552,10 @@ class Subscription(PreliminaryTransaction):
     @property
     def standard_amount(self: Self) -> float:
         return float(self.amount / (10**self.currency.coin.decimals))
+
+    @property
+    def standard_amount_value(self: Self) -> float:
+        return Decimal(self.standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
 
     @property
     def customers(self: Self) -> QuerySet:
@@ -3013,6 +3030,14 @@ class Payment(TransactionRequest):
         )
 
         return received_amount
+
+    @property
+    def standard_amount_value(self: Self) -> float:
+        standard_amount = self.standardize_crypto(
+            self.amount,
+        )
+
+        return Decimal(standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
 
     @property
     def standard_outcome_amount(self: Self) -> float:

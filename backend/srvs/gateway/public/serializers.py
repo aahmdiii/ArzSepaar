@@ -103,11 +103,19 @@ class InvoiceSerializer(BaseInvoiceSerializer, BaseShopInfoSerializer):
         decimal_places=ROUND_DECIMAL,
         normalize_output=True,
     )
+    amount_value: DecimalField = DecimalField(
+        source="standard_amount_value",
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
+    )
 
     class Meta(BaseInvoiceSerializer.Meta):
         fields = [
             *BaseInvoiceSerializer.Meta.fields,
             *BaseShopInfoSerializer.Meta.fields,
+            "amount_value",
         ]
 
 
@@ -454,6 +462,12 @@ class PaymentSerializer(BaseSerializer):
         max_digits=CRYPTO_MAX_DIGITS,
         normalize_output=True,
     )
+    amount_value: DecimalField = DecimalField(
+        source="standard_amount_value",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        normalize_output=True,
+    )
     currency: CharField = CharField(source="currency.name", read_only=True)
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
@@ -478,6 +492,7 @@ class PaymentSerializer(BaseSerializer):
             "order_description",
             "status",
             "amount",
+            "amount_value",
             "currency",
             "network_name",
             "network_token_standard",
@@ -579,6 +594,13 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         source="subscription.active",
         read_only=True,
     )
+    amount_value: DecimalField = DecimalField(
+        source="subscription.standard_amount_value",
+        read_only=True,
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        normalize_output=True,
+    )
 
     class Meta:
         model = SubscriptionCustomer
@@ -588,6 +610,7 @@ class SubscriptionCustomerSerializer(BaseSerializer):
             "shop_active",
             "shop_currencies",
             "amount",
+            "amount_value",
             "currency",
             "network_token_standard",
             "coin_name",
