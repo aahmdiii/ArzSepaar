@@ -540,6 +540,12 @@ class PaymentExportSerializer(BasePaymentSerializer):
         read_only=True,
         normalize_output=True,
     )
+    rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
 
     class Meta:
         model = Payment
@@ -561,6 +567,7 @@ class PaymentExportSerializer(BasePaymentSerializer):
             "deposit_hash",
             "fee",
             "commission",
+            "rate",
             "invoice_amount",
             "invoice_network_token_standard",
             "invoice_coin_code"
