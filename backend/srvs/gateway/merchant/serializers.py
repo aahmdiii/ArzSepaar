@@ -496,6 +496,7 @@ class PaymentExportSerializer(BasePaymentSerializer):
     invoice_network_token_standard = ReadOnlyField(source="invoice_network_token_standard_")
     coin_code = ReadOnlyField(source="coin_code_")
     invoice_coin_code = ReadOnlyField(source="invoice_coin_code_")
+    currency_name = ReadOnlyField()
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
@@ -558,19 +559,20 @@ class PaymentExportSerializer(BasePaymentSerializer):
             "address",
             "network_token_standard",
             "coin_code",
+            "currency_name",
             "amount",
             "received_amount",
             "outcome_amount",
+            "rate",
+            "fee",
+            "commission",
+            "invoice_amount",
             "fixed_rate",
             "fee_paid_by_user",
             "commission_paid_by_user",
             "deposit_hash",
-            "fee",
-            "commission",
-            "rate",
-            "invoice_amount",
             "invoice_network_token_standard",
-            "invoice_coin_code"
+            "invoice_coin_code",
         ]
 
 
