@@ -492,10 +492,6 @@ class PaymentExportSerializer(BasePaymentSerializer):
         normalize_output=True,
         read_only=True,
     )
-    network_token_standard = ReadOnlyField(source="network_token_standard_")
-    invoice_network_token_standard = ReadOnlyField(source="invoice_network_token_standard_")
-    coin_code = ReadOnlyField(source="coin_code_")
-    invoice_coin_code = ReadOnlyField(source="invoice_coin_code_")
     currency = ReadOnlyField(source="currency_")
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
@@ -551,14 +547,13 @@ class PaymentExportSerializer(BasePaymentSerializer):
     class Meta:
         model = Payment
         fields = [
-            *BaseSerializer.Meta.fields,
+            "created_at",
+            "modified_at",
             "reference",
             "order_id",
             "order_description",
             "status",
             "address",
-            "network_token_standard",
-            "coin_code",
             "currency",
             "amount",
             "received_amount",
@@ -571,8 +566,6 @@ class PaymentExportSerializer(BasePaymentSerializer):
             "fee_paid_by_user",
             "commission_paid_by_user",
             "deposit_hash",
-            "invoice_network_token_standard",
-            "invoice_coin_code",
         ]
 
 
