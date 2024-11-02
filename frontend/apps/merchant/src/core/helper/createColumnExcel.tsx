@@ -4,20 +4,11 @@ type Props = {
   setColumnExcel: React.Dispatch<React.SetStateAction<object[]>>;
 }
 
-const createColumnExcel = ({ setColumnExcel }: Props) => {
-  const createColumn = (columnObject: { [key: string]: any }) => {
+const createColumnExcel = ({ setColumnExcel }: Props ) => {
+  const createColumn = (columnObject: object) => {
     setColumnExcel([]);
-
-    const removeExtraColumn = ['deposit_hash', 'network_token_standard', 'coin_code', 'preliminary_reference', 'preliminary_model'];
     if (columnObject) {
-      const filteredObject = Object.keys(columnObject).reduce((acc, key) => {
-        if (!removeExtraColumn.includes(key)) {
-          acc[key] = columnObject[key];
-        }
-        return acc;
-      }, {} as { [key: string]: any });
-
-      Object.keys(filteredObject).map((item) => {
+      Object.keys(columnObject).map((item) => {
         setColumnExcel((prevState: any) => [
           ...prevState,
           {
@@ -25,11 +16,11 @@ const createColumnExcel = ({ setColumnExcel }: Props) => {
             header: item,
             width: 55
           }
-        ]);
-      });
+        ])
+      })
     }
-  };
-  return { createColumn };
-};
+  }
+  return {createColumn}
+}
 
 export default createColumnExcel;

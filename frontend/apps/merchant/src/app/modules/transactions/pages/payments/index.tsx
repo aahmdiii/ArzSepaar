@@ -94,6 +94,7 @@ const Payments: FC = () => {
   const [currencyList, setCurrencyList] = useState<IOptionItemSelectBox[]>([]);
   const [filterProps, setFilterProps] = useState<any>();
 
+
   const getPaymentsTransactions = (filterParams: object | undefined) => {
     setFilterProps(filterParams);
     getTransactions(
@@ -207,11 +208,6 @@ const Payments: FC = () => {
           const excelData = data.data.results.map((item: any) => {
             return {
               ...item,
-              amount: item.amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              received_amount: item.received_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              outcome_amount: item.outcome_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              commission: item.commission + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              fee: item.fee + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
               created_at: moment(item.created_at).format(
                 'DD MMM YYYY, hh:mm a'
               ),
@@ -248,14 +244,9 @@ const Payments: FC = () => {
       },
       {
         onSuccess: (data) => {
-          const pdfData = data.data.results.map((item: any) => {
+          const pafData = data.data.results.map((item: any) => {
             return {
               ...item,
-              amount: item.amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              received_amount: item.received_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              outcome_amount: item.outcome_amount + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              commission: item.commission + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
-              fee: item.fee + ` ${changeCoinCode(item.coin_code)}` + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
               created_at: moment(item.created_at).format(
                 'DD MMM YYYY, hh:mm a'
               ),
@@ -264,7 +255,7 @@ const Payments: FC = () => {
               ),
             };
           });
-          setDataDownloadPdf(pdfData);
+          setDataDownloadPdf(pafData);
         },
       }
     );
