@@ -209,7 +209,6 @@ const Payments: FC = () => {
               ...item,
               order_description: item.order_description ? item.order_description : '-',
               invoice_amount: `${item.invoice_amount || 0}`,
-              currency: item.coin_code + `(${item.network_token_standard})`,
               created_at: moment(item.created_at).utc(true).format('DD MMM YYYY, hh:mm a'),
               modified_at: moment(item.modified_at).utc(true).format('DD MMM YYYY, hh:mm a')
             };
@@ -254,8 +253,6 @@ const Payments: FC = () => {
             }, {});
             return {
               ...filteredItem,
-              invoice_amount: `${item.invoice_amount || 0}`,
-              currency: item.coin_code + `(${item.network_token_standard})`,
               order_description: item.order_description ? item.order_description : '-',
               created_at: moment(item.created_at).utc(true).format('DD MMM YYYY, hh:mm a'),
               modified_at: moment(item.modified_at).utc(true).format('DD MMM YYYY, hh:mm a')
