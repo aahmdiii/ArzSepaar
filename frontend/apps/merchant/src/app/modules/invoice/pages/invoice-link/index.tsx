@@ -70,7 +70,7 @@ const InvoiceLink: FC = () => {
   });
   const [invoiceList, setInvoiceList] = useState<IInvoiceListDto[]>([]);
   const [pagePaginationCurrent, setPagePaginationCurrent] = useState(1);
-  const [columnExcel, setColumnExcel] = useState<{ [key:string]:string }[]>([]);
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [datePickerState, setDatePickerState] = useState<string[]>([]);
   const {

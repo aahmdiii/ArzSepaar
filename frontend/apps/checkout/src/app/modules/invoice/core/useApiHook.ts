@@ -63,7 +63,6 @@ const useApiHook = ({setUrl, setCurrencies, invoice, setInvoice, setLoadingGener
             const invoiceData = _.pick(data, [
               'id',
               'amount',
-              'amount_value',
               'currency',
               'shop_name',
               'shop_active',

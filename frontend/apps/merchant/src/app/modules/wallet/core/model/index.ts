@@ -8,6 +8,7 @@ export interface IWithdrawalData {
     coin_code: string;
     network_token_standard: string
   };
+  note: string;
 }
 
 export interface IConversionData {

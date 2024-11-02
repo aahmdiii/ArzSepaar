@@ -34,6 +34,7 @@ const Withdrawal: FC = () => {
     address: '',
     amount: 0,
     currency: { name: '', fee: 0, price: 0, coin_code: '', network_token_standard: '' },
+    note: '',
   });
   const [currencyList, setCurrencyList] = useState<IOptionItem[]>([]);
   const [walletList, setWalletList] = useState<IOptionItem[]>([]);
@@ -63,6 +64,7 @@ const Withdrawal: FC = () => {
           address: withdrawData.address,
           amount: withdrawData.amount,
           currency: withdrawData.currency.name,
+          note: withdrawData.note,
           token: event,
         },
       },
@@ -313,6 +315,27 @@ const Withdrawal: FC = () => {
                 <Skeleton variant="text" animation="wave" />
               )}
             </Typography>
+          </Box>
+          <Box marginTop="30px">
+            <Typography
+              variant="largeBold"
+              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            >
+              {t('wallet.note')}
+            </Typography>
+            <Box
+              width="55%"
+              marginTop="10px"
+              sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+            >
+              <TextField
+                variant="outlined"
+                placeholder={t('wallet.noteOptional')}
+                multiline
+                rows={5}
+                onChange={(e) => withdrawDataChange('note', e.target.value)}
+              />
+            </Box>
           </Box>
         </Box>
         <Divider />

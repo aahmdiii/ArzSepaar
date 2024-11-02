@@ -53,8 +53,9 @@ const NewMassPayouts: FC = () => {
           ...prevState,
           {
             currency: item[0].toString(),
-            amount: item[2].toString(),
+            amount: item[3].toString(),
             address: item[1].toString(),
+            note: item[2].toString(),
           },
         ]);
       });

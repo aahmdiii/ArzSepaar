@@ -345,6 +345,27 @@ const WithdrawalReferral: FC = () => {
               )}
             </Typography>
           </Box>
+          <Box marginTop="30px">
+            <Typography
+              variant="largeBold"
+              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            >
+              {t('wallet.note')}
+            </Typography>
+            <Box
+              width="55%"
+              marginTop="10px"
+              sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
+            >
+              <TextField
+                variant="outlined"
+                placeholder={t('wallet.noteOptional')}
+                multiline
+                rows={5}
+                onChange={(e) => withdrawDataChange('note', e.target.value)}
+              />
+            </Box>
+          </Box>
         </Box>
         <Divider />
         <Box padding="15px" display="flex" flexDirection="column">

@@ -16,7 +16,7 @@ import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 const WithdrawalHistory: FC = () => {
   const { currentShop } = useShopContext();
   const [withdrawalData, setWithdrawalData] = useState<IWithdrawalHistory[]>();
-  const [columnExcel, setColumnExcel] = useState<{ [key:string]: string }[]>([]);
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [pageCount, setPageCount] = useState<number>();
   const [page, setPage] = useState(1);

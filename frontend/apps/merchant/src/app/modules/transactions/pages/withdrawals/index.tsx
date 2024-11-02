@@ -28,7 +28,7 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
 
 const Withdrawals: FC = () => {
   const { currentShop } = useShopContext();
-  const [columnExcel, setColumnExcel] = useState<{ [key:string]: string }[]>([]);
+  const [columnExcel, setColumnExcel] = useState<object[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel } );
   const [fieldInput, setFieldInput] = useState({
     status: '',

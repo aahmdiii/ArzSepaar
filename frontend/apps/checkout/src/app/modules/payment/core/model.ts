@@ -30,7 +30,6 @@ export type PaymentInfoType= {
   coin_code: string,
   network_name: string,
   amount: number;
-  amount_value: number;
   due_date: string;
   default_referral_slug?: string;
   network_token_standard: string;

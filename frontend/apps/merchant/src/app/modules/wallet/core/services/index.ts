@@ -12,6 +12,7 @@ export type ParamsWithdrawal = {
     address: string,
     amount: number,
     currency: string,
+    note: string,
     token: string,
   }
 };

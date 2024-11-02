@@ -10,14 +10,13 @@ import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   amount: number;
-  amount_value: number;
   // coin: string;
   // network: string;
   address: string;
   coin_code: string;
   network_token_standard: string
 };
-const SectionTwo: FC<Props> = ({ amount, amount_value, coin_code, address, network_token_standard }) => {
+const SectionTwo: FC<Props> = ({ amount, coin_code, address, network_token_standard }) => {
   const textRef = useRef<HTMLParagraphElement>(null);
   // -------------------- methods -------------------------------
   const handleCopyText = async () => {
@@ -47,14 +46,6 @@ const SectionTwo: FC<Props> = ({ amount, amount_value, coin_code, address, netwo
             {`${amount} ${changeCoinCode(coin_code)}`}
             {network_token_standard ? ` (${network_token_standard})` : ''}
           </span>
-        </Typography>
-        <Typography
-          variant={'xxSmallMedium'}
-          color={'primary.contrastText'}
-          mb={'5px'}
-          sx={{ fontWeight: 400, opacity: 0.68 }}
-        >
-          ~ {amount_value} $
         </Typography>
       </Stack>
       <Stack>

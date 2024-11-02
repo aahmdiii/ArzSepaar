@@ -2,28 +2,21 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { InvoiceOrderButton } from '@checkout/app/styled';
-import React, { FC, useContext } from 'react';
+import React, {FC, useContext} from 'react';
 import Divider from '@mui/material/Divider';
-import { LoadingContext } from '@checkout/core/context/Loading';
+import {LoadingContext} from '@checkout/core/context/Loading';
 import Skeleton from '@mui/material/Skeleton';
-import { Separator } from '@new-zion/theme-ui';
+import {Separator} from '@new-zion/theme-ui';
 import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   shopName: string;
   amount: number;
-  amount_value?: number;
-  currency?: string;
-  coin_code?: string;
+  currency?:string;
+  coin_code?: string
 };
-const OrderDetail: FC<Props> = ({
-  shopName,
-  amount,
-  amount_value,
-  currency,
-  coin_code,
-}) => {
-  const { loading } = useContext(LoadingContext);
+const OrderDetail: FC<Props> = ({ shopName, amount,currency, coin_code }) => {
+  const {loading} = useContext(LoadingContext);
   return (
     <>
       <Stack gap={1} padding={'20px'}>
@@ -45,11 +38,6 @@ const OrderDetail: FC<Props> = ({
             <Typography variant={'xxSmallSemiBold'} sx={{ opacity: 0.68 }}>
               {shopName}
             </Typography>
-            {!loading && (
-              <Typography variant={'xxSmallSemiBold'} sx={{ opacity: 0.68 }}>
-                &nbsp; &nbsp; ~ {amount_value} $
-              </Typography>
-            )}
           </Box>
           {/* <Box display={'flex'} alignItems={'center'} gap={'2px'}>*/}
           {/*  <Typography*/}
@@ -64,11 +52,15 @@ const OrderDetail: FC<Props> = ({
           {/*  </Typography>*/}
           {/* </Box>*/}
         </Box>
-        {loading ? (
+        {loading ?
           <Skeleton width={'400px'} height={'60px'} />
-        ) : (
+          :
           <InvoiceOrderButton>
-            <Box display={'flex'} alignItems={'center'} gap={'30px'}>
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              gap={'30px'}
+            >
               <Typography
                 variant={'xxSmallMedium'}
                 color={'secondary.300'}
@@ -91,7 +83,7 @@ const OrderDetail: FC<Props> = ({
               </Box>
             </Box>
           </InvoiceOrderButton>
-        )}
+        }
       </Stack>
       <Divider />
     </>

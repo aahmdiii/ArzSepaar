@@ -14,6 +14,7 @@ const TableMassPayouts:FC<ITableMassPayouts> = ({cvsList}) => {
             <TableRow key={index}>
               <TableCell align="left" width='15%'>{row.currency}</TableCell>
               <TableCell align="left" width='40%'>{row.address}</TableCell>
+              <TableCell align="left">{row.note}</TableCell>
               <TableCell align="right">{row.amount}</TableCell>
             </TableRow>
           ))}

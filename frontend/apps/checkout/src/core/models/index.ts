@@ -36,7 +36,6 @@ export interface IShopCurrency {
 export interface IInvoice {
   id: string;
   amount: number;
-  amount_value: number;
   currency: string;
   shop_name: string;
   shop_active: boolean;

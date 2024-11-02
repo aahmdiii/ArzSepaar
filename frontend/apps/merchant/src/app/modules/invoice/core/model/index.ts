@@ -91,6 +91,7 @@ export interface IReadExcel {
   currency: string;
   amount: string;
   address: string;
+  note: string;
 }
 
 export interface ICustomer {
@@ -112,6 +113,7 @@ export interface IReadExcel {
 export interface IListCvs {
   currency: string;
   address: string;
+  note: string;
   amount: string;
 }
 
