@@ -81,12 +81,20 @@ const Payments: FC = () => {
     isLoading: loadingData,
     data,
   } = useMutation(transactions.useGetPayments);
+
+  const {
+    mutate: getTransactionsForExport,
+    isLoading: loadingDataForExport,
+    data: dataForExport,
+  } = useMutation(transactions.useGetPaymentsForExport);
   const { mutate: getCurrencies } = useMutation(
     transactions.useGetCurrenciesShop
   );
 
   const [currencyList, setCurrencyList] = useState<IOptionItemSelectBox[]>([]);
   const [filterProps, setFilterProps] = useState<any>();
+
+
   const getPaymentsTransactions = (filterParams: object | undefined) => {
     setFilterProps(filterParams);
     getTransactions(
@@ -169,9 +177,9 @@ const Payments: FC = () => {
   }, [currentShop, currentShop?.id]);
 
   const { mutate: getPaymentForExportExcel, isLoading: isLoadingExcel } =
-    useMutation(transactions.useGetPayments);
+    useMutation(transactions.useGetPaymentsForExport);
   const { mutate: getPaymentForExportPdf, isLoading: isLoadingPdf } =
-    useMutation(transactions.useGetPayments);
+    useMutation(transactions.useGetPaymentsForExport);
 
   const [excelData, setExcelData] = useState();
   const downloadExcel = () => {
