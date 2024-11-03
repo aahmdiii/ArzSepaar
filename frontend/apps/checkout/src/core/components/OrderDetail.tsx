@@ -12,10 +12,11 @@ import { changeCoinCode } from '@new-zion/helper';
 type Props = {
   shopName: string;
   amount: number;
+  amount_value?: number;
   currency?:string;
   coin_code?: string
 };
-const OrderDetail: FC<Props> = ({ shopName, amount,currency, coin_code }) => {
+const OrderDetail: FC<Props> = ({ shopName, amount, amount_value, currency, coin_code }) => {
   const {loading} = useContext(LoadingContext);
   return (
     <>
@@ -37,6 +38,11 @@ const OrderDetail: FC<Props> = ({ shopName, amount,currency, coin_code }) => {
             </Typography>
             <Typography variant={'xxSmallSemiBold'} sx={{ opacity: 0.68 }}>
               {shopName}
+            </Typography>
+            <Typography variant={'xxSmallSemiBold'} sx={{ opacity: 0.68 }}>
+              &nbsp;
+              &nbsp;
+              ~ {amount_value} $
             </Typography>
           </Box>
           {/* <Box display={'flex'} alignItems={'center'} gap={'2px'}>*/}

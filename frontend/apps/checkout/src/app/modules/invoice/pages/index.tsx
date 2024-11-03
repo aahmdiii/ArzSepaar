@@ -51,6 +51,7 @@ const Invoice = () => {
             <OrderDetail
               shopName={invoice.shop_name}
               amount={invoice.amount}
+              amount_value={invoice.amount_value}
               currency={invoice.coin_code}
               coin_code={invoice.network_token_standard}
             />

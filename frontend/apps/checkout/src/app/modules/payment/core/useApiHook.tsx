@@ -75,6 +75,7 @@ const useApiHook = ({paymentInfo, setPaymentInfo, pause}: Props) => {
           />
           <SectionTwo
             amount={paymentInfo.amount}
+            amount_value={paymentInfo.amount_value}
             coin_code={paymentInfo.coin_code}
             address={paymentInfo.address}
             network_token_standard={paymentInfo.network_token_standard}

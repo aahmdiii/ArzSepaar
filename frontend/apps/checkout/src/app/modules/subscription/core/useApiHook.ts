@@ -93,6 +93,7 @@ const useApiHook = ({
             const subscriptionData = _.pick(data, [
               'id',
               'amount',
+              'amount_value',
               'currency',
               'shop_name',
               'shop_active',
