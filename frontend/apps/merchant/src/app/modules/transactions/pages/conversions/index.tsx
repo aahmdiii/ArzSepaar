@@ -12,7 +12,7 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
-import {IGridSection} from '@merchant/app/modules/invoice/core/model';
+import {IGridSection} from '@merchant/app/modules/payment-tools/core/model';
 import moment from 'moment/moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';

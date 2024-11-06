@@ -1,0 +1,33 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import InvoiceTools from './pages';
+import Donation from '@merchant/app/modules/payment-tools/pages/donation';
+import Payments from '@merchant/app/modules/payment-tools/pages/payments';
+import Subscriptions from '@merchant/app/modules/payment-tools/pages/subscribtion';
+import InvoiceLink from '@merchant/app/modules/payment-tools/pages/invoice-link';
+import PosTerminal from '@merchant/app/modules/payment-tools/pages/pos-terminal';
+import MassPayouts from '@merchant/app/modules/payment-tools/pages/mass-withdraw';
+import NewMassPayouts from '@merchant/app/modules/payment-tools/pages/create-mass-withdraw/NewMassPayouts';
+import CreateSubscription from '@merchant/app/modules/payment-tools/pages/subscribtion/components/create-subscription';
+import EditSubscription from '@merchant/app/modules/payment-tools/pages/subscribtion/components/EditSubscription';
+
+const InvoiceRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<InvoiceTools />}>
+        <Route path="/" element={<InvoiceLink />} />
+        <Route path="/donations" element={<Donation />} />
+        <Route path="/subscriptions" element={<Subscriptions />} />
+        <Route path="/pos-terminals" element={<PosTerminal />} />
+        <Route path="/mass-withdrawals" element={<MassPayouts />} />
+      </Route>
+      <Route path="/">
+        <Route path="/invoices/create-invoice" element={<Payments />} />
+        <Route path="/subscriptions/create" element={<CreateSubscription />} />
+        <Route path="/mass-withdrawals/create" element={<NewMassPayouts />} />
+        <Route path="/subscriptions/edit/:id" element={<EditSubscription />} />
+      </Route>
+      <Route path="*" element={<Navigate to={'/error/404'} />} />
+    </Routes>
+  );
+};
+export default InvoiceRoutes;

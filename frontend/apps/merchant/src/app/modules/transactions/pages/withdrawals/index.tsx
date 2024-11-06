@@ -14,7 +14,7 @@ import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import moment from 'moment';
-import {IGridSection} from '@merchant/app/modules/invoice/core/model';
+import {IGridSection} from '@merchant/app/modules/payment-tools/core/model';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 

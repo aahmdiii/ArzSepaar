@@ -1,5 +1,5 @@
 import {ZionTab} from '@new-zion/theme-ui';
-import {IListTabsItem} from '@merchant/app/modules/invoice/core/constant';
+import {IListTabsItem} from '@merchant/app/modules/payment-tools/core/constant';
 import Box from '@mui/material/Box';
 import React, {FC} from 'react';
 

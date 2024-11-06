@@ -22,11 +22,11 @@ import Pagination from '@mui/material/Pagination';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import { IGridSection } from '@merchant/app/modules/invoice/core/model';
 import moment from 'moment';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 import { changeCoinCode } from '@new-zion/helper';
+import { IGridSection } from '@merchant/app/modules/payment-tools/core/model';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -82,11 +82,6 @@ const Payments: FC = () => {
     data,
   } = useMutation(transactions.useGetPayments);
 
-  const {
-    mutate: getTransactionsForExport,
-    isLoading: loadingDataForExport,
-    data: dataForExport,
-  } = useMutation(transactions.useGetPaymentsForExport);
   const { mutate: getCurrencies } = useMutation(
     transactions.useGetCurrenciesShop
   );
@@ -101,10 +96,6 @@ const Payments: FC = () => {
       { id: currentShop?.id, params: filterParams },
       {
         onSuccess: ({ data }) => {
-          setColumnExcel([]);
-          if (data.count > 0) {
-            createColumn(data.results[0]);
-          }
           setPaymentList(data.results);
           setCountPage(data.count);
         },
@@ -205,10 +196,17 @@ const Payments: FC = () => {
       },
       {
         onSuccess: (data) => {
+          setColumnExcel([]);
+          if (data.data.count > 0) {
+            createColumn(data.data.results[0]);
+          }
           const excelData = data.data.results.map((item: any) => {
             return {
               ...item,
-              created_at: moment(item.created_at).format(
+              created_at: moment(item.created_at).utc().format(
+                'DD MMM YYYY, hh:mm a'
+              ),
+              modified_at: moment(item.modified_at).utc().format(
                 'DD MMM YYYY, hh:mm a'
               ),
             };
@@ -244,6 +242,10 @@ const Payments: FC = () => {
       },
       {
         onSuccess: (data) => {
+          setColumnExcel([]);
+          if (data.data.count > 0) {
+            createColumn(data.data.results[0]);
+          }
           const pafData = data.data.results.map((item: any) => {
             return {
               ...item,
