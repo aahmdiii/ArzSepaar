@@ -34,7 +34,7 @@ const BalanceDescription: FC = () => {
             <Button
               variant="outlined"
               onClick={() => navigate('/wallet/convert/')}
-              disabled
+              disabled ={false}
             >
               {t('global.convert')}
             </Button>

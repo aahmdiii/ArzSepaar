@@ -105,26 +105,6 @@ const NewMassPayouts: FC = () => {
           isLine={false}
         >
           <Box py={3}>
-            <Box px={2}>
-              <WarningContainer>
-                <Box display="flex" flexDirection="column">
-                  <Typography variant="xLarge">
-                    {t('global.important')}
-                  </Typography>
-                  <Typography variant="medium">
-                    {t('massWithdrawal.importantDescribe')}
-                    <Typography
-                      variant="smallSemiBold"
-                      color={(theme) =>
-                        (theme.palette.success as ZionColor)['400']
-                      }
-                    >
-                      &nbsp; support@zionpayment.com
-                    </Typography>
-                  </Typography>
-                </Box>
-              </WarningContainer>
-            </Box>
             <Box mt={2} display="flex" flexDirection="column" px={3}>
               <Typography variant="smallSemiBold">
                 {t('massWithdrawal.noticeDescription')}
