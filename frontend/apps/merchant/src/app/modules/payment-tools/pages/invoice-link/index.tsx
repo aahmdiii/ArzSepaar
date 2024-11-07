@@ -144,8 +144,8 @@ const InvoiceLink: FC = () => {
           const invoiceData = data.data.results.map((item:any) => {
               return ({
                 ...item,
-                created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-                modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a')
+                created_at: moment.utc(item.created_at).format('DD MMM YYYY, hh:mm a'),
+                modified_at: moment.utc(item.modified_at).format('DD MMM YYYY, hh:mm a')
               })
           });
           setExcelData(invoiceData);
@@ -174,8 +174,8 @@ const InvoiceLink: FC = () => {
           const pdfData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: moment.utc(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment.utc(item.modified_at).format('DD MMM YYYY, hh:mm a'),
             })
           });
           setDataDownloadPdf(pdfData);

@@ -148,13 +148,13 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {moment(row.modified_at).format('DD MMM YYYY, hh:mm a')}
+              {moment.utc(row.modified_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
+              {moment.utc(row.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"
