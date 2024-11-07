@@ -31,6 +31,7 @@ from rest_framework.response import (
     Response,
 )
 from rest_framework.status import (
+    HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_204_NO_CONTENT,
 )
@@ -142,6 +143,19 @@ class UserViewSet(
         validated_data = serializer.validated_data
         user.contact_us(name=validated_data["name"], phone=validated_data["phone"])
         return Response(status=HTTP_204_NO_CONTENT)
+
+    @action(
+        methods=["patch"],
+        detail=False,
+        serializer_class=UserSerializer,
+        url_path="update",
+    )
+    def update_profile(self: Self, request: Request) -> Response:
+        user: User = self.get_queryset().first()
+        serializer = self.get_serializer(instance=user, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(data=serializer.data, status=HTTP_200_OK)
 
 
 class SessionViewSet(ReadOnlyModelViewSet):

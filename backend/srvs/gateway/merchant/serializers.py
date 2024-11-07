@@ -154,7 +154,7 @@ class DefaultShopSerializer(ShopSerializer):
 
 
 class UserSerializer(ModelSerializer):
-    default_shop: DefaultShopSerializer = DefaultShopSerializer()
+    default_shop: DefaultShopSerializer = DefaultShopSerializer(read_only=True)
     status: CharField = CharField(read_only=True)
 
     class Meta:
@@ -168,6 +168,7 @@ class UserSerializer(ModelSerializer):
             "company",
             "default_shop",
             "status",
+            "timezone_offset",
         ]
         read_only_fields = [
             "id",
@@ -177,6 +178,7 @@ class UserSerializer(ModelSerializer):
             "company",
             "phone",
             "default_shop",
+            "status",
         ]
 
 
