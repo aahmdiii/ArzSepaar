@@ -57,6 +57,7 @@ DISABLE_KYT = settings.API.get("DISABLE_KYT")
 TROUBLESHOOT_MINIMUM_TIMELIMIT = settings.API.get("TROUBLESHOOT_MINIMUM_TIMELIMIT")
 HTX_API_URL = settings.API.get("HTX_API_URL")
 HTX_QUEUE = settings.API.get("HTX_QUEUE")
+DISABLE_CONVERSION = settings.API.get("DISABLE_CONVERSION")
 
 if not hasattr(settings, "SHARED"):
     settings.SHARED = {}

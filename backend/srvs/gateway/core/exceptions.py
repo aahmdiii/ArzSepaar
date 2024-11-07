@@ -386,6 +386,12 @@ class NoHTXWithdrawalTransactionFoundError(APIException):
     default_code = "no_withdrawal_transaction_found_error"
 
 
+class ConversionIsDisabledError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Conversion is disabled."
+    default_code = "conversion_disabled"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,

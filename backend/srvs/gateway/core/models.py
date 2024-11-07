@@ -185,6 +185,7 @@ from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     AlreadyDisapproved,
     AmountTooHigh,
+    ConversionIsDisabledError,
     DepositExistsError,
     DisabledCoin,
     Disapproved,
@@ -232,6 +233,7 @@ from backend.srvs.gateway.core.settings import (
     CRYPTO_DECIMAL_PLACES,
     CRYPTO_MAX_DIGITS,
     CRYSTAL_REQUESTS_QUEUE,
+    DISABLE_CONVERSION,
     DISABLE_KYT,
     HOTWALLET_AUTOWITHDRAW_LIMIT,
     HTX_API_URL,
@@ -4557,6 +4559,9 @@ class Conversion(TransactionRequest):
         return transaction
 
     def save(self: Self, *args, **kwargs):
+        if DISABLE_CONVERSION:
+            raise ConversionIsDisabledError
+
         coin: Coin = self.currency.coin
 
         normalized_amount = (
