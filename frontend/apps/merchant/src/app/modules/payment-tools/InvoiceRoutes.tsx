@@ -21,7 +21,7 @@ const InvoiceRoutes = () => {
         <Route path="/mass-withdrawals" element={<MassPayouts />} />
       </Route>
       <Route path="/">
-        <Route path="/invoices/create-invoice" element={<Payments />} />
+        <Route path="/invoices/create-payment-tools" element={<Payments />} />
         <Route path="/subscriptions/create" element={<CreateSubscription />} />
         <Route path="/mass-withdrawals/create" element={<NewMassPayouts />} />
         <Route path="/subscriptions/edit/:id" element={<EditSubscription />} />

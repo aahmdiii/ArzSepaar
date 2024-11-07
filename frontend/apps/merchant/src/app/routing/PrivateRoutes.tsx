@@ -8,7 +8,7 @@ import { Loading } from '@new-zion/theme-ui';
 
 function PrivateRoutes () {
   const WalletRoutes = lazy(() => import('../modules/wallet/WalletRoutes'));
-  const InvoiceRoutes = lazy(() => import('@merchant/app/modules/payment-tools/InvoiceRoutes'));
+  const InvoiceRoutes = lazy(() => import('../modules/payment-tools/InvoiceRoutes'));
   const AccountRoutes = lazy(() => import('../modules/account/AccountRoutes'));
   const AffiliateRoute = lazy(
     () => import('../modules/affiliate/AffiliateRoute')
