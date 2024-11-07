@@ -357,6 +357,13 @@ EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", 2)
 FACEBOOK_PIXEL_ID = env.str("FACEBOOK_PIXEL_ID", "")
 GOOGLE_ANALYTICS_GTAG_PROPERTY_ID = env.str("GOOGLE_ANALYTICS_GTAG_PROPERTY_ID", "")
 
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": env.str("REDIS_URL", "redis://redis:6379"),
+    }
+}
+
 # Apps
 API = {
     "RABBIT_URL": env.str("RABBIT_URL"),
