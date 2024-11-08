@@ -827,11 +827,7 @@ class User(AbstractUser):
         null=True,
         blank=True,
     )
-    timezone_offset: DecimalField[Decimal] = DecimalField(
-        max_digits=6,
-        decimal_places=4,
-        default=0,
-    )
+    timezone: CharField[str] = CharField(default="UTC", max_length=50)
 
     objects = UserManager()
 

@@ -168,7 +168,7 @@ class UserSerializer(ModelSerializer):
             "company",
             "default_shop",
             "status",
-            "timezone_offset",
+            "timezone",
         ]
         read_only_fields = [
             "id",
