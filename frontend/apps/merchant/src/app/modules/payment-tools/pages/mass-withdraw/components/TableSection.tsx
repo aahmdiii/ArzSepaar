@@ -6,9 +6,9 @@ import { headerMassWithdrawalTableTable } from '../../../core/constant';
 import { IMassWithdrawal } from '../../../core/model';
 import EyeIcon from '/assets/eye.svg';
 import Typography from '@mui/material/Typography';
+import moment from 'moment/moment';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
 import {Separator} from '@new-zion/theme-ui';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 type ListMassWithdrawal = {
   massWithdrawalList: IMassWithdrawal[];
@@ -59,7 +59,7 @@ const TableSection: FC<ListMassWithdrawal> = ({
               </Typography>
             </TableCell>
             <TableCell align="center">
-              {useFormattedDate(row.created_at, 'DD MMM YYYY, hh:mm a')}
+              {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"

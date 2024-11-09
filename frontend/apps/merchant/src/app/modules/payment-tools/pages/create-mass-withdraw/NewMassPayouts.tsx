@@ -72,7 +72,7 @@ const NewMassPayouts: FC = () => {
         },
       },
       {
-        onSuccess: () => {
+        onSuccess: ({ data }) => {
           toast.success('Create mass withdraw');
           setIsOpenModalOtp(false);
           navigate('/payment-tools/mass-withdrawals');

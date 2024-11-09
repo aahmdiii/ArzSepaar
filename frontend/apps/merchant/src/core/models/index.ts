@@ -95,12 +95,6 @@ export interface IUpdateShop {
   };
 }
 
-export interface IUpdateProfile {
-  payload: {
-    timezone?: string
-  }
-}
-
 export interface IGetMembers {
   shopId?: string;
   payload: any;

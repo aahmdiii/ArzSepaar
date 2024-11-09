@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { ZionModal } from '@new-zion/theme-ui';
+import moment from 'moment';
 import {
   IInvoiceListDto,
   IModalWatchTableItem,
@@ -14,7 +15,6 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import {Separator} from '@new-zion/theme-ui';
 import { changeCoinCode } from '@new-zion/helper';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   itemsModal,
@@ -24,7 +24,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   const {t} = useTranslation();
   const showItemsModal = (item: IInvoiceListDto, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
-      return  useFormattedDate(item[typeTitle] as string, 'DD MMM YYYY, hh:mm a');
+      return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
     } else if (typeTitle === 'amount') {
       return Separator(item[typeTitle]) + ' ' + changeCoinCode(item.coin_code) +  ` (${item.network_token_standard ? item.network_token_standard : ''})`;
     } else {

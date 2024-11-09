@@ -11,19 +11,19 @@ import {
   titlesOrderTransactionModal,
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
+import moment from 'moment/moment';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import { Separator } from '@new-zion/theme-ui';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Link from '@mui/material/Link';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve, loading }) => {
   const { t } = useTranslation();
   const showItemsModal = (item: IPaymentTable, typeTitle: string) => {
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
-      return useFormattedDate(item[typeTitle] as string, 'DD MMM YYYY, hh:mm a');
+      return moment(item[typeTitle] as string).format('DD MMM YYYY, hh:mm a');
     } else if (
       typeTitle === 'commission' ||
       typeTitle === 'outcome_amount' ||

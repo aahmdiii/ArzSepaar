@@ -95,6 +95,7 @@ const PaymentStatistics: FC = () => {
   chartList?.map((i) => TotalAmount(i));
   const [datePickerField, setDatePickerField] = useState<string[]>([]);
   const acceptedDatePicker = () => {
+    debugger
     if (datePickerField.length > 0) {
       setIsShowAllTime(false);
       const start = moment(datePickerField[0].toString()).startOf('day').format();

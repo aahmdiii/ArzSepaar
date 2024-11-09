@@ -45,5 +45,4 @@ export interface IProfile {
   popular_enabled: boolean,
   stable_enabled: boolean,
   other_enabled: boolean
-  timezone: string
 }

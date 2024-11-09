@@ -10,6 +10,7 @@ import {
   ISubscriptionInfo,
   ISubscriptions,
 } from '@merchant/app/modules/payment-tools/core/model';
+import moment from 'moment';
 import Skeleton from '@mui/material/Skeleton';
 import { useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
@@ -20,7 +21,6 @@ import {
 import { toast } from 'react-toastify';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import {Separator} from '@new-zion/theme-ui';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IModalReadOnlySubscription {
   setIsOpen: (value: boolean) => void;
@@ -118,7 +118,7 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
                 title[item] === 'global.createdAt'
               ) {
                 if (val !== false && val !== undefined) {
-                  val = useFormattedDate(val, 'D MMM YYYY, hh:mma');
+                  val = moment(val).format('D MMM YYYY, hh:mma');
                 }
               }
               if (title[item] === 'global.active') {

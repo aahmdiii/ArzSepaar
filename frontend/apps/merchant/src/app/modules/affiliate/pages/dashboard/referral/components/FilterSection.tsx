@@ -11,6 +11,7 @@ import {affiliateService} from '@merchant/app/modules/affiliate/core/services';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {level} from '@merchant/app/modules/affiliate/core/constant';
 import {IFilterReferralsSection} from '@merchant/app/modules/affiliate/core/model';
+import moment from 'moment';
 
 export interface IGridContainer {
   children: ReactNode;

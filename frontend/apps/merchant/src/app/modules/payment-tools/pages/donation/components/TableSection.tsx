@@ -14,7 +14,7 @@ import Typography from '@mui/material/Typography';
 import CopyIcon from '/assets/copyMini.svg?url';
 import Box from '@mui/material/Box';
 import {toast} from 'react-toastify';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import moment from 'moment/moment';
 
 type DonationLinkProps = {
   listDonationLink?: IListDonationLink[];
@@ -112,7 +112,7 @@ const TableSection: FC<DonationLinkProps> = ({
               align="center"
               sx={{display: isMini ? 'none' : 'table-cell'}}
             >
-              {useFormattedDate(item.created_at, 'DD MMM YYYY, hh:mm a')}
+              {moment(item.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"

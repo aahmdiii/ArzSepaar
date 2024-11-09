@@ -15,8 +15,8 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import EditIcon from '/assets/EditIcon.svg';
 import { useNavigate } from 'react-router-dom';
+import moment from 'moment';
 import {Separator} from '@new-zion/theme-ui';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 type SubscriptionsProps = {
   subscriptionsList?: ISubscriptions[];
@@ -103,7 +103,7 @@ const TableSubscriptions: FC<SubscriptionsProps> = ({
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {useFormattedDate(row.created_at, 'D MMM YYYY, hh:mma')}
+              {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell align="center">
               <Box>

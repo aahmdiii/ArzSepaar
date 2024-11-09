@@ -6,11 +6,11 @@ import { headerTableToken } from '@merchant/app/modules/settings/pages/general/c
 import SkeletonTokenTable from '@merchant/app/modules/settings/pages/general/core/components/SkeletonTokenTable';
 import Typography from '@mui/material/Typography';
 import { ITokenTable } from '@merchant/app/modules/settings/pages/general/core/model';
+import moment from 'moment';
 import CopyIcon from '/assets/copyMini.svg?url';
 import Box from '@mui/material/Box';
 import { toast } from 'react-toastify';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const TokenTable: FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
   const copyToClipboard = useCallback((text: string) => {
@@ -49,8 +49,7 @@ const TokenTable: FC<ITokenTable> = ({ tokenList, count, isLoading }) => {
                     </Typography>
                   </TableCell>
                   <TableCell align="left">
-
-                    {useFormattedDate(row.created, 'DD MMM YYYY')}
+                    {moment(row.created).format('DD MMM YYYY')}
                   </TableCell>
                 </TableRow>
               ))}

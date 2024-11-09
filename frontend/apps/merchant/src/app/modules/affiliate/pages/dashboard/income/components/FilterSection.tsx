@@ -5,14 +5,13 @@ import {
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import moment from 'moment-timezone';
+import moment from 'moment';
 import Box from '@mui/material/Box';
 import {useTranslation} from 'react-i18next';
 import {useMutation} from '@tanstack/react-query';
 import {affiliateService} from '@merchant/app/modules/affiliate/core/services';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {IFilterIncomesSection} from '@merchant/app/modules/affiliate/core/model';
-import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -62,7 +61,7 @@ const FilterSection: FC<IFilterIncomesSection> = ({
           const excelData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: useFormattedDate(item.created_at, 'DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
             })
           });
           setExcelData(excelData);
@@ -90,7 +89,7 @@ const FilterSection: FC<IFilterIncomesSection> = ({
           const pdfData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: useFormattedDate(item.created_at, 'DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
             })
           });
           setDataDownloadPdf(pdfData);

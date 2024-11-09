@@ -9,13 +9,9 @@ import { toast } from 'react-toastify';
 import ModalEdit from '@merchant/app/modules/settings/pages/general/core/components/ModalEdit';
 import { IProfile } from '@merchant/core/models/dto';
 import {useTranslation} from 'react-i18next';
-import SelectTimeZone from '@merchant/app/modules/settings/pages/general/core/components/SelectTimeZone';
-import useTimeZones from '@merchant/app/modules/settings/pages/general/core/useTimeZones';
-import moment from 'moment-timezone'
+
 const General: FC = () => {
-  const { currentShop, setCurrentShop, setProfile } = useShopContext();
-  const [selectTimeZone, setSelectTimeZone] = useState('Asia/Tehran');
-  const timeZones = useTimeZones();
+  const { currentShop, setCurrentShop } = useShopContext();
 
   const {
     mutate: getProfile,
@@ -27,9 +23,6 @@ const General: FC = () => {
     useMutation(generalSetting.useGenerateNewToken);
   const { mutate: updateWithPassword, isLoading: isLoadingUpdatePassword } =
     useMutation(generalSetting.useUpdateWithPassword);
-
-  const { mutate: updateProfile, isLoading: isLoadingUpdateProfile } =
-    useMutation(generalSetting.useUpdateProfile);
   const createNewToken = () => {
     generateNewToken(
       { id: currentShop?.id },
@@ -41,14 +34,10 @@ const General: FC = () => {
       }
     );
   };
+
   useEffect(() => {
     getProfile();
-    moment()
   }, []);
-  useEffect(() => {
-    const selectDefault:{value: string, label: string} | any = timeZones.find(item => item.value === profile?.data.results[0].timezone)
-    setSelectTimeZone(selectDefault?.value)
-    }, [profile]);
 
   const [openModalEditName, setOpenModalEditName] = useState(false);
   const [changeWithPasswordField, setChangeWithPasswordField] = useState({
@@ -94,24 +83,7 @@ const General: FC = () => {
       }
     );
   };
-
   const {t} = useTranslation();
-
-  const changeSelectTimezone = (e: string) => {
-    updateProfile(
-    {
-      payload: {
-        timezone: e as string,
-      },
-    },
-    {
-      onSuccess: ({ data }) => {
-        toast.success('Change timezone successfully');
-        setProfile(data)
-      },
-    }
-  )
-  }
   return (
     <>
       <HeaderSection
@@ -151,13 +123,6 @@ const General: FC = () => {
         }
       />
       <DefaultCurrency />
-      <SelectTimeZone
-        timeZones={timeZones}
-        selectTimeZone={selectTimeZone}
-        setSelectTimeZone={setSelectTimeZone}
-        changeSelectTimezone={(e) => changeSelectTimezone(e)}
-        isLoading={isLoadingUpdateProfile}
-      />
       <LastSection
         isLoadingGenerate={isLoadingGenerate}
         callbackGenerate={createNewToken}
