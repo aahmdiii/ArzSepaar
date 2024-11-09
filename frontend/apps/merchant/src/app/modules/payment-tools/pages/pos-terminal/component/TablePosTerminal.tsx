@@ -12,9 +12,9 @@ import MiniCopy from '/assets/copyMini.svg?url';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { IPosDto } from '@merchant/app/modules/payment-tools/core/model';
-import moment from 'moment/moment';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import useTheme from '@mui/material/styles/useTheme';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface ITablePosTerminal {
   listTablePosTerminal: IPosDto[];
@@ -92,7 +92,7 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
+              {useFormattedDate(row.created_at, 'DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               onClick={() => {

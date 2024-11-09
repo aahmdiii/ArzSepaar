@@ -13,10 +13,11 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import {IGridSection} from '@merchant/app/modules/payment-tools/core/model';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -118,8 +119,8 @@ const Withdrawals: FC = () => {
           const excelData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: useFormattedDate(item.created_at,'DD MMM YYYY, hh:mm a'),
+              modified_at: useFormattedDate(item.modified_at,'DD MMM YYYY, hh:mm a'),
             })
           });
           setExcelData(excelData);
@@ -147,8 +148,8 @@ const Withdrawals: FC = () => {
           const pafData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: useFormattedDate(item.created_at,'DD MMM YYYY, hh:mm a'),
+              modified_at: useFormattedDate(item.modified_at,'DD MMM YYYY, hh:mm a'),
             })
           });
           setDataDownloadPdf(pafData);

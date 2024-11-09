@@ -9,7 +9,7 @@ import {IDataPercentage} from '@merchant/app/modules/analytics/core/model';
 import {useTranslation} from 'react-i18next';
 import Divider from '@mui/material/Divider';
 import FilterTab from '@merchant/app/modules/analytics/core/component/FilterTab';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import currencyInfo from '@merchant/core/constant/curency-info';
 
 const CurrencyStatistics: FC = () => {

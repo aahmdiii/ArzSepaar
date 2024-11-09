@@ -21,9 +21,10 @@ import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 import { orderingForInvoice } from '@merchant/app/modules/payment-tools/pages/invoice-link/core/constant';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -144,8 +145,8 @@ const InvoiceLink: FC = () => {
           const invoiceData = data.data.results.map((item:any) => {
               return ({
                 ...item,
-                created_at: moment.utc(item.created_at).format('DD MMM YYYY, hh:mm a'),
-                modified_at: moment.utc(item.modified_at).format('DD MMM YYYY, hh:mm a')
+                created_at: useFormattedDate(item.created_at,'DD MMM YYYY, hh:mm a'),
+                modified_at: useFormattedDate(item.modified_at,'DD MMM YYYY, hh:mm a'),
               })
           });
           setExcelData(invoiceData);
@@ -174,8 +175,8 @@ const InvoiceLink: FC = () => {
           const pdfData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment.utc(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment.utc(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: useFormattedDate(item.created_at,'DD MMM YYYY, hh:mm a'),
+              modified_at: useFormattedDate(item.modified_at,'DD MMM YYYY, hh:mm a'),
             })
           });
           setDataDownloadPdf(pdfData);

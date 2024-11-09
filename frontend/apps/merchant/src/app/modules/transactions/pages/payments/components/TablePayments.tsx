@@ -14,7 +14,6 @@ import {
   IPaymentTable,
   IPaymentTableProp,
 } from '@merchant/app/modules/transactions/core/model';
-import moment from 'moment';
 import Typography from '@mui/material/Typography';
 import PaymentModal from './PaymentModal';
 import useTheme from '@mui/material/styles/useTheme';
@@ -25,6 +24,7 @@ import {useMutation} from '@tanstack/react-query';
 import {transactions} from '@merchant/app/modules/transactions/core/services';
 import {toast} from 'react-toastify';
 import { changeCoinCode } from '@new-zion/helper';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const TablePayments: FC<IPaymentTableProp> = ({
   paymentsList,
@@ -137,7 +137,7 @@ const TablePayments: FC<IPaymentTableProp> = ({
                       align="center"
                       sx={{display: isMiniMobile ? 'none' : 'table-cell'}}
                     >
-                      {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
+                      {useFormattedDate(row.created_at,'DD MMM YYYY, hh:mm a')}
                     </TableCell>
                     <TableCell
                       align="center"

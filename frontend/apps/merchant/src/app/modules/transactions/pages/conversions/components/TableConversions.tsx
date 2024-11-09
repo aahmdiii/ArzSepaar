@@ -8,12 +8,12 @@ import {
   conversionsListHeaderTableMobile,
   iconStatus,
 } from '@merchant/app/modules/transactions/core/constant';
-import moment from 'moment';
 import Typography from '@mui/material/Typography';
 import { ITableConversionsProps } from '@merchant/app/modules/transactions/core/model';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {Separator} from '@new-zion/theme-ui';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const TableConversions: FC<ITableConversionsProps> = ({
   conversionsList,
@@ -55,13 +55,13 @@ const TableConversions: FC<ITableConversionsProps> = ({
                 {row.destination_network_token_standard ? ` (${row.network_token_standard})` : '' }
               </TableCell>
               <TableCell align="center">
-                {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
+                {useFormattedDate(row.created_at, 'DD MMM YYYY, hh:mm a')}
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
-                {moment(row.modified_at).format('DD MMM YYYY, hh:mm a')}
+                {useFormattedDate(row.modified_at, 'DD MMM YYYY, hh:mm a')}
               </TableCell>
               <TableCell align="center">
                 <Typography
