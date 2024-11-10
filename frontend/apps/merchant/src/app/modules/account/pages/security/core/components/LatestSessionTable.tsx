@@ -5,11 +5,11 @@ import TableCell from '@mui/material/TableCell';
 import { headerTableSecurity, headerTableMobile } from '@merchant/app/modules/account/pages/security/core/constant';
 import Typography from '@mui/material/Typography';
 import { ILatestSessionTable } from '@merchant/app/modules/account/pages/security/core/model';
-import moment from 'moment';
 import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import {useTheme} from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const LatestSessionTable: FC<ILatestSessionTable> = ({ latestSessions }) => {
   const theme = useTheme();
@@ -27,7 +27,7 @@ const LatestSessionTable: FC<ILatestSessionTable> = ({ latestSessions }) => {
           {latestSessions.map((row) => (
             <TableRow key={row.created_at}>
               <TableCell align="center">
-                {moment(row.created_at).format('MM/DD/YYYY hh:mm')}
+                {useFormattedDate(row.created_at,'MM/DD/YYYY hh:mm')}
               </TableCell>
               <TableCell align="center">{row.ip_address}</TableCell>
               <TableCell align="center" sx={{display: isMobile ? 'none' : ''}}>unknown</TableCell>

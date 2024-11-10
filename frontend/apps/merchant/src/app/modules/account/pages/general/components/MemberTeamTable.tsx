@@ -5,11 +5,11 @@ import TableCell from '@mui/material/TableCell';
 import EditIcon from '/assets/EditIcon.svg';
 import React, { FC } from 'react';
 import { headerTableMemberShip } from '@merchant/app/modules/account/core/constant';
-import moment from 'moment';
 import { IMemberTeamTable } from '@merchant/app/modules/account/core/model';
 import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const MemberTeamTable: FC<IMemberTeamTable> = ({
   memberShipList,
@@ -41,7 +41,7 @@ const MemberTeamTable: FC<IMemberTeamTable> = ({
                   <TableCell align="left">{row.user}</TableCell>
                   <TableCell align="left">
                     <Typography variant="xxSmallMedium">
-                      {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
+                      {useFormattedDate(row.created_at, 'DD MMM YYYY, hh:mm a')}
                     </Typography>
                   </TableCell>
                   <TableCell

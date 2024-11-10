@@ -8,6 +8,7 @@ import { IWithdrawalInfo } from '@merchant/app/modules/payment-tools/core/model'
 import moment from 'moment/moment';
 import Skeleton from '@mui/material/Skeleton';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IModalReadOnlyMathWithdrawal {
   setIsOpen: (value: boolean) => void;
@@ -64,7 +65,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
                 title[item] === 'global.createdAt'
               ) {
                 if (val !== false && val !== undefined) {
-                  val = moment(val).format('D MMM YYYY, hh:mma');
+                  val = useFormattedDate(val, 'D MMM YYYY, hh:mma');
                 }
               }
               return (

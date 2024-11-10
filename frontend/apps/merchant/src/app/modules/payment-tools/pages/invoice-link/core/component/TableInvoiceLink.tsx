@@ -9,7 +9,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import { ITableInvoiceLink } from '@merchant/app/modules/payment-tools/core/model';
 import React, { FC, useCallback, useState, useEffect } from 'react';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import { toast } from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import CopyIcon from '/assets/copyMini.svg?url';
@@ -19,6 +19,7 @@ import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import {Separator} from '@new-zion/theme-ui';
 import { changeCoinCode } from '@new-zion/helper';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
   invoiceList,
@@ -148,13 +149,13 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {moment.utc(row.modified_at).format('DD MMM YYYY, hh:mm a')}
+              {useFormattedDate(row.modified_at, 'DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"
               sx={{ display: isMobile ? 'none' : 'table-cell' }}
             >
-              {moment.utc(row.created_at).format('DD MMM YYYY, hh:mm a')}
+              {useFormattedDate(row.created_at, 'DD MMM YYYY, hh:mm a')}
             </TableCell>
             <TableCell
               align="center"

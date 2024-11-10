@@ -20,8 +20,9 @@ import Typography from '@mui/material/Typography';
 import {ZionColor} from '@mui/material/styles/createPalette';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
-import moment from 'moment/moment';
+import moment from 'moment-timezone';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -34,7 +35,7 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
 const MassPayouts: FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { currentShop } = useShopContext();
+  const { currentShop, profile } = useShopContext();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isShowDatePickerAllTime, setShowDatePickerAllTime] = useState(true);
   const [informationModal, setInformationModal] = useState<IWithdrawalInfo>();
@@ -172,7 +173,7 @@ const MassPayouts: FC = () => {
           const excelData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
             })
           });
           setExcelData(excelData);
@@ -199,7 +200,7 @@ const MassPayouts: FC = () => {
           const pdfData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: useFormattedDate(item.created_at, 'DD MMM YYYY, hh:mm a'),
             })
           });
           setDataDownloadPdf(pdfData);

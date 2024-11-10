@@ -22,11 +22,12 @@ import Pagination from '@mui/material/Pagination';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 import { changeCoinCode } from '@new-zion/helper';
 import { IGridSection } from '@merchant/app/modules/payment-tools/core/model';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -54,7 +55,7 @@ export const GridSection: FC<IGridSection> = ({ children }) => {
 };
 const Payments: FC = () => {
   const { t } = useTranslation();
-  const { currentShop } = useShopContext();
+  const { currentShop, profile } = useShopContext();
   const [paymentList, setPaymentList] = useState<IPaymentTable[]>([]);
   const [columnExcel, setColumnExcel] = useState<object[]>([]);
   const { createColumn } = createColumnExcel({ setColumnExcel });
@@ -203,12 +204,8 @@ const Payments: FC = () => {
           const excelData = data.data.results.map((item: any) => {
             return {
               ...item,
-              created_at: moment(item.created_at).utc().format(
-                'DD MMM YYYY, hh:mm a'
-              ),
-              modified_at: moment(item.modified_at).utc().format(
-                'DD MMM YYYY, hh:mm a'
-              ),
+              created_at: moment(item.created_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
             };
           });
           setExcelData(excelData);
@@ -249,12 +246,8 @@ const Payments: FC = () => {
           const pafData = data.data.results.map((item: any) => {
             return {
               ...item,
-              created_at: moment(item.created_at).format(
-                'DD MMM YYYY, hh:mm a'
-              ),
-              modified_at: moment(item.modified_at).format(
-                'DD MMM YYYY, hh:mm a'
-              ),
+              created_at: moment(item.created_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
             };
           });
           setDataDownloadPdf(pafData);

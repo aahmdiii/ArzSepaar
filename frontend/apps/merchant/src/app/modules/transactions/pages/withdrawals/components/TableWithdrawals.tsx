@@ -8,11 +8,11 @@ import {
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
 import { IWithdrawalsProps } from '@merchant/app/modules/transactions/core/model';
-import moment from 'moment';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {Separator} from '@new-zion/theme-ui';
 import { changeCoinCode } from '@new-zion/helper';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const TableWithdrawals: FC<IWithdrawalsProps> = ({
   withdrawals,
@@ -50,13 +50,13 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
                 {row.address}
               </TableCell>
               <TableCell align="center">
-                {moment(row.created_at).format('DD MMM YYYY, hh:mm a')}
+                {useFormattedDate(row.created_at, 'DD MMM YYYY, hh:mm a')}
               </TableCell>
               <TableCell
                 align="center"
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
-                {moment(row.modified_at).format('DD MMM YYYY, hh:mm a')}
+                {useFormattedDate(row.modified_at, 'DD MMM YYYY, hh:mm a')}
               </TableCell>
               <TableCell align="center">
                 <Typography

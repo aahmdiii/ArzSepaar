@@ -12,7 +12,7 @@ import TrashCan from '/assets/trashcan.svg';
 import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
-import moment from 'moment';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 const TablePayoutWallets: FC<ITablePayoutWallets> = ({
   payoutWalletsList,
@@ -47,9 +47,7 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
                   <TableCell align="center">{row.address}</TableCell>
                   <TableCell align="center" size="small">
                     <Box>
-                      {row.created_at && moment(new Date(row.created_at).toISOString()).format(
-                        'D MMM YYYY, hh:mma'
-                      )}
+                      {row.created_at && useFormattedDate(new Date(row.created_at).toISOString(), 'D MMM YYYY, hh:mma')}
                     </Box>
                   </TableCell>
                   <TableCell align="right">

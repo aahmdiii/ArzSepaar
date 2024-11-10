@@ -5,7 +5,7 @@ import {
 } from '@new-zion/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import Box from '@mui/material/Box';
 import {useTranslation} from 'react-i18next';
 import {useMutation} from '@tanstack/react-query';
@@ -13,6 +13,7 @@ import {affiliateService} from '@merchant/app/modules/affiliate/core/services';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {status} from '@merchant/app/modules/affiliate/core/constant';
 import {IFilterWithdrawalHistorySection} from '@merchant/app/modules/affiliate/core/model';
+import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -36,7 +37,7 @@ const FilterSection: FC<IFilterWithdrawalHistorySection> = ({
   excelColumns,
   setDatePickerState
 }) => {
-  const { currentShop } = useShopContext();
+  const { currentShop, profile } = useShopContext();
   const { t } = useTranslation();
   const { mutate: getWithdrawalForExportExcel, isLoading: isLoadingExcel } =
     useMutation(affiliateService.useWithdrawalHistory);
@@ -61,8 +62,8 @@ const FilterSection: FC<IFilterWithdrawalHistorySection> = ({
           const excelData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
             })
           });
           setExcelData(excelData);
@@ -89,8 +90,8 @@ const FilterSection: FC<IFilterWithdrawalHistorySection> = ({
           const pdfData = data.data.results.map((item:any) => {
             return ({
               ...item,
-              created_at: moment(item.created_at).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).format('DD MMM YYYY, hh:mm a'),
+              created_at: useFormattedDate(item.created_at, 'DD MMM YYYY, hh:mm a'),
+              modified_at: useFormattedDate(item.modified_at, 'DD MMM YYYY, hh:mm a'),
             })
           });
           setDataDownloadPdf(pdfData);
