@@ -105,6 +105,7 @@ export const statusWithdrawal = [
   { value: 'CONFIRMING', label: 'Confirming' },
   { value: 'COMPLETED', label: 'Completed' },
   { value: 'DISAPPROVED', label: 'Disapproved' },
+  { value: 'FAILED', label: 'Failed' },
 ];
 
 export const typeWithdrawal = [
