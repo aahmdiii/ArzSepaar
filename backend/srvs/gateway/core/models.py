@@ -466,6 +466,10 @@ class PaymentQuerySet(QuerySet):
             network_token_standard_=F("currency__network__token_standard"),
             coin_name_=F("currency__coin__name"),
             coin_code_=F("currency__coin__code"),
+            coin_is_native_=ExpressionWrapper(
+                Q(currency__coin=F("currency__network__native_coin")),
+                output_field=BooleanField(),
+            ),
         )
 
     def annotate_address_and_explorer_link(self: Self) -> QuerySet:
@@ -532,6 +536,12 @@ class PaymentQuerySet(QuerySet):
             ),
             invoice_network_token_standard_=(
                 F("preliminary_transaction__invoice__currency__network__token_standard")
+            ),
+            invoice_coin_is_native_=(
+                ExpressionWrapper(
+                    Q(preliminary_transaction__invoice__currency__coin=F("preliminary_transaction__invoice__currency__network__native_coin")),
+                    output_field=BooleanField(),
+                )
             ),
         )
 
@@ -1729,6 +1739,10 @@ class Shop(BaseAbstractModel):
                 currency_disable=F("currency__disable"),
                 currency_fiat=F("currency__fiat"),
                 network_token_standard=F("currency__network__token_standard"),
+                coin_is_native=ExpressionWrapper(
+                    Q(currency__coin=F("currency__network__native_coin")),
+                    output_field=BooleanField(),
+                ),
                 coin_name=F("currency__coin__name"),
                 coin_code=F("currency__coin__code"),
                 coin_decimals=F("currency__coin__decimals"),
@@ -1779,6 +1793,12 @@ class Shop(BaseAbstractModel):
             currency_name=F("currency__name"),
             currency_disable=F("currency__disable"),
             currency_fiat=F("currency__fiat"),
+            coin_is_native=ExpressionWrapper(
+                Q(currency__coin=F("currency__network__native_coin")),
+                output_field=BooleanField(),
+            ),
+            coin_name=F("currency__coin__name"),
+            coin_code=F("currency__coin__code"),
         )
         internal_txs_grouped_by = internal_txs_grouped_by.order_by("-balance")
         return internal_txs_grouped_by
@@ -5235,6 +5255,7 @@ class DailyCurrencyDepositViewTable(ViewTable):
     coin_code: TextField[str] = TextField()
     coin_name: TextField[str] = TextField()
     network_token_standard: TextField[str] = TextField()
+    coin_is_native: BooleanField[bool] = BooleanField()
     shop: ForeignKey[Shop] = ForeignKey(
         Shop,
         on_delete=RESTRICT,
@@ -5282,6 +5303,10 @@ class DailyCurrencyDepositViewTable(ViewTable):
                 coin_code=F("currency__coin__code"),
                 coin_name=F("currency__coin__name"),
                 network_token_standard=F("currency__network__token_standard"),
+                coin_is_native=ExpressionWrapper(
+                    Q(currency__coin=F("currency__network__native_coin")),
+                    output_field=BooleanField(),
+                ),
             )
             .order_by("-created_at")
         )
@@ -5301,6 +5326,7 @@ class DailyCurrencyDepositViewTable(ViewTable):
             "coin_code",
             "coin_name",
             "network_token_standard",
+            "coin_is_native",
         ).annotate(
             value=Sum("value", output_field=DecimalField()),
             amount=Sum("amount", output_field=DecimalField()),

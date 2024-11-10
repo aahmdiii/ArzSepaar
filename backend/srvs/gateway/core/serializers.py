@@ -1,4 +1,5 @@
 from rest_framework.fields import (
+    BooleanField,
     CharField,
     DateTimeField,
     DecimalField,
@@ -68,6 +69,7 @@ class BaseInvoiceSerializer(BaseSerializer):
     currency: CharField = CharField(source="currency.name")
     network_name = ReadOnlyField(source="currency.network.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
 
@@ -82,6 +84,7 @@ class BaseInvoiceSerializer(BaseSerializer):
             "currency",
             "network_name",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
         ]

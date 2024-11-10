@@ -262,6 +262,8 @@ class ShopIPSerializer(BaseSerializer):
 class ShopWalletSerializer(BaseSerializer):
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
+    is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     shop_name: CharField = CharField(
@@ -280,6 +282,8 @@ class ShopWalletSerializer(BaseSerializer):
             "shop",
             "currency",
             "network_token_standard",
+            "coin_is_native",
+            "is_native",
             "coin_name",
             "coin_code",
             "address",
@@ -350,6 +354,7 @@ class ShopCurrencySerializer(BaseSerializer):
     currency_id = ReadOnlyField(source="currency.id")
     coin_name = ReadOnlyField(source="currency.coin.name")
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_code = ReadOnlyField(source="currency.coin.code")
     currency_name = ReadOnlyField(source="currency.name")
     currency_popular = CharField(source="currency.popular", read_only=True)
@@ -370,6 +375,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "coin_name",
             "coin_code",
             "network_token_standard",
+            "coin_is_native",
             "currency_name",
             "currency_popular",
             "currency_stable",
@@ -392,6 +398,7 @@ class InvoiceSerializer(BaseInvoiceSerializer):
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
 
@@ -402,6 +409,7 @@ class InvoiceSerializer(BaseInvoiceSerializer):
             "amount",
             "currency",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
             "order_description",
@@ -471,6 +479,7 @@ class SubscriptionSerializer(BaseSerializer):
     )
     currency: CharField = CharField(source="currency.name", required=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
 
@@ -482,6 +491,7 @@ class SubscriptionSerializer(BaseSerializer):
             "interval_day",
             "currency",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
             "amount",
@@ -524,6 +534,7 @@ class ManualWithdrawalSerializer(Serializer):
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     block_date: DateTimeField = DateTimeField(read_only=True)
@@ -542,6 +553,7 @@ class ManualWithdrawalSerializer(Serializer):
             "amount",
             "currency",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
             "block_date",
@@ -591,6 +603,7 @@ class PaymentSerializer(BaseSerializer):
     )
     currency: CharField = CharField(source="currency.name", read_only=True)
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     currency_network: CharField = CharField(
@@ -716,6 +729,7 @@ class PaymentSerializer(BaseSerializer):
             "address",
             "currency",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
             "currency_network",
@@ -775,6 +789,7 @@ class WithdrawalSerializer(BaseSerializer):
         read_only=True,
     )
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     currency_id: ReadOnlyField = ReadOnlyField(
@@ -810,6 +825,7 @@ class WithdrawalSerializer(BaseSerializer):
             "owner_email",
             "currency",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
             "currency_id",
@@ -851,6 +867,7 @@ class ConversionSerializer(BaseSerializer):
         read_only=True,
     )
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     converted_amount: DecimalField = DecimalField(
@@ -865,6 +882,7 @@ class ConversionSerializer(BaseSerializer):
         read_only=True,
     )
     destination_network_token_standard = ReadOnlyField(source="destination_currency.network.token_standard")
+    destination_coin_is_native = ReadOnlyField(source="destination_currency.native")
     destination_coin_name = ReadOnlyField(source="destination_currency.coin.name")
     destination_coin_code = ReadOnlyField(source="destination_currency.coin.code")
     commission: DecimalField = DecimalField(
@@ -892,11 +910,13 @@ class ConversionSerializer(BaseSerializer):
             "amount",
             "currency",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
             "converted_amount",
             "destination_currency",
             "destination_network_token_standard",
+            "destination_coin_is_native",
             "destination_coin_name",
             "destination_coin_code",
             "commission",
@@ -916,6 +936,7 @@ class TransactionSerializer(BaseSerializer):
         read_only=True,
     )
     network_token_standard = ReadOnlyField(source="currency.network.token_standard")
+    coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     amount: DecimalField = DecimalField(
@@ -947,6 +968,7 @@ class TransactionSerializer(BaseSerializer):
             "amount",
             "currency",
             "network_token_standard",
+            "coin_is_native",
             "coin_name",
             "coin_code",
             "block_date",
@@ -983,6 +1005,7 @@ class BuyNetworkSerializer(Serializer):
 class CurrencySerializer(ModelSerializer):
     coin: CharField = CharField(source="coin.code", read_only=True)
     network_token_standard = ReadOnlyField(source="network.token_standard")
+    coin_is_native = BooleanField(source="native", read_only=True)
     coin_name = ReadOnlyField(source="coin.name")
     coin_code = ReadOnlyField(source="coin.code")
     network: CharField = CharField(source="network.name", read_only=True)
@@ -1010,6 +1033,7 @@ class CurrencySerializer(ModelSerializer):
             "coin_name",
             "coin_code",
             "network_token_standard",
+            "coin_is_native",
             "network",
             "fee",
             "price",
