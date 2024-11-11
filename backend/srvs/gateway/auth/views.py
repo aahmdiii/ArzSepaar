@@ -127,8 +127,8 @@ class GreetingsTwoView(View):
         }
         return render(request, self.template_name, context)
 
-    @method_decorator(ratelimit(key='ip', rate='1/2m', method='POST'))
-    @method_decorator(ratelimit(key='ip', rate='5/d', method='POST'))
+    @method_decorator(ratelimit(key="user", rate="1/2m", method="POST"))
+    @method_decorator(ratelimit(key="user", rate="5/d", method="POST"))
     def post(self, request):
         user = User.objects.get(id=request.user.id)
 
@@ -160,8 +160,8 @@ class GreetingsThreeView(View):
         }
         return render(request, self.template_name, context)
 
-    @method_decorator(ratelimit(key='ip', rate='1/m', method='POST'))
-    @method_decorator(ratelimit(key='ip', rate='5/d', method='POST'))
+    @method_decorator(ratelimit(key="user", rate="1/m", method="POST"))
+    @method_decorator(ratelimit(key="user", rate="5/d", method="POST"))
     def post(self, request):
         user = User.objects.get(id=request.user.id)
 
