@@ -192,7 +192,7 @@ const Payments: FC = () => {
       {
         onSuccess: ({ data }) => {
           data.results.map((item:ITableCommissionTableCell) => {
-            if (!JSON.parse(item.fiat.toLocaleLowerCase())) {
+            if (!item.fiat) {
               setCurrenciesList((prevState) => [
                 ...prevState,
                 item
