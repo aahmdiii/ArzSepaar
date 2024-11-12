@@ -1309,7 +1309,7 @@ class DailyDepositCurrencySerializer(Serializer):
     coin_code = CharField()
     coin_name = CharField()
     network_token_standard = CharField()
-    coin_is_native = CharField()
+    coin_is_native = BooleanField()
     value = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
