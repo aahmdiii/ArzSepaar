@@ -123,7 +123,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
               <Box
                 onClick={() =>
                   copyToClipboard(
-                    import.meta.env.VITE_CHECKOUT + 'payment-tools/' + row.id + '/'
+                    import.meta.env.VITE_CHECKOUT + 'invoice/' + row.id + '/'
                   )
                 }
                 display="flex"
@@ -139,7 +139,7 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                 >
                   {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
                     '...' +
-                    'payment-tools/' +
+                    'invoice/' +
                     row.id.substr(0, 10)}
                 </Typography>
                 <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6, cursor: 'pointer' }}/>
