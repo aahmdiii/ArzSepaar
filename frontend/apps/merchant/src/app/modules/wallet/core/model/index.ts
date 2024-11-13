@@ -1,14 +1,17 @@
-export interface IWithdrawalData {
+export interface IWithdrawalCurrency {
+  name: string;
+  fee: number;
+  price: number;
+  coin_code: string;
+  network_token_standard: string;
+  fiat?: boolean;
+  coin_is_native?: boolean;
+  label?: string;
+}export interface IWithdrawalData {
   address: string;
   amount: number;
-  currency: {
-    name: string;
-    fee: number;
-    price: number;
-    coin_code: string;
-    network_token_standard: string
-  };
-  note: string;
+  currency: IWithdrawalCurrency;
+  note :string;
 }
 
 export interface IConversionData {
@@ -36,11 +39,11 @@ export interface IOptionItem {
 }
 
 export interface IWalletAddress {
-  address: string,
-  created_at: string,
-  currency: string,
-  id: string,
-  modified_at: string,
-  shop: string,
-  status: string
+  address: string;
+  created_at: string;
+  currency: string;
+  id: string;
+  modified_at: string;
+  shop: string;
+  status: string;
 }

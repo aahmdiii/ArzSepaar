@@ -86,12 +86,15 @@ export interface ITableConversions {
   network_token_standard?: string;
   destination_network_token_standard: string;
   destination_coin_code: string;
+  destination_coin_is_native: boolean;
+  destination_coin_name: string;
   id: string;
   modified_at: string;
   reference: string;
   status: string;
   destination_currency: string;
   currency: string;
+  coin_is_native?: boolean;
 }
 
 export interface ITableConversionsProps {
@@ -120,7 +123,7 @@ export interface IFieldInput {
   created_at__gt: string;
   created_at__lt: string;
   order_id__icontains: string;
-  preliminary_transaction__id: string,
+  preliminary_transaction__id: string;
 }
 
 export interface IOptionItemSelectBox {
@@ -140,6 +143,7 @@ export interface ICurrenciesItem {
   price: string;
   stable: string;
   fee_paid_by_user: boolean;
+  id: string;
 }
 
 export interface IColorStatus {

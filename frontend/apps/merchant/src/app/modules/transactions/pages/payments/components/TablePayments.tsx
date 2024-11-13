@@ -23,8 +23,9 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {useMutation} from '@tanstack/react-query';
 import {transactions} from '@merchant/app/modules/transactions/core/services';
 import {toast} from 'react-toastify';
-import { changeCoinCode } from '@new-zion/helper';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getFormattedCurrencyLabel } from 'libs/utils';
+
 
 const TablePayments: FC<IPaymentTableProp> = ({
   paymentsList,
@@ -97,24 +98,21 @@ const TablePayments: FC<IPaymentTableProp> = ({
                     <TableCell align="center">{row.reference}</TableCell>
                     <TableCell align="center">
                       {Separator(row.amount)}
-                      &nbsp; {changeCoinCode(row.coin_code)}
-                      {row.network_token_standard && ` (${row.network_token_standard})`}
+                      &nbsp; {getFormattedCurrencyLabel(row)}
                     </TableCell>
                     <TableCell
                       align="center"
                       sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.received_amount)}
-                      &nbsp; {changeCoinCode(row.coin_code)}
-                      {row.network_token_standard && ` (${row.network_token_standard})`}
+                      &nbsp; {getFormattedCurrencyLabel(row)}
                     </TableCell>
                     <TableCell
                       align="center"
                       sx={{display: isMobile ? 'none' : 'table-cell'}}
                     >
                       {Separator(row.outcome_amount)}
-                      &nbsp; {changeCoinCode(row.coin_code)}
-                      {row.network_token_standard && ` (${row.network_token_standard})`}
+                      &nbsp; {getFormattedCurrencyLabel(row)}
                     </TableCell>
                     <TableCell align="center">
                       <Typography

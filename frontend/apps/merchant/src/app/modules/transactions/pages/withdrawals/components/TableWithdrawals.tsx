@@ -11,8 +11,8 @@ import { IWithdrawalsProps } from '@merchant/app/modules/transactions/core/model
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {Separator} from '@new-zion/theme-ui';
-import { changeCoinCode } from '@new-zion/helper';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const TableWithdrawals: FC<IWithdrawalsProps> = ({
   withdrawals,
@@ -40,8 +40,7 @@ const TableWithdrawals: FC<IWithdrawalsProps> = ({
               </TableCell>
               <TableCell align="center">
                 {Separator(row.amount)} &nbsp;
-                {changeCoinCode(row.coin_code)}
-                {row.network_token_standard ? ` (${row.network_token_standard})` : '' }
+                {getFormattedCurrencyLabel(row)}
               </TableCell>
               <TableCell
                 align="center"

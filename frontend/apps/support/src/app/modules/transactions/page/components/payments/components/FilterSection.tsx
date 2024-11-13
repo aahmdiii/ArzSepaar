@@ -21,7 +21,7 @@ import {mock} from '@support/core/constant/Mock';
 import {ICurrenciesItem, IOptionItemSelectBox} from '@merchant/app/modules/transactions/core/model';
 import {requestApi} from '@support/app/modules/transactions/core/service';
 import { useMutation } from '@tanstack/react-query';
-import { changeCoinCode } from '@new-zion/helper';
+import { getFormattedCurrencyLabel, getFormattedNonFiatCurrencies } from 'libs/utils/currencyUtils';
 
 const FilterSection: FC<IFilterPayment> = ({
   closeFilter,
@@ -44,17 +44,15 @@ const FilterSection: FC<IFilterPayment> = ({
       undefined,
       {
         onSuccess: ({ data }) => {
-          const listItem: IOptionItemSelectBox[] = [];
-          listItem.push({
-            label: 'All currencies',
-            value: '',
-          });
-          data.results.map((item: ICurrenciesItem) =>
-            listItem.push({
-              label: changeCoinCode(item.name),
-              value: item.name,
-            })
-          );
+          const nonFiatCurrencyList = getFormattedNonFiatCurrencies(data.results);
+          const listItem: IOptionItemSelectBox[] = [
+            { label: 'All currencies', value: '' },
+            ...nonFiatCurrencyList.map((item) => ({            
+              label: item.label,
+              value: item.coin_code,
+            }))
+          ];
+          
           setCurrencyList(listItem);
         },
       }

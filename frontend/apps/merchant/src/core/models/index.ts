@@ -69,14 +69,22 @@ export interface ICurrenciesItem {
   auto_convert: boolean;
   commission_paid_by_user: boolean;
   fee: string;
-  name: string;
+  name: string;  
   coin_code: string;
   network_token_standard: string;
   popular: 'False' | 'True';
-  price: string;
+  price: string;  
   stable: string;
   fee_paid_by_user: boolean;
   id: string;
+  fiat ?:boolean;
+  coin_is_native ?: boolean;
+  label ?: string;
+  currency_name?: string;       
+  balance?: string;                
+  percentage?: number;           
+  icon?: ReactNode;   
+               
 }
 
 export type CreateWithPassword = {

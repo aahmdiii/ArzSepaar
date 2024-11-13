@@ -9,7 +9,8 @@ import {ICurrenciesItem} from '@merchant/core/models';
 import {toast} from 'react-toastify';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import { IPayloadUpdateShop } from '@merchant/app/modules/settings/core/model';
-import { changeCoinCode } from '@new-zion/helper';
+import { getFormattedCurrencyLabel, getNonFiatCurrencies } from 'libs/utils';
+
 
 const CoinsSettings:FC = ()  => {
   const { currentShop, setCurrentShop } = useShopContext();
@@ -52,33 +53,28 @@ const CoinsSettings:FC = ()  => {
       id: currentShop?.id
     }, {
       onSuccess: ({ data }) => {
-        data.results.forEach((item: ICurrenciesItem) => {
-          setCurrencies((prevList => [
-            ...prevList,
-            item
-          ]))
-        })
+        setCurrencies(getNonFiatCurrencies(data.results)); 
       }
     })
   }, [isPopular, isStableCoins, isOtherCoins]);
 
   useEffect(() => {
     currencies.forEach((item) => {
+      const formattedLabel = getFormattedCurrencyLabel(item); 
+      item.label = formattedLabel;
       if (item.stable === 'True') {
-        item.coin_code = changeCoinCode(item.coin_code);
         setStableCoin((prevState) => [
           ...prevState,
           item
         ])
       }if (item.popular === 'True') {
-        item.coin_code = changeCoinCode(item.coin_code);
+
         setPopularCoin((prevState) => [
           ...prevState,
           item
         ])
       }
       if (item.popular === 'False' && item.stable === 'False') {
-        item.coin_code = changeCoinCode(item.coin_code);
         setOtherCoin((prevState) => [
           ...prevState,
           item

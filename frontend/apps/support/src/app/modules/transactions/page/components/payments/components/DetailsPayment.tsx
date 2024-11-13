@@ -23,6 +23,7 @@ import {
 } from '@support/core/components/label-value/model';
 import ProssessStepper from '@support/app/modules/transactions/page/components/payments/components/Stepper';
 import { changeCoinCode } from '@new-zion/helper';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 const DetailsPayment = () => {
   const [dataPayment, setDataPayment] = useState<IPaymentData>({
@@ -143,7 +144,8 @@ const DetailsPayment = () => {
 
           const listTime = [];
           listPayment.reference = data.reference;
-          listPayment.amount = `${Separator(data.amount)} ${changeCoinCode(data.currency)}`;
+          console.log(data);
+          listPayment.amount = `${Separator(data.amount)} ${getFormattedCurrencyLabel(data)}`;
           listPayment.order_id = data.order_id ? data.order_id : '-';
           listPayment.fee = data.fee;
           listPayment.order_description = data.order_description
@@ -164,10 +166,10 @@ const DetailsPayment = () => {
             </a>
           );
           listPayment.received_amount = data.received_amount
-            ? `${Separator(data.received_amount)} ${changeCoinCode(data.currency)}`
+            ? `${Separator(data.received_amount)} ${getFormattedCurrencyLabel(data)}`
             : '-';
           listPayment.outcome_amount = `${Separator(data.outcome_amount)} ${
-            changeCoinCode(data.currency)
+            getFormattedCurrencyLabel(data)
           }`;
           listPayment.fixed_rate = data.fixed_rate ? 'True' : 'False';
           listPayment.currency = data.currency;
@@ -179,7 +181,7 @@ const DetailsPayment = () => {
             ? 'True'
             : 'False';
           listPayment.commission = data.commission
-            ? `${Separator(data.commission)} ${data.currency}`
+            ? `${Separator(data.commission)} ${getFormattedCurrencyLabel(data)}`
             : '-';
           listPayment.commission_paid_by_user = data.commission_paid_by_user
             ? 'True'

@@ -4,4 +4,5 @@ export interface IDataPercentage {
   percentage: number;
   coin_code: string;
   network_token_standard: string
+  coin_is_native ?:boolean;
 }

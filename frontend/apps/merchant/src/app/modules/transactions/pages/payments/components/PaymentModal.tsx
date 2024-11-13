@@ -18,6 +18,7 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Link from '@mui/material/Link';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve, loading }) => {
   const { t } = useTranslation();
@@ -31,7 +32,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve
       typeTitle === 'fee' ||
       typeTitle === 'received_amount'
     ) {
-      return Separator(item[typeTitle]) + ' ' + item.coin_code + `${item?.network_token_standard ? ` (${item?.network_token_standard})` : ''}`;
+      return Separator(item[typeTitle]) + ' ' + getFormattedCurrencyLabel(item);
     } else if (typeTitle === 'address') {
       return (
         <Link sx={{color: 'inherit'}} href={`${item?.network_explorer_url}/${item?.address}`} target="_blank" rel="noopener noreferrer">

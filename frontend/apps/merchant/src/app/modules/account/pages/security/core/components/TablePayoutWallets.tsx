@@ -13,6 +13,7 @@ import Box from '@mui/material/Box';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const TablePayoutWallets: FC<ITablePayoutWallets> = ({
   payoutWalletsList,
@@ -41,8 +42,7 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
               {payoutWalletsList?.map((row) => (
                 <TableRow key={row.currency}>
                   <TableCell align="left">
-                    {row.coin_code}
-                    {row.network_token_standard ? ` (${row.network_token_standard})`: ''}
+                    {getFormattedCurrencyLabel(row)}
                   </TableCell>
                   <TableCell align="center">{row.address}</TableCell>
                   <TableCell align="center" size="small">

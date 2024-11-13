@@ -8,6 +8,7 @@ import { ICurrenciesItem } from '@merchant/core/models';
 import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { IProfile } from '@merchant/core/models/dto';
+import { getFormattedCurrencyLabel,getNonFiatCurrencies } from 'libs/utils';
 
 const AutoConvert: FC = () => {
   const { currentShop, setCurrentShop } = useShopContext();
@@ -64,9 +65,9 @@ const AutoConvert: FC = () => {
           setCurrenciesListOriginal((prevList) => {
             return prevList.map((item) => item).concat(data.results);
           });
-          const convertedCurrencies = data.results.map(
+          const convertedCurrencies = getNonFiatCurrencies(data.results).map(
             (item: ICurrenciesItem) => ({
-              label: item.name,
+              label: getFormattedCurrencyLabel(item),
               value: item.id,
             })
           );
@@ -147,7 +148,10 @@ const AutoConvert: FC = () => {
   return (
     <>
       <MainPage
-        disableChange={currentShop?.membership?.shop_settings !== 'CHANGE' && currentShop?.membership !== null}
+        disableChange={
+          currentShop?.membership?.shop_settings !== 'CHANGE' &&
+          currentShop?.membership !== null
+        }
         callback={() => setOpenModal(true)}
         autoConvertSwitchValue={autoConvertIsActive as boolean}
         setAutoConvertSwitchValue={(event) => {

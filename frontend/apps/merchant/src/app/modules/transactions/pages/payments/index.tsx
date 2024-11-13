@@ -1,5 +1,10 @@
 import React, { FC, ReactNode, useEffect, useState } from 'react';
-import { DateSelect, FilterContainer, ZionMultiSelect, ZionSelect } from '@new-zion/theme-ui';
+import {
+  DateSelect,
+  FilterContainer,
+  ZionMultiSelect,
+  ZionSelect,
+} from '@new-zion/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -25,9 +30,9 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import moment from 'moment-timezone';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
-import { changeCoinCode } from '@new-zion/helper';
 import { IGridSection } from '@merchant/app/modules/payment-tools/core/model';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getFormattedNonFiatCurrencies } from 'libs/utils';
 
 export interface IGridContainer {
   children: ReactNode;
@@ -90,7 +95,6 @@ const Payments: FC = () => {
   const [currencyList, setCurrencyList] = useState<IOptionItemSelectBox[]>([]);
   const [filterProps, setFilterProps] = useState<any>();
 
-
   const getPaymentsTransactions = (filterParams: object | undefined) => {
     setFilterProps(filterParams);
     getTransactions(
@@ -145,23 +149,17 @@ const Payments: FC = () => {
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          const listItem: IOptionItemSelectBox[] = [];
-          listItem.push({
-            label: 'All currencies',
-            value: '',
-          });
-          data.results.map((item: ICurrenciesItem) =>
-            listItem.push({
-              label:
-                changeCoinCode(item.coin_code) +
-                `${
-                  item.network_token_standard
-                    ? ` (${item.network_token_standard})`
-                    : ''
-                }`,
-              value: item.name,
-            })
+          const nonFiatCurrencyList = getFormattedNonFiatCurrencies(
+            data.results
           );
+          const listItem: IOptionItemSelectBox[] = [
+            { label: 'All currencies', value: '' },
+            ...nonFiatCurrencyList.map((item) => ({
+              label: item.label,
+              value: item.coin_code,
+            })),
+          ];
+
           setCurrencyList(listItem);
         },
       }
@@ -204,8 +202,12 @@ const Payments: FC = () => {
           const excelData = data.data.results.map((item: any) => {
             return {
               ...item,
-              created_at: moment(item.created_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at)
+                .tz(profile.timezone)
+                .format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at)
+                .tz(profile.timezone)
+                .format('DD MMM YYYY, hh:mm a'),
             };
           });
           setExcelData(excelData);
@@ -246,8 +248,12 @@ const Payments: FC = () => {
           const pafData = data.data.results.map((item: any) => {
             return {
               ...item,
-              created_at: moment(item.created_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
-              modified_at: moment(item.modified_at).tz(profile.timezone).format('DD MMM YYYY, hh:mm a'),
+              created_at: moment(item.created_at)
+                .tz(profile.timezone)
+                .format('DD MMM YYYY, hh:mm a'),
+              modified_at: moment(item.modified_at)
+                .tz(profile.timezone)
+                .format('DD MMM YYYY, hh:mm a'),
             };
           });
           setDataDownloadPdf(pafData);
@@ -279,7 +285,7 @@ const Payments: FC = () => {
     }));
   };
 
-  const handleStatusChange = (newStatus:any) => {
+  const handleStatusChange = (newStatus: any) => {
     setFieldInput((prev) => ({
       ...prev,
       status__in: newStatus,

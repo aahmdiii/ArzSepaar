@@ -13,8 +13,7 @@ import { toast } from 'react-toastify';
 import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Divider from '@mui/material/Divider';
-import { changeCoinCode } from '@new-zion/helper';
-
+import { getFormattedCurrencyLabel } from 'libs/utils';
 const Payments: FC = () => {
   const navigate = useNavigate();
   const { currentShop } = useShopContext();
@@ -43,7 +42,7 @@ const Payments: FC = () => {
           const selectList: any = [];
           data.results.forEach((item: any) => {
             selectList.push({
-              label: changeCoinCode(item.coin_code) + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+              label: getFormattedCurrencyLabel(item),
               value: item.name,
             });
           });

@@ -16,8 +16,8 @@ import {IGridSection} from '@merchant/app/modules/payment-tools/core/model';
 import moment from 'moment-timezone';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
-import { changeCoinCode } from '@new-zion/helper';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getFormattedCurrencyLabel, getFormattedNonFiatCurrencies } from 'libs/utils';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -99,27 +99,27 @@ const Conversions: FC = () => {
 
   useEffect(() => {
     getConversionsTransactions(undefined);
+    
     getCurrencies(
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          const listItemCurrencyFrom: IOptionItemSelectBox[] = [];
-          const listItemCurrencyTo: IOptionItemSelectBox[] = [];
-          listItemCurrencyFrom.push({
-            label: 'Currency From',
-            value: '',
-          });
-          listItemCurrencyTo.push({
-            label: 'Currency To',
-            value: '',
-          });
-          data.results.map((item: ICurrenciesItem) => {
+          const nonFiatCurrencies = getFormattedNonFiatCurrencies(data.results);
+  
+          const listItemCurrencyFrom: IOptionItemSelectBox[] = [
+            { label: 'Currency From', value: '' }
+          ];
+          const listItemCurrencyTo: IOptionItemSelectBox[] = [
+            { label: 'Currency To', value: '' }
+          ];
+  
+          nonFiatCurrencies.forEach((item) => {
             listItemCurrencyFrom.push({
-              label: changeCoinCode(item.coin_code) + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+              label: item.label,     
               value: item.name,
             });
             listItemCurrencyTo.push({
-              label: changeCoinCode(item.coin_code) + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+              label: item.label,
               value: item.name,
             });
           });
@@ -129,6 +129,7 @@ const Conversions: FC = () => {
       }
     );
   }, [currentShop]);
+  
 
   const { mutate: getConversionForExportExcel, isLoading: isLoadingExcel } =
     useMutation(transactions.useGetConversions);

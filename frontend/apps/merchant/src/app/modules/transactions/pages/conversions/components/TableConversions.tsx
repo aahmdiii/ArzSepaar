@@ -12,8 +12,9 @@ import Typography from '@mui/material/Typography';
 import { ITableConversionsProps } from '@merchant/app/modules/transactions/core/model';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {Separator} from '@new-zion/theme-ui';
+import { Separator } from '@new-zion/theme-ui';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getDestinationFormattedCurrencyLabel, getFormattedCurrencyLabel } from 'libs/utils';
 
 const TableConversions: FC<ITableConversionsProps> = ({
   conversionsList,
@@ -46,13 +47,11 @@ const TableConversions: FC<ITableConversionsProps> = ({
                 sx={{ display: isMobile ? 'none' : 'table-cell' }}
               >
                 {Separator(row.amount)}&nbsp;
-                {row.coin_code}
-                {row.network_token_standard ? ` (${row.network_token_standard})` : '' }
+                {getFormattedCurrencyLabel(row)}
               </TableCell>
               <TableCell align="center">
                 {Separator(row.converted_amount)}&nbsp;
-                {row.destination_coin_code}
-                {row.destination_network_token_standard ? ` (${row.network_token_standard})` : '' }
+                {getDestinationFormattedCurrencyLabel(row)}
               </TableCell>
               <TableCell align="center">
                 {useFormattedDate(row.created_at, 'DD MMM YYYY, hh:mm a')}

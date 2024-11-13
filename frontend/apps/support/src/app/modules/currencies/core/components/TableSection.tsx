@@ -11,6 +11,7 @@ import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {useNavigate} from 'react-router-dom';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 type ListCurrencies = {
   listCurrencies?: ICurrencies[];
@@ -38,7 +39,7 @@ const TableSection: FC<ListCurrencies> = ({ listCurrencies }) => {
         listCurrencies.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateString(item.name)}
+              {getFormattedCurrencyLabel(item)}
             </TableCell>
             <TableCell
               align="center"

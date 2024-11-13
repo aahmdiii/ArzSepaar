@@ -7,8 +7,7 @@ import Skeleton from '@mui/material/Skeleton';
 import { ICurrencyCard, IWidgetCoinSetting } from '@merchant/app/modules/settings/core/model';
 import { CoinButton, WidgetCardCurrency } from '@merchant/app/modules/settings/core/style';
 import currencyInfo from '@merchant/core/constant/curency-info';
-
-const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableChange }) => {
+const CurrencyCard: FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableChange }) => {
   return (
     <CoinButton
       activeCurrency={currencyItem.active}
@@ -16,14 +15,14 @@ const CurrencyCard:FC<ICurrencyCard> = ({ currencyItem, callbackCoin, disableCha
       onClick={() => callbackCoin(currencyItem)}
       disabled={disableChange}
     >
-      <img src={currencyInfo[currencyItem.name]?.img} alt="" style={{  width: '26px', height: '26px' }}/>
+      <img src={currencyInfo[currencyItem.name]?.img} alt="" style={{ width: '26px', height: '26px' }} />
       <Typography>
-        {currencyItem.coin_code}
-        {currencyItem.network_token_standard && ` (${currencyItem.network_token_standard})`}
+        {currencyItem.label} 
       </Typography>
     </CoinButton>
-  )
-}
+  );
+};
+
 
 const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeCoinCategory, callbackCoin, isLoading, disableChange, setActiveCoinCategory }) => {
   return (

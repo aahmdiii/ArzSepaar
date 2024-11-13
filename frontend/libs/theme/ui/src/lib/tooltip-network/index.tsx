@@ -6,6 +6,7 @@ import { ZionColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
 import { currencyInfo } from '@new-zion/theme-ui';
+import {getFormattedCurrencyLabel} from '../../../../../utils/currencyUtils';
 
 const TooltipDivider = styled(Divider)<ITooltipDivider>(({ theme, data, index }) => ({
   backgroundColor: currencyInfo[data[index]?.currency_name]?.color,
@@ -26,7 +27,7 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index, currencyList }) => {
             ml="10px"
             mt="5px"
           >
-            {`${data[index]?.currency_name}`}
+            {`${getFormattedCurrencyLabel(data[index])}`}
           </Typography>
         </Box>
       </Box>

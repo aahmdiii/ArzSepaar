@@ -13,8 +13,8 @@ import {
 import { ZionColor } from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import {Separator} from '@new-zion/theme-ui';
-import { changeCoinCode } from '@new-zion/helper';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   itemsModal,
@@ -26,7 +26,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
     if (typeTitle === 'created_at' || typeTitle === 'modified_at') {
       return  useFormattedDate(item[typeTitle] as string, 'DD MMM YYYY, hh:mm a');
     } else if (typeTitle === 'amount') {
-      return Separator(item[typeTitle]) + ' ' + changeCoinCode(item.coin_code) +  ` (${item.network_token_standard ? item.network_token_standard : ''})`;
+      return Separator(item[typeTitle]) + ' ' + getFormattedCurrencyLabel(item);
     } else {
       return item[typeTitle]?.toString();
     }

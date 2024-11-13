@@ -9,6 +9,7 @@ import { IListWallet } from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 import TooltipDate from '@support/core/components/tooltip';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 type WalletProps = {
   listWallet?: IListWallet[];
@@ -37,7 +38,7 @@ const TableSection: FC<WalletProps> = ({ listWallet, setWalletsData }) => {
               {validateString(item.address)}
             </TableCell>
             <TableCell align="center" size="small">
-              {item.currency}
+              {getFormattedCurrencyLabel(item)}
             </TableCell>
             <TableCell align="center" size="small">
               {item.shop_name} ({item.owner_email})

@@ -15,6 +15,7 @@ import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import { ICurrenciesItem } from '@merchant/core/models';
 import IpsSection from '@merchant/app/modules/account/pages/security/core/components/IpsSection';
 import CreateModalOfIp from '@merchant/app/modules/account/pages/security/core/components/CreateModalOfIp';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const Security: FC = () => {
   const { currentShop } = useShopContext();
@@ -183,7 +184,7 @@ const Security: FC = () => {
             setCurrencyList((prevState) => [
               ...prevState,
               {
-                label: item.coin_code + `${item.network_token_standard ? ` (${item.network_token_standard})` : ''}`,
+                label: getFormattedCurrencyLabel(item),
                 value: item.name,
               },
             ]);

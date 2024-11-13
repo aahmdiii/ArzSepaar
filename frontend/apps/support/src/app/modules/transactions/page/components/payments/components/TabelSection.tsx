@@ -17,7 +17,7 @@ import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import { useNavigate } from 'react-router-dom';
-import { changeCoinCode } from '@new-zion/helper';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 export type PaymentProps = {
   listPayment?: IListPayment[];
@@ -48,7 +48,7 @@ const TableSection: FC<PaymentProps> = ({ listPayment }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {validateString(Separator(item.amount))} {changeCoinCode(item.currency)}
+              {validateString(Separator(item.amount))} {getFormattedCurrencyLabel(item)}
             </TableCell>
             <TableCell
               align="center"

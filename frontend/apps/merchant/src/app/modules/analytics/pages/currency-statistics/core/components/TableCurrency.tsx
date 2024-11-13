@@ -8,7 +8,7 @@ import Box from '@mui/material/Box';
 import { headerList } from '../constant';
 import { IDataPercentage } from '../../../../core/model';
 import currencyInfo from '@merchant/core/constant/curency-info';
-import { changeCoinCode } from '@new-zion/helper';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 type IData = {
   data?: IDataPercentage[];
@@ -25,8 +25,7 @@ const TableCurrency: FC<IData> = ({ data, isLoading }) => {
               <Box display="flex" alignItems="center">
                 <img src={currencyInfo[data[index]?.currency_name]?.img} alt="" style={{  width: '24px', height: '24px', marginRight: '5px' }}/>
                 <Typography variant="xxSmallMedium">
-                  {changeCoinCode(row.coin_code)}
-                  {row.network_token_standard && ` (${row.network_token_standard})`}
+                  {getFormattedCurrencyLabel(row)}
                 </Typography>
               </Box>
             </TableCell>

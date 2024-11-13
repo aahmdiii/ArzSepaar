@@ -17,12 +17,12 @@ export const headerTable:IHeaderCell[] = [
     textAlign: 'right',
   }
 ];
-
 export interface IIDetailTable {
-  currency_name: string,
-  coin_code: string,
-  network_token_standard: string,
-  icon:  ReactNode,
-  balance: string;
-  percentage: number;
+  currency_name: string;            
+  coin_code: string;                
+  network_token_standard?: string; 
+  icon?: ReactNode;                 
+  balance: string;                  
+  percentage: number;               
+  label: string;                   
 }

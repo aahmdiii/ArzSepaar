@@ -15,8 +15,12 @@ export interface IConversion {
   status: string;
   id: string;
   destination_currency: string;
+  destination_coin_code: string;
+  destination_coin_is_native: boolean;
+  destination_coin_name: string;
+  destination_network_token_standard: string;
   shop_name: string;
-  owner_email: string
+  owner_email: string;
 }
 
 export interface IListWithdrawal {
@@ -28,7 +32,7 @@ export interface IListWithdrawal {
   id: string;
   currency: string;
   shop_name: string;
-  owner_email: string
+  owner_email: string;
 }
 
 export interface IListPayment {
@@ -105,7 +109,7 @@ export interface APIPayment {
   created_at__lt?: string;
   preliminary_transaction__shop?: string | null;
   currency__name?: string;
-  wallet__address?: string
+  wallet__address?: string;
 }
 
 export interface IFilterConversion {
@@ -115,7 +119,7 @@ export interface IFilterConversion {
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
-    preliminary_transaction__shop__mock: boolean
+    preliminary_transaction__shop__mock: boolean;
   }) => void;
   inputValues: {
     type: string;
@@ -130,7 +134,7 @@ export interface IFilterConversion {
   totalCount: number;
   closeFilter: () => void;
   datePickerState: any;
-  setDatePickerState:(values: string[]) => void;
+  setDatePickerState: (values: string[]) => void;
 }
 
 export interface IFilterPayment {
@@ -140,7 +144,7 @@ export interface IFilterPayment {
     status: string;
     status__in: any;
     preliminary_transaction__shop__owner__email__icontains: string;
-    preliminary_transaction__shop__name__icontains:string,
+    preliminary_transaction__shop__name__icontains: string;
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;
@@ -151,14 +155,14 @@ export interface IFilterPayment {
     preliminary_transaction__shop__mock: boolean;
     currency__name: string;
     order_id__icontains: string;
-    wallet__address: string
+    wallet__address: string;
   }) => void;
   inputValues: {
     fee_paid_by_user: string;
     fixed_rate: string;
     status__in: any;
     preliminary_transaction__shop__owner__email__icontains: string;
-    preliminary_transaction__shop__name__icontains:string;
+    preliminary_transaction__shop__name__icontains: string;
     reference__icontains: string;
     type: string;
     transactions__transaction_hash__icontains: string;
@@ -176,7 +180,7 @@ export interface IFilterPayment {
   totalCount: number;
   closeFilter: () => void;
   datePickerState: any;
-  setDatePickerState:(values: string[]) => void;
+  setDatePickerState: (values: string[]) => void;
 }
 
 export interface IFilterWithdrawal {
@@ -188,7 +192,7 @@ export interface IFilterWithdrawal {
     created_at__gt: string;
     created_at__lt: string;
     preliminary_transaction__shop: string | null;
-    preliminary_transaction__shop__mock: boolean
+    preliminary_transaction__shop__mock: boolean;
   }) => void;
   inputValues: {
     address__icontains: string;
@@ -197,15 +201,15 @@ export interface IFilterWithdrawal {
     status: string;
     created_at__gt: string;
     created_at__lt: string;
-    preliminary_transaction__shop:string | null;
-    preliminary_transaction__shop__mock: boolean
+    preliminary_transaction__shop: string | null;
+    preliminary_transaction__shop__mock: boolean;
   };
   apply: () => void;
   isLoading: boolean;
   totalCount: number;
   closeFilter: () => void;
   datePickerState: any;
-  setDatePickerState:(values: string[]) => void;
+  setDatePickerState: (values: string[]) => void;
 }
 
 export type Params = {

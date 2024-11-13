@@ -23,6 +23,7 @@ import {
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
 import { IWalletAddress } from '@merchant/app/modules/wallet/core/model';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const WithdrawalReferral: FC = () => {
   const { t } = useTranslation();
@@ -102,7 +103,7 @@ const WithdrawalReferral: FC = () => {
             currencies.map((coinName: any) => {
               listCoins.push({
                 value: coinName,
-                label: coinName.coin_code + `${coinName.network_token_standard ? ` (${coinName.network_token_standard})` : ''}`,
+                label: getFormattedCurrencyLabel(coinName),
               });
               setCurrencyList(listCoins);
             });
@@ -137,7 +138,7 @@ const WithdrawalReferral: FC = () => {
           data?.results?.map((coinName: any) => {
             listCoins.push({
               value: coinName,
-              label: coinName.coin_code + `${coinName.network_token_standard ? ` (${coinName.network_token_standard})` : ''}`,
+              label: getFormattedCurrencyLabel(coinName),
             });
           });
           setCurrencyList(listCoins);
@@ -151,7 +152,7 @@ const WithdrawalReferral: FC = () => {
     );
   }, [currentShop]);
 
-  function ValidPrice (value: number) {
+  function ValidPrice(value: number) {
     if (value > 0) {
       return value;
     }
@@ -264,8 +265,7 @@ const WithdrawalReferral: FC = () => {
                   {t('wallet.available')}: &nbsp;
                   {ValidPrice(availableCoin?.balance)}
                   &nbsp;
-                  {withdrawData.currency.coin_code}
-                  {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard})` : ''}
+                  {getFormattedCurrencyLabel(withdrawData.currency)}
                   &nbsp; ≈ &nbsp;
                   {ValidPrice(priceAvailable ?? 0)}$
                 </Typography>
@@ -336,8 +336,7 @@ const WithdrawalReferral: FC = () => {
                 >
                   {withdrawData.currency.fee}
                   &nbsp;
-                  {withdrawData.currency.coin_code}
-                  {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard}) ` : ''}
+                  {getFormattedCurrencyLabel(withdrawData.currency)}
                   ({price?.toFixed(6)}$)
                 </Typography>
               ) : (
@@ -388,8 +387,7 @@ const WithdrawalReferral: FC = () => {
               {t('wallet.networkFee')}: &nbsp;
               {withdrawData.currency.fee}
               &nbsp;
-              {withdrawData.currency.coin_code}
-              {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard}) ` : ''}
+              {getFormattedCurrencyLabel(withdrawData.currency)}
               ({price?.toFixed(6)}$)
             </Typography>
           ) : (
@@ -411,9 +409,7 @@ const WithdrawalReferral: FC = () => {
             >
               {ValidPrice(withdrawData.amount - withdrawData.currency.fee)}
               &nbsp;
-              {withdrawData.currency.coin_code}
-              {withdrawData.currency.network_token_standard ? ` (${withdrawData.currency.network_token_standard}) ` : ''}
-              (
+              {getFormattedCurrencyLabel(withdrawData.currency)}              (
               {ValidPrice(
                 Number(
                   (

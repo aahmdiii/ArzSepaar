@@ -12,6 +12,7 @@ import separator from '../../../../../../../../libs/theme/ui/src/lib/separator';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {useNavigate} from 'react-router-dom';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 type TransactionProps = {
   list?: IListTransaction[];
@@ -39,7 +40,7 @@ const TableSection: FC<TransactionProps> = ({ list }) => {
         list.map((item) => (
           <TableRow key={item.id}>
             <TableCell align="center" size="small">
-              {validateText(item.currency)}
+              {validateText(getFormattedCurrencyLabel(item))}
             </TableCell>
             <TableCell align="center" size="small">
               {validateText(separator(item.amount))}

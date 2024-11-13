@@ -16,7 +16,7 @@ import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {useNavigate} from 'react-router-dom';
-import { changeCoinCode } from '@new-zion/helper';
+import { getDestinationFormattedCurrencyLabel, getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 export type ListConversion = {
   listConversion?: IConversion[];
@@ -47,10 +47,11 @@ const TableSection: FC<ListConversion> = ({ listConversion }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {Separator(item.amount)} {changeCoinCode(item.currency)}
+              {Separator(item.amount)} {getFormattedCurrencyLabel(item)} 
             </TableCell>
             <TableCell align="center" size="small">
-              {Separator(item.converted_amount)} {item.destination_currency}
+            {console.log(item)}
+              {Separator(item.converted_amount)} {getDestinationFormattedCurrencyLabel(item)}
             </TableCell>
             <TableCell
               align="center"

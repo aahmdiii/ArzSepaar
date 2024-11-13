@@ -16,6 +16,7 @@ import { mock } from '@support/core/constant/Mock';
 import {ICurrenciesItem, IOptionItemSelectBox} from '@merchant/app/modules/transactions/core/model';
 import {transactionApi} from '@support/app/modules/blockchain-transactions/core/service';
 import { useMutation } from '@tanstack/react-query';
+import { getFormattedNonFiatCurrencies } from 'libs/utils/currencyUtils';
 
 const FilterSection: FC<IFilter> = ({
   setInputValues,
@@ -38,17 +39,15 @@ const FilterSection: FC<IFilter> = ({
       undefined,
       {
         onSuccess: ({ data }) => {
-          const listItem: IOptionItemSelectBox[] = [];
-          listItem.push({
-            label: 'All currencies',
-            value: '',
-          });
-          data.results.map((item: ICurrenciesItem) =>
-            listItem.push({
-              label: item.name,
-              value: item.name,
-            })
-          );
+          const nonFiatCurrencyList = getFormattedNonFiatCurrencies(data.results);
+          const listItem: IOptionItemSelectBox[] = [
+            { label: 'All currencies', value: '' },
+            ...nonFiatCurrencyList.map((item) => ({            
+              label: item.label,
+              value: item.coin_code,
+            }))
+          ];
+          
           setCurrencyList(listItem);
         },
       }

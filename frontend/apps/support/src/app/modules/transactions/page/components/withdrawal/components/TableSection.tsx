@@ -16,7 +16,7 @@ import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {useNavigate} from 'react-router-dom';
-import { changeCoinCode } from '@new-zion/helper';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 export type ListWithdrawal = {
   listWithdrawal?: IListWithdrawal[];
@@ -48,7 +48,7 @@ const TableSection: FC<ListWithdrawal> = ({ listWithdrawal }) => {
               {validateString(item.reference)}
             </TableCell>
             <TableCell align="center" size="small">
-              {Separator(item.amount)} {changeCoinCode(item.currency)}
+              {Separator(item.amount)} {getFormattedCurrencyLabel(item)}
             </TableCell>
             <TableCell
               align="center"
