@@ -202,7 +202,7 @@ const WithdrawalReferral: FC = () => {
         <Button
           variant="text"
           sx={{ p: 0 }}
-          onClick={() => navigate('/affiliate/dashboard/income')}
+          onClick={() => navigate('/affiliate')}
         >
           <Typography
             variant="mediumSemiBold"

@@ -15,6 +15,7 @@ import {colors} from '@new-zion/theme-ui';
 import InfoIcon from '@new-zion/assets/svg/exclamation-circle.svg';
 import Typography from '@mui/material/Typography';
 import SuccessIcon from '@new-zion/assets/svg/check-round-outline.svg'
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 type Props = {
   pause: boolean;
@@ -74,13 +75,12 @@ const useApiHook = ({paymentInfo, setPaymentInfo, pause}: Props) => {
             expiryDate={new Date(paymentInfo.due_date)}
           />
           <SectionTwo
+          coin_label ={getFormattedCurrencyLabel(paymentInfo)}
             amount={paymentInfo.amount}
             amount_value={paymentInfo.amount_value}
-            coin_code={paymentInfo.coin_code}
             address={paymentInfo.address}
-            network_token_standard={paymentInfo.network_token_standard}
           />
-          <WarningAlert amount={paymentInfo.amount} coin_code={paymentInfo.coin_code} network_token_standard={paymentInfo.network_token_standard} />
+          <WarningAlert amount={paymentInfo.amount} coin_label={getFormattedCurrencyLabel(paymentInfo)} />
         </>
       );
     } else {

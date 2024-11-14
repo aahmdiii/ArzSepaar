@@ -7,16 +7,14 @@ import Divider from '@mui/material/Divider';
 import {LoadingContext} from '@checkout/core/context/Loading';
 import Skeleton from '@mui/material/Skeleton';
 import {Separator} from '@new-zion/theme-ui';
-import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   shopName: string;
   amount: number;
   amount_value?: number;
-  currency?:string;
-  coin_code?: string
+  coin_label?: string
 };
-const OrderDetail: FC<Props> = ({ shopName, amount, amount_value, currency, coin_code }) => {
+const OrderDetail: FC<Props> = ({ shopName, amount, amount_value ,coin_label}) => {
   const {loading} = useContext(LoadingContext);
   return (
     <>
@@ -45,18 +43,6 @@ const OrderDetail: FC<Props> = ({ shopName, amount, amount_value, currency, coin
               ~ {amount_value} $
             </Typography>
           </Box>
-          {/* <Box display={'flex'} alignItems={'center'} gap={'2px'}>*/}
-          {/*  <Typography*/}
-          {/*    variant={'xxSmallMedium'}*/}
-          {/*    color={'primary.contrastText'}*/}
-          {/*    sx={{ fontWeight: 400, opacity: 0.68 }}*/}
-          {/*  >*/}
-          {/*    Order number:*/}
-          {/*  </Typography>*/}
-          {/*  <Typography variant={'xxSmallSemiBold'} sx={{ opacity: 0.68 }}>*/}
-          {/*    7390331*/}
-          {/*  </Typography>*/}
-          {/* </Box>*/}
         </Box>
         {loading ?
           <Skeleton width={'400px'} height={'60px'} />
@@ -83,8 +69,7 @@ const OrderDetail: FC<Props> = ({ shopName, amount, amount_value, currency, coin
                   color={'secondary.300'}
                   sx={{ fontWeight: 400 }}
                 >
-                  {currency}
-                  {coin_code && ` (${changeCoinCode(coin_code)})`}
+                  {coin_label}
                 </Typography>
               </Box>
             </Box>

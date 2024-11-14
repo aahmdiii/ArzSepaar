@@ -11,7 +11,7 @@ import {
   IDonationDtoOut,
 } from '@checkout/app/modules/donation/core/model';
 import currencyInfo from '@checkout/core/constant/curency-info';
-import { changeCoinCode } from '@new-zion/helper';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 type Props = {
   donation: IDonation;
@@ -37,8 +37,7 @@ const FormData: FC<Props> = ({ donation, formData, setFormData, onSubmit }) => {
               <Box display={'flex'} alignItems={'center'} gap={1}>
                   <img src={currencyInfo[item?.name]?.img} alt="" style={{  width: '28px', height: '28px', margin: 'auto' }}/>
                 <Typography>
-                  {changeCoinCode(item.coin_code as string)}
-                  {item.network_token_standard && ` (${item.network_token_standard})`}
+                  {getFormattedCurrencyLabel(item)}
                 </Typography>
               </Box>
             </MenuItem>

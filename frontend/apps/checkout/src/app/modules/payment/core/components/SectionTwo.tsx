@@ -6,18 +6,14 @@ import Button from '@mui/material/Button';
 import CopyIcon from '@new-zion/assets/svg/copy.svg';
 import Box from '@mui/material/Box';
 import { toast } from 'react-toastify';
-import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   amount: number;
   amount_value: number;
-  // coin: string;
-  // network: string;
   address: string;
-  coin_code: string;
-  network_token_standard: string
+  coin_label: string;
 };
-const SectionTwo: FC<Props> = ({ amount,amount_value, coin_code, address, network_token_standard }) => {
+const SectionTwo: FC<Props> = ({ amount,amount_value, coin_label, address }) => {
   const textRef = useRef<HTMLParagraphElement>(null);
   // -------------------- methods -------------------------------
   const handleCopyText = async () => {
@@ -43,8 +39,7 @@ const SectionTwo: FC<Props> = ({ amount,amount_value, coin_code, address, networ
         </Typography>
         <Typography variant={'mediumSemiBold'} color={'tertiary.700'}>
           <span translate='no'>
-            {`${amount} ${changeCoinCode(coin_code)}`}
-            {network_token_standard ? ` (${network_token_standard})` : ''}
+            {amount} {coin_label}
           </span>
         </Typography>
         <Typography

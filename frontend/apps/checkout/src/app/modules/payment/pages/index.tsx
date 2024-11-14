@@ -18,6 +18,7 @@ import { PaymentInfoType } from '@checkout/app/modules/payment/core/model';
 import useApiHook from '@checkout/app/modules/payment/core/useApiHook';
 import { PauseContext } from '@checkout/app/modules/payment/core/pauseContext';
 import { footerText } from '@checkout/core/constant';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 const Payment = () => {
   // ---------------------- variables ----------------------------
@@ -67,7 +68,7 @@ const Payment = () => {
                 onComplete={() => setPause(true)}
               />
               <Divider />
-              <FAQ coin_code={paymentInfo.coin_code} network_token_standard={paymentInfo.network_token_standard} />
+              <FAQ coin_label={getFormattedCurrencyLabel(paymentInfo)}/>
               <Divider />
               <Footer footerText={footerText} />
             </ContentTwo>

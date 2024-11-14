@@ -1,14 +1,12 @@
 import Typography from '@mui/material/Typography';
 import { Warning } from '@checkout/app/modules/payment/core/styled';
 import React, { FC } from 'react';
-import { changeCoinCode } from '@new-zion/helper';
 
 type Props = {
   amount: number;
-  coin_code: string;
-  network_token_standard: string
+  coin_label:string;
 };
-const WarningAlert: FC<Props> = ({ amount, coin_code, network_token_standard }) => {
+const WarningAlert: FC<Props> = ({ amount, coin_label}) => {
   return (
     <Warning>
       <Typography variant={'largeBold'} color={'tertiary.600'}>
@@ -21,7 +19,7 @@ const WarningAlert: FC<Props> = ({ amount, coin_code, network_token_standard }) 
         component={'p'}
       >
         This wallet address is for one transaction only. For the next payment,
-        you will need to request a new invoice. Send exactly <span>{amount} {changeCoinCode(coin_code)} {network_token_standard ? ` (${network_token_standard})` : ''} </span>
+        you will need to request a new invoice. Send exactly <span>{amount} {coin_label} </span>
          to the address. Check that the wallet address is correct before
         sending the transaction.
       </Typography>

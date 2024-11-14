@@ -19,6 +19,7 @@ import { IInvoice, IShopCurrency } from '@checkout/core/models';
 import useApiHook from '@checkout/app/modules/invoice/core/useApiHook';
 import {LoadingContext} from '@checkout/core/context/Loading';
 import {Skeleton} from '@mui/material';
+import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 const Invoice = () => {
   // ------------------------- variables --------------------------------
@@ -52,8 +53,7 @@ const Invoice = () => {
               shopName={invoice.shop_name}
               amount={invoice.amount}
               amount_value={invoice.amount_value}
-              currency={invoice.coin_code}
-              coin_code={invoice.network_token_standard}
+              coin_label={getFormattedCurrencyLabel(invoice)}
             />
             <Stack padding={'20px'}>
               <Stack mb={'20px'}>
