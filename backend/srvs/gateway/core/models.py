@@ -5570,6 +5570,9 @@ class AffiliateReferralViewTable(ViewTable):
 class DailyTotalDepositStatsViewTable(ViewTable):
     created_at: DateTimeField[datetime] = DateTimeField(primary_key=True)
     currency_name: CharField[str] = CharField()
+    coin_is_native: BooleanField[bool] = BooleanField()
+    coin_code: CharField[str] = CharField()
+    network_token_standard: CharField[str] = CharField()
     preliminary: CharField[str] = CharField()
     value: DecimalField[int] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -5591,10 +5594,19 @@ class DailyTotalDepositStatsViewTable(ViewTable):
                 date=Trunc("created_at", "day"),
                 estimated_value=InternalTransaction.estimated_value_calculator(),
                 currency_name=F("currency__name"),
+                coin_code=F("currency__coin__code"),
+                network_token_standard=F("currency__network__token_standard"),
+                coin_is_native=ExpressionWrapper(
+                    Q(currency__coin=F("currency__network__native_coin")),
+                    output_field=BooleanField(),
+                ),
                 preliminary=InternalTransaction.annotate_preliminary_type(),
             )
             .values(
                 "currency_name",
+                "coin_is_native",
+                "coin_code",
+                "network_token_standard",
                 "preliminary",
             )
             .annotate(
@@ -5616,6 +5628,9 @@ class DailyTotalDepositStatsViewTable(ViewTable):
     def currencies_shares(queryset: QuerySet) -> QuerySet:
         result = queryset.values(
             "currency_name",
+            "coin_is_native",
+            "coin_code",
+            "network_token_standard",
         ).annotate(
             value=Sum("value", output_field=DecimalField()),
         )

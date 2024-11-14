@@ -562,6 +562,7 @@ class ManualWithdrawalSerializer(Serializer):
             "fee",
         ]
 
+
 class PaymentTransactionSerializer(ModelSerializer):
     id: UUIDField = UUIDField(read_only=True)
     type: CharField = CharField(read_only=True)
@@ -1081,6 +1082,9 @@ class WalletSerializer(BaseSerializer):
 
 class TotalCurrencyDepositStatsSerializer(Serializer):
     currency: CharField = CharField(source="currency_name")
+    network_token_standard = ReadOnlyField()
+    coin_is_native = BooleanField()
+    coin_code = ReadOnlyField()
     percentage: DecimalField = DecimalField(
         max_digits=PRICE_MAX_DIGITS,
         decimal_places=2,
