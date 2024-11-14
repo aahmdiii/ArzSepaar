@@ -238,7 +238,6 @@
         "newMass": "Wycofanie nowej masy",
         "newMassDescribe": "Tutaj możesz utworzyć listę wypłat masowych, przesyłając tabelę CSV z dodanymi adresami i kwotą płatności dla każdego adresu.",
         "newMassMoreDescription": "Jak masa się cofa?",
-        "importantDescribe": "Wypłaty można tworzyć wyłącznie na adresy umieszczone na białej liście. Aby umieścić adres na białej liście, wyślij nam prośbę z zarejestrowanego adresu e-mail na adres",
         "noticeDescription": "Utwórz wypłatę, przesyłając plik CSV zawierający walutę, adres, notatkę i kwotę, którą chcesz wysłać każdemu odbiorcy. Upewnij się, że w każdej linii jest tylko jedna wypłata.",
         "downloadTemplate": "Pobierz szablon",
         "uploadCv": "Prześlij plik CSV",

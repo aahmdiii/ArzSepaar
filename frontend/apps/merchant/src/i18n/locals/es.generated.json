@@ -238,7 +238,6 @@
         "newMass": "Nueva retirada masiva",
         "newMassDescribe": "Aquí puede crear una lista para un retiro masivo cargando una tabla CSV con direcciones agregadas y el monto de pago para cada dirección.",
         "newMassMoreDescription": "¿Cómo se retiran en masa?",
-        "importantDescribe": "Los pagos solo se pueden crear en direcciones incluidas en la lista blanca. Para incluir una dirección en la lista blanca, envíenos una solicitud desde su correo electrónico registrado a",
         "noticeDescription": "Cree su pago cargando un archivo CSV que contenga la moneda, la dirección, la nota y el monto que desea enviar a cada destinatario. Asegúrate de que solo haya un pago en cada línea.",
         "downloadTemplate": "Descargar plantilla",
         "uploadCv": "Subir archivo CSV",
