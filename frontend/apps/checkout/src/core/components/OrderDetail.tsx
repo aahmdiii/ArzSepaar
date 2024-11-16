@@ -12,9 +12,11 @@ type Props = {
   shopName: string;
   amount: number;
   amount_value?: number;
-  coin_label?: string
+  coin_label?: string;
+  currency?: string;
+  coin_code?: string;
 };
-const OrderDetail: FC<Props> = ({ shopName, amount, amount_value ,coin_label}) => {
+const OrderDetail: FC<Props> = ({ shopName, amount, amount_value ,coin_label,  currency}) => {
   const {loading} = useContext(LoadingContext);
   return (
     <>
@@ -70,6 +72,7 @@ const OrderDetail: FC<Props> = ({ shopName, amount, amount_value ,coin_label}) =
                   sx={{ fontWeight: 400 }}
                 >
                   {coin_label}
+                  {currency}
                 </Typography>
               </Box>
             </Box>

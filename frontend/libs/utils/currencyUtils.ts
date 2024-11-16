@@ -26,7 +26,7 @@ export const getNonFiatCurrencies = (currencies: any[]): any[] => {
   return currencies.filter((item) => !item.fiat);
 };
 
-export const getFormattedNonFiatCurrencies = (currencies: []) => {
+export const getFormattedNonFiatCurrencies = (currencies: any[]) => {
   const nonFiatCurrencies = getNonFiatCurrencies(currencies);
   return nonFiatCurrencies.map((item) => ({
     ...item,

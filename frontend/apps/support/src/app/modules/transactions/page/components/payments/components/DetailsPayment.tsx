@@ -22,7 +22,6 @@ import {
   ITime,
 } from '@support/core/components/label-value/model';
 import ProssessStepper from '@support/app/modules/transactions/page/components/payments/components/Stepper';
-import { changeCoinCode } from '@new-zion/helper';
 import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 const DetailsPayment = () => {
@@ -194,12 +193,10 @@ const DetailsPayment = () => {
             ? data.invoice_reference
             : '-';
           listPayment.invoice_amount = data.invoice_amount
-            ? `${Separator(data.invoice_amount)} ${changeCoinCode(data.invoice_currency)}`
+            ? `${Separator(data.invoice_amount)} ${getFormattedCurrencyLabel(data)}`
             : '-';
           listPayment.outcome_equivalent_amount = data.outcome_equivalent_amount
-            ? `${Separator(data.outcome_equivalent_amount)} ${
-              changeCoinCode(data.invoice_currency)
-              }`
+            ? `${Separator(data.outcome_equivalent_amount)} ${getFormattedCurrencyLabel(data)}`
             : '-';
           listPayment.deposit_hash = data.deposit_hash
             ? data.deposit_hash
