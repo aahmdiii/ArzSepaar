@@ -116,11 +116,9 @@ const Withdrawal: FC = () => {
             data: data?.results[0],
           }));
         },
-        onSettled: () => {
-          getBalance({ id: currentShop?.id as string });
-        }
       }
     );
+    getBalance({ id: currentShop?.id as string });
   }, []);
 
   const validatePrice = (value: number) =>  {
@@ -227,7 +225,7 @@ const Withdrawal: FC = () => {
                   value={withdrawData.currency}
                 />
               </Box>
-              {withdrawData.currency.name && !balanceLoading ? (
+              {!balanceLoading && withdrawData.currency.name ? (
                 <Typography
                   variant="xxSmallMedium"
                   color={(theme) =>
