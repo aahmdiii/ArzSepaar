@@ -110,13 +110,15 @@ const Withdrawal: FC = () => {
             });
           });
           setCurrencyList(listCoins);
-          getBalance({ id: currentShop?.id as string });
           setWithDrawData((prevDate) => ({
             ...prevDate,
             currency: data?.results[0],
             data: data?.results[0],
           }));
         },
+        onSettled: () => {
+          getBalance({ id: currentShop?.id as string });
+        }
       }
     );
   }, []);
@@ -225,7 +227,7 @@ const Withdrawal: FC = () => {
                   value={withdrawData.currency}
                 />
               </Box>
-              {withdrawData.currency.name ? (
+              {withdrawData.currency.name && !balanceLoading ? (
                 <Typography
                   variant="xxSmallMedium"
                   color={(theme) =>
@@ -233,11 +235,11 @@ const Withdrawal: FC = () => {
                   }
                 >
                   {t('wallet.available')}: &nbsp;
-                  {!balanceLoading && validatePrice(availableCoin?.balance)}
+                  {validatePrice(availableCoin?.balance)}
                   &nbsp;
                   {getFormattedCurrencyLabel(withdrawData.currency)}
                   &nbsp; ≈ &nbsp;
-                  {!balanceLoading && validatePrice(priceAvailable ?? 0)}$
+                  {validatePrice(priceAvailable ?? 0)}$
                 </Typography>
               ) : (
                 <Skeleton variant="text" animation="wave" />
