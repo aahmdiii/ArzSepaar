@@ -291,6 +291,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   gateway-public:
     <<: *gateway
@@ -365,6 +366,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   gateway-merchant:
     <<: *gateway
@@ -445,6 +447,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   gateway-support:
     <<: *gateway
@@ -523,6 +526,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   gateway-admin:
     <<: *gateway
@@ -599,6 +603,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   gateway-auth:
     <<: *gateway
@@ -680,6 +685,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   gateway-doc:
     <<: *gateway
@@ -751,6 +757,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   gateway-migrate:
     <<: *gateway
@@ -821,6 +828,7 @@ services:
       - HOTWALLET_AUTOWITHDRAW_LIMIT=${HOTWALLET_AUTOWITHDRAW_LIMIT:-5000}
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
+      - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
   btc-api:
     <<: *blockchain-api
