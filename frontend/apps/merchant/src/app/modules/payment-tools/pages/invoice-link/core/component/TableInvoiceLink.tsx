@@ -133,13 +133,18 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
                 <Typography
                   sx={{
                     cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    maxWidth: { xs: '100px', sm: '200px' },
+                    direction: 'rtl',
+                    textAlign: 'right',
                   }}
                   variant="xxSmallMedium"
                 >
-                  {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
-                    '...' +
+                  {import.meta.env.VITE_CHECKOUT  +
                     'invoice/' +
-                    row.id.substr(0, 10)}
+                    row.id}
                 </Typography>
                 <img src={CopyIcon} alt="icon" style={{ height: '18px', opacity: 0.6, cursor: 'pointer' }}/>
               </Box>

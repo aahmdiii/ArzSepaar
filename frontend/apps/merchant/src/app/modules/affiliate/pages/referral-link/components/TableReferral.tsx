@@ -74,14 +74,16 @@ const TableReferral: FC<ITableReferral> = ({
                 onClick={() => copyToClipboard(`${row.slug}/`)}
               >
                 <Box display="flex" alignItems="center" justifyContent="center">
+                  
                   <Typography
                     sx={{
                       cursor: 'pointer',
+                      whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
-                      minWidth: '87px',
-                      maxWidth: '175px',
-                      whiteSpace: 'nowrap',
+                      maxWidth: { xs: '100px', sm: '200px' },
+                      direction: 'rtl',
+                      textAlign: 'right',
                       display:
                         isMiniMobile && isMiniMobile ? 'none' : 'table-cell',
                     }}

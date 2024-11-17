@@ -32,7 +32,12 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
   }, []);
   const linkButton = (
     <Button
-      sx={{ display: 'flex', alignItems: 'center', textTransform: 'lowercase', whiteSpace: 'nowrap' }}
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        textTransform: 'lowercase',
+        whiteSpace: 'nowrap',
+      }}
       onClick={() =>
         copyToClipboard(
           `${import.meta.env.VITE_AUTH}ref/${statsData?.referral_link}/`
@@ -41,12 +46,30 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
       variant="text"
     >
       <Typography
+        sx={{
+          cursor: 'pointer',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          maxWidth: { xs: '200px', md: '300px',xl:'450px' },
+          direction: 'rtl',
+          textAlign: 'right',
+        }}
         color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
         variant="smallSemiBold"
       >
-        {`${import.meta.env.VITE_AUTH.substr(0, 20)}...ref/${statsData?.referral_link}/`}
+        {`${import.meta.env.VITE_AUTH}ref/${statsData?.referral_link}/`}
       </Typography>
-      <img src={CopyIcon} alt="" style={{ width: '20px',  height: '20px', opacity: 0.6, cursor: 'pointer' }}/>
+      <img
+        src={CopyIcon}
+        alt=""
+        style={{
+          width: '20px',
+          height: '20px',
+          opacity: 0.6,
+          cursor: 'pointer',
+        }}
+      />
     </Button>
   );
   useEffect(() => {

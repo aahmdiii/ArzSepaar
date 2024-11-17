@@ -71,12 +71,18 @@ const TablePosTerminal: FC<ITablePosTerminal> = ({
                 sx={{ whiteSpace: 'nowrap' }}
               >
                 <Typography
-                  whiteSpace="nowrap"
-                  sx={{ cursor: 'pointer' }}
+                  sx={{
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    maxWidth: { xs: '100px', sm: '200px' },
+                    direction: 'rtl',
+                    textAlign: 'right',
+                  }}
                   variant="xxSmallMedium"
                 >
-                  {import.meta.env.VITE_CHECKOUT.substr(0, 10) +
-                    '...' +
+                  {import.meta.env.VITE_CHECKOUT  +
                     'pos/' +
                     row.slug}
                 </Typography>

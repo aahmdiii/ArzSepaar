@@ -79,15 +79,19 @@ const TableSection: FC<DonationLinkProps> = ({
                 justifyContent="center"
                 sx={{whiteSpace: 'nowrap'}}
               >
-                <Typography
+              <Typography
                   sx={{
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    maxWidth: { xs: '100px', sm: '200px' },
+                    direction: 'rtl',
+                    textAlign: 'right',
                   }}
                   variant="xxSmallMedium"
                 >
-                  {import.meta.env.VITE_CHECKOUT.substr(0, 5) +
-                    '...' +
+                  {import.meta.env.VITE_CHECKOUT  +
                     'donation/' +
                     item.slug}
                 </Typography>
