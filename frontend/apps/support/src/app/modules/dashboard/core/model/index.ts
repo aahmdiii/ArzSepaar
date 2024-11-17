@@ -21,6 +21,7 @@ export interface IDataCurrencyShares {
   currency: string;
   percentage: string;
   value: string;
+  label?:string
 }
 
 export interface IBar {

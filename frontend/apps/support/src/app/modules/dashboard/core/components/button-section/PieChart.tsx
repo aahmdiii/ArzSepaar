@@ -13,7 +13,7 @@ const PieChart: FC<PieChart> = ({ dataCurrencyShares }) => {
   }
   const chartDataWithColors = dataCurrencyShares.map((share) => ({
     value: parseFloat(share.value),
-    name: share.currency,
+    name: share.label,
     itemStyle: {
       color: currencyInfo[share.currency]?.color,
     },

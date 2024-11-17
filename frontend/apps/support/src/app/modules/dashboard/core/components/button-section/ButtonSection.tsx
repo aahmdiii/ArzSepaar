@@ -1,7 +1,10 @@
 import React, { FC, useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import PieChart from '@support/app/modules/dashboard/core/components/button-section/PieChart';
-import { IDataCurrencyShares, IListShop, } from '@support/app/modules/dashboard/core/model';
+import {
+  IDataCurrencyShares,
+  IListShop,
+} from '@support/app/modules/dashboard/core/model';
 import { MainContainer } from '@new-zion/theme-ui';
 import Typography from '@mui/material/Typography';
 import { ZionColor } from '@mui/material/styles/createPalette';
@@ -13,15 +16,18 @@ import { dashboardApi } from '@support/app/modules/dashboard/core/service';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import currencyInfo from '@support/core/constant/curency-info';
+import { getFormattedNonFiatCurrencies } from 'libs/utils/currencyUtils';
 
 type ButtonSection = {
   dataCurrencyShares: IDataCurrencyShares[] | undefined;
   dailyDepositLoading: boolean;
 };
+
 const ButtonSection: FC<ButtonSection> = ({
   dataCurrencyShares,
   dailyDepositLoading,
 }) => {
+  const formattedDataCurrencyShares = getFormattedNonFiatCurrencies(dataCurrencyShares || []);
   const {
     mutate: getShops,
     isLoading: shopsLoading,
@@ -61,8 +67,14 @@ const ButtonSection: FC<ButtonSection> = ({
     setPage(newPage);
   };
   return (
-    <Box display="flex" width="100%" flexDirection={{xs: 'column', xl: 'row'}} gap={2} justifyContent="space-between">
-      <Box width={{xs: '100%', xl:'40%'}}>
+    <Box
+      display="flex"
+      width="100%"
+      flexDirection={{ xs: 'column', xl: 'row' }}
+      gap={2}
+      justifyContent="space-between"
+    >
+      <Box width={{ xs: '100%', xl: '40%' }}>
         <MainContainer>
           <Box padding="10px">
             <Typography
@@ -71,7 +83,7 @@ const ButtonSection: FC<ButtonSection> = ({
             >
               Currency shares
             </Typography>
-            <PieChart dataCurrencyShares={dataCurrencyShares} />
+            <PieChart dataCurrencyShares={formattedDataCurrencyShares} />
             <Box
               display="flex"
               mb={1}
@@ -96,7 +108,7 @@ const ButtonSection: FC<ButtonSection> = ({
                   '::-webkit-scrollbar': { width: '0' },
                 }}
               >
-                {dataCurrencyShares?.map((i, index) => {
+                {formattedDataCurrencyShares?.map((i, index) => {
                   return (
                     <Box>
                       <Box
@@ -105,9 +117,15 @@ const ButtonSection: FC<ButtonSection> = ({
                         margin="10px 0"
                       >
                         <Box display="flex" alignItems="center" gap={1}>
-                          <img src={currencyInfo[dataCurrencyShares[index]?.currency]?.img} style={{ width: '20px', height: '20px' }}/>
+                          <img
+                            src={
+                              currencyInfo[formattedDataCurrencyShares[index]?.currency]
+                                ?.img
+                            }
+                            style={{ width: '20px', height: '20px' }}
+                          />
                           <Typography variant="xxSmallMedium">
-                            {i.currency}
+                            {i.label}
                           </Typography>
                         </Box>
                         <Box
@@ -129,7 +147,7 @@ const ButtonSection: FC<ButtonSection> = ({
                           </Typography>
                         </Box>
                       </Box>
-                      {index < dataCurrencyShares.length - 1 && <Divider />}
+                      {index < formattedDataCurrencyShares.length - 1 && <Divider />}
                     </Box>
                   );
                 })}
@@ -138,7 +156,7 @@ const ButtonSection: FC<ButtonSection> = ({
           </Box>
         </MainContainer>
       </Box>
-      <Box width={{xs: '100%', xl:'58%'}}>
+      <Box width={{ xs: '100%', xl: '58%' }}>
         <MainContainer>
           <Box padding="10px">
             <Typography
