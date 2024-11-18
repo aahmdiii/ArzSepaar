@@ -20,6 +20,7 @@ from backend.libs.networks.rest import (
     Rest,
 )
 from backend.types import HTXOrderType
+from backend.libs.log import log
 
 
 class HTXConnectionError(Exception):
@@ -64,8 +65,12 @@ class HTXAdapter:
         keys = sorted(params.keys())
         query_str = '&'.join(['%s=%s' % (key, quote(params[key], safe='')) for key in keys])
 
+        log.info(f"htx payload: {query_str}")
+
         payload = '%s\n%s\n%s\n%s' % (method, host, endpoint, query_str)
         encoded_payload = payload.encode('utf-8')
+
+        log.info(f"htx payload: {encoded_payload}")
 
         secret_key = self.api_secret.encode('utf-8')
         dig = hmac.new(
@@ -73,6 +78,8 @@ class HTXAdapter:
             msg=encoded_payload,
             digestmod=hashlib.sha256,
         ).digest()
+
+        log.info(f"htx dig: {dig}")
 
         return base64.b64encode(dig).decode()
 
@@ -321,6 +328,8 @@ class HTXAdapter:
             "Signature": signature,
             **query_params,
         }
+
+        log.info(f"htx address: {params}")
 
         try:
             resp = self.rest.get(url=endpoint, params=params)
