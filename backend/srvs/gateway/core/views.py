@@ -414,15 +414,21 @@ class ConversionViewSet(ModelViewSet):
         validated_data = serializer.validated_data
 
         conversion: Conversion = get_object_or_404(Conversion, pk=pk)
-        transaction = conversion.create_transfer(
-            receiver=validated_data["receiver"],
-            amount=validated_data["amount"],
-            currency=validated_data["currency"],
-            sender=validated_data["sender"],
-            hash_=validated_data["hash"],
-            time=validated_data["time"],
-            fee=validated_data["fee"],
-        )
+
+        transaction: Transaction = Transaction.objects.filter(
+            transaction_hash=validated_data["hash"],
+        ).first()
+        if not transaction:
+            transaction = conversion.create_transfer(
+                receiver=validated_data["receiver"],
+                amount=validated_data["amount"],
+                currency=validated_data["currency"],
+                sender=validated_data["sender"],
+                hash_=validated_data["hash"],
+                time=validated_data["time"],
+                fee=validated_data["fee"],
+            )
+
         result_serializer = CreateConversionTransferSerializer(
             instance=transaction,
         )
