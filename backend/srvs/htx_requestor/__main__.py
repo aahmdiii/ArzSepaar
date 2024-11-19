@@ -54,8 +54,10 @@ def callback(request):
                     amount=payload["amount"],
                 )
             except Exception as e:
-                log.error(f"Error in convert: {e}")
-                return
+                # TODO: remove this after debug
+                raise e
+                # log.error(f"Error in convert: {e}")
+                # return
 
             log.info(f"Coin successfully convert  {result['symbol']}")
 
