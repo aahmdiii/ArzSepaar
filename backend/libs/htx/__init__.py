@@ -31,6 +31,17 @@ class HTXStatusError(Exception):
     pass
 
 
+def get_chain_for_htx(currency: str, chain: str) -> str:
+    if chain.lower() == "erc20usdt":
+        chain = "usdterc20"
+    elif chain.lower() in ("trc20trx", "bep20bnb"):
+        chain = f"{currency}1"
+    elif chain.lower() in ("erc20eth", "tep74ton", "erc20usdc"):
+        chain = currency
+
+    return chain
+
+
 class HTXAdapter:
     params = {
         "SignatureVersion": "2",
@@ -282,8 +293,7 @@ class HTXAdapter:
             "Signature": signature,
         }
 
-        if chain == "erc20usdt":
-            chain = "usdterc20"
+        chain = get_chain_for_htx(currency, chain)
 
         body = {
             "address": address,
@@ -344,10 +354,9 @@ class HTXAdapter:
         if network:
             chain = f"{network}{currency}"
 
-        if chain == "erc20usdt":
-            chain = "usdterc20"
-
+        chain = get_chain_for_htx(currency, chain)
         data = resp["data"]
+
         address = None
         for deposit_address in data:
             if deposit_address["chain"] == chain:
