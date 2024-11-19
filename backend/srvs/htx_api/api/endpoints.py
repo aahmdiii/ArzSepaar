@@ -199,6 +199,7 @@ async def convert(request: Request) -> Response:
         }
         return JSONResponse(result)
     except Exception as e:
+        log.info(f"htx convert error: {e}")
         return JSONResponse(
             {
                 "detail": str(e),
