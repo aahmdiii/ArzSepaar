@@ -41,9 +41,22 @@ const CardShops: FC<ICardShops> = ({
           <Typography
             color={isCheckedActive ? 'primary' : colors.tertiary['100']}
             variant="xLarge"
+            sx={{
+              maxWidth: {
+                xs: '120px',
+                sm: '160px',
+                md: '200px',
+                lg: '300px',
+                xl: 'none',
+              },
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
           >
             {shopName}
           </Typography>
+
           <Button
             disableRipple
             variant="text"
