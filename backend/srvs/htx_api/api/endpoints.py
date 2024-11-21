@@ -20,6 +20,7 @@ from backend.srvs.htx_api.api.models import (
     CreateWithdrawalValidator,
     OrderValidator,
     GetOrderValidator,
+    GetBalanceValidator, GetCurrencyBalanceValidator,
 )
 from backend.srvs.htx_api.settings import (
     API_KEY,
@@ -47,6 +48,27 @@ async def get_account(request: Request) -> Response:
     data = htx.account()
 
     return JSONResponse(data)
+
+
+async def get_balance(request: Request) -> Response:
+    validated = GetBalanceValidator(**dict(request.path_params))
+
+    data = htx.balance(validated.account_id)
+
+    return JSONResponse(data)
+
+
+async def get_currency_balance(request: Request) -> Response:
+    validated = GetCurrencyBalanceValidator(**dict(request.path_params))
+
+    data = htx.balance(validated.account_id)
+
+    balances = []
+    for balance in data["balances"]:
+        if validated.currency == balance["currency"]:
+            balances.append(balance)
+
+    return JSONResponse({"balances": balances})
 
 
 async def get_deposit(request: Request) -> Response:
@@ -118,6 +140,15 @@ async def convert(request: Request) -> Response:
             validated.destination_coin.lower(),
             validated.destination_coin,
         ).lower()
+
+        balance_data = htx.balance(validated.account_id)
+
+        balances = []
+        for balance in balance_data["balances"]:
+            if origin_coin == balance["currency"]:
+                balances.append(balance)
+
+        log.info(f"htx balance: {balances}")
 
         amount = validated.amount
 

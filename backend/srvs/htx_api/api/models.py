@@ -8,6 +8,15 @@ class GetDepositValidator(PydanticValidator):
     tx_hash: str
 
 
+class GetBalanceValidator(PydanticValidator):
+    account_id: int
+
+
+class GetCurrencyBalanceValidator(PydanticValidator):
+    account_id: int
+    currency: str
+
+
 class GetAddressValidator(PydanticValidator):
     currency: str
     network: str

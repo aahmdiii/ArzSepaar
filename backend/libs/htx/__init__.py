@@ -124,6 +124,45 @@ class HTXAdapter:
 
         return resp
 
+    def balance(self, account_id) -> dict:
+        endpoint = f"/v1/account/accounts/{account_id}/balance"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        signature = self._create_signature(
+            "GET",
+            endpoint,
+            now,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+        }
+
+        try:
+            resp = self.rest.get(
+                url=endpoint,
+                params=params,
+            )
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+        status = resp["status"]
+        if status != "ok":
+            raise HTXStatusError(resp)
+
+        currencies = []
+        data = resp["data"]
+        for currency_data in data["list"]:
+            balance = currency_data["balance"]
+            available = currency_data.get("available")
+
+            if balance != "0" or available not in ("0", None):
+                currencies.append(currency_data)
+
+        return {"balances": currencies}
+
     def order(
         self,
         symbol: str,

@@ -96,6 +96,14 @@ class HTXClient:
             raise HTXConnectionError from e
         return result
 
+    def get_currency_balance(self: Self, account_id: int, currency: str) -> dict:
+        url = f"/account/{account_id}/balance/{currency}/"
+        try:
+            result = self.rest.get(url=url)
+        except (ConnectionError, HTTPError) as e:
+            raise HTXConnectionError from e
+        return result
+
     def convert(
         self: Self,
         origin_coin: str,
