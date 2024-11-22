@@ -348,7 +348,11 @@ class HTXAdapter:
                 data=body,
                 params=params,
             )
+
+            log.info(f"htx withdrawal: {resp}")
+
         except HTTPError as e:
+            log.info(f"htx withdrawal error: {e}")
             raise HTXConnectionError(str(e)) from e
 
         status = resp["status"]
