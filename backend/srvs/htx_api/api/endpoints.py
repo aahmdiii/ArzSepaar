@@ -9,10 +9,10 @@ from starlette.responses import (
     Response,
 )
 
+from backend.libs.htx import HTXAdapter
 from backend.libs.log import (
     log,
 )
-from backend.libs.htx import HTXAdapter
 from backend.srvs.htx_api.api.models import (
     GetDepositValidator,
     GetAddressValidator,
@@ -20,7 +20,8 @@ from backend.srvs.htx_api.api.models import (
     CreateWithdrawalValidator,
     OrderValidator,
     GetOrderValidator,
-    GetBalanceValidator, GetCurrencyBalanceValidator,
+    GetBalanceValidator,
+    GetCurrencyBalanceValidator,
 )
 from backend.srvs.htx_api.settings import (
     API_KEY,

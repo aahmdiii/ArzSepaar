@@ -39,11 +39,13 @@ from typing_extensions import (
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
     DuplicateSubscriptionCustomerException,
+    InvalidAddress,
     InvalidShopWalletForWithdrawalError,
     SelfUserNotAllowed,
     UserDoesNotExist,
 )
 from backend.srvs.gateway.core.models import (
+    address_validator,
     Conversion,
     Currency,
     DonationLink,
@@ -772,6 +774,14 @@ class WithdrawalSerializer(BaseWithdrawalSerializer):
             currency: Currency = Currency.objects.get(name=currency_name)
         except Currency.DoesNotExist:
             raise CurrencyDoesNotExist
+
+        # validate address
+        if not currency.fiat:
+            address = validated_data["address"]
+            coin_code = currency.network.native_coin.code
+            if coin_code != "TON":
+                if not address_validator.validate(address, coin_code):
+                    raise InvalidAddress("Your address is invalid")
 
         validated_data["currency"] = currency
 
