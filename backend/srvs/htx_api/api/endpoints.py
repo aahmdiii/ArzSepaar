@@ -110,7 +110,7 @@ async def create_withdrawal(request: Request) -> Response:
         address=validated.address,
         currency=validated.currency,
         amount=validated.amount,
-        chain=validated.chain,
+        network_token=validated.network_token,
         client_order_id=validated.client_order_id,
     )
 

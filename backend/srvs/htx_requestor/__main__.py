@@ -83,6 +83,9 @@ def callback(request):
                 amount=payload["amount"],
                 address=payload["address"],
             )
+
+            log.info(f"htx withdraw: {result}")
+
             gateway.update_conversion_htx_withdraw_id_and_verify_withdraw(
                 htx_withdraw_id=result["withdrawal_id"],
                 conversion_id=payload["client_order_id"],

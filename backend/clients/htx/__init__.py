@@ -71,13 +71,9 @@ class HTXClient:
         amount: float,
         address: str,
     ) -> dict:
-        chain = coin
-        if network_token_standard is not None:
-            chain = network_token_standard + coin
-
         payload = {
-            "coin": coin,
-            "chain": chain,
+            "currency": coin,
+            "network_token": network_token_standard,
             "amount": amount,
             "address": address,
             "client_order_id": client_order_id,

@@ -312,7 +312,7 @@ class HTXAdapter:
         address: str,
         currency: str,
         amount: float,
-        chain: str,
+        network_token: str,
         client_order_id: str,
 
     ) -> dict | None:
@@ -332,13 +332,17 @@ class HTXAdapter:
             "Signature": signature,
         }
 
+        chain = currency
+        if network_token:
+            chain = f"{network_token}{currency}"
+
         chain = get_chain_for_htx(currency, chain)
 
         body = {
             "address": address,
-            "currency": currency,
+            "currency": currency.lower(),
             "amount": amount,
-            "chain": chain,
+            "chain": chain.lower(),
             "client-order-id": client_order_id,
         }
 

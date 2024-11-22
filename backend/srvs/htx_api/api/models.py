@@ -30,7 +30,7 @@ class CreateWithdrawalValidator(PydanticValidator):
     address: str
     currency: str
     amount: float
-    chain: str
+    network_token: str
     client_order_id: str
 
 
