@@ -49,8 +49,8 @@ def callback(request):
             try:
                 result = htx.convert(
                     client_order_id=payload["client_order_id"],
-                    destination_coin=payload["origin_coin_code"],
-                    origin_coin=payload["destination_coin_code"],
+                    destination_coin=payload["destination_coin_code"],
+                    origin_coin=payload["origin_coin_code"],
                     amount=payload["amount"],
                 )
             except Exception as e:
