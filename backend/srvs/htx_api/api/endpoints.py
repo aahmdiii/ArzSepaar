@@ -142,7 +142,7 @@ async def convert(request: Request) -> Response:
             validated.destination_coin,
         ).lower()
 
-        balance_data = htx.balance(validated.account_id)
+        balance_data = htx.balance(HTX_ACCOUNT_ID)
 
         balances = []
         for balance in balance_data["balances"]:
