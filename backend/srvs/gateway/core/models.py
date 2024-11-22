@@ -4424,13 +4424,17 @@ class Conversion(TransactionRequest):
         if not self.converted:
             raise PaymentNotConverted(detail="transfer to htx not found")
 
+        amount = float(
+            self.converted_amount - self.destination_currency.htx_withdrawal_fee
+        )
+
+        amount = float("%.6f" % amount)
+
         async_htx.withdraw_and_update_conversion(
             client_order_id=self.reference,
             coin_code=self.destination_currency.coin.code,
             network_token=self.destination_currency.network.token_standard,
-            amount=float(
-                self.converted_amount - self.destination_currency.htx_withdrawal_fee
-            ),
+            amount=amount,
             address=self.destination_currency.network.hot_wallet,
         )
 
