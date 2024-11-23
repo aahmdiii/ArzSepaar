@@ -196,9 +196,10 @@ class AsyncHTXClient:
             },
         )
 
-    def verify_withdraw(self: Self, client_order_id: str) -> None:
+    def verify_withdraw(self: Self, client_order_id: str, conversion_id: str) -> None:
         payload = {
             "client_order_id": client_order_id,
+            "conversion_id": conversion_id,
         }
         self.rabbit.publish(
             {

@@ -751,6 +751,7 @@ class ConversionAdmin(admin.ModelAdmin):
         "verify_binance_withdraw",
         "approve_conversion",
         "disapprove_conversion",
+        "manual_withdrawal_verify",
     ]
 
     @admin.action(description="approve conversion")
@@ -830,6 +831,40 @@ class ConversionAdmin(admin.ModelAdmin):
             except InsufficientNativeCurrency:
                 pass
 
+    @admin.action(description="manual withdrawal verify")
+    def manual_withdrawal_verify(self: Self, request, queryset):
+        if queryset.count() > 1:
+            messages.error(request, "Please just select one item")
+            return None
+
+        conversion: Conversion = queryset.first()
+
+        if not conversion.converted_amount:
+            messages.error(request, "Conversion does not converted yet")
+            return None
+
+        if "apply" in request.POST:
+            transaction = conversion.create_htx_withdraw(
+                hash=request.POST["tx_id"],
+            )
+            if transaction:
+                self.message_user(
+                    request,
+                    "Manual withdrawal verification submitted",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+            else:
+                self.message_user(
+                    request,
+                    "Invalid Transaction hash",
+                )
+                return HttpResponseRedirect(request.get_full_path())
+
+        return render(
+            request,
+            "admin/manual_withdrawal_verify.html",
+            context={"conversion": conversion},
+        )
 
 @admin.register(Withdrawal)
 class WithdrawalAdmin(admin.ModelAdmin):

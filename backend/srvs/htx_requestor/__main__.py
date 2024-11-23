@@ -100,15 +100,16 @@ def callback(request):
             sleep(VERIFY_DELAY)
 
             client_order_id = payload["client_order_id"]
+            conversion_id = payload["conversion_id"]
 
             withdrawal_tx_hash = None
-            for _ in range(5):
+            for _ in range(10):
                 result = htx.get_withdrawal(client_order_id=client_order_id)
 
                 state = result["state"]
-                tx_hash = result["tx_hash"]
+                tx_hash = result.get("tx_hash")
 
-                if state == "confirmed" and tx_hash is not None:
+                if state in ("confirmed", "wallet-transfer") and tx_hash is not None:
                     withdrawal_tx_hash = result["tx_hash"]
                 elif state == "canceled":
                     log.info(f"withdrawal is canceled: {client_order_id}")
@@ -117,13 +118,15 @@ def callback(request):
                 if withdrawal_tx_hash is not None:
                     break
 
+                sleep(VERIFY_DELAY)
+
             if withdrawal_tx_hash is None:
                 log.info(f"withdrawal is not confirmed yet: {client_order_id}")
                 return
 
             transaction = {
                 "hash": withdrawal_tx_hash,
-                "conversion_id": payload["client_order_id"],
+                "conversion_id": conversion_id,
             }
             gateway.create_htx_withdraw(transaction)
             log.info(f"send to queue for create_htx_withdraw {transaction}")

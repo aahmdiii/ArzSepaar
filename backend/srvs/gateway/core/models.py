@@ -186,6 +186,7 @@ from backend.srvs.gateway.core.exceptions import (
     AlreadyDisapproved,
     AmountTooHigh,
     ConversionIsDisabledError,
+    ConversionWithdrawalAlreadyExistsError,
     CurrencyIsNotConvertableError,
     DepositExistsError,
     DisabledCoin,
@@ -4426,17 +4427,23 @@ class Conversion(TransactionRequest):
         if not self.converted:
             raise PaymentNotConverted(detail="transfer to htx not found")
 
-        amount = float(
-            self.converted_amount -
-            self.destination_currency.htx_withdrawal_fee
+        withdraw_transaction = Transaction.objects.filter(
+            transaction_request=self,
+            type=Transaction.Type.HTX_WITHDRAW,
         )
+
+        if withdraw_transaction.exists():
+            raise ConversionWithdrawalAlreadyExistsError
+
+        htx_withdrawal_fee = float(self.destination_currency.htx_withdrawal_fee) * 1.2
+        amount = float(self.converted_amount - htx_withdrawal_fee)
         amount = amount * 10**6
         amount = int(amount)
         amount = amount / 10**6
 
         async_htx.withdraw_and_update_conversion(
-            client_order_id=self.reference,
-            conversion_id=str(self.pk),
+            client_order_id=str(self.id.hex),
+            conversion_id=str(self.id),
             coin_code=self.destination_currency.coin.code,
             network_token=self.destination_currency.network.token_standard,
             amount=amount,
@@ -4444,7 +4451,10 @@ class Conversion(TransactionRequest):
         )
 
     def verify_htx_withdraw(self: Self):
-        async_htx.verify_withdraw(client_order_id=self.reference)
+        async_htx.verify_withdraw(
+            conversion_id=str(self.pk),
+            client_order_id=str(self.id.hex),
+        )
 
     def create_htx_withdraw(self, hash: str):
         blockchain_client: BlockchainClient = self.destination_currency.blockchain_client

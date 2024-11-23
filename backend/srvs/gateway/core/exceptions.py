@@ -392,6 +392,12 @@ class ConversionIsDisabledError(APIException):
     default_code = "conversion_disabled"
 
 
+class ConversionWithdrawalAlreadyExistsError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Withdrawal of conversion already exists."
+    default_code = "conversion_withdrawal_already_exists"
+
+
 class CurrencyIsNotConvertableError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Selected currency is not convertable"
