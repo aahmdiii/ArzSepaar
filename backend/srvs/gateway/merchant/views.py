@@ -938,6 +938,11 @@ class ShopViewSet(
         }
         ordering_fields = ["created_at"]
 
+        def get_authenticators(self: Self):
+            authentication_classes = list(self.authentication_classes)
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
+
         def get_queryset(self: Self) -> QuerySet:
             user: User = User.objects.get(id=self.request.user.id)
             shop_id = self.kwargs["shop_pk"]

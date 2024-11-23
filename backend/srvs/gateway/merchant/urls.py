@@ -161,6 +161,11 @@ basic_shop_router = routers.NestedSimpleRouter(
     lookup="shop",
 )
 basic_shop_router.register(
+    r"currencies",
+    ShopViewSet.ShopCurrencyViewSet,
+    basename="merchant_currencies",
+)
+basic_shop_router.register(
     r"invoices",
     ShopViewSet.InvoicesViewSet,
     basename="merchant_invoices",
