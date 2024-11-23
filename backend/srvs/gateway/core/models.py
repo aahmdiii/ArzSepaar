@@ -4462,29 +4462,24 @@ class Conversion(TransactionRequest):
         if not transactions:
             raise NoHTXWithdrawalTransactionFoundError
 
-        transaction: dict = transactions[0]
+        tx: dict = transactions[0]
 
-        currency: Currency = Currency.objects.get(name=transaction["currency"])
+        currency: Currency = Currency.objects.get(name=tx["currency"])
 
         transaction: Transaction = Transaction()
-        transaction.sender = transaction["sender"]
-        transaction.receiver = transaction["receiver"]
+        transaction.sender = tx["sender"]
+        transaction.receiver = tx["receiver"]
         transaction.currency = currency
-        transaction.amount = transaction["currency"]
-        transaction.fee = transaction["fee"]
+        transaction.amount = tx["amount"]
+        transaction.fee = tx["fee"]
         transaction.transaction_hash = hash
-        transaction.block_date = datetime.fromtimestamp(transaction["time"])
+        transaction.block_date = datetime.fromtimestamp(tx["time"])
         transaction.type = Transaction.Type.HTX_WITHDRAW
         transaction.transaction_request = self
         transaction.save()
 
-        InternalTransaction.fill_withdrawal_transaction(
-            transaction=self.transfer_transaction,
-            transaction_request=self,
-        )
-
         deposit_internal_transaction: InternalTransaction = InternalTransaction()
-        deposit_internal_transaction.transaction = transaction
+        deposit_internal_transaction.transaction_request = self
         deposit_internal_transaction.type = InternalTransaction.Type.Deposit
         deposit_internal_transaction.currency = self.destination_currency
 
@@ -5211,7 +5206,7 @@ class InternalTransaction(BaseAbstractModel):
             type=InternalTransaction.Type.Withdraw,
         )
         internal_tx: InternalTransaction = internal_tx.first()
-        internal_tx.transaction = transaction
+        internal_tx.transaction_request = transaction
         internal_tx.save()
 
     @staticmethod
