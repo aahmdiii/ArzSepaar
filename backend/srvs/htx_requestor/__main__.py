@@ -88,7 +88,7 @@ def callback(request):
 
             gateway.update_conversion_htx_withdraw_id_and_verify_withdraw(
                 htx_withdraw_id=result["withdrawal_id"],
-                conversion_id=payload["client_order_id"],
+                conversion_id=payload["conversion_id"],
             )
             log.info(f"Withdrawal {result}")
         case "verify_withdraw":

@@ -151,6 +151,7 @@ class AsyncHTXClient:
     def withdraw_and_update_conversion(
         self: Self,
         client_order_id: str,
+        conversion_id: str,
         coin_code: str,
         network_token: str,
         amount: float,
@@ -162,6 +163,7 @@ class AsyncHTXClient:
             "amount": amount,
             "address": address,
             "client_order_id": client_order_id,
+            "conversion_id": conversion_id,
         }
 
         self.rabbit.publish(
