@@ -186,6 +186,7 @@ from backend.srvs.gateway.core.exceptions import (
     AlreadyDisapproved,
     AmountTooHigh,
     ConversionIsDisabledError,
+    CurrencyIsNotConvertableError,
     DepositExistsError,
     DisabledCoin,
     Disapproved,
@@ -1447,6 +1448,7 @@ class Currency(BaseAbstractModel):
         default=0,
     )
     htx_withdrawal_fee: FloatField[float] = FloatField(default=0)
+    convertable: BooleanField[bool] = BooleanField(default=False)
     disable: BooleanField[bool] = BooleanField(default=False, null=False)
     popular: BooleanField[bool] = BooleanField(default=False, null=False)
     stable: BooleanField[bool] = BooleanField(default=False, null=False)
@@ -4582,8 +4584,15 @@ class Conversion(TransactionRequest):
         return transaction
 
     def save(self: Self, *args, **kwargs):
-        if DISABLE_CONVERSION:
-            raise ConversionIsDisabledError
+        if self._state.adding:
+            if DISABLE_CONVERSION:
+                raise ConversionIsDisabledError
+
+            if not self.currency.convertable:
+                raise CurrencyIsNotConvertableError("origin currency is not convertable")
+
+            if not self.destination_currency.convertable:
+                raise CurrencyIsNotConvertableError("destination currency is not convertable")
 
         coin: Coin = self.currency.coin
 

@@ -392,6 +392,12 @@ class ConversionIsDisabledError(APIException):
     default_code = "conversion_disabled"
 
 
+class CurrencyIsNotConvertableError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Selected currency is not convertable"
+    default_code = "not_convertable_currency"
+
+
 def handler(exc, context):
     from rest_framework.views import (
         exception_handler,
