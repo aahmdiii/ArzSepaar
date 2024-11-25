@@ -3389,6 +3389,7 @@ class Payment(TransactionRequest):
         denominator = 10 ** (
             self.currency.coin.decimals - self.currency.coin.conversion_allowed_decimals
         )
+        denominator = Decimal(denominator)
         conversion_amount = (self.balance // denominator) * denominator
 
         min_amount = (
