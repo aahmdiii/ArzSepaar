@@ -112,12 +112,14 @@ class InvoiceSerializer(BaseInvoiceSerializer, BaseShopInfoSerializer):
         decimal_places=ROUND_DECIMAL,
         normalize_output=True,
     )
+    payment_created_at: DateTimeField = DateTimeField(read_only=True)
 
     class Meta(BaseInvoiceSerializer.Meta):
         fields = [
             *BaseInvoiceSerializer.Meta.fields,
             *BaseShopInfoSerializer.Meta.fields,
             "amount_value",
+            "payment_created_at",
         ]
 
 

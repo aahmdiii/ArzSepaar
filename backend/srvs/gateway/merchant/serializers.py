@@ -309,6 +309,7 @@ class InvoiceSerializer(BaseSerializer):
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
     reference: CharField = CharField(read_only=True)
+    payment_created_at: DateTimeField = DateTimeField(read_only=True)
 
     class Meta:
         model = Invoice
@@ -327,6 +328,7 @@ class InvoiceSerializer(BaseSerializer):
             "fee_paid_by_user",
             "commission_paid_by_user",
             "reference",
+            "payment_created_at",
             "success_url",
             "cancel_url",
         ]

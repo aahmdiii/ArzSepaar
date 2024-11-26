@@ -2477,6 +2477,14 @@ class Invoice(PreliminaryTransaction):
     def standard_amount_value(self: Self) -> float:
         return Decimal(self.standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
 
+    @property
+    def payment_created_at(self: Self) -> datetime | None:
+        payment: Payment = Payment.objects.filter(preliminary_transaction=self).first()
+        if not payment:
+            return None
+
+        return payment.created_at
+
     @staticmethod
     def generate_mock(shop: Shop) -> Invoice:
         invoice: Invoice = Invoice()
