@@ -36,7 +36,7 @@ def get_chain_for_htx(currency: str, chain: str) -> str:
         chain = "usdterc20"
     elif chain.lower() in ("trc20trx", "bep20bnb"):
         chain = f"{currency}1"
-    elif chain.lower() in ("erc20eth", "tep74ton", "erc20usdc"):
+    elif chain.lower() in ("erc20eth", "tonton", "erc20usdc"):
         chain = currency
 
     return chain
