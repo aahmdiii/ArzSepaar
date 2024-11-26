@@ -4406,9 +4406,8 @@ class Conversion(TransactionRequest):
             return Decimal(0)
 
         aggregate_deposits = deposits.aggregate(total=Sum("amount"))
-        standard_amount = Decimal(
-            self.standardize_crypto(aggregate_deposits["total"]),
-        )
+        decimals: int = self.destination_currency.coin.decimals
+        standard_amount = Decimal(float(aggregate_deposits["total"]) / (10**decimals))
         return standard_amount or 0
 
     def convert(self: Self):
