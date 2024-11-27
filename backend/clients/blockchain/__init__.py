@@ -128,10 +128,10 @@ class AsyncBlockchainClient:
             },
         )
 
-    def send_binance_transaction(self: Self, transaction: dict) -> None:
+    def send_htx_transaction(self: Self, transaction: dict) -> None:
         self.rabbit.publish(
             {
-                "function": "send_binance_transaction",
+                "function": "send_htx_transaction",
                 "payload": transaction,
             },
         )

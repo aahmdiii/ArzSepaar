@@ -81,7 +81,7 @@ def callback(request: Request):
                     )
 
                 log.info(f"Transaction has been send {result['tx_hash']}")
-            case "send_binance_transaction":
+            case "send_htx_transaction":
                 data = request["payload"]
                 _transaction = {
                     "sender": data["sender"],
@@ -101,7 +101,7 @@ def callback(request: Request):
                 gateway.create_collect_and_convert_and_reclaim(
                     transaction=new_transaction,
                 )
-                log.info(f"Binance transaction has been send {result['tx_hash']}")
+                log.info(f"HTX transaction has been send {result['tx_hash']}")
 
             case "send_bank_transaction":
                 # TODO: IMPORTANT security issue: we should validate each

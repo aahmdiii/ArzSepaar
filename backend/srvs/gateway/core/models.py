@@ -3408,9 +3408,9 @@ class Payment(TransactionRequest):
             and shop_currency.auto_convert
             and min_amount < conversion_amount
         ):
-            receiver: str = binance.get_deposit_address(
+            receiver: str = htx.get_deposit_address(
                 coin_code=self.currency.coin.code,
-                network_name=self.currency.network.native_coin.code,
+                network_token=self.currency.network.token_standard,
             )
 
             conversion: Conversion = Conversion()
@@ -4424,11 +4424,18 @@ class Conversion(TransactionRequest):
                 detail="transfer to htx not found",
             )
 
+        amount = float(self.amount / 10**self.currency.coin.decimals)
+
+        allowed_decimals = self.currency.coin.conversion_allowed_decimals
+        amount = amount * (10**allowed_decimals)
+        amount = int(amount)
+        amount = amount / (10**allowed_decimals)
+
         async_htx.convert(
             client_order_id=str(self.pk),
             origin_coin_code=self.currency.coin.code,
             destination_coin_code=self.destination_currency.coin.code,
-            amount=float(self.amount / 10**self.currency.coin.decimals),
+            amount=amount,
         )
 
     def htx_withdraw(self: Self):
