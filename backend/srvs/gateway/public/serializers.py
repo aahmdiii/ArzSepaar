@@ -113,6 +113,7 @@ class InvoiceSerializer(BaseInvoiceSerializer, BaseShopInfoSerializer):
         normalize_output=True,
     )
     payment_created_at: DateTimeField = DateTimeField(read_only=True)
+    payment_id: UUIDField = UUIDField(read_only=True, allow_null=True)
 
     class Meta(BaseInvoiceSerializer.Meta):
         fields = [
@@ -120,6 +121,7 @@ class InvoiceSerializer(BaseInvoiceSerializer, BaseShopInfoSerializer):
             *BaseShopInfoSerializer.Meta.fields,
             "amount_value",
             "payment_created_at",
+            "payment_id",
         ]
 
 

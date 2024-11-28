@@ -29,6 +29,7 @@ from typing import (
 )
 from uuid import (
     uuid4,
+    UUID,
 )
 from phonenumber_field.phonenumber import (
     PhoneNumber,
@@ -2484,6 +2485,14 @@ class Invoice(PreliminaryTransaction):
             return None
 
         return payment.created_at
+
+    @property
+    def payment_id(self: Self) -> UUID | None:
+        payment: Payment = Payment.objects.filter(preliminary_transaction=self).first()
+        if not payment:
+            return None
+
+        return payment.id
 
     @staticmethod
     def generate_mock(shop: Shop) -> Invoice:
