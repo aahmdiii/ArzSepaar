@@ -1062,6 +1062,7 @@ class CurrencySerializer(ModelSerializer):
             "popular",
             "stable",
             "fiat",
+            "convertable",
         ]
 
 

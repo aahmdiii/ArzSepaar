@@ -935,6 +935,7 @@ class ShopViewSet(
         filter_backends = [OrderingFilter, DjangoFilterBackend]
         filterset_fields = {
             "currency__fiat": ["exact"],
+            "currency__convertable": ["exact"],
         }
         ordering_fields = ["created_at"]
 

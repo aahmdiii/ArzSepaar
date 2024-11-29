@@ -1003,7 +1003,7 @@ class NetworkViewSet(ReadOnlyModelViewSet):
         )
 
 
-class CurrencyViewSet(ReadOnlyModelViewSet):
+class CurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
     permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
     throttle_scope = "support"
     queryset = Currency.objects.all()

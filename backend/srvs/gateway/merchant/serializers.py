@@ -257,6 +257,7 @@ class ShopCurrencySerializer(BaseSerializer):
     popular = CharField(source="currency.popular", read_only=True)
     stable = CharField(source="currency.stable", read_only=True)
     fiat = BooleanField(source="currency.fiat", read_only=True)
+    convertable = BooleanField(source="currency.convertable", read_only=True)
     fee = DecimalField(
         source="currency.standard_fee",
         max_digits=PRICE_MAX_DIGITS,
@@ -287,6 +288,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "active",
             "auto_convert",
             "fiat",
+            "convertable",
             "commission_paid_by_user",
             "fee_paid_by_user",
             "fee",
