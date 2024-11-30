@@ -79,6 +79,8 @@ const useApiHook = ({
               'coin_code',
               'coin_is_native',
               'coin_name',
+              'payment_created_at',
+              'payment_id',
             ]);
             setLoading(false);
             if (invoiceData.shop_active) {
@@ -133,6 +135,12 @@ const useApiHook = ({
     getInvoiceApi();
   }, [id]);
 
+  useEffect(() => {
+    if (invoice.payment_created_at) {
+      navigate(`/payment/${invoice.payment_id}`);
+    }
+  }, [invoice]);
+  
   useEffect(() => {
     changeTab(TYPE_CURRENCIES.POPULAR);
   }, [invoice]);

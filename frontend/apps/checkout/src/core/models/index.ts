@@ -46,4 +46,6 @@ export interface IInvoice {
   coin_code?: string;
   coin_is_native ?:boolean;
   shop_currencies: IShopCurrency[];
+  payment_created_at ?: string;
+  payment_id ?: string;
 }
