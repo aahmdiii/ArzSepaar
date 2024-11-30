@@ -17,6 +17,7 @@ import { walletApi } from '@merchant/app/modules/wallet/core/services';
 import { toast } from 'react-toastify';
 import { IAvailableCoin, IConversionData, IOptionItem } from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
+import { getFormattedConvertibleCurrencies, getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
 
 const Convert = () => {
   const navigate = useNavigate();
@@ -70,14 +71,8 @@ const Convert = () => {
         { id: currentShop.id },
         {
           onSuccess: ({ data }) => {
-            const listCoins: IOptionItem[] = [];
-            data?.results?.map((coinName: any) => {
-              listCoins.push({
-                value: coinName,
-                label: coinName.name,
-              });
-            });
-            setCurrencyList(listCoins);
+            const convertibleCurrencies : IOptionItem[]= getFormattedConvertibleCurrencies(data.results)
+            setCurrencyList(convertibleCurrencies);
             setConversionData((prevDate) => ({
               ...prevDate,
               currency: data?.results[0],
@@ -250,7 +245,7 @@ const Convert = () => {
               >
                 {t('wallet.convert.sellPrice')}
                 &nbsp;
-                {conversionData.destination_currency.name}
+                {getFormattedCurrencyLabel(conversionData.destination_currency)}
               </Typography>
               <Box
                 marginTop="10px"
@@ -277,7 +272,7 @@ const Convert = () => {
                 variant="largeBold"
                 color={(theme) => (theme.palette.primary as ZionColor)['dark']}
               >
-                {conversionData.currency.name}
+                {getFormattedCurrencyLabel(conversionData.currency)}
                 &nbsp;
                 {t('wallet.convert.amount')}
               </Typography>
@@ -322,7 +317,7 @@ const Convert = () => {
               {t('wallet.networkFee')}: &nbsp;
               {conversionData.currency.fee}
               &nbsp;
-              {conversionData.currency.name} ({price?.toFixed(6)}$)
+              {getFormattedCurrencyLabel(conversionData.currency)} ({price?.toFixed(6)}$)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />
@@ -343,7 +338,7 @@ const Convert = () => {
             >
               {ValidatePrice(Number(amountDestination.toFixed(6)))}
               &nbsp;
-              {conversionData.destination_currency.name} (
+              {getFormattedCurrencyLabel(conversionData.destination_currency)} (
               {ValidatePrice(
                 Number(
                   (

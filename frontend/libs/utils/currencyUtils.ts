@@ -25,6 +25,9 @@ export const getDestinationFormattedCurrencyLabel = (item: any): string => {
 export const getNonFiatCurrencies = (currencies: any[]): any[] => {
   return currencies.filter((item) => !item.fiat);
 };
+export const getConvertibleCurrencies = (currencies: any[]): any[] => {
+  return currencies.filter((item) => item.convertable);
+};
 
 export const getFormattedNonFiatCurrencies = (currencies: any[]) => {
   const nonFiatCurrencies = getNonFiatCurrencies(currencies);
@@ -33,3 +36,12 @@ export const getFormattedNonFiatCurrencies = (currencies: any[]) => {
     label: getFormattedCurrencyLabel(item),
   }));
 };
+export const getFormattedConvertibleCurrencies = (currencies: any[]) => {
+  const convertibleCurrencies = getConvertibleCurrencies(currencies);
+  return convertibleCurrencies.map((item) => ({
+    ...item,
+    label: getFormattedCurrencyLabel(item),
+    value : item
+  }));
+};
+
