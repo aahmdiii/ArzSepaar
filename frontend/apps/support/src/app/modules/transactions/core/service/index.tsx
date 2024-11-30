@@ -4,7 +4,7 @@ import {
   APIWithdrawal,
   IApiConversion,
   Params,
-  Payload
+  Payload,
 } from '../model';
 
 export const GET_CONVERSION = 'conversions/';
@@ -75,6 +75,10 @@ export const requestApi = {
   useDisapproveWithdrawal: ({ id }: Params) =>
     apiService.post(`${GET_WITHDRAWAL}${id}/disapprove/`),
   useGetHotWallet: ({ id }: Params) => {
-    return apiService.get(`currencies/${id}/hotwallet-balance/`)
-  }
+    return apiService.get(`currencies/${id}/hotwallet-balance/`);
+  },
+
+  useManualCollect: ({ id, body }: Payload) => {
+    return apiService.post(`${GET_PAYMENT}${id}/manual-collect/`, body);
+  },
 };

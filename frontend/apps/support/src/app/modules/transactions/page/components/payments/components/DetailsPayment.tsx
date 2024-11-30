@@ -5,6 +5,7 @@ import { requestApi } from '../../../../core/service';
 import moment from 'moment';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
+import { TextField } from '@mui/material';
 import {
   Back,
   ZionBaseCard,
@@ -54,7 +55,7 @@ const DetailsPayment = () => {
     outcome_equivalent_amount: '',
     real_fee: '',
     profit: '',
-    fee_difference: ''
+    fee_difference: '',
   });
   const [times, setTimes] = useState<ITime[]>([]);
   const location = useLocation();
@@ -70,11 +71,17 @@ const DetailsPayment = () => {
   } = useMutation(requestApi.useGetCurrency);
   const { mutate: postTroubleshoot, isLoading } = useMutation(
     requestApi.useTroubleshoot
-  );  const { mutate: postTriggerHook, isLoading: isLoadingTriggerHook } = useMutation(
-    requestApi.useTriggerHook
   );
+  const { mutate: postTriggerHook, isLoading: isLoadingTriggerHook } =
+    useMutation(requestApi.useTriggerHook);
   const { mutate: changeCurrencies, isLoading: isLoadingChangeCurrencies } =
     useMutation(requestApi.useChangeCurrency);
+  const { mutate: postManualCollect, isLoading: isManualCollectLoading } =
+    useMutation(requestApi.useManualCollect);
+  const [isOpenModalOfManualCollect, setIsOpenModalOfManualCollect] =
+    useState(false);
+  const [manualCollectFee, setManualCollectFee] = useState('');
+  const [manualCollectHash, setManualCollectHash] = useState('');
   const id = location.pathname.split('/')[3];
   const troubleshoot = () => {
     postTroubleshoot(
@@ -92,6 +99,35 @@ const DetailsPayment = () => {
       {
         onSuccess: ({ data }) => {
           toast.success('trigger hook request has sent');
+        },
+      }
+    );
+  };
+  const handleManualCollect = () => {
+    if (!manualCollectFee || isNaN(Number(manualCollectFee))) {
+      toast.error('Invalid fee. Please enter a valid floating-point number.');
+      return;
+    }
+    if (!manualCollectHash) {
+      toast.error('Transaction hash is required.');
+      return;
+    }
+    postManualCollect(
+      {
+        id,
+        body: {
+          tx_hash: manualCollectHash,
+          extra_fee: parseFloat(manualCollectFee),
+        },
+      },
+      {
+        onSuccess: () => {
+          toast.success('Manual collect request has been sent');
+          setIsOpenModalOfManualCollect(false);
+          getPaymentList();
+        },
+        onError: (error) => {
+          toast.error('Manual collect failed');
         },
       }
     );
@@ -138,13 +174,15 @@ const DetailsPayment = () => {
             outcome_equivalent_amount: '',
             real_fee: '',
             profit: '',
-            fee_difference: ''
+            fee_difference: '',
           };
 
           const listTime = [];
           listPayment.reference = data.reference;
           console.log(data);
-          listPayment.amount = `${Separator(data.amount)} ${getFormattedCurrencyLabel(data)}`;
+          listPayment.amount = `${Separator(
+            data.amount
+          )} ${getFormattedCurrencyLabel(data)}`;
           listPayment.order_id = data.order_id ? data.order_id : '-';
           listPayment.fee = data.fee;
           listPayment.order_description = data.order_description
@@ -165,11 +203,13 @@ const DetailsPayment = () => {
             </a>
           );
           listPayment.received_amount = data.received_amount
-            ? `${Separator(data.received_amount)} ${getFormattedCurrencyLabel(data)}`
+            ? `${Separator(data.received_amount)} ${getFormattedCurrencyLabel(
+                data
+              )}`
             : '-';
-          listPayment.outcome_amount = `${Separator(data.outcome_amount)} ${
-            getFormattedCurrencyLabel(data)
-          }`;
+          listPayment.outcome_amount = `${Separator(
+            data.outcome_amount
+          )} ${getFormattedCurrencyLabel(data)}`;
           listPayment.fixed_rate = data.fixed_rate ? 'True' : 'False';
           listPayment.currency = data.currency;
           listPayment.currency_network = data.currency_network;
@@ -193,10 +233,14 @@ const DetailsPayment = () => {
             ? data.invoice_reference
             : '-';
           listPayment.invoice_amount = data.invoice_amount
-            ? `${Separator(data.invoice_amount)} ${getFormattedCurrencyLabel(data)}`
+            ? `${Separator(data.invoice_amount)} ${getFormattedCurrencyLabel(
+                data
+              )}`
             : '-';
           listPayment.outcome_equivalent_amount = data.outcome_equivalent_amount
-            ? `${Separator(data.outcome_equivalent_amount)} ${getFormattedCurrencyLabel(data)}`
+            ? `${Separator(
+                data.outcome_equivalent_amount
+              )} ${getFormattedCurrencyLabel(data)}`
             : '-';
           listPayment.deposit_hash = data.deposit_hash
             ? data.deposit_hash
@@ -208,12 +252,12 @@ const DetailsPayment = () => {
           listTime.push({ label: 'Created', value: data.created_at });
           listTime.push({ label: 'Confirmed', value: data.confirmed_at });
           listTime.push({ label: 'Expired', value: data.expired_at });
-          data.txs.map((item:any) => {
+          data.txs.map((item: any) => {
             listTime.push({
               label: item.type,
-              value: item.created_at
-            })
-          })
+              value: item.created_at,
+            });
+          });
           setTimes(listTime);
         },
       }
@@ -240,12 +284,12 @@ const DetailsPayment = () => {
 
   useEffect(() => {
     const filterCurrencyByNetwork = dataCurrencies?.data?.results.filter(
-      (item:{ [key:string]:string }) => {
+      (item: { [key: string]: string }) => {
         if (
           (item.network === 'Binance Smart Chain' ||
-          item.network === 'Ethereum') &&
+            item.network === 'Ethereum') &&
           (dataPayment.currency_network === 'Binance Smart Chain' ||
-          dataPayment.currency_network === 'Ethereum')
+            dataPayment.currency_network === 'Ethereum')
         ) {
           return item;
         } else {
@@ -297,7 +341,7 @@ const DetailsPayment = () => {
     address: 'Address',
     deposit_hash: 'Deposit hash',
     created_at: 'Created at',
-    deposit_kyt_score: 'KYT score'
+    deposit_kyt_score: 'KYT score',
   };
   return (
     <Box>
@@ -348,6 +392,15 @@ const DetailsPayment = () => {
                 <Typography variant="xxSmallMedium"> Trigger hook </Typography>
               )}
             </Button>
+            <Button
+              sx={{ marginTop: 0 }}
+              onClick={() =>
+                setIsOpenModalOfManualCollect(!isOpenModalOfManualCollect)
+              }
+              variant="contained"
+            >
+              <Typography variant="xxSmallMedium"> Manual Collect </Typography>
+            </Button>
             <ZionModal
               setIsOpen={setIsOpenModalOfCurrencyChange}
               isOpen={isOpenModalOfCurrencyChange}
@@ -371,6 +424,50 @@ const DetailsPayment = () => {
                 )}
                 Change
               </Button>
+            </ZionModal>
+            <ZionModal
+              setIsOpen={setIsOpenModalOfManualCollect}
+              isOpen={isOpenModalOfManualCollect}
+            >
+              <Box mt={2} padding="20px">
+                <Typography variant="smallBold" gutterBottom>
+                  Manual Collection
+                </Typography>
+                <TextField
+                  fullWidth
+                  label="Fee"
+                  value={manualCollectFee}
+                  onChange={(e) => setManualCollectFee(e.target.value)}
+                  margin="normal"
+                  type="number"
+                />
+                <TextField
+                  fullWidth
+                  label="Transaction Hash"
+                  value={manualCollectHash}
+                  onChange={(e) => setManualCollectHash(e.target.value)}
+                  margin="normal"
+                />
+                <Box mt={2} display="flex" justifyContent="flex-end" gap={2}>
+                  <Button
+                    onClick={() => setIsOpenModalOfManualCollect(false)}
+                    variant="outlined"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleManualCollect}
+                    variant="contained"
+                    disabled={isManualCollectLoading}
+                  >
+                    {isManualCollectLoading ? (
+                      <CircularProgress color="inherit" size={15} />
+                    ) : (
+                      'Submit'
+                    )}
+                  </Button>
+                </Box>
+              </Box>
             </ZionModal>
           </Box>
           <Box marginTop="60px" marginBottom="10px">
