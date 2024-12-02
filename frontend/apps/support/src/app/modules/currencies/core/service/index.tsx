@@ -14,4 +14,6 @@ export const currencyApi = {
 
   useCurrenciesWithIDApi: ({id}: Params) =>
     apiService.get(GET_CURRENCIES + id + '/'),
+  patchCurrencyConvertibility: ({ id, convertible }: { id: string; convertible: boolean }) =>
+    apiService.patch(GET_CURRENCIES + id + '/', { convertable: convertible }),
 };
