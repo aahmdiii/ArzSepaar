@@ -32,6 +32,7 @@ export interface ITableCommission {
 
 export interface ICurrencyItemBox {
   currencyTitle: string,
+  currencyLabel:string
 }
 
 export interface IMainPage {

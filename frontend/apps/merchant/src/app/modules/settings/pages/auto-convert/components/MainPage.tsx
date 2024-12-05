@@ -11,12 +11,13 @@ import {
 } from '@merchant/app/modules/settings/core/model';
 import { CurrencyBox } from '@merchant/app/modules/settings/core/style';
 import { ZionColor } from '@mui/material/styles/createPalette';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
-const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle }) => {
+const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle, currencyLabel }) => {
   return (
     <CurrencyBox padding={1} borderRadius={2} gap={1}>
       <img src={currencyInfo[currencyTitle].img} alt="" />
-      <Typography variant="smallMedium">{currencyTitle}</Typography>
+      <Typography variant="smallMedium">{currencyLabel}</Typography>
     </CurrencyBox>
   );
 };
@@ -27,23 +28,28 @@ const MainPage: FC<IMainPage> = ({
   setAutoConvertSwitchValue,
   currencyList,
   autoConvertCurrencyName,
-  disableChange
+  disableChange,
 }) => {
   const { t } = useTranslation();
+
   const currencyName = () => {
     if (autoConvertSwitchValue && autoConvertCurrencyName) {
+      const selectedCurrency = currencyList.find(
+        (item) => item.name === autoConvertCurrencyName || item.id === autoConvertCurrencyName
+      );
+      const formattedLabel = selectedCurrency
+        ? getFormattedCurrencyLabel(selectedCurrency)
+        : autoConvertCurrencyName;
+
       return (
         <Typography
           variant="xLarge"
           color={(theme) => (theme.palette.primary as ZionColor)['main']}
         >
-          {autoConvertCurrencyName}
+          {formattedLabel}
         </Typography>
       );
-    } else if (
-      autoConvertCurrencyName === undefined &&
-      autoConvertSwitchValue
-    ) {
+    } else if (autoConvertCurrencyName === undefined && autoConvertSwitchValue) {
       return (
         <Box sx={{ marginTop: '15px' }}>
           <Typography
@@ -67,7 +73,6 @@ const MainPage: FC<IMainPage> = ({
       />
     );
   };
-
   const currencyBox = () => {
     if (autoConvertSwitchValue) {
       const hasAutoConvert = currencyList.some((item) => item.auto_convert);
@@ -77,7 +82,7 @@ const MainPage: FC<IMainPage> = ({
           <>
             {currencyList.map((item) =>
               item.auto_convert ? (
-                <CurrencyItemBox key={item.name} currencyTitle={item.name} />
+                <CurrencyItemBox key={item.name} currencyTitle={item.name} currencyLabel={getFormattedCurrencyLabel(item)} />
               ) : null
             )}
           </>
@@ -105,6 +110,7 @@ const MainPage: FC<IMainPage> = ({
       />
     );
   };
+
   return (
     <Box mb="40px">
       <MainContainer>
@@ -135,7 +141,7 @@ const MainPage: FC<IMainPage> = ({
               callback={(event) => setAutoConvertSwitchValue(event)}
               isChecked={autoConvertSwitchValue}
               value={autoConvertSwitchValue}
-              isDisabled={true}
+              isDisabled={false}
             />
           </Box>
           <Box display="flex" flexDirection="column" mt={2}>
