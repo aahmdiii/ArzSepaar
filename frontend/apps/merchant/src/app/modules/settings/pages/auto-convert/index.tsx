@@ -8,7 +8,8 @@ import { ICurrenciesItem } from '@merchant/core/models';
 import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { IProfile } from '@merchant/core/models/dto';
-import { getFormattedCurrencyLabel,getNonFiatCurrencies } from 'libs/utils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
+import { getConvertibleCurrencies } from 'libs/utils/currencyUtils';
 
 const AutoConvert: FC = () => {
   const { currentShop, setCurrentShop } = useShopContext();
@@ -65,7 +66,7 @@ const AutoConvert: FC = () => {
           setCurrenciesListOriginal((prevList) => {
             return prevList.map((item) => item).concat(data.results);
           });
-          const convertedCurrencies = getNonFiatCurrencies(data.results).map(
+          const convertedCurrencies = getConvertibleCurrencies(data.results).map(
             (item: ICurrenciesItem) => ({
               label: getFormattedCurrencyLabel(item),
               value: item.id,

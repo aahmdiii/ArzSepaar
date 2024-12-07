@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { IOptionSelect, ITableCurrency } from '@merchant/app/modules/settings/core/model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { styled } from '@mui/material/styles';
-import { getFormattedNonFiatCurrencies } from 'libs/utils'; 
+import { getFormattedConvertibleCurrencies } from 'libs/utils/currencyUtils';
 
 export interface IModalConvert extends ITableCurrency {
   setIsOpen: (event: boolean) => void;
@@ -40,7 +40,7 @@ const ModalConvert: FC<IModalConvert> = ({
 }) => {
   const { t } = useTranslation();
   
-  const formattedNonFiatCurrencies = getFormattedNonFiatCurrencies(listCurrency);
+  const formattedConvertibleCurrencies = getFormattedConvertibleCurrencies(listCurrency);
 
   return (
     <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} maxWidth="1000px">
@@ -82,7 +82,7 @@ const ModalConvert: FC<IModalConvert> = ({
       </Box>
       <CoinsContainerStyle>
         <TableCurrency
-          listCurrency={formattedNonFiatCurrencies}
+          listCurrency={formattedConvertibleCurrencies}
           changeAutoConvertStatus={(event, row) =>
             changeAutoConvertStatus(event, row)
           }
