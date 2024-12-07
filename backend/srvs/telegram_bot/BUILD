@@ -3,6 +3,7 @@ python_sources(
     dependencies=[
         "//:poetry#environs",
         "//:poetry#python-telegram-bot",
+        "//:poetry#cryptography",
         "backend/libs/log",
         "backend/libs/rabbit",
     ],
