@@ -18,7 +18,7 @@ import { PaymentInfoType } from '@checkout/app/modules/payment/core/model';
 import useApiHook from '@checkout/app/modules/payment/core/useApiHook';
 import { PauseContext } from '@checkout/app/modules/payment/core/pauseContext';
 import { footerText } from '@checkout/core/constant';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const Payment = () => {
   // ---------------------- variables ----------------------------

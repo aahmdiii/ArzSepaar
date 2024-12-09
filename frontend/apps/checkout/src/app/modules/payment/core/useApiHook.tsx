@@ -15,7 +15,7 @@ import {colors} from '@new-zion/theme-ui';
 import InfoIcon from '@new-zion/assets/svg/exclamation-circle.svg';
 import Typography from '@mui/material/Typography';
 import SuccessIcon from '@new-zion/assets/svg/check-round-outline.svg'
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 type Props = {
   pause: boolean;

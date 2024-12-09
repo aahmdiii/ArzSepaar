@@ -16,7 +16,7 @@ import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {useNavigate} from 'react-router-dom';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 export type ListWithdrawal = {
   listWithdrawal?: IListWithdrawal[];

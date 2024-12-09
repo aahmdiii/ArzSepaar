@@ -1,6 +1,6 @@
 import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import React, {useContext, useState} from 'react';
+import React, { useContext, useState } from 'react';
 import {
   footerText,
   initialInvoice,
@@ -17,15 +17,16 @@ import Search from '@checkout/core/components/Search';
 import { InvoiceHeader } from '@checkout/app/styled';
 import { IInvoice, IShopCurrency } from '@checkout/core/models';
 import useApiHook from '@checkout/app/modules/invoice/core/useApiHook';
-import {LoadingContext} from '@checkout/core/context/Loading';
-import {Skeleton} from '@mui/material';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { LoadingContext } from '@checkout/core/context/Loading';
+import { getFormattedCurrencyLabel } from 'libs/utils';
+import LoadingPage from '@checkout/core/components/LoadingPage';
 
 const Invoice = () => {
   // ------------------------- variables --------------------------------
   const [url, setUrl] = useState<string>(TYPE_CURRENCIES.POPULAR);
   const [invoice, setInvoice] = useState<IInvoice>(initialInvoice);
-  const [loadingGetCurrencies, setLoadingGetCurrencies] = useState<boolean>(false);
+  const [loadingGetCurrencies, setLoadingGetCurrencies] =
+    useState<boolean>(false);
   const [loadingGenerate, setLoadingGenerate] = useState<boolean>(false);
   const [currencies, setCurrencies] = useState<IShopCurrency[]>(
     initialInvoice.shop_currencies
@@ -40,6 +41,10 @@ const Invoice = () => {
   });
 
   return (
+    <>
+    {loading ? (
+      <LoadingPage open={loading} />
+    ) : (
     <InvoiceContainer>
       <InvoiceHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
@@ -68,28 +73,22 @@ const Invoice = () => {
               />
               <Divider />
               <Stack my={'20px'}>
-                {loading ? (
-                  <>
-                    <Skeleton width={620} animation={'wave'}/>
-                    <Skeleton width={600} height={200} animation={'wave'}/>
-                  </>
-                ) : (
-                  <>
-                    <Search onWrite={onChangeSearch} />
-                    <CoinCardList
-                      currencies={currencies}
-                      onSelect={generatePayment}
-                      isLoadingGenerate={loadingGenerate}
-                    />
-                  </>
-                ) }
+                <Search onWrite={onChangeSearch} />
+                <CoinCardList
+                  currencies={currencies}
+                  onSelect={generatePayment}
+                  isLoadingGenerate={loadingGenerate}
+                />
               </Stack>
+
             </Stack>
           </MainContainer>
         </InvoiceMain>
       </Container>
       <Footer footerText={footerText} />
     </InvoiceContainer>
+    )}
+    </>
   );
 };
 

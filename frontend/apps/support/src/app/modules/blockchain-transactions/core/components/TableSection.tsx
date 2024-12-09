@@ -12,7 +12,7 @@ import separator from '../../../../../../../../libs/theme/ui/src/lib/separator';
 import SvgIcon from '@mui/material/SvgIcon';
 import EyeIcon from '@new-zion/assets/svg/eye.svg';
 import {useNavigate} from 'react-router-dom';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 type TransactionProps = {
   list?: IListTransaction[];

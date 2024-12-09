@@ -16,7 +16,7 @@ import { mock } from '@support/core/constant/Mock';
 import {ICurrenciesItem, IOptionItemSelectBox} from '@merchant/app/modules/transactions/core/model';
 import {transactionApi} from '@support/app/modules/blockchain-transactions/core/service';
 import { useMutation } from '@tanstack/react-query';
-import { getFormattedNonFiatCurrencies } from 'libs/utils/currencyUtils';
+import { getFormattedNonFiatCurrencies } from 'libs/utils';
 
 const FilterSection: FC<IFilter> = ({
   setInputValues,

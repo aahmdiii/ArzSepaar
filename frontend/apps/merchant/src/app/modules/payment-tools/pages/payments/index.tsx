@@ -13,7 +13,7 @@ import { toast } from 'react-toastify';
 import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Divider from '@mui/material/Divider';
-import { getFormattedCurrencyLabel } from 'libs/utils';
+import { setFormattedCurrencyLabel } from 'libs/utils';
 const Payments: FC = () => {
   const navigate = useNavigate();
   const { currentShop } = useShopContext();
@@ -39,13 +39,7 @@ const Payments: FC = () => {
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          const selectList: any = [];
-          data.results.forEach((item: any) => {
-            selectList.push({
-              label: getFormattedCurrencyLabel(item),
-              value: item.name,
-            });
-          });
+          const selectList: any = setFormattedCurrencyLabel(data.results , "name")
           setCurrencyList(selectList);
           setInvoiceField({
             ...invoiceField,

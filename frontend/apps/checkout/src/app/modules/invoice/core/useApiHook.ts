@@ -30,6 +30,7 @@ const useApiHook = ({
   // ------------------------- methods --------------------------------
   const { mutate: getInvoice } = useMutation(invoiceApi.getInvoicesById);
   const { mutate: payment } = useMutation(invoiceApi.generatePayment);
+
   const changeTab = (newValue: string) => {
     let filterCurrencies = [];
     setUrl(newValue);
@@ -90,6 +91,10 @@ const useApiHook = ({
               setInvoice(invoiceData);
               setCurrencies(invoiceData.shop_currencies);
               setFilteredCurrencies(invoiceData.shop_currencies);
+
+              if (invoiceData.payment_created_at) {
+                navigate(`/payment/${invoiceData.payment_id}`);
+              }
             } else {
               navigate(
                 { pathname: '/error/503' },
@@ -135,12 +140,6 @@ const useApiHook = ({
     getInvoiceApi();
   }, [id]);
 
-  useEffect(() => {
-    if (invoice.payment_created_at) {
-      navigate(`/payment/${invoice.payment_id}`);
-    }
-  }, [invoice]);
-  
   useEffect(() => {
     changeTab(TYPE_CURRENCIES.POPULAR);
   }, [invoice]);

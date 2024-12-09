@@ -8,7 +8,7 @@ import { useMutation } from '@tanstack/react-query';
 import { currencyApi } from '../../core/service';
 import { ZionSwitch } from '@new-zion/theme-ui';
 import moment from 'moment';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const Details = () => {
   const [dataCurrencies, setDataCurrencies] = useState({

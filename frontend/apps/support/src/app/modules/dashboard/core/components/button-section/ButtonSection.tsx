@@ -16,7 +16,7 @@ import { dashboardApi } from '@support/app/modules/dashboard/core/service';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import currencyInfo from '@support/core/constant/curency-info';
-import { getFormattedNonFiatCurrencies } from 'libs/utils/currencyUtils';
+import { getFormattedNonFiatCurrencies } from 'libs/utils';
 
 type ButtonSection = {
   dataCurrencyShares: IDataCurrencyShares[] | undefined;

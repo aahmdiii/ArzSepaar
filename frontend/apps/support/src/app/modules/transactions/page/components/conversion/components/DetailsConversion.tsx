@@ -10,7 +10,7 @@ import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const DetailsConversion = () => {
   const [dataConversion, setDataConversion] = useState({

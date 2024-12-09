@@ -8,8 +8,7 @@ import { ICurrenciesItem } from '@merchant/core/models';
 import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { IProfile } from '@merchant/core/models/dto';
-import { getFormattedCurrencyLabel } from 'libs/utils';
-import { getConvertibleCurrencies } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel , getConvertibleCurrencies } from 'libs/utils';
 
 const AutoConvert: FC = () => {
   const { currentShop, setCurrentShop } = useShopContext();

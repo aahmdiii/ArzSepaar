@@ -17,7 +17,7 @@ import { walletApi } from '@merchant/app/modules/wallet/core/services';
 import { toast } from 'react-toastify';
 import { IAvailableCoin, IConversionData, IOptionItem } from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { getFormattedConvertibleCurrencies, getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedConvertibleCurrencies, getFormattedCurrencyLabel } from 'libs/utils';
 
 const Convert = () => {
   const navigate = useNavigate();
@@ -71,7 +71,7 @@ const Convert = () => {
         { id: currentShop.id },
         {
           onSuccess: ({ data }) => {
-            const convertibleCurrencies : IOptionItem[]= getFormattedConvertibleCurrencies(data.results)
+            const convertibleCurrencies : IOptionItem[]= getFormattedConvertibleCurrencies(data.results , "")
             setCurrencyList(convertibleCurrencies);
             setConversionData((prevDate) => ({
               ...prevDate,

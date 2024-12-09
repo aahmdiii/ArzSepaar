@@ -11,7 +11,7 @@ import {
   IDonationDtoOut,
 } from '@checkout/app/modules/donation/core/model';
 import currencyInfo from '@checkout/core/constant/curency-info';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 type Props = {
   donation: IDonation;

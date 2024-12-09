@@ -23,7 +23,7 @@ import {
   ITime,
 } from '@support/core/components/label-value/model';
 import ProssessStepper from '@support/app/modules/transactions/page/components/payments/components/Stepper';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const DetailsPayment = () => {
   const [dataPayment, setDataPayment] = useState<IPaymentData>({

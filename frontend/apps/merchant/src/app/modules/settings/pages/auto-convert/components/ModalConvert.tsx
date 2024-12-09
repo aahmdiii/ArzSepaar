@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { IOptionSelect, ITableCurrency } from '@merchant/app/modules/settings/core/model';
 import { ZionColor } from '@mui/material/styles/createPalette';
 import { styled } from '@mui/material/styles';
-import { getFormattedConvertibleCurrencies } from 'libs/utils/currencyUtils';
+import { getFormattedConvertibleCurrencies } from 'libs/utils';
 
 export interface IModalConvert extends ITableCurrency {
   setIsOpen: (event: boolean) => void;

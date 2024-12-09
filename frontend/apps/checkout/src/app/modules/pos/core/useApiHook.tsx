@@ -18,7 +18,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import Button from '@mui/material/Button';
 import { initialPos, posDtoOut } from '@checkout/app/modules/pos/core/constant';
 import currencyInfo from '@checkout/core/constant/curency-info';
-import { getFormattedNonFiatCurrencies } from 'libs/utils/currencyUtils';
+import { getFormattedNonFiatCurrencies } from 'libs/utils';
 
 type Props = {
   setStep: React.Dispatch<React.SetStateAction<number>>;

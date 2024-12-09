@@ -9,7 +9,7 @@ import { IListWallet } from '../model';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
 import TooltipDate from '@support/core/components/tooltip';
-import { getFormattedCurrencyLabel } from 'libs/utils/currencyUtils';
+import { getFormattedCurrencyLabel } from 'libs/utils';
 
 type WalletProps = {
   listWallet?: IListWallet[];
