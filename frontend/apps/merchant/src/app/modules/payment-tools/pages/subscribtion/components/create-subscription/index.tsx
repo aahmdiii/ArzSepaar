@@ -21,7 +21,7 @@ import TableCreateSubscription
 import {IOptionSelect} from '@merchant/app/modules/settings/core/model';
 import {toast} from 'react-toastify';
 import CircularProgress from '@mui/material/CircularProgress';
-import { getFormattedCurrencyLabel } from 'libs/utils';
+import { setFormattedCurrencyLabel } from 'libs/utils';
 
 export interface IFieldSubscription {
   title: string;
@@ -141,15 +141,9 @@ const CreateSubscription = () => {
             ...prevState,
             currency: data.results[0].name,
           }));
-          data.results.map((item: any) => {
-            setListCurrency((prevState) => [
-              ...prevState,
-              {
-                label:getFormattedCurrencyLabel(item),
-                value: item.name,
-              },
-            ]);
-          });
+          const formattedCurrencies = setFormattedCurrencyLabel(data.results, "name");
+          setListCurrency(formattedCurrencies);
+          
         },
       }
     );

@@ -23,7 +23,7 @@ import {
 } from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
-import { getFormattedCurrencyLabel } from 'libs/utils';
+import { getFormattedCurrencyLabel, setFormattedCurrencyLabel } from 'libs/utils';
 
 const Withdrawal: FC = () => {
   const { mutate: getPayoutWallets } = useMutation(
@@ -102,13 +102,7 @@ const Withdrawal: FC = () => {
       { id: currentShop?.id as string },
       {
         onSuccess: ({ data }) => {
-          const listCoins: IOptionItem[] = [];
-          data?.results?.map((coinName: any) => {
-            listCoins.push({
-              value: coinName,
-              label: getFormattedCurrencyLabel(coinName),
-            });
-          });
+          const listCoins: IOptionItem[] = setFormattedCurrencyLabel(data?.results,"");
           setCurrencyList(listCoins);
           setWithDrawData((prevDate) => ({
             ...prevDate,

@@ -44,13 +44,9 @@ const FilterSection: FC<IFilterPayment> = ({
       undefined,
       {
         onSuccess: ({ data }) => {
-          const nonFiatCurrencyList = getFormattedNonFiatCurrencies(data.results);
           const listItem: IOptionItemSelectBox[] = [
             { label: 'All currencies', value: '' },
-            ...nonFiatCurrencyList.map((item) => ({            
-              label: item.label,
-              value: item.coin_code,
-            }))
+            ...getFormattedNonFiatCurrencies(data.results,"coin_code"),
           ];
           
           setCurrencyList(listItem);

@@ -17,7 +17,7 @@ import moment from 'moment-timezone';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
-import { getFormattedCurrencyLabel, getFormattedNonFiatCurrencies } from 'libs/utils';
+import { getFormattedNonFiatCurrencies } from 'libs/utils';
 
 export const GridSection: FC<IGridSection> = ({ children }) => {
   return (
@@ -104,25 +104,16 @@ const Conversions: FC = () => {
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          const nonFiatCurrencies = getFormattedNonFiatCurrencies(data.results);
   
           const listItemCurrencyFrom: IOptionItemSelectBox[] = [
-            { label: 'Currency From', value: '' }
+            { label: 'Currency From', value: '' },
+            ...getFormattedNonFiatCurrencies(data.results, "name") 
           ];
           const listItemCurrencyTo: IOptionItemSelectBox[] = [
-            { label: 'Currency To', value: '' }
+            { label: 'Currency To', value: '' },
+            ...getFormattedNonFiatCurrencies(data.results, "name") 
           ];
   
-          nonFiatCurrencies.forEach((item) => {
-            listItemCurrencyFrom.push({
-              label: item.label,     
-              value: item.name,
-            });
-            listItemCurrencyTo.push({
-              label: item.label,
-              value: item.name,
-            });
-          });
           setCurrencyList(listItemCurrencyFrom);
           setCurrencyTo(listItemCurrencyTo);
         },

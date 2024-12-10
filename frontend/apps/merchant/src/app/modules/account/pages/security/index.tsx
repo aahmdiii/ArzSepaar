@@ -15,7 +15,7 @@ import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import { ICurrenciesItem } from '@merchant/core/models';
 import IpsSection from '@merchant/app/modules/account/pages/security/core/components/IpsSection';
 import CreateModalOfIp from '@merchant/app/modules/account/pages/security/core/components/CreateModalOfIp';
-import { getFormattedCurrencyLabel } from 'libs/utils';
+import { setFormattedCurrencyLabel } from 'libs/utils';
 
 const Security: FC = () => {
   const { currentShop } = useShopContext();
@@ -180,15 +180,8 @@ const Security: FC = () => {
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          data.results.map((item: ICurrenciesItem) => {
-            setCurrencyList((prevState) => [
-              ...prevState,
-              {
-                label: getFormattedCurrencyLabel(item),
-                value: item.name,
-              },
-            ]);
-          });
+          const formattedCurrencies = setFormattedCurrencyLabel(data.results , "name");
+          setCurrencyList(formattedCurrencies);
         },
       }
     );

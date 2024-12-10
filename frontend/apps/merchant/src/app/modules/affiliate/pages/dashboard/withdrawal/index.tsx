@@ -23,7 +23,7 @@ import {
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { apiSecurity } from '@merchant/app/modules/account/pages/security/core/service';
 import { IWalletAddress } from '@merchant/app/modules/wallet/core/model';
-import { getFormattedCurrencyLabel } from 'libs/utils';
+import { getFormattedCurrencyLabel, setFormattedCurrencyLabel } from 'libs/utils';
 
 const WithdrawalReferral: FC = () => {
   const { t } = useTranslation();
@@ -90,7 +90,6 @@ const WithdrawalReferral: FC = () => {
         { id: currentShop.id },
         {
           onSuccess: ({ data }) => {
-            const listCoins: IOptionItem[] = [];
             const currencies = data?.results?.filter(
               (i: any) => i.name === 'USDTTRC20'
             );
@@ -100,13 +99,8 @@ const WithdrawalReferral: FC = () => {
               currency: currencies[0],
               data: currencies[0],
             }));
-            currencies.map((coinName: any) => {
-              listCoins.push({
-                value: coinName,
-                label: getFormattedCurrencyLabel(coinName),
-              });
-              setCurrencyList(listCoins);
-            });
+            const listCoins: IOptionItem[] = setFormattedCurrencyLabel(currencies,"")
+            setCurrencyList(listCoins);
           },
         }
       );
@@ -134,13 +128,7 @@ const WithdrawalReferral: FC = () => {
       { id: currentShop?.id as string },
       {
         onSuccess: ({ data }) => {
-          const listCoins: IOptionItem[] = [];
-          data?.results?.map((coinName: any) => {
-            listCoins.push({
-              value: coinName,
-              label: getFormattedCurrencyLabel(coinName),
-            });
-          });
+          const listCoins: IOptionItem[] = setFormattedCurrencyLabel(data?.results,"");
           setCurrencyList(listCoins);
           setWithDrawData((prevDate) => ({
             ...prevDate,
