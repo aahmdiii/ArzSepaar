@@ -116,10 +116,9 @@ const Convert = () => {
   }, [conversionData.currency]);
 
   const amountDestination =
-    (conversionData.amount - conversionData.currency.fee) *
+    (conversionData.amount) *
       (conversionData.currency.price /
-        Number(conversionData.destination_currency.price)) -
-    Number(conversionData.destination_currency.fee);
+        Number(conversionData.destination_currency.price))
 
   return (
     <Box mb={4}>
