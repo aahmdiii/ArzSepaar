@@ -4331,13 +4331,6 @@ class Withdrawal(TransactionRequest):
             ),
         )
         if transactions.exists():
-            transaction: Transaction = transactions.first()
-
-            InternalTransaction.fill_withdrawal_transaction(
-                transaction=transaction,
-                transaction_request=self,
-            )
-
             self.confirmed_at = timezone.now()
             self.save()
 
@@ -5220,18 +5213,6 @@ class InternalTransaction(BaseAbstractModel):
             transaction_request=transaction_request,
         )
         input_tx.save()
-
-    @staticmethod
-    def fill_withdrawal_transaction(
-        transaction: Transaction,
-        transaction_request: TransactionRequest,
-    ):
-        internal_tx: QuerySet = transaction_request.internal_transactions.filter(
-            type=InternalTransaction.Type.Withdraw,
-        )
-        internal_tx: InternalTransaction = internal_tx.first()
-        internal_tx.transaction_request = transaction
-        internal_tx.save()
 
     @staticmethod
     def remove_initial_withdrawal(
