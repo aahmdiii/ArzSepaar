@@ -40,6 +40,7 @@ from typing_extensions import (
 from backend.clients.binance import (
     BinanceConnectionError,
 )
+from backend.libs.htx import HTXConnectionError
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     DuplicateInternalTransaction,
@@ -866,6 +867,7 @@ class ConversionAdmin(admin.ModelAdmin):
             context={"conversion": conversion},
         )
 
+
 @admin.register(Withdrawal)
 class WithdrawalAdmin(admin.ModelAdmin):
     list_display = (
@@ -1139,6 +1141,31 @@ class CurrencyAdmin(admin.ModelAdmin):
     list_filter = ("coin", "network", "disable")
     search_fields = ("name",)
     ordering = ("name",)
+    actions = [
+        "update_external_conversion_withdrawal_fee",
+    ]
+
+    @admin.action(description="update external conversion withdrawal fee")
+    def update_external_conversion_withdrawal_fee(self: Self, request, queryset):
+        try:
+            currency: Currency
+            for currency in queryset:
+                htx_withdrawal_fee = currency.external_conversion_withdrawal_fee
+                if htx_withdrawal_fee:
+                    currency.htx_withdrawal_fee = htx_withdrawal_fee
+                    currency.save()
+
+            self.message_user(
+                request,
+                "Conversion withdrawal fee updated",
+            )
+            return HttpResponseRedirect(request.get_full_path())
+        except AlreadyApproved as e:
+            messages.warning(request, str(e))
+        except HTXConnectionError:
+            messages.error(request, "HTX connection error")
+        except Exception as e:
+            messages.error(request, str(e))
 
 
 @admin.register(Block)

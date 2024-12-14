@@ -31,7 +31,7 @@ class HTXClient:
         coin_code: str,
         network_token: str = None,
     ) -> str:
-        url = f"/address/"
+        url = "/address/"
 
         params = {"currency": coin_code.lower()}
         if network_token:
@@ -43,6 +43,25 @@ class HTXClient:
             raise HTXConnectionError from e
 
         return result["address"]
+
+    def get_currency(
+        self: Self,
+        coin_code: str,
+        network_token: str = None,
+    ) -> dict:
+        url = "/currency/"
+
+        params = {
+            "currency": coin_code.lower(),
+            "network": network_token.lower(),
+        }
+
+        try:
+            result = self.rest.get(url=url, params=params)
+        except (ConnectionError, HTTPError) as e:
+            raise HTXConnectionError from e
+
+        return result
 
     def get_deposit(
         self: Self,

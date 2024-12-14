@@ -22,6 +22,7 @@ from backend.srvs.htx_api.api.models import (
     GetOrderValidator,
     GetBalanceValidator,
     GetCurrencyBalanceValidator,
+    GetCurrencyValidator,
 )
 from backend.srvs.htx_api.settings import (
     API_KEY,
@@ -89,6 +90,17 @@ async def get_address(request: Request) -> Response:
     data = htx.get_deposit_address(
         currency=validated.currency,
         network=validated.network,
+    )
+
+    return JSONResponse(data)
+
+
+async def get_currency(request: Request) -> Response:
+    validated = GetCurrencyValidator(**dict(request.query_params))
+
+    data = htx.currency_info(
+        currency=validated.currency,
+        network_token=validated.network,
     )
 
     return JSONResponse(data)

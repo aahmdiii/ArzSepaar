@@ -163,6 +163,79 @@ class HTXAdapter:
 
         return {"balances": currencies}
 
+    def currency_info(self, currency: str, network_token: str) -> dict:
+        endpoint = f"/v2/reference/currencies"
+        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+
+        query_params = {
+            "currency": currency,
+        }
+
+        signature = self._create_signature(
+            "GET",
+            endpoint,
+            now,
+            query_params,
+        )
+
+        params = self.params.copy()
+        params |= {
+            "AccessKeyId": self.api_key,
+            "Timestamp": now,
+            "Signature": signature,
+            **query_params,
+        }
+
+        try:
+            resp = self.rest.get(
+                url=endpoint,
+                params=params,
+            )
+        except HTTPError as e:
+            raise HTXConnectionError(str(e)) from e
+
+        code = resp["code"]
+        if str(code) != "200":
+            raise HTXStatusError(resp)
+
+        data = resp["data"]
+        if not data:
+            return {"data": data}
+
+        chain = currency
+        if network_token:
+            chain = f"{network_token}{currency}"
+
+        selected_chain = get_chain_for_htx(currency, chain)
+
+        coin = data[0]
+        currencies = coin["chains"]
+
+        selected_currency = None
+        for currency_detail in currencies:
+            if currency_detail["chain"] == selected_chain:
+                selected_currency = currency_detail
+                break
+
+        if not selected_currency:
+            raise HTXStatusError("currency not found")
+
+        deposit_status = False
+        if selected_currency["depositStatus"] == "allowed":
+            deposit_status = True
+
+        withdraw_status = False
+        if selected_currency["withdrawStatus"] == "allowed":
+            withdraw_status = True
+
+        return {
+            "chain": selected_currency["chain"],
+            "deposit_status": deposit_status,
+            "withdraw_status": withdraw_status,
+            "withdraw_precision": selected_currency["withdrawPrecision"],
+            "withdraw_fee": selected_currency["transactFeeWithdraw"],
+        }
+
     def order(
         self,
         symbol: str,

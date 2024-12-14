@@ -22,6 +22,11 @@ class GetAddressValidator(PydanticValidator):
     network: str
 
 
+class GetCurrencyValidator(PydanticValidator):
+    currency: str
+    network: str
+
+
 class GetWithdrawalValidator(PydanticValidator):
     client_order_id: str
 

@@ -1549,6 +1549,34 @@ class Currency(BaseAbstractModel):
 
         return standard_hotwallet_balance
 
+    @property
+    def external_conversion_status(self: Self) -> bool:
+        if not self.convertable:
+            return False
+
+        coin_code = self.coin.code.lower()
+        network_token = ""
+        if self.network.token_standard:
+            network_token = self.network.token_standard.lower()
+
+        currency_info = htx.get_currency(coin_code, network_token)
+
+        if currency_info["deposit_status"] and currency_info["withdraw_status"]:
+            return True
+
+        return False
+
+    @property
+    def external_conversion_withdrawal_fee(self: Self) -> float:
+        coin_code = self.coin.code.lower()
+        network_token = ""
+        if self.network.token_standard:
+            network_token = self.network.token_standard.lower()
+
+        currency_info = htx.get_currency(coin_code, network_token)
+
+        return float(currency_info["withdraw_fee"])
+
 
 class Shop(BaseAbstractModel):
     name: TextField[str] = TextField(
@@ -2940,6 +2968,11 @@ class Payment(TransactionRequest):
         MULTIPLE: str = "MULTIPLE"
         RESOLVED: str = "RESOLVED"
 
+    class ConversionStatus(TextChoices):
+        NOT_CHECKED: str = "NOT_CHECKED"
+        ACTIVE: str = "ACTIVE"
+        INACTIVE: str = "INACTIVE"
+
     class Type(TextChoices):
         INVOICE_PAYMENT: str = "INVOICE_PAYMENT"
         POS_PAYMENT: str = "POS_PAYMENT"
@@ -3008,6 +3041,11 @@ class Payment(TransactionRequest):
         choices=Status.choices,
         default=Status.PENDING,
         db_index=True,
+    )
+    external_conversion_status: CharField[str] = CharField(
+        max_length=15,
+        choices=ConversionStatus.choices,
+        default=ConversionStatus.NOT_CHECKED,
     )
     overpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     underpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
@@ -3412,11 +3450,28 @@ class Payment(TransactionRequest):
         min_amount = (
             (MIN_CONVERTABLE_AMOUNT * 10**PRICE_DECIMALS) / self.currency.coin.price
         ) * 10**self.currency.coin.decimals
-        if (
+
+        auto_convert = (
             self.preliminary_transaction.shop.auto_convert
             and shop_currency.auto_convert
             and min_amount < conversion_amount
-        ):
+        )
+
+        external_conversion_status = self.ConversionStatus.INACTIVE
+        if auto_convert:
+            destination_currency = self.preliminary_transaction.shop.auto_convert_currency
+
+            currency_conversion_status = self.currency.external_conversion_status
+            destination_currency_conversion_status = destination_currency.external_conversion_status
+
+            if currency_conversion_status and destination_currency_conversion_status:
+                external_conversion_status = self.ConversionStatus.ACTIVE
+
+            Payment.objects.filter(id=self.pk).update(
+                external_conversion_status=external_conversion_status,
+            )
+
+        if external_conversion_status:
             receiver: str = htx.get_deposit_address(
                 coin_code=self.currency.coin.code,
                 network_token=self.currency.network.token_standard,
