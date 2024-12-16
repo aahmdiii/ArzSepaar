@@ -17,7 +17,7 @@ import { walletApi } from '@merchant/app/modules/wallet/core/services';
 import { toast } from 'react-toastify';
 import { IAvailableCoin, IConversionData, IOptionItem } from '../core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { getFormattedConvertibleCurrencies, getFormattedCurrencyLabel } from 'libs/utils';
+import { getFormattedConvertibleCurrencies, getFormattedCurrencyLabel ,calculateTotalFeeInUSD ,calculateFeeInDestinationCurrency,calculatedReceivedAmount} from 'libs/utils';
 
 const Convert = () => {
   const navigate = useNavigate();
@@ -28,8 +28,13 @@ const Convert = () => {
     balance: 0,
     currency_name: '',
   });
-  const [price, setPrice] = useState<number>();
   const [priceAvailable, setPriceAvailable] = useState<number>();
+  const [networkFeeUSD, setNetworkFeeUSD] = useState<number>();
+  const [networkFeeDestinationCurrency, setNetworkFeeDestinationCurrency] = useState<number>();
+  const [{ receivedAmount, receivedAmountUSD }, setReceivedAmount] = useState({
+    receivedAmount: 0,
+    receivedAmountUSD: 0,
+  });
 
   const { mutate: postGenerateConversion, isLoading: generateLoading } =
     useMutation(walletApi.postConvert);
@@ -100,7 +105,9 @@ const Convert = () => {
   };
 
   useEffect(() => {
-    setPrice(conversionData.currency.fee * conversionData.currency.price);
+    setNetworkFeeUSD(calculateTotalFeeInUSD(conversionData));
+    setNetworkFeeDestinationCurrency(calculateFeeInDestinationCurrency(conversionData));
+    setReceivedAmount(calculatedReceivedAmount(conversionData));
     const dataBalance = balance?.data.filter((item: IAvailableCoin) => {
       if (item.currency_name === conversionData.currency.name) {
         return item;
@@ -113,12 +120,8 @@ const Convert = () => {
       );
       setAvailableCoin(dataBalance[0]);
     }
-  }, [conversionData.currency]);
+  }, [conversionData]);
 
-  const amountDestination =
-    (conversionData.amount) *
-      (conversionData.currency.price /
-        Number(conversionData.destination_currency.price))
 
   return (
     <Box mb={4}>
@@ -314,9 +317,9 @@ const Convert = () => {
               marginTop="5px"
             >
               {t('wallet.networkFee')}: &nbsp;
-              {conversionData.currency.fee}
+              {networkFeeDestinationCurrency}
               &nbsp;
-              {getFormattedCurrencyLabel(conversionData.currency)} ({price?.toFixed(6)}$)
+              {getFormattedCurrencyLabel(conversionData.destination_currency)} ({networkFeeUSD?.toFixed(6)}$)
             </Typography>
           ) : (
             <Skeleton variant="text" animation="wave" />
@@ -335,15 +338,12 @@ const Convert = () => {
               marginTop="5px"
               sx={{ lineBreak: 'anywhere' }}
             >
-              {ValidatePrice(Number(amountDestination.toFixed(6)))}
+              {ValidatePrice(Number(receivedAmount.toFixed(6)))}
               &nbsp;
               {getFormattedCurrencyLabel(conversionData.destination_currency)} (
               {ValidatePrice(
                 Number(
-                  (
-                    amountDestination *
-                    Number(conversionData.destination_currency.price)
-                  ).toFixed(6)
+                  (receivedAmountUSD ).toFixed(6)
                 )
               )}
               $)
