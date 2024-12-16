@@ -100,7 +100,7 @@ const useApiHook = ({
                 { pathname: '/error/503' },
                 {
                   state: {
-                    messageError: 'Shop in not Exist',
+                    messageError: 'Shop does not Exist',
                     statusError: 503,
                   },
                 }

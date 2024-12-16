@@ -1,6 +1,6 @@
 import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
 import Divider from '@mui/material/Divider';
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import {
   footerText,
   initialInvoice,
@@ -25,13 +25,10 @@ const Invoice = () => {
   // ------------------------- variables --------------------------------
   const [url, setUrl] = useState<string>(TYPE_CURRENCIES.POPULAR);
   const [invoice, setInvoice] = useState<IInvoice>(initialInvoice);
-  const [loadingGetCurrencies, setLoadingGetCurrencies] =
-    useState<boolean>(false);
   const [loadingGenerate, setLoadingGenerate] = useState<boolean>(false);
   const [currencies, setCurrencies] = useState<IShopCurrency[]>(
     initialInvoice.shop_currencies
   );
-  const { loading } = useContext(LoadingContext);
   const { changeTab, onChangeSearch, generatePayment } = useApiHook({
     setUrl,
     setCurrencies,
@@ -41,10 +38,6 @@ const Invoice = () => {
   });
 
   return (
-    <>
-    {loading ? (
-      <LoadingPage open={loading} />
-    ) : (
     <InvoiceContainer>
       <InvoiceHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
@@ -80,15 +73,12 @@ const Invoice = () => {
                   isLoadingGenerate={loadingGenerate}
                 />
               </Stack>
-
             </Stack>
           </MainContainer>
         </InvoiceMain>
       </Container>
       <Footer footerText={footerText} />
     </InvoiceContainer>
-    )}
-    </>
   );
 };
 
