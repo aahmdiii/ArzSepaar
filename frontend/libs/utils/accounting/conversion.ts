@@ -2,7 +2,7 @@ import { IConversionData } from '../../../apps/merchant/src/app/modules/wallet/c
 
 /**
  * Calculates the total fee in USD based on the cryptocurrency's price and fee attributes in the conversion data object,
- * including a commission fee of 5% on the transaction amount.
+ * including a commission fee of 0.5% on the transaction amount.
  * @param {IConversionData} conversionData - The conversion data containing currency and destination currency information.
  * @returns {number} - The calculated total fee in USD.
  */
@@ -14,7 +14,7 @@ export const calculateTotalFeeInUSD = (
     Number(conversionData.destination_currency.fee) *
     Number(conversionData.destination_currency.price);
   const commissionFee =
-    conversionData.currency.price * conversionData.amount * 0.05;
+    conversionData.currency.price * conversionData.amount * 0.005;
   return sourceFee + destinationFee + commissionFee;
 };
 
