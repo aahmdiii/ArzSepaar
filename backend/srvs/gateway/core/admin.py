@@ -41,6 +41,7 @@ from backend.clients.binance import (
     BinanceConnectionError,
 )
 from backend.libs.htx import HTXConnectionError
+from backend.libs.log import log
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     DuplicateInternalTransaction,
@@ -56,6 +57,7 @@ from backend.srvs.gateway.core.models import (
     Coin,
     Conversion,
     Currency,
+    FiatPayment,
     Hook,
     InternalTransaction,
     Invoice,
@@ -725,6 +727,106 @@ class PaymentAdmin(admin.ModelAdmin):
             "admin/change_payment_currency.html",
             context={"payment": queryset.first()},
         )
+
+
+@admin.register(FiatPayment)
+class FiatPaymentAdmin(admin.ModelAdmin):
+    class HaveATransactionFilter(admin.SimpleListFilter):
+        title = "have a transaction"
+        parameter_name = "transactions"
+
+        def lookups(self, request, model_admin):
+            return (
+                ("false", "does not have a transaction"),
+                ("true", "have a transaction"),
+            )
+
+        def queryset(self, request, queryset):
+            if self.value() == "false":
+                return queryset.filter(transactions__isnull=True)
+            if self.value() == "true":
+                return queryset.filter(transactions__isnull=False).distinct()
+            return None
+
+    list_display = (
+        "reference",
+        "currency_name",
+        "destination_currency_name",
+        "status",
+        "rate",
+        "standard_amount",
+        "standard_fee",
+        "standard_commission",
+        "expired_at",
+        "due_date",
+        "created_at",
+        "fee",
+    )
+    list_filter = (
+        "currency",
+        "destination_currency",
+        ("created_at", DateFieldListFilter),
+        HaveATransactionFilter,
+        "status",
+    )
+    raw_id_fields = (
+        "preliminary_transaction",
+        "moderator",
+    )
+    search_fields = ("id", "reference")
+    ordering = ("-created_at",)
+    actions = (
+        "extract_external_status",
+    )
+
+    def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
+        return (
+            FiatPayment.objects
+            .annotate_currency()
+            .annotate_destination_currency()
+            .annotate_standard_amount()
+            .annotate_standard_fee_and_commission()
+            .annotate_preliminary_reference()
+        )
+
+    @staticmethod
+    def currency_name(obj: Payment) -> str:
+        return obj.currency_name
+
+    currency_name.short_description = "Standard Currency"
+
+    @staticmethod
+    def destination_currency_name(obj: Payment) -> str:
+        return obj.destination_currency_name
+
+    destination_currency_name.short_description = "Standard Destination Currency"
+
+    @staticmethod
+    def standard_amount(obj: Payment) -> str:
+        return f"{obj.standard_amount_:.10f}"
+
+    standard_amount.short_description = "Standard Amount"
+
+    @staticmethod
+    def standard_commission(obj: Payment) -> str:
+        return f"{obj.standard_commission_:.10f}"
+
+    standard_commission.short_description = "Standard Commission"
+
+    @staticmethod
+    def standard_fee(obj: Payment) -> str:
+        return f"{obj.standard_fee_:.10f}"
+
+    standard_fee.short_description = "Standard Fee"
+
+    @admin.action(description="extract external status")
+    def extract_external_status(self: Self, request, queryset: QuerySet):
+        for payment in queryset:
+            try:
+                payment.extract_external_status()
+            except Exception as e:
+                log.error(e)
+                messages.error(request, str(e))
 
 
 @admin.register(Conversion)

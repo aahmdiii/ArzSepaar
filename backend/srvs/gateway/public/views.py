@@ -1,6 +1,7 @@
 from django.core.management import (
     call_command,
 )
+from django.db.models import QuerySet
 from django.http import (
     HttpResponse,
     JsonResponse,
@@ -34,11 +35,13 @@ from typing_extensions import (
 from backend.srvs.gateway.core.authentication import (
     TestEnvironmentAuthentication,
 )
+from backend.srvs.gateway.core.changelly import changelly
 from backend.srvs.gateway.core.exceptions import (
-    SubscriptionInactiveError,
+    SubscriptionInactiveError, ChangellyNotAvailableError,
 )
 from backend.srvs.gateway.core.models import (
     DonationLink,
+    FiatPayment,
     Invoice,
     Payment,
     PosLink,
@@ -47,6 +50,8 @@ from backend.srvs.gateway.core.models import (
 from backend.srvs.gateway.public.serializers import (
     DonationGeneratePayment,
     DonationLinkSerializer,
+    FiatPaymentSerializer,
+    FiatPaymentPaySerializer,
     InvoiceGeneratePaymentSerializer,
     InvoiceSerializer,
     PaymentSerializer,
@@ -75,6 +80,74 @@ class PaymentViewSet(RetrieveModelMixin, GenericViewSet):
     throttle_scope = "public"
     queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
+
+
+class FiatPaymentViewSet(RetrieveModelMixin, GenericViewSet):
+    throttle_scope = "public"
+    queryset = FiatPayment.objects.all()
+    serializer_class = FiatPaymentSerializer
+
+    def get_queryset(self: Self) -> QuerySet:
+        return (
+            FiatPayment.objects
+            .annotate_currency()
+            .annotate_destination_currency()
+            .annotate_standard_amount()
+            .annotate_standard_fee_and_commission()
+            .annotate_preliminary_reference()
+        )
+
+    @action(
+        methods=["get"],
+        detail=False,
+        url_path="changelly/providers",
+    )
+    def changelly_providers(self: Self, request: Request) -> HttpResponse:
+        _ = request
+        del request
+
+        try:
+            providers = changelly.providers()
+        except Exception:
+            raise ChangellyNotAvailableError
+
+        resp = {
+          "count": len(providers),
+          "next": None,
+          "previous": None,
+          "results": providers
+        }
+
+        return Response(
+            data=resp,
+            status=200,
+        )
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="pay",
+        serializer_class=FiatPaymentPaySerializer,
+    )
+    def pay(self: Self, request: Request, *args, **kwargs) -> HttpResponse:
+        _ = request
+        del request
+
+        instance: FiatPayment = self.get_object()
+
+        serializer = FiatPaymentPaySerializer(data=self.request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        provider = validated_data["provider"]
+        payment_method = validated_data["payment_method"]
+
+        instance.create_external_order(provider=provider, payment_method=payment_method)
+
+        instance = self.get_object()
+        serializer = FiatPaymentPaySerializer(instance)
+
+        return Response(serializer.data, status=200)
 
 
 class DataViewSet(GenericViewSet):

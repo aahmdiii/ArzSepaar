@@ -1,6 +1,7 @@
 from django.db.models import (
     QuerySet,
 )
+from django.http import HttpResponse
 from django_filters.rest_framework import (
     DjangoFilterBackend,
 )
@@ -43,9 +44,12 @@ from typing_extensions import (
     Self,
 )
 
+from backend.libs.changelly import SupportedFlow
 from backend.srvs.gateway.core.authentication import (
     ShopTokenAuthentication,
 )
+from backend.srvs.gateway.core.changelly import changelly
+from backend.srvs.gateway.core.exceptions import ChangellyNotAvailableError
 from backend.srvs.gateway.core.models import (
     AffiliateDepositsViewTable,
     AffiliateReferralViewTable,
@@ -53,6 +57,7 @@ from backend.srvs.gateway.core.models import (
     DailyCurrencyDepositViewTable,
     DailyDepositViewTable,
     DonationLink,
+    FiatPayment,
     Hook,
     Invoice,
     MassWithdrawal,
@@ -92,6 +97,8 @@ from backend.srvs.gateway.merchant.serializers import (
     ConversionSerializer,
     DailyDepositCurrencySerializer,
     DonationLinkSerializer,
+    FiatPaymentCountriesSerializer,
+    FiatPaymentSerializer,
     InviteSubscriptionCustomerSerializer,
     InvoiceSerializer,
     MassWithdrawalSerializer,
@@ -715,6 +722,80 @@ class ShopViewSet(
             payment: Payment = get_object_or_404(self.get_queryset(), pk=pk)
             payment.resolve()
             return Response(status=HTTP_204_NO_CONTENT)
+
+    class FiatPaymentViewSet(
+        CreateModelMixin,
+        ListModelMixin,
+        RetrieveModelMixin,
+        GenericViewSet,
+    ):
+        permission_classes = [
+            IsAuthenticated,
+            IsOwnerOrMemberPermission,
+            HasDoneGreetingsPermission,
+        ]
+        queryset = FiatPayment.objects.all()
+        throttle_scope = "merchant"
+        serializer_class = FiatPaymentSerializer
+        filter_backends = [OrderingFilter, DjangoFilterBackend]
+        filterset_fields = {
+            "preliminary_transaction__reference": ["exact"],
+            "preliminary_transaction__id": ["exact"],
+            "reference": ["icontains"],
+            "order_id": ["icontains"],
+            "status": ["exact", "in"],
+            "currency__name": ["exact"],
+            "destination_currency__name": ["exact"],
+            "fixed_rate": ["exact"],
+            "fee_paid_by_user": ["exact"],
+            "created_at": ["gt", "lt"],
+            "modified_at": ["gt", "lt"],
+        }
+        ordering_fields = ["created_at", "modified_at"]
+
+        def get_authenticators(self: Self):
+            authentication_classes = list(self.authentication_classes)
+            authentication_classes.append(ShopTokenAuthentication)
+            return [auth() for auth in authentication_classes]
+
+        def get_queryset(self: Self) -> QuerySet:
+            user: User = User.objects.get(id=self.request.user.id)
+            shop_id = self.kwargs["shop_pk"]
+            shop: Shop = get_object_or_404(user.available_shops, id=shop_id)
+            return (
+                FiatPayment.objects
+                .filter(preliminary_transaction__shop=shop)
+                .annotate_destination_currency()
+                .annotate_standard_fee_and_commission()
+                .annotate_preliminary_reference()
+            )
+
+        @action(
+            methods=["get"],
+            detail=False,
+            url_path="countries",
+            serializer_class=FiatPaymentCountriesSerializer,
+        )
+        def countries(self: Self, request: Request, **kwargs) -> HttpResponse:
+            _ = request
+            del request
+
+            try:
+                countries = changelly.countries(SupportedFlow.BUY)
+            except Exception:
+                raise ChangellyNotAvailableError
+
+            resp = {
+              "count": len(countries),
+              "next": None,
+              "previous": None,
+              "results": countries
+            }
+
+            return Response(
+                data=resp,
+                status=200,
+            )
 
     class PaymentExportViewSet(
         ListModelMixin,

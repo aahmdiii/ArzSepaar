@@ -85,6 +85,11 @@ shop_router.register(
     basename="merchant_payments",
 )
 shop_router.register(
+    r"fiat-payments",
+    ShopViewSet.FiatPaymentViewSet,
+    basename="merchant_fiat_payments",
+)
+shop_router.register(
     r"payments-export",
     ShopViewSet.PaymentExportViewSet,
     basename="merchant_payments_export",
@@ -189,6 +194,11 @@ basic_shop_router.register(
     r"payments",
     ShopViewSet.PaymentsViewSet,
     basename="merchant_payments",
+)
+basic_shop_router.register(
+    r"fiat-payments",
+    ShopViewSet.FiatPaymentViewSet,
+    basename="merchant_fiat_payments",
 )
 basic_shop_router.register(
     r"withdrawals",

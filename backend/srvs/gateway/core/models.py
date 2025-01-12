@@ -31,9 +31,7 @@ from uuid import (
     uuid4,
     UUID,
 )
-from phonenumber_field.phonenumber import (
-    PhoneNumber,
-)
+
 import pytz
 import requests
 from allauth_2fa.utils import (
@@ -126,6 +124,9 @@ from django_otp import (
 from phonenumber_field.modelfields import (
     PhoneNumberField,
 )
+from phonenumber_field.phonenumber import (
+    PhoneNumber,
+)
 from rest_framework.authtoken.models import (
     Token as BaseToken,
 )
@@ -161,7 +162,7 @@ from backend.clients.htx import (
     HTXClient,
     AsyncHTXClient,
 )
-from backend.libs.log import log
+from backend.libs.changelly import SupportedFlow, CurrencyType
 from backend.libs.kyc import (
     KYC,
     KYCError,
@@ -169,14 +170,19 @@ from backend.libs.kyc import (
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
+from backend.libs.log import log
 from backend.libs.prostor import (
     ProstorAdapter,
     ProstorSendMessageError,
 )
-from backend.libs.redis import RedisAdapter
 from backend.libs.telegram import (
     Bot,
 )
+from backend.libs.twilio import (
+    TwilioAdapter,
+    TwilioSendMessageError
+)
+from backend.srvs.gateway.core.changelly import changelly
 from backend.srvs.gateway.auth.settings import (
     TWILIO_ACCOUNT_SID,
     TWILIO_AUTH_TOKEN,
@@ -185,6 +191,7 @@ from backend.srvs.gateway.auth.settings import (
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     AlreadyDisapproved,
+    AlreadyOrderCreatedFiatPaymentError,
     AmountTooHigh,
     ConversionIsDisabledError,
     ConversionWithdrawalAlreadyExistsError,
@@ -198,7 +205,9 @@ from backend.srvs.gateway.core.exceptions import (
     DuplicateTransaction,
     DustManualCollectTransactionError,
     DustTransaction,
+    ExternalOrderNotCreatedFiatPaymentError,
     FiatMustNotHaveNetworkError,
+    FiatPaymentDestinationCurrencyRequiredError,
     FixedRateRequiredError,
     GeneratePreliminaryForDeactivatedShop,
     InsufficientBalance,
@@ -209,6 +218,9 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidDecimals,
     InvalidInvoice,
     InvalidKYC,
+    InvalidFiatPaymentCurrencyError,
+    InvalidFiatPaymentDestinationCurrencyError,
+    InvalidMethodOrProviderFiatPaymentError,
     InvalidPaymentCurrencyError,
     InvalidPaymentStatus,
     InvalidTransactionHash,
@@ -228,6 +240,7 @@ from backend.srvs.gateway.core.exceptions import (
     UnderMinimumAcceptedAmount,
     UnableToSendMessage,
 )
+from backend.srvs.gateway.core.redis import redis
 from backend.srvs.gateway.core.settings import (
     ADDRESS_API_URL,
     BINANCE_API_URL,
@@ -238,6 +251,7 @@ from backend.srvs.gateway.core.settings import (
     CRYSTAL_REQUESTS_QUEUE,
     DISABLE_CONVERSION,
     DISABLE_KYT,
+    FIX_FIAT_PAYMENT_DESTINATION_CURRENCY,
     HOTWALLET_AUTOWITHDRAW_LIMIT,
     HTX_API_URL,
     HTX_QUEUE,
@@ -283,14 +297,6 @@ from backend.types import (
     TransactionType,
     WithdrawTransaction,
 )
-from backend.srvs.gateway.core.settings import (
-    REDIS_URL
-)
-from backend.libs.twilio import (
-    TwilioAdapter,
-    TwilioSendMessageError
-)
-
 
 # region declarations
 
@@ -300,7 +306,6 @@ prostor = ProstorAdapter(
     username=PROSTOR_API_USERNAME,
     password=PROSTOR_API_PASSWORD,
 )
-redis = RedisAdapter(url=REDIS_URL)
 async_binance = AsyncBinanceClient(rabbit_url=RABBIT_URL, queue=BINANCE_QUEUE)
 async_crystal = AsyncCrystalIntelligenceClient(
     rabbit_url=RABBIT_URL,
@@ -406,6 +411,26 @@ class NetworkManager(Manager):
 class CurrencyManager(Manager):
     def get_by_natural_key(self: Self, name: str) -> Model:
         return self.get(name=name)
+
+    def update_fiat_availability_for_payment(self: Self):
+        changelly_fiat_currencies = changelly.currencies(
+            flow=SupportedFlow.SELL,
+            type=CurrencyType.FIAT,
+        )
+
+        available_fiats_code = []
+        for available_fiat in changelly_fiat_currencies:
+            available_fiat_code = available_fiat["code"]
+            available_fiats_code.append(available_fiat_code)
+
+        enabled_fiats = self.filter(fiat=True, disable=False)
+        for fiat in enabled_fiats:
+            if fiat.coin.code in available_fiats_code:
+                fiat.payment_allowed = True
+            else:
+                fiat.payment_allowed = False
+
+            fiat.save()
 
 
 class ShopManager(Manager):
@@ -667,6 +692,81 @@ class PaymentManager(BaseManager.from_queryset(PaymentQuerySet)):
         for payment in payments:
             payment.expired_at = now
             payment.save()
+
+
+class FiatPaymentQuerySet(QuerySet):
+    def annotate_currency(self: Self) -> QuerySet:
+        return super().annotate(
+            currency_name=Concat(
+                F("currency__coin__code"),
+                Coalesce(
+                    F("currency__network__token_standard"),
+                    Value(""),
+                ),
+                output_field=CharField(),
+            ),
+            currency_=F("currency__name"),
+            coin_code_=F("currency__coin__code"),
+        )
+
+    def annotate_destination_currency(self: Self) -> QuerySet:
+        return super().annotate(
+            destination_currency_name=Concat(
+                F("destination_currency__coin__code"),
+                Coalesce(
+                    F("destination_currency__network__token_standard"),
+                    Value(""),
+                ),
+                output_field=CharField(),
+            ),
+            destination_currency_=F("destination_currency__name"),
+            destination_network_=F("destination_currency__network__name"),
+            destination_network_token_standard_=F("destination_currency__network__token_standard"),
+            destination_coin_code_=F("destination_currency__coin__code"),
+            destination_coin_is_native_=ExpressionWrapper(
+                Q(destination_currency__coin=F("destination_currency__network__native_coin")),
+                output_field=BooleanField(),
+            ),
+        )
+
+    def annotate_standard_amount(self: Self) -> QuerySet:
+        return super().annotate(
+            standard_amount_=(
+                F("amount") / (Value(10) ** F("currency__coin__decimals"))
+            ),
+        )
+
+    def annotate_standard_value(self: Self) -> QuerySet:
+        return super().annotate(
+            standard_value=(
+                F("amount") * F("currency__coin__price") /
+                (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS))
+                 )
+            ),
+        )
+
+    def annotate_standard_fee_and_commission(self: Self) -> QuerySet:
+        return super().annotate(
+            standard_fee_=ExpressionWrapper(
+                (F("fee") + F("extra_fee"))
+                / (Value(10) ** F("currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+            standard_commission_=ExpressionWrapper(
+                F("commission")
+                / (Value(10) ** F("currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+        )
+
+    def annotate_preliminary_reference(self: Self) -> QuerySet:
+        return super().annotate(
+            preliminary_reference_=F("preliminary_transaction__reference"),
+        )
+
+
+class FiatPaymentManager(BaseManager.from_queryset(FiatPaymentQuerySet)):
+    pass
 
 
 class ReferralLinkManager(Manager):
@@ -1455,6 +1555,7 @@ class Currency(BaseAbstractModel):
     popular: BooleanField[bool] = BooleanField(default=False, null=False)
     stable: BooleanField[bool] = BooleanField(default=False, null=False)
     fiat: BooleanField[bool] = BooleanField(default=False)
+    payment_allowed: BooleanField[bool] = BooleanField(default=True)
 
     objects = CurrencyManager()
 
@@ -4093,6 +4194,331 @@ class Payment(TransactionRequest):
             return
 
         self.extract_internal_transactions()
+
+
+class FiatPayment(TransactionRequest):
+    class Status(TextChoices):
+        CREATED: str = "CREATED"
+        PENDING: str = "PENDING"
+        EXPIRED: str = "EXPIRED"
+        REFUNDED: str = "REFUNDED"
+        COMPLETED: str = "COMPLETED"
+        REJECTED: str = "REJECTED"
+        UNDERPAID: str = "UNDERPAID"
+        OVERPAID: str = "OVERPAID"
+
+    class Provider(TextChoices):
+        BANXA: str = "BANXA"
+        KADO: str = "KADO"
+        MOONPAY: str = "MOONPAY"
+        TRANSAK: str = "TRANSAK"
+        WERT: str = "WERT"
+
+    class PaymentMethod(TextChoices):
+        CARD: str = "CARD"
+        IDEAL: str = "IDEAL"
+        GBP_BANK_TRANSFER: str = "GBP_BANK_TRANSFER"
+        SEPA_BANK_TRANSFER: str = "SEPA_BANK_TRANSFER"
+        APPLE_PAY: str = "APPLE_PAY"
+        YELLOW_CARD_BANK_TRANSFER: str = "YELLOW_CARD_BANK_TRANSFER"
+        PIX: str = "PIX"
+        PAY_ID: str = "PAY_ID"
+        PAY_PAL: str = "PAY_PAL"
+
+    destination_currency: ForeignKey[Currency] = ForeignKey(
+        to=Currency,
+        on_delete=RESTRICT,
+        db_index=True,
+    )
+    fixed_rate: BooleanField[bool] = BooleanField(default=True)
+    fee_paid_by_user: BooleanField[bool] = BooleanField(default=False)
+    commission_paid_by_user: BooleanField[bool] = BooleanField(default=False)
+    due_date: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    rate: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        null=True,
+        blank=True,
+    )
+    underpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    overpaid_threshold: DecimalField[Decimal] = DecimalField(
+        max_digits=PERCENTAGE_MAX_DIGITS,
+        decimal_places=PERCENTAGE_DECIMAL_PLACES,
+        default=0,
+    )
+    status: CharField[str] = CharField(
+        max_length=25,
+        choices=Status.choices,
+        default=Status.CREATED,
+        db_index=True,
+    )
+    country: CharField = CharField(max_length=2)
+    state: CharField = CharField(max_length=5, null=True, blank=True)
+    provider: CharField[str] = CharField(
+        max_length=10,
+        choices=Provider.choices,
+        null=True,
+        blank=True,
+    )
+    payment_method: CharField[str] = CharField(
+        max_length=40,
+        choices=PaymentMethod.choices,
+        null=True,
+        blank=True,
+    )
+    external_redirect_url: TextField = TextField(null=True, blank=True)
+    external_order_id: CharField = CharField(max_length=100, null=True, blank=True)
+    overpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    underpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    delayed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    hot_wallet: TextField[str] = TextField()
+
+    objects = FiatPaymentManager()
+
+    @db_transaction.atomic
+    def save(self: Self, *args, **kwargs):
+        currency: Currency = self.currency
+        if not currency.fiat:
+            raise InvalidFiatPaymentCurrencyError
+
+        destination_currency_id: Currency = self.destination_currency_id
+        if not destination_currency_id:
+            if FIX_FIAT_PAYMENT_DESTINATION_CURRENCY:
+                self.destination_currency = Currency.objects.get(name="USDTBEP20")
+            else:
+                raise FiatPaymentDestinationCurrencyRequiredError
+
+        if destination_currency_id and self.destination_currency.fiat:
+            raise InvalidFiatPaymentDestinationCurrencyError
+
+        destination_currency = self.destination_currency
+
+        base_amount = self.amount
+
+        adding = self._state.adding
+        if adding:
+            self.hot_wallet = destination_currency.network.hot_wallet
+
+            if currency.disable or not currency.payment_allowed:
+                raise DisabledCoin(
+                    "selected currency is disable please select another coin",
+                )
+
+            if destination_currency.disable or not destination_currency.payment_allowed:
+                raise DisabledCoin(
+                    "selected destination_currency currency is disable please select another coin",
+                )
+
+            self.rate = destination_currency.coin.price / currency.coin.price
+
+            # this assignment is temporary
+            self.fee = 0
+            self.commission = 0
+
+            base_amount += base_amount * currency.coin.fluctuate
+
+            base_amount = Decimal(base_amount)
+
+            self.underpaid_threshold = (
+                self.preliminary_transaction.shop.underpaid_threshold
+            )
+            self.overpaid_threshold = (
+                self.preliminary_transaction.shop.overpaid_threshold
+            )
+
+            if (not self.fixed_rate) and self.fee_paid_by_user:
+                raise FixedRateRequiredError
+
+            shop_currency = self.preliminary_transaction.shop.shopcurrency_set.get(
+                currency__name=self.currency.name,
+            )
+            if not shop_currency.active:
+                raise ValidationError(
+                    "Currently, the shop is not accepting this currency.",
+                )
+
+            if self.fee_paid_by_user is None:
+                self.fee_paid_by_user = shop_currency.fee_paid_by_user
+
+            if self.commission_paid_by_user is None:
+                self.commission_paid_by_user = shop_currency.commission_paid_by_user
+
+            # As the price of the coins changes a lot, we need this
+            due_date = timezone.now() + timedelta(seconds=PAYMENT_EXPIRATION)
+            self.due_date = due_date
+
+            estimated_value = (base_amount * self.currency.coin.price) / (
+                10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+            )
+            if estimated_value > MAX_ESTIMATED_AMOUNT:
+                raise AmountTooHigh
+
+            super().save(*args, **kwargs)
+
+            # This line check availability of offers for this payment
+            # raise error when no offer available
+            _ = self.external_offers
+
+            # Total payment amount is depend on who going to pay the fee
+            decimal_diff = currency.coin.decimals - ROUND_DECIMAL
+            denominator = 1
+            if decimal_diff > 0:
+                denominator = 10 ** decimal_diff
+
+            # We have to consider exchange rate between native coin and coin
+            # because "fee" currency is same as native coin
+            if self.fixed_rate:
+                fee = self.calculated_fee
+
+                # This algorithm is going to round our fee
+                self.fee = (fee // denominator) * denominator
+
+            self.fee = Decimal(self.fee)
+
+            self.commission = (
+                base_amount * self.preliminary_transaction.shop.commission_rate
+            )
+
+            total_amount = base_amount
+            if self.fee_paid_by_user:
+                total_amount += self.fee
+
+            if self.commission_paid_by_user:
+                total_amount += self.commission
+
+            # This algorithm is going to round our total amount
+            total_amount = (total_amount // denominator) * denominator
+
+            self.amount = total_amount
+
+        self.update_status()
+        super().save()
+
+    @property
+    def external_offers(self: Self):
+        return changelly.buy_offers(
+            external_user_id=self.pk,
+            currency_from=self.currency.name,
+            currency_to=self.destination_currency.name,
+            amount_from=self.standard_amount,
+            country=self.country,
+            state=self.state,
+            payment_id=self.pk,
+        )
+
+    @property
+    def calculated_fee(self: Self):
+        provider_offers = self.external_offers
+        fee = 0
+        for provider in provider_offers:
+            offers = provider.get("offers", [])
+            for offer in offers:
+                suggested_fee = offer.get("fee")
+                if suggested_fee:
+                    suggested_fee = float(suggested_fee)
+                    if suggested_fee > fee:
+                        fee = suggested_fee
+
+        decimals: int = self.currency.coin.decimals
+        return fee * (10**decimals)
+
+    @property
+    def standard_amount(self: Self) -> float:
+        return self.standardize_crypto(self.amount)
+
+    def update_status(self: Self):
+        if self.rejected_at:
+            self.status = self.Status.REJECTED
+        if self.external_order_id:
+            self.status = self.Status.PENDING
+
+    @db_transaction.atomic
+    def create_external_order(
+        self: Self,
+        *,
+        provider: Provider,
+        payment_method: PaymentMethod,
+    ):
+        if self.external_order_id:
+            raise AlreadyOrderCreatedFiatPaymentError
+
+        self.validate_provider_and_method(provider=provider, payment_method=payment_method)
+
+        external_order = changelly.buy_order(
+            external_user_id=self.pk,
+            external_order_id=self.pk,
+            provider_code=provider.lower(),
+            currency_from=self.currency.name,
+            currency_to=self.destination_currency.name,
+            amount=self.standard_amount,
+            country=self.country,
+            wallet_address=self.hot_wallet,
+            wallet_extra_id="",
+            payment_method=payment_method.lower(),
+            state=self.state,
+        )
+
+        external_order_id = external_order["id"]
+        external_redirect_url = external_order["redirect_url"]
+
+        self.provider = provider
+        self.payment_method = payment_method
+        self.external_order_id = external_order_id
+        self.external_redirect_url = external_redirect_url
+        self.save()
+
+    def validate_provider_and_method(
+        self: Self,
+        *,
+        provider: Provider,
+        payment_method: PaymentMethod,
+    ) -> None:
+        provider_offers = self.external_offers
+        for provider_data in provider_offers:
+            provider_code = provider_data["provider_code"]
+            if provider_code == provider:
+                offers = provider_data["offers"]
+                for offer in offers:
+                    method = offer["method"]
+                    if method == payment_method:
+                        return
+
+        raise InvalidMethodOrProviderFiatPaymentError
+
+    def extract_external_status(self: Self):
+        if self.status != self.Status.PENDING:
+            return
+
+        external_order = self.external_order
+        external_status = external_order["status"]
+
+        status = self.Status.PENDING
+        match external_status:
+            case "REFUNDED" | "FAILED":
+                status = self.Status.REFUNDED
+            case "EXPIRED":
+                status = self.Status.EXPIRED
+            case "COMPLETE":
+                # TODO: decide about the status
+                pass
+
+        if self.status != status:
+            self.save()
+
+    @property
+    def external_order(self: Self):
+        if not self.external_order_id:
+            raise ExternalOrderNotCreatedFiatPaymentError
+
+        orders = changelly.orders(order_id=[self.external_order_id])
+        if not orders:
+            return
+
+        return orders[0]
 
 
 class Withdrawal(TransactionRequest):

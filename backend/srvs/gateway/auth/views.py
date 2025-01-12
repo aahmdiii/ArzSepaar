@@ -8,21 +8,20 @@ from django.http import (
     HttpResponseForbidden,
     HttpResponseRedirect,
 )
-from django.utils import (
-    timezone,
-)
 from django.shortcuts import (
     get_object_or_404,
     render,
     redirect,
 )
+from django.utils import (
+    timezone,
+)
+from django.utils.decorators import method_decorator
 from django.views import View
 from django.views.decorators.http import (
     require_GET,
 )
 from django_ratelimit.decorators import ratelimit
-from django.utils.decorators import method_decorator
-
 from typing_extensions import (
     Self,
 )
@@ -30,7 +29,6 @@ from typing_extensions import (
 from backend.libs.kyc import (
     KYC,
 )
-from backend.libs.redis import RedisAdapter
 from backend.srvs.gateway.auth.forms import (
     UserRegisterForm,
     UserGreetingsForm,
@@ -45,7 +43,6 @@ from backend.srvs.gateway.auth.settings import (
     SUMSUB_SECRET_KEY,
     WEBSITE_FIRST_PAGE,
     MERCHANT_LOGIN_REDIRECT_URL,
-    REDIS_URL,
 )
 from backend.srvs.gateway.core.exceptions import (
     ReferralLinkNotFound,
@@ -55,6 +52,7 @@ from backend.srvs.gateway.core.models import (
     ReferralLink,
     User,
 )
+from backend.srvs.gateway.core.redis import redis
 
 kyc = KYC(
     secret_key=SUMSUB_SECRET_KEY,
@@ -62,8 +60,6 @@ kyc = KYC(
     base_url=SUMSUB_BASE_URL,
     level_name=SUMSUB_LEVEL_NAME,
 )
-
-redis = RedisAdapter(url=REDIS_URL)
 
 
 class SignUpView(AllAuthSignUpView):
@@ -91,20 +87,18 @@ class SignUpView(AllAuthSignUpView):
 
 
 class GreetingsIntroView(View):
-    template_name = 'account/greetings/intro.html'
+    template_name = "account/greetings/intro.html"
 
     def get(self, request):
         return render(request, self.template_name)
 
 
 class GreetingsOneView(View):
-    template_name = 'account/greetings/one.html'
+    template_name = "account/greetings/one.html"
 
     def get(self, request):
         form = UserGreetingsForm()
-        context = {
-            "form": form
-        }
+        context = {"form": form}
         return render(request, self.template_name, context)
 
     def post(self, request):
@@ -118,13 +112,11 @@ class GreetingsOneView(View):
 
 
 class GreetingsTwoView(View):
-    template_name = 'account/greetings/two.html'
+    template_name = "account/greetings/two.html"
 
     def get(self, request):
         form = PhoneEnterForm()
-        context = {
-            "form": form
-        }
+        context = {"form": form}
         return render(request, self.template_name, context)
 
     @method_decorator(ratelimit(key="user", rate="1/2m", method="POST"))
@@ -138,11 +130,7 @@ class GreetingsTwoView(View):
             try:
                 user.send_phone_otp(phone)
             except UnableToSendMessage:
-                context = {
-                    "form": form,
-                    "send_message_failed": True,
-                    "phone_number": form.cleaned_data["phone"]
-                }
+                context = {"form": form, "send_message_failed": True, "phone_number": form.cleaned_data["phone"]}
                 return render(request, self.template_name, context)
 
             return redirect("greetings_three")
@@ -151,7 +139,7 @@ class GreetingsTwoView(View):
 
 
 class GreetingsThreeView(View):
-    template_name = 'account/greetings/three.html'
+    template_name = "account/greetings/three.html"
 
     def get(self, request):
         form = PhoneVerificationForm()

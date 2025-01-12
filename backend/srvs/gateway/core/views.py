@@ -240,6 +240,23 @@ class CurrencyViewSet(ModelViewSet):
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+    @action(
+        methods=["post"],
+        detail=False,
+        serializer_class=EmptySerializer,
+        url_path="update-fiat-availability",
+    )
+    def update_fiat_availability(self: Self, request: Request) -> Response:
+        _ = request
+        del request
+
+        try:
+            Currency.objects.update_fiat_availability_for_payment()
+        except Exception as e:
+            logging.warning(e)
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class PaymentViewSet(ModelViewSet):
     queryset = Payment.objects.all()

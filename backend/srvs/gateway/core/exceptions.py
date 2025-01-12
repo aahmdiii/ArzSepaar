@@ -356,6 +356,24 @@ class InvalidPaymentCurrencyError(APIException):
     default_code = "invalid_payment_currency"
 
 
+class InvalidFiatPaymentCurrencyError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Fiat payment currency must be fiat."
+    default_code = "invalid_fiat_payment_currency"
+
+
+class InvalidFiatPaymentDestinationCurrencyError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Fiat payment destination currency could not be fiat."
+    default_code = "invalid_fiat_payment_destination_currency"
+
+
+class FiatPaymentDestinationCurrencyRequiredError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Destination currency for fiat payment is required."
+    default_code = "destination_currency_fiat_payment_is_required"
+
+
 class FiatMustNotHaveNetworkError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Fiat currency must not have network."
@@ -366,6 +384,54 @@ class NonFiatMustHaveNetworkError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Currencies except fiat must have network."
     default_code = "non_fiat_must_have_network"
+
+
+class InvalidCountryError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Country is not valid."
+    default_code = "invalid_country"
+
+
+class StateIsRequiredError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "State is required for US."
+    default_code = "state_required"
+
+
+class StateMustOnlySetForUSError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "State only must be set for US."
+    default_code = "state_must_only_set_for_us"
+
+
+class InvalidStateError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "State is not valid."
+    default_code = "invalid_state"
+
+
+class NoOfferAvailableFiatPaymentError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "No offer available for this currency at this moment."
+    default_code = "no_offer_available"
+
+
+class InvalidMethodOrProviderFiatPaymentError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Provider or method is not available."
+    default_code = "provider_or_method_not_available"
+
+
+class AlreadyOrderCreatedFiatPaymentError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Order already is created for this payment."
+    default_code = "order_already_created"
+
+
+class ExternalOrderNotCreatedFiatPaymentError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Order is not created."
+    default_code = "order_not_created"
 
 
 class DustManualCollectTransactionError(APIException):
@@ -402,6 +468,18 @@ class CurrencyIsNotConvertableError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Selected currency is not convertable"
     default_code = "not_convertable_currency"
+
+
+class ChangellyNotAvailableError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Fiat service is not available"
+    default_code = "fiat_service_not_available"
+
+
+class ChangellyAmountLimitError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "The entered amount is outside the allowed range"
+    default_code = "changelly_amount_limit_error"
 
 
 def handler(exc, context):

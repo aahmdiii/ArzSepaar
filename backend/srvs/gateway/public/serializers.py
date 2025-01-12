@@ -1,14 +1,17 @@
 from rest_framework.fields import (
     BooleanField,
     CharField,
+    ChoiceField,
     DateTimeField,
     DecimalField,
     FloatField,
     ReadOnlyField,
+    SerializerMethodField,
     UUIDField,
 )
 from rest_framework.serializers import (
     ModelSerializer,
+    Serializer,
 )
 from typing_extensions import (
     Self,
@@ -24,6 +27,7 @@ from backend.srvs.gateway.core.exceptions import (
 from backend.srvs.gateway.core.models import (
     Currency,
     DonationLink,
+    FiatPayment,
     Payment,
     PosLink,
     ShopCurrency,
@@ -37,6 +41,9 @@ from backend.srvs.gateway.core.serializers import (
 from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     ROUND_DECIMAL,
+)
+from backend.srvs.gateway.merchant.serializers import (
+    FiatPaymentSerializer as BaseFiatPaymentSerializer,
 )
 
 
@@ -518,6 +525,158 @@ class PaymentSerializer(BaseSerializer):
             "default_referral_slug",
             "success_url",
             "cancel_url",
+        ]
+
+
+class FiatPaymentOfferSerializer(Serializer):
+    method: ReadOnlyField = ReadOnlyField()
+    method_name: ReadOnlyField = ReadOnlyField()
+    fee: DecimalField = DecimalField(
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        normalize_output=True,
+        read_only=True,
+    )
+
+
+class FiatPaymentProviderSerializer(Serializer):
+    code: ReadOnlyField = ReadOnlyField(source="provider_code")
+    offers: FiatPaymentOfferSerializer = FiatPaymentOfferSerializer(many=True)
+
+
+class FiatPaymentSerializer(BaseFiatPaymentSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount_",
+        read_only=True,
+        normalize_output=True,
+    )
+    currency: ReadOnlyField = ReadOnlyField(source="currency_name")
+    destination_currency: ReadOnlyField = ReadOnlyField(source="destination_currency_")
+    offers: SerializerMethodField = SerializerMethodField()
+
+    class Meta:
+        model = FiatPayment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "currency",
+            "destination_currency",
+            "destination_currency_name",
+            "destination_network_name",
+            "destination_network_token_standard",
+            "destination_coin_is_native",
+            "destination_coin_code",
+            "amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "rate",
+            "fee",
+            "commission",
+            "country",
+            "state",
+            "preliminary_reference",
+            "offers",
+            "provider",
+            "payment_method",
+            "external_order_id",
+            "external_redirect_url",
+        ]
+
+    @staticmethod
+    def get_offers(obj):
+        if obj.external_order_id:
+            return []
+
+        return obj.external_offers
+
+
+class FiatPaymentPaySerializer(ModelSerializer):
+    provider: ChoiceField = ChoiceField(choices=FiatPayment.Provider.choices)
+    payment_method: ChoiceField = ChoiceField(choices=FiatPayment.PaymentMethod.choices)
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        normalize_output=True,
+        read_only=True
+    )
+    currency: ReadOnlyField = ReadOnlyField(source="currency.name")
+    country: ReadOnlyField = ReadOnlyField()
+    state: ReadOnlyField = ReadOnlyField()
+    destination_currency: ReadOnlyField = ReadOnlyField(
+        source="destination_currency.name",
+    )
+    destination_currency_name = ReadOnlyField(source="destination_currency_name_")
+    destination_network_name = ReadOnlyField(source="destination_network_")
+    destination_network_token_standard = ReadOnlyField(source="destination_network_token_standard_")
+    destination_coin_is_native = BooleanField(source="destination_coin_is_native_", read_only=True)
+    destination_coin_code = ReadOnlyField(source="destination_coin_code_")
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+    order_id: ReadOnlyField = ReadOnlyField()
+    order_description: ReadOnlyField = ReadOnlyField()
+    reference: ReadOnlyField = ReadOnlyField()
+    status: ReadOnlyField = ReadOnlyField()
+    rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    fee: DecimalField = DecimalField(
+        source="standard_fee_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    commission: DecimalField = DecimalField(
+        source="standard_commission_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    preliminary_reference: ReadOnlyField = ReadOnlyField(source="preliminary_reference_")
+    external_redirect_url: ReadOnlyField = ReadOnlyField()
+    external_order_id: ReadOnlyField = ReadOnlyField()
+
+    class Meta:
+        model = FiatPayment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "currency",
+            "destination_currency",
+            "destination_currency_name",
+            "destination_network_name",
+            "destination_network_token_standard",
+            "destination_coin_is_native",
+            "destination_coin_code",
+            "amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "rate",
+            "fee",
+            "commission",
+            "country",
+            "state",
+            "preliminary_reference",
+            "provider",
+            "payment_method",
+            "external_order_id",
+            "external_redirect_url",
         ]
 
 

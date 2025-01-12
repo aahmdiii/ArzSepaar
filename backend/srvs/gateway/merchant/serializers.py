@@ -36,12 +36,18 @@ from typing_extensions import (
     Self,
 )
 
+from backend.libs.changelly import SupportedFlow
+from backend.srvs.gateway.core.changelly import changelly
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
     DuplicateSubscriptionCustomerException,
     InvalidAddress,
+    InvalidCountryError,
     InvalidShopWalletForWithdrawalError,
+    InvalidStateError,
     SelfUserNotAllowed,
+    StateIsRequiredError,
+    StateMustOnlySetForUSError,
     UserDoesNotExist,
 )
 from backend.srvs.gateway.core.models import (
@@ -65,7 +71,7 @@ from backend.srvs.gateway.core.models import (
     Subscription,
     SubscriptionCustomer,
     User,
-    Withdrawal,
+    Withdrawal, FiatPayment,
 )
 from backend.srvs.gateway.core.serializers import (
     BaseSerializer,
@@ -73,6 +79,7 @@ from backend.srvs.gateway.core.serializers import (
 )
 from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
+    FIX_FIAT_PAYMENT_DESTINATION_CURRENCY,
     PRICE_MAX_DIGITS,
     SHOP_NAME_REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
@@ -503,6 +510,188 @@ class PaymentSerializer(BasePaymentSerializer):
             "success_url",
             "cancel_url",
         ]
+
+
+class FiatPaymentSerializer(ModelSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount",
+        required=True,
+        normalize_output=True,
+    )
+    currency: CharField = CharField(source="currency.name", required=True)
+    destination_currency: CharField = CharField(
+        source="destination_currency.name",
+        required=True,
+    )
+    destination_currency_name = ReadOnlyField(source="destination_currency_name_")
+    destination_network_name = ReadOnlyField(source="destination_network_")
+    destination_network_token_standard = ReadOnlyField(source="destination_network_token_standard_")
+    destination_coin_is_native = BooleanField(source="destination_coin_is_native_", read_only=True)
+    destination_coin_code = ReadOnlyField(source="destination_coin_code_")
+    fixed_rate: BooleanField = BooleanField(default=True)
+    fee_paid_by_user: BooleanField = BooleanField(default=None)
+    commission_paid_by_user: BooleanField = BooleanField(default=None)
+    order_id: CharField = CharField(default=None)
+    order_description: CharField = CharField(default=None)
+    reference: CharField = CharField(read_only=True)
+    status: CharField = CharField(read_only=True)
+    rate: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    fee: DecimalField = DecimalField(
+        source="standard_fee_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    commission: DecimalField = DecimalField(
+        source="standard_commission_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    preliminary_reference: CharField = CharField(
+        source="preliminary_reference_",
+        read_only=True,
+    )
+    provider: ReadOnlyField = ReadOnlyField()
+    payment_method: ReadOnlyField = ReadOnlyField()
+    external_redirect_url: ReadOnlyField = ReadOnlyField()
+    external_order_id: ReadOnlyField = ReadOnlyField()
+
+    class Meta:
+        model = FiatPayment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "currency",
+            "destination_currency",
+            "destination_currency_name",
+            "destination_network_name",
+            "destination_network_token_standard",
+            "destination_coin_is_native",
+            "destination_coin_code",
+            "amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "rate",
+            "fee",
+            "commission",
+            "country",
+            "state",
+            "preliminary_reference",
+            "provider",
+            "payment_method",
+            "external_order_id",
+            "external_redirect_url",
+        ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+    
+        if FIX_FIAT_PAYMENT_DESTINATION_CURRENCY:
+            self.fields["destination_currency"] = CharField(
+                read_only=True,
+                source='destination_currency.name',
+            )
+
+    @staticmethod
+    def validate(data):
+        country = data["country"]
+
+        is_country_valid = False
+        states_of_us = []
+        countries = changelly.countries(SupportedFlow.BUY)
+        for country_data in countries:
+            country_code = country_data["code"]
+            if country == country_code:
+                is_country_valid = True
+
+            if country_code == "US":
+                states_of_us = country_data["states"]
+
+            if is_country_valid and states_of_us:
+                break
+
+        if not is_country_valid:
+            raise InvalidCountryError
+
+        state = data.get("state")
+        if country == "US":
+            if state is None:
+                raise StateIsRequiredError
+
+            is_state_valid = False
+            for state_data in states_of_us:
+                state_code = state_data["code"]
+
+                if state == state_code:
+                    is_state_valid = True
+                    break
+
+            if not is_state_valid:
+                raise InvalidStateError
+
+        else:
+            if state is not None:
+                raise StateMustOnlySetForUSError
+
+        return data
+
+    def create(self: Self, validated_data):
+        currency_name = validated_data.pop("currency").pop("name")
+        try:
+            currency: Currency = Currency.objects.get(name=currency_name)
+        except Currency.DoesNotExist:
+            raise CurrencyDoesNotExist
+
+        destination_currency_data: dict = validated_data.pop("destination_currency", None)
+        if destination_currency_data:
+            destination_currency_name: str = destination_currency_data.pop("name")
+
+            try:
+                destination_currency: Currency = Currency.objects.get(name=destination_currency_name)
+            except Currency.DoesNotExist:
+                raise CurrencyDoesNotExist
+            else:
+                validated_data["destination_currency"] = destination_currency
+
+        validated_data["currency"] = currency
+        validated_data["preliminary_transaction"] = (
+            PreliminaryTransaction.objects.create(
+                shop=Shop.objects.get(
+                    id=self.context["view"].kwargs["shop_pk"],
+                ),
+            )
+        )
+
+        amount = validated_data.pop("standard_amount")
+        validated_data["amount"] = amount * 10**currency.coin.decimals
+
+        return super().create(validated_data)
+
+
+class CountrySerializer(Serializer):
+    name: CharField = CharField(read_only=True)
+    code: CharField = CharField(read_only=True)
+
+
+class FiatPaymentCountriesSerializer(Serializer):
+    count: IntegerField = IntegerField()
+    next: URLField = URLField()
+    previous: URLField = URLField()
+    results: CountrySerializer = CountrySerializer(many=True)
 
 
 class PaymentExportSerializer(BasePaymentSerializer):

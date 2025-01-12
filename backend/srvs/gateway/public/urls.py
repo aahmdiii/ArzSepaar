@@ -8,6 +8,7 @@ from rest_framework_nested import (
 from backend.srvs.gateway.public.views import (
     DataViewSet,
     DonationLinkViewSet,
+    FiatPaymentViewSet,
     InvoiceViewSet,
     PaymentViewSet,
     PosLinkViewSet,
@@ -30,6 +31,11 @@ public_router.register(
     r"payments",
     PaymentViewSet,
     basename="payments",
+)
+public_router.register(
+    r"fiat-payments",
+    FiatPaymentViewSet,
+    basename="fiat_payments",
 )
 public_router.register(
     r"donation-links",
