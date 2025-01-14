@@ -172,6 +172,13 @@ services:
       - rabbit
       - htx-api
     profiles: [ "full" ]
+  changelly-api:
+    <<: *common
+    image: ${REGISTRY_URL}/changelly-api:${DEV_IMAGE_TAG}
+    environment:
+      - PUBLIC_KEY=${CHANGELLY_PUBLIC_KEY?}
+      - PRIVATE_KEY=${CHANGELLY_PRIVATE_KEY?}
+    profiles: [ "full" ]
   crystal-api:
     <<: *common
     image: ${REGISTRY_URL}/crystal-api:${DEV_IMAGE_TAG}
@@ -292,6 +299,7 @@ services:
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
       - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
+      - CHANGELLY_API_URL=${CHANGELLY_API_URL:-http://changelly-api}
     profiles: [ "full", "basic" ]
   gateway-public:
     <<: *gateway
@@ -367,6 +375,7 @@ services:
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
       - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
+      - CHANGELLY_API_URL=${CHANGELLY_API_URL:-http://changelly-api}
     profiles: [ "full", "basic" ]
   gateway-merchant:
     <<: *gateway
@@ -448,6 +457,7 @@ services:
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
       - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
+      - CHANGELLY_API_URL=${CHANGELLY_API_URL:-http://changelly-api}
     profiles: [ "full", "basic" ]
   gateway-support:
     <<: *gateway
@@ -527,6 +537,7 @@ services:
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
       - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
+      - CHANGELLY_API_URL=${CHANGELLY_API_URL:-http://changelly-api}
     profiles: [ "full", "basic" ]
   gateway-admin:
     <<: *gateway
@@ -604,6 +615,7 @@ services:
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
       - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
+      - CHANGELLY_API_URL=${CHANGELLY_API_URL:-http://changelly-api}
     profiles: [ "full", "basic" ]
   gateway-auth:
     <<: *gateway
@@ -686,6 +698,7 @@ services:
       - HTX_API_URL=${HTX_API_URL:-http://htx-api}
       - HTX_QUEUE=${HTX_QUEUE:-htx-requests}
       - DISABLE_CONVERSION=${DISABLE_CONVERSION:-true}
+      - CHANGELLY_API_URL=${CHANGELLY_API_URL:-http://changelly-api}
     profiles: [ "full", "basic" ]
   gateway-doc:
     <<: *gateway

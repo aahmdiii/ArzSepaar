@@ -5,6 +5,7 @@ python_sources(
         "//:poetry#uvicorn",
         "backend/libs/rest",
         "backend/libs/cipher",
+        "backend/libs/changelly",
     ],
 )
 
