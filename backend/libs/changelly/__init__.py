@@ -218,7 +218,7 @@ class ChangellyAdapter:
             "external_order_id": order["externalOrderId"],
             "external_user_id": order["externalUserId"],
             "type": order["type"].upper(),
-            "status": order["status"].upper(),
+            "status": order.get("status").upper() if order.get("status") else None,
             "provider_code": order["providerCode"].upper(),
             "currency_from": get_standard_currency(order["currencyFrom"]),
             "currency_to": get_standard_currency(order["currencyTo"]),
