@@ -33,6 +33,7 @@ from backend.srvs.gateway.core.models import (
     Conversion,
     Currency,
     DonationLink,
+    FiatPayment,
     Hook,
     Invoice,
     Member,
@@ -63,6 +64,9 @@ from backend.srvs.gateway.core.settings import (
 )
 from backend.srvs.gateway.support.settings import (
     TELEGRAM_BOT_URL,
+)
+from backend.srvs.gateway.merchant.serializers import (
+    FiatPaymentSerializer as BaseFiatPaymentSerializer,
 )
 
 
@@ -770,6 +774,49 @@ class PaymentSerializer(BaseSerializer):
 
 class PaymentChangeCurrencySerializer(Serializer):
     currency: CharField = CharField(write_only=True)
+
+
+class FiatPaymentSerializer(BaseFiatPaymentSerializer):
+    amount: DecimalField = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        source="standard_amount_",
+        read_only=True,
+        normalize_output=True,
+    )
+    currency: ReadOnlyField = ReadOnlyField(source="currency_name")
+    destination_currency: ReadOnlyField = ReadOnlyField(source="destination_currency_")
+
+    class Meta:
+        model = FiatPayment
+        fields = [
+            *BaseSerializer.Meta.fields,
+            "reference",
+            "order_id",
+            "order_description",
+            "status",
+            "currency",
+            "destination_currency",
+            "destination_currency_name",
+            "destination_network_name",
+            "destination_network_token_standard",
+            "destination_coin_is_native",
+            "destination_coin_code",
+            "amount",
+            "fixed_rate",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
+            "rate",
+            "fee",
+            "commission",
+            "country",
+            "state",
+            "preliminary_reference",
+            "provider",
+            "payment_method",
+            "external_order_id",
+            "external_redirect_url",
+        ]
 
 
 class WithdrawalSerializer(BaseSerializer):

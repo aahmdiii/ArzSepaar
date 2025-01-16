@@ -68,6 +68,7 @@ from backend.srvs.gateway.core.models import (
     DailyTotalDepositStatsViewTable,
     DailyTotalNetworkStatsViewTable,
     DonationLink,
+    FiatPayment,
     Hook,
     Invoice,
     Member,
@@ -104,6 +105,7 @@ from backend.srvs.gateway.support.serializers import (
     ConversionSerializer,
     CurrencySerializer,
     DonationLinkSerializer,
+    FiatPaymentSerializer,
     GroupSerializer,
     HookSerializer,
     InvoiceSerializer,
@@ -112,7 +114,6 @@ from backend.srvs.gateway.support.serializers import (
     MemberSerializer,
     NetworkSerializer,
     PaymentChangeCurrencySerializer,
-    PaymentPrivateKeySerializer,
     PaymentSerializer,
     PosLinkSerializer,
     ProfileSerializer,
@@ -655,6 +656,40 @@ class PaymentViewSet(ReadOnlyModelViewSet):
 
         response_serializer = TransactionSerializer(instance=transaction)
         return Response(data=response_serializer.data)
+
+
+class FiatPaymentViewSet(ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, CustomDjangoModelPermission]
+    throttle_scope = "support"
+    serializer_class = FiatPaymentSerializer
+    filter_backends = [OrderingFilter, DjangoFilterBackend]
+    filterset_fields = {
+        "preliminary_transaction": ["exact"],
+        "preliminary_transaction__reference": ["exact"],
+        "preliminary_transaction__shop__owner__email": ["icontains"],
+        "preliminary_transaction__shop__name": ["icontains"],
+        "preliminary_transaction__shop": ["exact"],
+        "preliminary_transaction__shop__mock": ["exact"],
+        "reference": ["icontains"],
+        "order_id": ["icontains"],
+        "status": ["exact", "in"],
+        "currency__name": ["exact"],
+        "destination_currency__name": ["exact"],
+        "fixed_rate": ["exact"],
+        "fee_paid_by_user": ["exact"],
+        "created_at": ["gt", "lt"],
+    }
+    ordering_fields = ["created_at"]
+
+    def get_queryset(self: Self) -> QuerySet:
+        return (
+            FiatPayment.objects
+            .annotate_currency()
+            .annotate_destination_currency()
+            .annotate_standard_amount()
+            .annotate_standard_fee_and_commission()
+            .annotate_preliminary_reference()
+        )
 
 
 class WithdrawalViewSet(ReadOnlyModelViewSet):

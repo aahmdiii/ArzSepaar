@@ -14,6 +14,7 @@ from backend.srvs.gateway.support.views import (
     DailyTotalDepositStatsViewSet,
     DailyTotalNetworkStatsViewSet,
     DonationLinkViewSet,
+    FiatPaymentViewSet,
     HookViewSet,
     InvoiceViewSet,
     MonthlyTotalBalanceStatsViewSet,
@@ -95,6 +96,11 @@ support_router.register(
     r"payments",
     PaymentViewSet,
     basename="support_payments",
+)
+support_router.register(
+    r"fiat-payments",
+    FiatPaymentViewSet,
+    basename="support_fiat_payments",
 )
 support_router.register(
     r"withdrawals",
