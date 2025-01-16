@@ -21,7 +21,7 @@ from tonsdk.crypto import (
 from tonsdk.utils import (
     Address as Addr,
     bytes_to_b64str,
-    to_nano,
+    to_nano, b64str_to_bytes,
 )
 from typing_extensions import (
     Self,
@@ -234,7 +234,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         transactions = []
         if not tx or "in_msg" not in tx or "out_msgs" not in tx:
             return []
-        parse_tx = await self._parse_tx(tx)
+        parse_tx = self._parse_tx_json(tx)
         if len(parse_tx) != 0:
             transactions += parse_tx
         return transactions
@@ -498,3 +498,173 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             except Exception as e:
                 print(e)
         raise Exception("Failed to get adjacent tx")
+
+    def _parse_tx_json(self, tx, from_block=False) -> list[HeightTransaction]:
+        transactions = []
+        shard = int(tx["block_ref"]["shard"], 16)
+        seqno = int(tx["block_ref"]["seqno"])
+        height = (shard * 10 ** 16) + seqno
+        jetton_wallet = None
+        if not from_block:
+            for out in tx["out_msgs"]:
+                raw_source = Address(out["source"])
+                sender = raw_source.to_str(
+                    is_user_friendly=True,
+                    is_bounceable=False,
+                    is_url_safe=True,
+                )
+                ihr_fee = int(out["ihr_fee"])
+                currency = "TON"
+                if "destination" not in out or not out["destination"]:
+                    continue
+                boc = b64str_to_bytes(out["message_content"]["body"])
+                body: Cell = Cell.from_boc(boc)[0]
+
+                op_code = None
+                body_slice = None
+                fee = int(out["fwd_fee"])
+                if len(body.bits) >= 32:
+                    body_slice = body.begin_parse()
+                    op_code = body_slice.load_uint(32)
+
+                if op_code and body_slice:
+                    jetton_wallet = Address(out["destination"]).to_str(1, 1, 0)
+                    amount, receiver, currency, master, owner = self._parse_body_json(
+                        body_slice,
+                        jetton_wallet,
+                        from_block,
+                    )
+                    if not from_block:
+                        if not master:
+                            continue
+                        if master not in CONTRACT_ADDRESSES.values():
+                            continue
+                        if sender != owner:  # FAKE Jetton Transfer
+                            continue
+                        fee = 9544014 + int(out["fwd_fee"]) + int(tx["total_fees"])
+                else:  # It's native coin
+                    raw_destination = Address(out["destination"])
+                    receiver = raw_destination.to_str(
+                        is_user_friendly=True,
+                        is_bounceable=False,
+                        is_url_safe=True,
+                    )
+                    amount = int(out["value"]) + ihr_fee
+                    fee = int(out["fwd_fee"]) + (int(tx["total_fees"]))
+
+                transaction: HeightTransaction = {
+                    "hash": tx["hash"],
+                    "time": int(tx["now"]),
+                    "fee": fee,
+                    "amount": amount,
+                    "sender": sender,
+                    "receiver": receiver,
+                    "currency": currency,
+                    "height": height,
+                    "payment": None,
+                    "jetton_wallet_address": jetton_wallet,
+                }
+                transactions.append(transaction)
+
+        if (
+                len(tx["out_msgs"]) == 0
+                and "destination" in tx["in_msg"]
+                and tx["in_msg"]["destination"]
+        ):
+            in_msg = tx["in_msg"]
+            if not in_msg["source"]:
+                return transactions
+
+            boc = b64str_to_bytes(tx["in_msg"]["message_content"]["body"])
+            body: Cell = Cell.from_boc(boc)[0]
+
+            sender = ""
+            receiver = Address(in_msg["destination"]).to_str(1, 1, 0)
+
+            amount = 0
+            currency = "TON"
+
+            ihr_fee = int(in_msg["ihr_fee"])
+            total_fees = int(tx["total_fees"])
+
+            op_code = None
+            body_slice = None
+            if len(body.bits) >= 32:
+                body_slice = body.begin_parse()
+                op_code = body_slice.load_uint(32)
+
+            if op_code and body_slice:
+                body_slice = body.begin_parse()
+                op_code = body_slice.load_uint(32)
+                if op_code != 0x7362D09C:
+                    return transactions
+                jetton_wallet = Address(in_msg["source"]).to_str(1, 1, 0)
+                amount, sender, currency, master, owner = self._parse_body_json(
+                    body_slice,
+                    jetton_wallet,
+                    from_block,
+                )
+                if not from_block:
+                    if master not in CONTRACT_ADDRESSES.values():
+                        return transactions
+                    if receiver != owner:  # FAKE Jetton Transfer
+                        return transactions
+            else:  # It's native coin
+                raw_source = Address(in_msg["source"])
+                sender = raw_source.to_str(
+                    is_user_friendly=True,
+                    is_bounceable=False,
+                    is_url_safe=True,
+                )
+                amount = int(in_msg["value"]) + ihr_fee - total_fees
+
+            transaction: HeightTransaction = {
+                "hash": tx["hash"],
+                "time": int(tx["now"]),
+                "fee": int(in_msg["fwd_fee"]),
+                "amount": amount,
+                "sender": sender,
+                "receiver": receiver,
+                "currency": currency,
+                "height": height,
+                "payment": None,
+                "jetton_wallet_address": jetton_wallet,
+            }
+            transactions.append(transaction)
+        return transactions
+
+    def _parse_body_json(self, body_slice, jetton_wallet: str, from_block=False):
+        master = None
+        owner = None
+        currency = None
+        if not from_block:
+            params = {
+                "address": jetton_wallet,
+            }
+            jetton_addresses = self._rest.get(
+                url="jetton/wallets",
+                params=params,
+            )
+            if len(jetton_addresses["jetton_wallets"]) == 0:
+                return None, None, None, None, None
+
+            master = Address(jetton_addresses["jetton_wallets"][0]["jetton"]).to_str(
+                1,
+                1,
+                1,
+            )
+            owner = Address(jetton_addresses["jetton_wallets"][0]["owner"]).to_str(
+                1,
+                1,
+                0,
+            )
+            currency = CONTRACT_ADDRESSES_REVERSED.get(master)
+
+        _ = body_slice.load_bits(64)  # ignore query_id
+        amount = body_slice.load_coins()
+        raw_wallet = body_slice.load_address()
+        if not raw_wallet:
+            return None, None, None, master, owner
+        wallet = raw_wallet.to_str(1, 1, 0)
+
+        return amount, wallet, currency, master, owner
