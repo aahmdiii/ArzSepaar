@@ -19,6 +19,25 @@ export interface IInvoiceListDto {
   [key: string]: string | null | boolean | undefined;
 }
 
+export interface IFiatListDto {
+  amount: string;
+  commission_paid_by_user: null | string;
+  created_at: string;
+  currency: string;
+  fee_paid_by_user: null | string;
+  fixed_rate: boolean;
+  id: string;
+  modified_at: string;
+  order_description: null | string;
+  order_id: string | null;
+  reference: string;
+  coin_name: string;
+  network_token_standard?: string;
+  coin_code: string
+
+  [key: string]: string | null | boolean | undefined;
+}
+
 export interface IResponse {
   results: IInvoiceListDto[];
 }
@@ -30,6 +49,13 @@ export type Generate = {
 
 export interface ITableInvoiceLink {
   invoiceList: IInvoiceListDto[];
+  setIsOpen: (event: boolean) => void;
+  setInformationModal: (row: IInvoiceListDto) => void;
+  isLoading: boolean;
+}
+
+export interface ITableFiatLink {
+  fiatList: IInvoiceListDto[];
   setIsOpen: (event: boolean) => void;
   setInformationModal: (row: IInvoiceListDto) => void;
   isLoading: boolean;

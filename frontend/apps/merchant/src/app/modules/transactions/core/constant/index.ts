@@ -297,6 +297,7 @@ export const titlesOrderTransactionModal: ITitlesOrderTransactionModal = {
   order_id: 'global.orderId',
   order_description: 'invoiceTools.orderDescriptions',
   reference: 'global.reference',
+  country: 'country',
   status: 'global.status',
 };
 
@@ -334,6 +335,7 @@ export const colorStatus: IColorStatus = {
   finished: '#09BA69',
   approved: '#09BA69',
   approving: '#FBC132',
+  created: '#FBC132',
   active: '#09BA69',
   expired: '#ff2121',
   rejected: '#ff2121',

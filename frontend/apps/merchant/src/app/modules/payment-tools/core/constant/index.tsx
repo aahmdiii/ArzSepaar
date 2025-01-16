@@ -42,6 +42,43 @@ export const headerInvoiceTableTable: IHeaderCell[] = [
     textAlign: 'center',
   },
 ];
+export const headerFiatTableTable: IHeaderCell[] = [
+  {
+    id: '1',
+    label: 'global.reference',
+    textAlign: 'left',
+  },
+  {
+    id: '2',
+    label: 'global.orderId',
+    textAlign: 'center',
+  },
+  {
+    id: '3',
+    label: 'global.amount',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'Fiat Link',
+    textAlign: 'center',
+  },
+  {
+    id: 'modified_at',
+    label: "Modified at",
+    textAlign: 'center'
+  },
+  {
+    id: '5',
+    label: 'global.createdAt',
+    textAlign: 'center',
+  },
+  {
+    id: '6',
+    label: 'global.action',
+    textAlign: 'center',
+  },
+];
 export const headerInvoiceTableTableMobile: IHeaderCell[] = [
   {
     id: 'reference',
@@ -56,6 +93,28 @@ export const headerInvoiceTableTableMobile: IHeaderCell[] = [
   {
     id: '4',
     label: 'global.invoiceLink',
+    textAlign: 'center',
+  },
+  {
+    id: 'action',
+    label: 'global.action',
+    textAlign: 'center',
+  },
+];
+export const headerFiatTableTableMobile: IHeaderCell[] = [
+  {
+    id: 'reference',
+    label: 'global.reference',
+    textAlign: 'left',
+  },
+  {
+    id: 'amount',
+    label: 'global.amount',
+    textAlign: 'center',
+  },
+  {
+    id: '4',
+    label: 'Fiat Link',
     textAlign: 'center',
   },
   {
@@ -101,6 +160,11 @@ export const listTabsItem: IListTabsItem[] = [
   {
     label: 'massWithdrawal.title',
     value: 'mass-withdrawals',
+    isDisable: false,
+  },
+  {
+    label: 'Fiat',
+    value: 'fiat',
     isDisable: false,
   },
 ];

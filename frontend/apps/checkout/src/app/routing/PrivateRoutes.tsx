@@ -9,6 +9,10 @@ const PrivateRoutes = () => {
   const DonationRoutes = lazy(
     () => import('../modules/donation/DonationRoutes')
   );
+
+  const FiatRoutes = lazy(
+    () => import('../modules/fiat/FiatRoutes')
+  );
   const SubscriptionRoutes = lazy(
     () => import('../modules/subscription/SubscriptionRoutes')
   );
@@ -58,6 +62,16 @@ const PrivateRoutes = () => {
             <SuspenseView>
               <PauseProvider>
                 <PaymentRoutes />
+              </PauseProvider>
+            </SuspenseView>
+          }
+        />
+        <Route
+          path="fiat/*"
+          element={
+            <SuspenseView>
+              <PauseProvider>
+                <FiatRoutes />
               </PauseProvider>
             </SuspenseView>
           }

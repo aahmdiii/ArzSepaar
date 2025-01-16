@@ -1,4 +1,4 @@
-import { changeCoinCode } from '../../helper/ChangeCoinCodeFormat';
+import { changeCoinCode } from '../../helper';
 
 export const getFormattedCurrencyLabel = (item: any): string => {
   return (
@@ -8,6 +8,12 @@ export const getFormattedCurrencyLabel = (item: any): string => {
         ? ` (${item.network_token_standard})`
         : ''
     }`
+  );
+};
+
+export const getFormattedCurrencyLabelForFiat = (item: any): string => {
+  return (
+    ' ' + changeCoinCode(item.currency)
   );
 };
 export const getDestinationFormattedCurrencyLabel = (item: any): string => {
