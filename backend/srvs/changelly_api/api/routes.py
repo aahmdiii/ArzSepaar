@@ -13,6 +13,7 @@ from backend.srvs.changelly_api.api.endpoints import (
     buy_order,
     sell_order,
     orders,
+    parse_webhook,
 )
 
 routes = [
@@ -26,4 +27,5 @@ routes = [
     Route(path="/order/buy/", endpoint=buy_order, methods=["POST"]),
     Route(path="/order/sell/", endpoint=sell_order, methods=["POST"]),
     Route(path="/orders/", endpoint=orders, methods=["GET"]),
+    Route(path="/parse-webhook/", endpoint=parse_webhook, methods=["POST"]),
 ]

@@ -217,7 +217,7 @@ class ChangellyAdapter:
             "id": order["orderId"],
             "external_order_id": order["externalOrderId"],
             "external_user_id": order["externalUserId"],
-            "type": order["type"].upper(),
+            "type": order.get("type").upper() if order.get("type") else None,
             "status": order.get("status").upper() if order.get("status") else None,
             "provider_code": order["providerCode"].upper(),
             "currency_from": get_standard_currency(order["currencyFrom"]),
@@ -227,8 +227,12 @@ class ChangellyAdapter:
             "state": order["state"],
             "wallet_address": order["walletAddress"],
             "wallet_extra_id": order["walletExtraId"],
-            "refund_address": order["refundAddress"],
+            "refund_address": order.get("refundAddress"),
             "payment_method": order["paymentMethod"].upper(),
+            "payin_amount": order.get("payinAmount"),
+            "payin_currency": get_standard_currency(order["payinCurrency"]) if order.get("payinCurrency") else None,
+            "payout_amount": order.get("payoutAmount"),
+            "payout_currency": get_standard_currency(order["payoutCurrency"]) if order.get("payoutCurrency") else None,
             "created_at": order["createdAt"],
             "redirect_url": order["redirectUrl"],
         }
@@ -481,3 +485,6 @@ class ChangellyAdapter:
         order = self._request(endpoint, "POST", body)
 
         return self._format_order(order)
+
+    def parse_webhook(self: Self, webhook_body: dict) -> dict[str, Any]:
+        return self._format_order(webhook_body)

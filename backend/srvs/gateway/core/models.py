@@ -736,6 +736,36 @@ class FiatPaymentQuerySet(QuerySet):
             ),
         )
 
+    def annotate_standard_received_amount(self: Self) -> QuerySet:
+        return super().annotate(
+            standard_received_amount_=ExpressionWrapper(
+                Coalesce(F("received_amount"), Value(0)) /
+                (Value(10) ** F("currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+        )
+
+    def annotate_standard_outcome_amount(self: Self) -> QuerySet:
+        outcome_amount = (
+            InternalTransaction.objects.filter(
+                transaction_request=OuterRef("pk"),
+                type=InternalTransaction.Type.Deposit,
+            )
+            .values("transaction_request_id")
+            .annotate(
+                total=Sum("amount"),
+            )
+            .values_list("total")
+        )
+
+        return super().annotate(
+            standard_outcome_amount_=ExpressionWrapper(
+                Coalesce(Subquery(outcome_amount), Value(0))
+                / (Value(10) ** F("destination_currency__coin__decimals")),
+                output_field=DecimalField(),
+            ),
+        )
+
     def annotate_standard_value(self: Self) -> QuerySet:
         return super().annotate(
             standard_value=(
@@ -4272,9 +4302,21 @@ class FiatPayment(TransactionRequest):
     )
     external_redirect_url: TextField = TextField(null=True, blank=True)
     external_order_id: CharField = CharField(max_length=100, null=True, blank=True)
+    received_amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+        blank=True,
+    )
+    converted_amount: DecimalField[Decimal] = DecimalField(
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=CRYPTO_DECIMAL_PLACES,
+        null=True,
+        blank=True,
+    )
     overpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     underpaid_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
-    delayed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
+    refunded_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     hot_wallet: TextField[str] = TextField()
 
     objects = FiatPaymentManager()
@@ -4282,7 +4324,7 @@ class FiatPayment(TransactionRequest):
     @db_transaction.atomic
     def save(self: Self, *args, **kwargs):
         currency: Currency = self.currency
-        if not currency.fiat:
+        if not currency.fiat or not currency.payment_allowed:
             raise InvalidFiatPaymentCurrencyError
 
         destination_currency_id: Currency = self.destination_currency_id
@@ -4433,8 +4475,26 @@ class FiatPayment(TransactionRequest):
     def update_status(self: Self):
         if self.rejected_at:
             self.status = self.Status.REJECTED
-        if self.external_order_id:
+        elif self.status == self.Status.CREATED and self.external_order_id:
             self.status = self.Status.PENDING
+        elif self.confirmed_at:
+            overpaid = self.received_amount > (
+                self.amount + (self.amount * self.overpaid_threshold)
+            )
+            underpaid = self.received_amount < (
+                self.amount - (self.amount * self.underpaid_threshold)
+            )
+
+            if underpaid:
+                self.underpaid_at = self.confirmed_at
+                self.status = self.Status.UNDERPAID
+            elif overpaid:
+                self.overpaid_at = self.confirmed_at
+                self.status = self.Status.OVERPAID
+            else:
+                self.status = self.Status.COMPLETED
+        elif self.expired_at:
+            self.status = self.Status.EXPIRED
 
     @db_transaction.atomic
     def create_external_order(
@@ -4489,25 +4549,87 @@ class FiatPayment(TransactionRequest):
 
         raise InvalidMethodOrProviderFiatPaymentError
 
-    def extract_external_status(self: Self):
-        if self.status != self.Status.PENDING:
+    @db_transaction.atomic
+    def extract_external_status(self: Self, external_order: dict):
+        if self.status not in self.Status.PENDING:
             return
 
-        external_order = self.external_order
-        external_status = external_order["status"]
-
-        status = self.Status.PENDING
+        external_status = external_order["status"].upper()
         match external_status:
             case "REFUNDED" | "FAILED":
-                status = self.Status.REFUNDED
+                self.refunded_at = timezone.now()
             case "EXPIRED":
-                status = self.Status.EXPIRED
+                self.expired_at = timezone.now()
             case "COMPLETE":
-                # TODO: decide about the status
-                pass
+                standard_payin_amount = external_order["payin_amount"]
+                payin_currency = external_order["payin_currency"]
+                standard_payout_amount = external_order["payout_amount"]
+                payout_currency = external_order["payout_currency"]
 
-        if self.status != status:
-            self.save()
+                if not (
+                    standard_payin_amount and
+                    payin_currency and
+                    standard_payout_amount and
+                    payout_currency
+                ) or (
+                    payin_currency != self.currency.name
+                ) or (
+                    payout_currency != self.destination_currency.name
+                ):
+                    return
+
+                self.received_amount = standard_payin_amount * 10**self.currency.coin.decimals
+
+                commission_in_destination_currency = (
+                    self.convert_to_destination_currency(self.commission)
+                )
+
+                payout_amount = Decimal(standard_payout_amount * 10**self.destination_currency.coin.decimals)
+                internal_transaction_total_amount = (
+                    InternalTransaction.objects.filter(
+                        transaction_request=self,
+                        type=InternalTransaction.Type.Deposit,
+                    ).aggregate(total_amount=Sum("amount"))["total_amount"]
+                    or 0
+                )
+
+                if (
+                    internal_transaction_total_amount == 0
+                    or payout_amount - commission_in_destination_currency >
+                    internal_transaction_total_amount
+                ):
+                    # update commission base on received amount for non-fixed-rate payments
+                    if not self.fixed_rate:
+                        commission = self.received_amount * self.commission / self.amount
+                        self.commission = commission
+
+                    amount = payout_amount - (
+                        commission_in_destination_currency +
+                        internal_transaction_total_amount
+                    )
+                    if amount <= 0:
+                        return
+
+                    InternalTransaction.add_deposit(
+                        amount=amount,
+                        shop=self.preliminary_transaction.shop,
+                        currency=self.destination_currency,
+                        transaction_request=self,
+                    )
+
+                    InternalTransaction.add_affiliate(
+                        amount=self.commission,
+                        shop=self.preliminary_transaction.shop,
+                        transaction_request=self,
+                    )
+
+                    self.confirmed_at = timezone.now()
+
+        self.save()
+
+    def fetch_and_extract_external_status(self: Self):
+        external_order = self.external_order
+        self.extract_external_status(external_order)
 
     @property
     def external_order(self: Self):
@@ -4519,6 +4641,13 @@ class FiatPayment(TransactionRequest):
             return
 
         return orders[0]
+
+    def convert_to_destination_currency(self, origin_amount: int):
+        return (
+            origin_amount *
+            self.currency.coin.price / self.destination_currency.coin.price *
+            10**self.destination_currency.coin.decimals / 10**self.currency.coin.decimals
+        )
 
 
 class Withdrawal(TransactionRequest):

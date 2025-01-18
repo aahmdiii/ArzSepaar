@@ -304,6 +304,33 @@ class UserUpdateKYCStateSerializer(Serializer):
     reviewResult: DictField = DictField(required=False)
 
 
+class FiatPaymentUpdateStatusSerializer(Serializer):
+    orderId: CharField = CharField()
+    status: CharField = CharField()
+    externalOrderId: CharField = CharField()
+    currencyFrom: CharField = CharField()
+    currencyTo: CharField = CharField()
+    amountFrom: CharField = CharField()
+    createdAt: CharField = CharField()
+    payinAmount: CharField = CharField(
+        required=False,
+        allow_null=True,
+    )
+    payoutAmount: CharField = CharField(
+        required=False,
+        allow_null=True,
+    )
+    payinCurrency: CharField = CharField(required=False, allow_null=True)
+    payoutCurrency: CharField = CharField(required=False, allow_null=True)
+    redirectUrl: CharField = CharField(required=False, allow_null=True)
+    providerCode: CharField = CharField(required=False, allow_null=True)
+    paymentMethod: CharField = CharField(required=False, allow_null=True)
+    country: CharField = CharField(required=False, allow_null=True)
+    state: CharField = CharField(required=False, allow_null=True)
+    walletAddress: CharField = CharField(required=False, allow_null=True)
+    walletExtraId: CharField = CharField(required=False, allow_null=True)
+
+
 class UserUpdateChatIdSerializer(Serializer):
     chat_id: CharField = CharField(required=True)
 

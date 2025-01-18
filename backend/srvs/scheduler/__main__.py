@@ -41,6 +41,12 @@ def main():
         except Exception as e:
             log.error(e)
 
+        try:
+            gateway.update_fiat_availability()
+            log.info("fiat availability have been updated")
+        except Exception as e:
+            log.error(e)
+
         sleep(60)
 
 

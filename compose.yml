@@ -1410,6 +1410,8 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - SUMSUB_WEBHOOK_SECRET=${SUMSUB_WEBHOOK_SECRET}
+      - CHANGELLY_WEBHOOK_SECRET=${CHANGELLY_WEBHOOK_SECRET}
+      - CHANGELLY_PUBLIC_KEY=${CHANGELLY_PUBLIC_KEY}
     profiles: [ "full" ]
   telegram-bot:
     <<: *common

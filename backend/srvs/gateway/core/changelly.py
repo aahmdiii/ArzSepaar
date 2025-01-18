@@ -202,6 +202,9 @@ class Changelly:
             order_id=order_id,
         )
 
+    def parse_webhook(self: Self, webhook_body: dict) -> dict:
+        return self.client.parse_webhook(webhook_body)
+
 
 changelly = Changelly(
     client=ChangellyClient(CHANGELLY_API_URL),

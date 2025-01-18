@@ -44,6 +44,7 @@ from backend.libs.livecoinwatch import (
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
+from backend.srvs.gateway.core.changelly import changelly
 from backend.srvs.gateway.core.models import (
     Block,
     Coin,
@@ -57,6 +58,7 @@ from backend.srvs.gateway.core.models import (
     Transaction,
     User,
     Withdrawal,
+    FiatPayment,
 )
 from backend.srvs.gateway.core.serializers import (
     BlockSerializer,
@@ -79,6 +81,7 @@ from backend.srvs.gateway.core.serializers import (
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
+    FiatPaymentUpdateStatusSerializer,
 )
 from backend.srvs.gateway.core.settings import (
     COIN_MARKET_CAP_API_URL,
@@ -324,6 +327,32 @@ class PaymentViewSet(ModelViewSet):
         payment: Payment = Payment.objects.get(pk=pk)
         payment.reclaim()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class FiatPaymentViewSet(GenericViewSet):
+    queryset = User.objects.all()
+
+    @action(
+        methods=["post"],
+        detail=False,
+        url_path="update-status",
+        serializer_class=FiatPaymentUpdateStatusSerializer,
+    )
+    def update_status(self: Self, request: Request) -> Response:
+        serializer = FiatPaymentUpdateStatusSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        validated_data = serializer.validated_data
+
+        instance: FiatPayment = get_object_or_404(
+            FiatPayment,
+            pk=validated_data["externalOrderId"],
+        )
+
+        parsed_data = changelly.parse_webhook(validated_data)
+
+        instance.extract_external_status(parsed_data)
+
+        return Response(status=HTTP_204_NO_CONTENT)
 
 
 class ConversionViewSet(ModelViewSet):

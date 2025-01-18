@@ -768,6 +768,8 @@ class ShopViewSet(
                 .annotate_destination_currency()
                 .annotate_standard_fee_and_commission()
                 .annotate_preliminary_reference()
+                .annotate_standard_received_amount()
+                .annotate_standard_outcome_amount()
             )
 
         @action(

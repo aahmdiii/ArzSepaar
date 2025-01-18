@@ -240,6 +240,9 @@ class GatewayClient:
     def update_fees(self: Self) -> None:
         self.rest.post(url="currencies/update-fees/")
 
+    def update_fiat_availability(self: Self) -> None:
+        self.rest.post(url="currencies/update-fiat-availability/")
+
     def update_prices(self: Self) -> None:
         self.rest.post(url="coins/update-prices/")
 
@@ -313,6 +316,9 @@ class GatewayClient:
 
     def update_kyc_state(self: Self, details: dict) -> None:
         self.rest.post(url="users/update-kyc-state/", data=details)
+
+    def update_fiat_payment_status(self: Self, details: dict) -> None:
+        self.rest.post(url="fiat-payments/update-status/", data=details)
 
     def update_user_chat_id(self: Self, user_id: str, chat_id: str) -> None:
         details = {
@@ -525,6 +531,14 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "update_kyc_state",
+                "payload": details,
+            },
+        )
+
+    def update_fiat_payment_status(self: Self, details: dict) -> None:
+        self.rabbit.publish(
+            {
+                "function": "update_fiat_payment_status",
                 "payload": details,
             },
         )

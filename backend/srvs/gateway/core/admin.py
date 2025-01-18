@@ -823,7 +823,7 @@ class FiatPaymentAdmin(admin.ModelAdmin):
     def extract_external_status(self: Self, request, queryset: QuerySet):
         for payment in queryset:
             try:
-                payment.extract_external_status()
+                payment.fetch_and_extract_external_status()
             except Exception as e:
                 log.error(e)
                 messages.error(request, str(e))

@@ -533,8 +533,8 @@ class FiatPaymentSerializer(ModelSerializer):
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
-    order_id: CharField = CharField(default=None)
-    order_description: CharField = CharField(default=None)
+    order_id: CharField = CharField(default=None, allow_null=True, allow_blank=True)
+    order_description: CharField = CharField(default=None, allow_null=True, allow_blank=True)
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
     rate: DecimalField = DecimalField(
@@ -552,6 +552,20 @@ class FiatPaymentSerializer(ModelSerializer):
     )
     commission: DecimalField = DecimalField(
         source="standard_commission_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    received_amount: DecimalField = DecimalField(
+        source="standard_received_amount_",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    outcome_amount: DecimalField = DecimalField(
+        source="standard_outcome_amount_",
         max_digits=CRYPTO_MAX_DIGITS,
         decimal_places=ROUND_DECIMAL,
         read_only=True,
@@ -595,6 +609,8 @@ class FiatPaymentSerializer(ModelSerializer):
             "payment_method",
             "external_order_id",
             "external_redirect_url",
+            "received_amount",
+            "outcome_amount",
         ]
 
     def __init__(self, *args, **kwargs):

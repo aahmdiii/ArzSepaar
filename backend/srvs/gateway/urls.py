@@ -30,6 +30,7 @@ from backend.srvs.gateway.core.views import (
     TransactionViewSet,
     UsersViewSet,
     WithdrawalViewSet,
+    FiatPaymentViewSet,
 )
 from backend.srvs.gateway.merchant.urls import (
     basic_shop_router,
@@ -79,6 +80,11 @@ private_router.register(
     r"payments",
     PaymentViewSet,
     basename="_payments",
+)
+private_router.register(
+    r"fiat-payments",
+    FiatPaymentViewSet,
+    basename="_fiat_payments",
 )
 private_router.register(
     r"conversions",

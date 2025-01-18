@@ -16,6 +16,7 @@ from backend.srvs.changelly_api.api.models import (
     BuyOrderValidator,
     SellOrderValidator,
     GetOrderValidator,
+    WebhookOrderValidator,
 )
 from backend.srvs.changelly_api.settings import (
     PUBLIC_KEY,
@@ -161,5 +162,14 @@ async def orders(request: Request) -> Response:
         external_order_id=validated.external_order_id,
         order_id=validated.order_id,
     )
+
+    return JSONResponse(data)
+
+
+async def parse_webhook(request: Request) -> Response:
+    body = await request.json()
+    validated = WebhookOrderValidator(**body)
+
+    data = changelly.parse_webhook(dict(validated))
 
     return JSONResponse(data)

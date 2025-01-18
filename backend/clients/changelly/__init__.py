@@ -234,3 +234,14 @@ class ChangellyClient:
             raise ChangellyConnectionError from e
 
         return result
+
+    def parse_webhook(self: Self, webhook_body: dict) -> dict:
+        url = "/parse-webhook/"
+
+        try:
+            result = self.rest.post(url=url, data=webhook_body)
+        except (ConnectionError, HTTPError) as e:
+            log.error(f"parse webhook error: {e}")
+            raise ChangellyConnectionError from e
+
+        return result

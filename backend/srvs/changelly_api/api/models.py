@@ -67,3 +67,28 @@ class GetOrderValidator(PydanticValidator):
     external_order_id: list[str] = []
     order_id: list[str] = []
 
+
+class WebhookOrderValidator(PydanticValidator):
+    orderId: str
+    status: str
+    externalOrderId: str
+    externalUserId: str | None = None
+    currencyFrom: str
+    currencyTo: str
+    amountFrom: str
+    createdAt: str
+    payinAmount: float | None
+    payoutAmount: float | None
+    payinCurrency: str | None = None
+    payoutCurrency: str | None = None
+    providerCode: str | None = None
+    country: str | None = None
+    state: str | None = None
+    ip: str | None = None
+    walletAddress: str
+    walletExtraId: str | None = None
+    paymentMethod: str
+    userAgent: dict | None = None
+    metadata: dict | None = None
+    redirectUrl: str | None = None
+
