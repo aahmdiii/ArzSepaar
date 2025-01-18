@@ -10,7 +10,6 @@ import Container from '@mui/material/Container';
 import { fiatPaymentsType, offersProviderType } from '@checkout/app/modules/fiat/core/model';
 import { Footer, MainContainer } from '@new-zion/theme-ui';
 import { footerText } from '@checkout/core/constant';
-import SkeletonCard from '@merchant/app/modules/account/pages/shops/components/SkeletonCard';
 
 const Fiat = () => {
   const { id } = useParams();
@@ -18,6 +17,9 @@ const Fiat = () => {
   const [fiatPayment, setFiatPayment] = useState<fiatPaymentsType>();
   const { mutate: getFiatPayment, isLoading } = useMutation(
     fiatPaymentApi.getFiatPaymentStatus
+  );
+  const { mutate: getProviders, data: providerList } = useMutation(
+    fiatPaymentApi.getProviders
   );
   const { mutate: createFiatPayment } = useMutation(
     fiatPaymentApi.createFiatPayment
@@ -40,6 +42,7 @@ const Fiat = () => {
     )
   }
   useEffect(() => {
+    getProviders();
     getFiatPayment(
       { id: id as string },
       {
@@ -65,7 +68,26 @@ const Fiat = () => {
                 <MainContainer>
                   {offers.map((offer) => (
                     <Box padding={2}>
-                      Provider name: {offer.provider_code}
+                      <Box display="flex">
+                        {providerList?.data.results.map((provider: any) => {
+                          const isMatchingProvider =
+                            provider.code === offer.provider_code.toLowerCase();
+                          return isMatchingProvider ? (
+                            <div>
+                              <img
+                                src={provider.icon_url}
+                                alt={provider.name}
+                                width={150}
+                                height="fit-content"
+                              />
+                              <Typography>
+                                Provider name : &nbsp;
+                                {provider.name}
+                              </Typography>
+                            </div>
+                          ) : null;
+                        })}
+                      </Box>
                       <Box display="flex" gap={3} paddingTop={2}>
                         {offer.offers.map((offerItem) => (
                           <Box
@@ -91,7 +113,11 @@ const Fiat = () => {
             </Container>
           ) : (
             <Box display="flex" justifyContent="center">
-              <iframe src={fiatPayment?.external_redirect_url} height={500} width={800} />
+              <iframe
+                src={fiatPayment?.external_redirect_url}
+                height={500}
+                width={800}
+              />
             </Box>
           )}
         </>

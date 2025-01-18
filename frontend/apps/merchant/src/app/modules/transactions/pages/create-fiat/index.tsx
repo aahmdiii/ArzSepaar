@@ -5,7 +5,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
-import { ContentPage } from '../../core/style';
+import { ContentPage } from './core/styled';
 import { Back, ZionCheckbox, ZionSelect } from '@new-zion/theme-ui';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -13,7 +13,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Divider from '@mui/material/Divider';
 import { setFormattedCurrencyLabel } from 'libs/utils';
-import { fiatService } from '@merchant/app/modules/payment-tools/pages/create-fiat/core/service';
+import { fiatService } from '@merchant/app/modules/transactions/pages/create-fiat/core/service';
 
 const CreateFiat: FC = () => {
   const navigate = useNavigate();
@@ -47,7 +47,7 @@ const CreateFiat: FC = () => {
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          const selectList: any = setFormattedCurrencyLabel(data.results , "name")
+          const selectList: any = setFormattedCurrencyLabel(data.results.filter((item:any) => item.fiat) , "name")
           setCurrencyList(selectList);
           setFiatField((prevFiatField) => ({
             ...prevFiatField,
@@ -104,13 +104,12 @@ const CreateFiat: FC = () => {
   };
   const createInvoice = () => {
     if (fiatField.country !== "US") setFiatField({ ...fiatField, state: null })
-    console.log(fiatField);
     generateInvoice(
       { id: currentShop?.id, payload: fiatField },
       {
         onSuccess: ({ data }) => {
           toast.success('New Fiat link has successfully been created');
-          navigate('/payment-tools/fiat');
+          navigate('/transactions/fiat');
         },
       }
     );
@@ -190,7 +189,7 @@ const CreateFiat: FC = () => {
             />
           </Box>
           <Typography variant="largeBold" mt="20px">
-            {t('global.orderId')}
+            {t('global.orderDescription')}
           </Typography>
           <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
             <Box display="flex" alignItems="center" minWidth="100%">
@@ -256,7 +255,7 @@ const CreateFiat: FC = () => {
             <Button
               variant="text"
               type="button"
-              onClick={() => navigate('/payment-tools/fiat')}
+              onClick={() => navigate('/transactions/fiat')}
             >
               <Typography variant="smallMedium">
                 {t('global.cancel')}

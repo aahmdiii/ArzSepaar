@@ -24,6 +24,11 @@ export const listTabsItemTransactions: IListTabsItem[] = [
     value: 'withdrawals',
     isDisable: false,
   },
+  {
+    label: 'Fiat',
+    value: 'fiat',
+    isDisable: false,
+  },
 ];
 // export const paymentsTransactionsStatus = ['Pending', 'Confirming', 'Expired', 'Completed', 'Rejected', 'Delayed']
 export const paymentsTransactionsStatus = [

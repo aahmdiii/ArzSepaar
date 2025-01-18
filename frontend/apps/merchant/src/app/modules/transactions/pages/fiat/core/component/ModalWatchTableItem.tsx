@@ -15,7 +15,7 @@ import {
   colorStatus,
   titlesOrderTransactionModal
 } from '@merchant/app/modules/transactions/core/constant';
-import { fieldOrderFiatModal } from '@merchant/app/modules/payment-tools/pages/fiat/core/constant';
+import { fieldOrderFiatModal } from '@merchant/app/modules/transactions/pages/fiat/core/constant';
 
 const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   itemsModal,

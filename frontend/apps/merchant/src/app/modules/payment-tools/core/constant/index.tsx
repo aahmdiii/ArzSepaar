@@ -162,11 +162,6 @@ export const listTabsItem: IListTabsItem[] = [
     value: 'mass-withdrawals',
     isDisable: false,
   },
-  {
-    label: 'Fiat',
-    value: 'fiat',
-    isDisable: false,
-  },
 ];
 
 export const fieldOrder = [

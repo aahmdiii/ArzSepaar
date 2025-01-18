@@ -27,7 +27,7 @@ import { GridSection } from '@merchant/app/modules/transactions/pages/conversion
 import { IOptionItemSelectBox } from '@merchant/app/modules/transactions/core/model';
 import { getFormattedNonFiatCurrencies } from 'libs/utils';
 import { transactions } from '@merchant/app/modules/transactions/core/services';
-import { FiatStatus } from '@merchant/app/modules/payment-tools/pages/fiat/core/constant';
+import { FiatStatus } from '@merchant/app/modules/transactions/pages/fiat/core/constant';
 
 
 const Fiat: FC = () => {
@@ -226,7 +226,7 @@ const Fiat: FC = () => {
       <ZionBaseCard
         title={t('Fiat')}
         labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('global.create')}
-        callBack={() => navigate('/payment-tools/fiat/create')}
+        callBack={() => navigate('/transactions/fiat/create')}
       >
         <Box>
           <FilterContainer
