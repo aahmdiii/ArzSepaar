@@ -4056,7 +4056,7 @@ class Payment(TransactionRequest):
                     fee += self.real_fee * (transaction_count - 1)
                     commission += self.commission * (transaction_count - 1)
                 amount = (
-                    deposits_total_amount - (fee + commission)
+                    deposits_total_amount - (fee + commission + self.extra_fee)
                 ) - internal_transaction_total_amount
                 if amount == 0:
                     return
