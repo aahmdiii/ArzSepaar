@@ -3602,7 +3602,7 @@ class Payment(TransactionRequest):
                 external_conversion_status=external_conversion_status,
             )
 
-        if external_conversion_status:
+        if external_conversion_status == self.ConversionStatus.ACTIVE:
             receiver: str = htx.get_deposit_address(
                 coin_code=self.currency.coin.code,
                 network_token=self.currency.network.token_standard,
