@@ -112,11 +112,12 @@ const Fiat = () => {
               </InvoiceMain>
             </Container>
           ) : (
-            <Box display="flex" justifyContent="center">
+            <Box display="flex" justifyContent="center" height="75vh">
               <iframe
                 src={fiatPayment?.external_redirect_url}
-                height={500}
-                width={800}
+                width="100%"
+                height="100%"
+                style={{ border: 'none' }}
               />
             </Box>
           )}
