@@ -228,8 +228,10 @@ from backend.srvs.gateway.core.exceptions import (
     NoDepositError,
     NonFiatMustHaveNetworkError,
     NoHTXWithdrawalTransactionFoundError,
+    NotFailedWithdrawalError,
     OTPNotEnabledException,
     PaymentNotConverted,
+    RefundedWithdrawalError,
     ServiceUnavailable,
     SubscriptionInactiveError,
     TooManyReferralLinksException,
@@ -4658,6 +4660,7 @@ class Withdrawal(TransactionRequest):
         COMPLETED: str = "COMPLETED"
         DISAPPROVED: str = "DISAPPROVED"
         FAILED: str = "FAILED"
+        REFUNDED: str = "REFUNDED"
 
     class Type(TextChoices):
         WITHDRAW: str = "WITHDRAW"
@@ -4681,6 +4684,10 @@ class Withdrawal(TransactionRequest):
     approved_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     failed_at: DateTimeField[datetime] = DateTimeField(null=True, blank=True)
     disapproved_at: DateTimeField[datetime] = DateTimeField(
+        null=True,
+        blank=True,
+    )
+    refunded_at: DateTimeField[datetime] = DateTimeField(
         null=True,
         blank=True,
     )
@@ -4747,6 +4754,9 @@ class Withdrawal(TransactionRequest):
         if self.disapproved_at is not None:
             self.status = self.Status.DISAPPROVED
 
+        if self.refunded_at is not None:
+            self.status = self.Status.REFUNDED
+
         super().save(*args, **kwargs)
 
         # Notify support users if status is completed.
@@ -4811,6 +4821,9 @@ class Withdrawal(TransactionRequest):
         if self.disapproved_at is not None:
             raise Disapproved
 
+        if self.refunded is not None:
+            raise RefundedWithdrawalError
+
         if (self.approved_at is not None) and (self.failed_at is None):
             raise AlreadyApproved
 
@@ -4866,6 +4879,21 @@ class Withdrawal(TransactionRequest):
 
         self.disapproved_at = timezone.now()
         self.save()
+        InternalTransaction.remove_initial_withdrawal(
+            shop=self.preliminary_transaction.shop,
+            transaction_request=self,
+        )
+
+    def refund(self: Self):
+        if self.disapproved_at is not None:
+            raise AlreadyDisapproved
+
+        if self.failed_at is None:
+            raise NotFailedWithdrawalError
+
+        self.refunded_at = timezone.now()
+        self.save()
+
         InternalTransaction.remove_initial_withdrawal(
             shop=self.preliminary_transaction.shop,
             transaction_request=self,

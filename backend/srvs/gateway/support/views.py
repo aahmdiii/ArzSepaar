@@ -801,6 +801,34 @@ class WithdrawalViewSet(ReadOnlyModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
+        permission_classes=[
+            IsAuthenticated,
+            CustomDjangoModelPermission,
+            IsSupportIPValidPermission,
+        ],
+        url_path="refund",
+    )
+    def refund(self, request: Request, pk=None) -> Response:
+        withdrawal: Withdrawal = get_object_or_404(self.get_queryset(), pk=pk)
+        if withdrawal.type not in (
+            Withdrawal.Type.WITHDRAW,
+            Withdrawal.Type.AFFILIATE_WITHDRAW,
+            Withdrawal.Type.MASS_WITHDRAWAL,
+        ):
+            raise WithdrawalInvalidType
+
+        withdrawal.refund()
+
+        withdrawal.moderator = get_object_or_404(User, pk=request.user.id)
+        withdrawal.moderated_at = timezone.now()
+        withdrawal.save()
+
+        return Response(status=status.HTTP_200_OK)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        serializer_class=EmptySerializer,
         url_path="extract",
     )
     def extract(self: Self, request: Request, pk=None) -> Response:

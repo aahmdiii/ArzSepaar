@@ -174,6 +174,18 @@ class AlreadyDisapproved(APIException):
     default_code = "already_disapproved"
 
 
+class NotFailedWithdrawalError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "Only failed withdrawals could be refunded"
+    default_code = "only_failed_withdrawal_could_refunded"
+
+
+class RefundedWithdrawalError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "This withdrawal has been refunded"
+    default_code = "withdrawal_been_refunded"
+
+
 class Disapproved(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "request is disapproved, create another"

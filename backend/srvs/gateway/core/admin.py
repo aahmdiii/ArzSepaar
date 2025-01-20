@@ -989,6 +989,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
         "manual_withdraw",
         "approve_withdraw",
         "disapprove_withdraw",
+        "refund_withdraw",
         "extract_transaction",
         "extract_internal_transaction",
     ]
@@ -1094,6 +1095,14 @@ class WithdrawalAdmin(admin.ModelAdmin):
                 withdrawal.extract_internal_transaction()
             except DuplicateInternalTransaction as e:
                 messages.warning(request, str(e))
+            except Exception as e:
+                messages.error(request, str(e))
+
+    @admin.action(description="refund withdraw")
+    def refund_withdraw(self: Self, request, queryset: QuerySet):
+        for withdrawal in queryset:
+            try:
+                withdrawal.refund()
             except Exception as e:
                 messages.error(request, str(e))
 
