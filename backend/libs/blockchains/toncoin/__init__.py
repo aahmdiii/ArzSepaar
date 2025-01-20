@@ -121,9 +121,17 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         if state.state.type_ != 'active':
             try:
                 await wallet.send_init_external()
+                for _ in range(6):
+                    sleep(30)
+                    try:
+                        await wallet.get_seqno()
+                        break
+                    except:
+                        continue
+
+                wallet = await WalletV3R2.from_mnemonic(self.client, priv_key)
             except Exception as e:
-                print(e)
-                pass
+                raise Exception("Initial wallet failed")
 
         if currency == "TON":
             if balance < amount - tolerance:
