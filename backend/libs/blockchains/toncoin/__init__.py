@@ -79,7 +79,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_height(self: Self) -> int:
         if not self.client.inited:
             await self.client.connect()
-        await self.client.connect()
         info = await self.client.get_masterchain_info()
         return info["last"]['seqno']
 
@@ -248,16 +247,10 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return transactions
 
     async def get_simple_block(self: Self) -> Block:
-        params = {
-            "workchain": 0,
-            "limit": 1,
-            "offset": 0,
-            "sort": "desc",
-        }
-        info = self._rest.get(url="blocks", params=params)
-        shard = int(info["blocks"][0]["shard"], 16)
-        seqno = int(info["blocks"][0]["seqno"])
-        height = (shard * 10 ** 16) + seqno
+        if not self.client.inited:
+            await self.client.connect()
+        info = await self.client.get_masterchain_info()
+        height = info["last"]['seqno']
         time = int(datetime.datetime.now().timestamp())
         return Block(
             height=height,

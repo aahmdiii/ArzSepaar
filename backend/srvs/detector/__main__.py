@@ -50,10 +50,7 @@ def main():
             log.info("Block not found, sleep!")
             continue
 
-        if NETWORK == "TON":
-            height = block_info["height"] % 10**16
-        else:
-            height = block_info["height"]
+        height = block_info["height"]
         time = block_info["time"]
 
         blocks = []

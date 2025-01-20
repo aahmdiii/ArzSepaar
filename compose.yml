@@ -880,8 +880,8 @@ services:
       - BLOCKCHAIN_NETWORK=toncoin
       - SYMBOL=TON
       - NETWORK=TON
-      - REST_URL=https://toncenter.com/api/v3/
-      - API_KEY=${TON_CENTER_API_KEY?}
+      - REST_URL=https://ton-index.nownodes.io/
+      - API_KEY=${NOW_NODES_API_KEY?}
     profiles: [ "full", "ton" ]
   ltc-api:
     <<: *blockchain-api
@@ -1148,7 +1148,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-block-requests
       - NETWORK=TON
-      - BLOCK_TIME=15
+      - BLOCK_TIME=3
       - REDIS_URL=redis://redis:6379/0
     depends_on:
       - rabbit
