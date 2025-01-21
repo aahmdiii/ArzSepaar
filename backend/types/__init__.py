@@ -101,8 +101,10 @@ class BlockTransaction:
     def __init__(self: Self, *, dict_: dict = None) -> None:
         if dict_:
             self.transactions = dict_["transactions"]
-            self.time = dict_["time"]
-            self.height = dict_["height"]
+            if "tme" in dict_:
+                self.time = dict_["time"]
+            if "height" in dict_:
+                self.height = dict_["height"]
 
     def __repr__(self: Self):
         return f"<Block {self.height}>"
