@@ -260,6 +260,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_balance(self: Self, address, currency: str) -> int:
         if not self.client.inited:
             await self.client.connect()
+        else:
+            await self.client.reconnect()
         if currency == "TON":
             account = await self.client.get_account_state(address)
             return account.balance
