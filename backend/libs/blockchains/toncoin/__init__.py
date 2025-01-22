@@ -457,6 +457,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_jeeton_wallet(self, jetton_wallet_address: str) -> dict | None:
         if not self.client.inited:
             await self.client.connect()
+        else:
+            await self.client.reconnect()
         jetton_address = Address(jetton_wallet_address).to_str(
             1,
             1,
