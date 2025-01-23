@@ -108,6 +108,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     ) -> str:
         if not self.client.inited:
             await self.client.connect()
+        else:
+            await self.client.reconnect()
 
         tolerance = self.tolerance
         balance = await self.get_balance(address=sender, currency="TON")
@@ -188,6 +190,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         for _ in range(6):
             sleep(30)
             try:
+                await self.client.reconnect()
                 last_tx_receive = await self.client.get_transactions(receiver, 1)
                 parsed_last_tx_receive = await self._parse_tx(last_tx_receive[0])
                 parsed_last_tx_receive = parsed_last_tx_receive[0]
@@ -209,6 +212,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_transactions(self: Self, address: str) -> list[TimedTransaction]:
         if not self.client.inited:
             await self.client.connect()
+        else:
+            await self.client.reconnect()
 
         account_txs = await self.client.get_transactions(address, 100)
         transactions = []
