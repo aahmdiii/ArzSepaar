@@ -215,15 +215,23 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         else:
             await self.client.reconnect()
 
-        account_txs = await self.client.get_transactions(address, 100)
         transactions = []
-        for tx in account_txs:
-            if not tx.in_msg or not tx.out_msgs:
-                continue
+        count = 128
+        from_lt = None
+        from_hash= None
+        result: typing.List[Transaction] = []
+        for i in range(0, count, 16):
+            amount = min(16, count - i)
+            tr_result, block = await self.client.raw_get_transactions(address, amount,from_lt,from_hash)
+            for inx, tx in enumerate(tr_result):
+                result += tr_result
+                parse_tx = await self._parse_tx(tx, block[inx])
+                if len(parse_tx) != 0:
+                    transactions += parse_tx
+            from_lt, from_hash = result[-1].prev_trans_lt, result[-1].prev_trans_hash
+            if from_lt == 0:
+                break
 
-            parse_tx = await self._parse_tx(tx)
-            if len(parse_tx) != 0:
-                transactions += parse_tx
         return transactions
 
     async def get_transaction(self: Self, tx_hash: str) -> list[TimedTransaction]:
@@ -298,7 +306,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         transactions = []
         height = 0
         if block:
-            height = (block.shard * 10 ** 16) + block.seqno
+            height = block.seqno
         tx_hash = tx.cell.hash.hex()
         jetton_wallet = None
         if not from_block:
@@ -511,9 +519,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
     def _parse_tx_json(self, tx, from_block=False) -> list[HeightTransaction]:
         transactions = []
-        shard = int(tx["block_ref"]["shard"], 16)
-        seqno = int(tx["block_ref"]["seqno"])
-        height = (shard * 10 ** 16) + seqno
+        height = int(tx["block_ref"]["seqno"])
         jetton_wallet = None
         if not from_block:
             for out in tx["out_msgs"]:
