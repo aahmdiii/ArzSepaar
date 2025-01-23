@@ -129,6 +129,7 @@ class ChangellyAdapter:
     def _format_providers(providers: list[dict]):
         providers_data = []
         limit_errors = []
+        country_error = False
         for provider in providers:
             if "errorType" in provider.keys():
                 if provider["errorType"] == "limits":
@@ -142,6 +143,9 @@ class ChangellyAdapter:
                             error[key] = value
 
                         limit_errors.append(error)
+
+                elif provider["errorType"] == "country":
+                    country_error = True
 
                 continue
 
@@ -170,9 +174,16 @@ class ChangellyAdapter:
             }
             providers_data.append(provider_data)
 
-        if providers_data or not limit_errors:
+        if providers_data:
             return providers_data
 
+        if not providers_data and not limit_errors and not country_error:
+            return ErrorResponse(
+                type=ErrorType.NO_DETAIL,
+                error=None,
+            )
+
+        # return limit error in a appropriate format
         min_limit = None
         max_limit = None
         for limit_error in limit_errors:
@@ -195,8 +206,14 @@ class ChangellyAdapter:
                         max_limit = max_value
 
         if max_limit is None and min_limit is None:
+            if not country_error:
+                return ErrorResponse(
+                    type=ErrorType.NO_DETAIL,
+                    error=None,
+                )
+
             return ErrorResponse(
-                type=ErrorType.NO_DETAIL,
+                type=ErrorType.COUNTRY,
                 error=None,
             )
 

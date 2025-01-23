@@ -428,6 +428,12 @@ class NoOfferAvailableFiatPaymentError(APIException):
     default_code = "no_offer_available"
 
 
+class NoOfferAvailableFiatInCountryPaymentError(APIException):
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_detail = "No offer available for this currency in selected country at this moment."
+    default_code = "no_offer_available_in_country"
+
+
 class InvalidMethodOrProviderFiatPaymentError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Provider or method is not available."

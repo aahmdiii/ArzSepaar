@@ -37,6 +37,7 @@ class ProviderCode(StrEnum):
 
 class ErrorType(StrEnum):
     LIMIT = "LIMIT"
+    COUNTRY = "COUNTRY"
     NO_DETAIL = "NO_DETAIL"
 
 

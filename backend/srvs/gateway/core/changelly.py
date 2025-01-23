@@ -14,7 +14,7 @@ from backend.libs.changelly import (
 from backend.libs.redis import RedisAdapter
 from backend.srvs.gateway.core.exceptions import (
     ChangellyAmountLimitError,
-    ChangellyNotAvailableError,
+    NoOfferAvailableFiatInCountryPaymentError,
     NoOfferAvailableFiatPaymentError,
 )
 from backend.srvs.gateway.core.redis import redis
@@ -32,7 +32,10 @@ class Changelly:
             error_type = response["type"]
             match error_type:
                 case ErrorType.NO_DETAIL:
-                    raise ChangellyNotAvailableError
+                    raise NoOfferAvailableFiatPaymentError
+
+                case ErrorType.COUNTRY:
+                    raise NoOfferAvailableFiatInCountryPaymentError
 
                 case ErrorType.LIMIT:
                     min = response["error"].get("min")
