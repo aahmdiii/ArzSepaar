@@ -101,7 +101,7 @@ class BlockTransaction:
     def __init__(self: Self, *, dict_: dict = None) -> None:
         if dict_:
             self.transactions = dict_["transactions"]
-            if "tme" in dict_:
+            if "time" in dict_:
                 self.time = dict_["time"]
             if "height" in dict_:
                 self.height = dict_["height"]
