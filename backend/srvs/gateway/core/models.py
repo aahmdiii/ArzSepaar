@@ -4821,7 +4821,7 @@ class Withdrawal(TransactionRequest):
         if self.disapproved_at is not None:
             raise Disapproved
 
-        if self.refunded is not None:
+        if self.refunded_at is not None:
             raise RefundedWithdrawalError
 
         if (self.approved_at is not None) and (self.failed_at is None):
