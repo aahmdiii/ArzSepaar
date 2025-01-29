@@ -1020,19 +1020,9 @@ class WithdrawalSerializerWithOTP(WithdrawalSerializer, WithOTPSerializer):
             "note",
         ]
 
-    @db_transaction.atomic
     def create(self: Self, validated_data):
+        validated_data["check_shop_wallet"] = True
         instance = super().create(validated_data)
-
-        shop_wallet: ShopWallet = ShopWallet.objects.filter(
-            address=instance.address,
-            shop=instance.preliminary_transaction.shop,
-            currency=instance.currency,
-        ).first()
-
-        if not shop_wallet:
-            raise InvalidShopWalletForWithdrawalError
-
         return instance
 
 

@@ -223,6 +223,7 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidMethodOrProviderFiatPaymentError,
     InvalidPaymentCurrencyError,
     InvalidPaymentStatus,
+    InvalidShopWalletForWithdrawalError,
     InvalidTransactionHash,
     MultipleDeposit,
     NoDepositError,
@@ -4703,7 +4704,13 @@ class Withdrawal(TransactionRequest):
         db_index=True,
     )
 
+    def __init__(self, *args, **kwargs):
+        self.check_shop_wallet = kwargs.pop("check_shop_wallet", False)
+        super().__init__(*args, **kwargs)
+
     def save(self: Self, *args, **kwargs):
+        check_shop_wallet = self.check_shop_wallet or False
+
         is_adding_shop_withdrawal = self._state.adding and self.type in (
             self.Type.WITHDRAW,
             self.Type.AFFILIATE_WITHDRAW,
@@ -4730,6 +4737,16 @@ class Withdrawal(TransactionRequest):
                     )
             else:
                 raise ValueError("invalid type")
+
+            if check_shop_wallet:
+                shop_wallet: ShopWallet = ShopWallet.objects.filter(
+                    address=self.address,
+                    shop=self.preliminary_transaction.shop,
+                    currency=self.currency,
+                ).first()
+
+                if not shop_wallet:
+                    raise InvalidShopWalletForWithdrawalError
 
             self.fee = self.currency.calculated_fee
             self.commission = 0
