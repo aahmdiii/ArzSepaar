@@ -1,5 +1,5 @@
 import logging
-from time import (
+from asyncio import (
     sleep,
 )
 
@@ -74,7 +74,7 @@ class XRPAdapter(BlockchainAdapterInterface):
                 return await get_latest_validated_ledger_sequence(self.asyncRPC)
             except XRPLRequestFailureException as e:
                 logging.warning(e)
-                sleep(10)
+                await sleep(10)
         return None
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:

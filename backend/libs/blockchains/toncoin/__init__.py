@@ -1,6 +1,6 @@
 import datetime
 from contextlib import asynccontextmanager
-from time import (
+from asyncio import (
     sleep,
 )
 from typing import List
@@ -137,7 +137,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 try:
                     await wallet.send_init_external()
                     for _ in range(6):
-                        sleep(30)
+                        await sleep(30)
                         try:
                             await wallet.get_seqno()
                             break
@@ -202,7 +202,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             await wallet.raw_transfer([transfer])
             tx_hash = None
             for _ in range(6):
-                sleep(30)
+                await sleep(30)
                 try:
                     await client.reconnect()
                     last_tx_receive = await client.get_transactions(receiver, 1)
@@ -257,7 +257,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             if tx_data["transactions"]:
                 tx = tx_data["transactions"][0]
                 break
-            sleep(5)
+            await sleep(5)
 
         transactions = []
         if not tx or "in_msg" not in tx or "out_msgs" not in tx:
@@ -515,7 +515,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             "hash": tx_hash,
         }
         for _ in range(6):
-            sleep(30)
+            await sleep(30)
             try:
                 adjacent_tx = self._rest.get(
                     url="adjacentTransactions",
