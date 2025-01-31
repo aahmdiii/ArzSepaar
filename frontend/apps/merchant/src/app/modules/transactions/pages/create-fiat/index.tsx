@@ -47,7 +47,7 @@ const CreateFiat: FC = () => {
       { id: currentShop?.id },
       {
         onSuccess: ({ data }) => {
-          const selectList: any = setFormattedCurrencyLabel(data.results.filter((item:any) => item.fiat) , "name")
+          const selectList: any = setFormattedCurrencyLabel(data.results.filter((item:any) => item.fiat && item.convertable) , "name")
           setCurrencyList(selectList);
           setFiatField((prevFiatField) => ({
             ...prevFiatField,
