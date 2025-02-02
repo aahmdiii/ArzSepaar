@@ -1,4 +1,5 @@
-from time import (
+import asyncio
+from asyncio import (
     sleep,
 )
 
@@ -44,7 +45,7 @@ rabbit = RabbitAdapter(
 )
 
 
-def callback(request: Request):
+async def callback(request: Request):
     match request["function"]:
         case "post_withdrawal":
             withdrawal: Withdrawal = request["payload"]
@@ -59,7 +60,7 @@ def callback(request: Request):
             binance_withdraw_id = response["id"]
 
             try:
-                gateway.bank_deposit_verify_withdraw(
+                await gateway.bank_deposit_verify_withdraw(
                     details={
                         "bank_deposit_id": withdrawal["withdraw_order_id"],
                         "binance_withdraw_id": binance_withdraw_id,
@@ -90,7 +91,7 @@ def callback(request: Request):
             # while adding request to gateway queue won't result in buying
             # the coin for several times in binance
             try:
-                gateway.bank_deposit_binance_withdraw(
+                await gateway.bank_deposit_binance_withdraw(
                     details={
                         "bank_deposit_id": order["transaction_request_id"],
                         "amount": bought_amount,
@@ -106,7 +107,7 @@ def callback(request: Request):
             payload = request["payload"]
 
             log.info(f"sleep {ORDER_DELAY} for convert")
-            sleep(ORDER_DELAY)
+            await sleep(ORDER_DELAY)
 
             try:
                 result = binance.convert(
@@ -134,7 +135,7 @@ def callback(request: Request):
             log.info(
                 f"sleep {WITHDRAW_DELAY} for withdraw and update conversion",
             )
-            sleep(WITHDRAW_DELAY)
+            await sleep(WITHDRAW_DELAY)
 
             log.info(f"withdraw_and_update_conversion {payload}")
             result = binance.post_withdrawal(
@@ -155,7 +156,7 @@ def callback(request: Request):
             log.info(f"verify_withdraw {payload}")
 
             log.info(f"sleep {VERIFY_DELAY} for verify withdraw")
-            sleep(VERIFY_DELAY)
+            await sleep(VERIFY_DELAY)
 
             result = binance.get_withdraw_details(
                 withdraw_order_id=payload["withdraw_order_id"],
@@ -181,7 +182,7 @@ def callback(request: Request):
             log.info(f"verify_withdraw for bank deposit {payload}")
 
             log.info(f"sleep {VERIFY_DELAY} for verify withdraw")
-            sleep(VERIFY_DELAY)
+            await sleep(VERIFY_DELAY)
 
             result = binance.get_withdraw_details(
                 withdraw_order_id=payload["bank_deposit_id"],
@@ -198,12 +199,12 @@ def callback(request: Request):
                 "fee": result["transactionFee"],
                 "bank_deposit_id": payload["bank_deposit_id"],
             }
-            gateway.create_bank_deposit_withdraw_transaction(transaction)
+            await gateway.create_bank_deposit_withdraw_transaction(transaction)
             log.info(f"send to queue for create_binance_withdraw {transaction}")
 
 
 def main():
-    rabbit.consume(callback=callback)
+    asyncio.run(rabbit.consume(callback=callback))
 
 
 if __name__ == "__main__":

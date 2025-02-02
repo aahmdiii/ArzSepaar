@@ -1,4 +1,5 @@
-from time import (
+import asyncio
+from asyncio import (
     sleep,
 )
 
@@ -62,24 +63,24 @@ def send_transaction(
     return result
 
 
-def callback(request: Request):
+async def callback(request: Request):
     try:
         match request["function"]:
             case "send_transaction":
                 transaction: PrivateTransaction = request["payload"]
                 result = send_transaction(blockchain, transaction)
-                sleep(20)
+                await sleep(20)
                 new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
 
                 if transaction["receiver"] == BANK_ADDRESS:
-                    gateway.create_reclaim(
+                    await gateway.create_reclaim(
                         transaction=new_transaction,
                     )
                 else:
-                    gateway.create_collect_and_reclaim(
+                    await gateway.create_collect_and_reclaim(
                         transaction=new_transaction,
                     )
 
@@ -101,7 +102,7 @@ def callback(request: Request):
                     "conversion_id": data["conversion_id"],
                 }
 
-                gateway.create_collect_and_convert_and_reclaim(
+                await gateway.create_collect_and_convert_and_reclaim(
                     transaction=new_transaction,
                 )
                 log.info(f"HTX transaction has been send {result['tx_hash']}")
@@ -128,7 +129,7 @@ def callback(request: Request):
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
-                gateway.create_delegate_and_collect(
+                await gateway.create_delegate_and_collect(
                     transaction=new_transaction,
                 )
 
@@ -151,7 +152,7 @@ def callback(request: Request):
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
-                gateway.create_delegate_and_collect(
+                await gateway.create_delegate_and_collect(
                     transaction=new_transaction,
                 )
 
@@ -174,7 +175,7 @@ def callback(request: Request):
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
-                gateway.create_reclaim(
+                await gateway.create_reclaim(
                     transaction=new_transaction,
                 )
 
@@ -193,9 +194,9 @@ def callback(request: Request):
                 }
                 try:
                     result = send_transaction(blockchain, transaction)
-                    gateway.mark_withdrawal_pending(details=details)
+                    await gateway.mark_withdrawal_pending(details=details)
                 except Exception:
-                    gateway.mark_withdrawal_failed(details=details)
+                    await gateway.mark_withdrawal_failed(details=details)
 
                 if result is not None:
                     tx_hash = result["tx_hash"]
@@ -207,7 +208,7 @@ def callback(request: Request):
                             "withdrawal_id": withdrawal_id,
                             "transaction_hash": tx_hash,
                         }
-                        gateway.update_withdrawal_tx_hash(details)
+                        await gateway.update_withdrawal_tx_hash(details)
                     except Exception:
                         log.error(
                             f"Error in save tx hash - withdraw id:"
@@ -234,9 +235,9 @@ def callback(request: Request):
                         priv_key=HOTWALLET_PRIVATE_KEY,
                         transaction=_transaction,
                     )
-                    gateway.mark_conversion_pending(details=details)
+                    await gateway.mark_conversion_pending(details=details)
                 except Exception:
-                    gateway.mark_conversion_failed(details=details)
+                    await gateway.mark_conversion_failed(details=details)
 
                 if result is not None:
                     # we are pretty sure that tx_hash is available
@@ -247,7 +248,7 @@ def callback(request: Request):
                             "conversion_id": conversion_id,
                         }
 
-                        gateway.create_conversion_transfer_and_convert(
+                        await gateway.create_conversion_transfer_and_convert(
                             transaction=new_transaction,
                         )
                         log.info(
@@ -263,7 +264,7 @@ def callback(request: Request):
 
 
 def main():
-    rabbit.consume(callback=callback)
+    asyncio.run(rabbit.consume(callback=callback))
 
 
 if __name__ == "__main__":

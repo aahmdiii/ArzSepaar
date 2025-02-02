@@ -162,7 +162,7 @@ class AsyncBinanceClient:
             queue=queue,
         )
 
-    def post_withdrawal(
+    async def post_withdrawal(
         self: Self,
         withdraw_order_id: str,
         coin: str,
@@ -178,14 +178,14 @@ class AsyncBinanceClient:
             "withdraw_order_id": withdraw_order_id,
         }
 
-        self.rabbit.publish(
+        await self.rabbit.publish(
             {
                 "function": "post_withdrawal",
                 "payload": payload,
             },
         )
 
-    def withdraw_and_update_conversion(
+    async def withdraw_and_update_conversion(
         self: Self,
         conversion_id: str,
         coin_code: str,
@@ -201,14 +201,14 @@ class AsyncBinanceClient:
             "conversion_id": conversion_id,
         }
 
-        self.rabbit.publish(
+        await self.rabbit.publish(
             {
                 "function": "withdraw_and_update_conversion",
                 "payload": payload,
             },
         )
 
-    def buy(
+    async def buy(
         self: Self,
         transaction_request_id: str,
         origin_coin_code: str,
@@ -223,14 +223,14 @@ class AsyncBinanceClient:
             "is_quote": is_quote,
         }
 
-        self.rabbit.publish(
+        await self.rabbit.publish(
             {
                 "function": "buy",
                 "payload": payload,
             },
         )
 
-    def convert(
+    async def convert(
         self: Self,
         conversion_id: str,
         origin_coin_code: str,
@@ -244,25 +244,25 @@ class AsyncBinanceClient:
             "amount": amount,
         }
 
-        self.rabbit.publish(
+        await self.rabbit.publish(
             {
                 "function": "convert",
                 "payload": payload,
             },
         )
 
-    def verify_withdraw(self: Self, withdraw_order_id: str) -> None:
+    async def verify_withdraw(self: Self, withdraw_order_id: str) -> None:
         payload = {
             "withdraw_order_id": withdraw_order_id,
         }
-        self.rabbit.publish(
+        await self.rabbit.publish(
             {
                 "function": "verify_withdraw",
                 "payload": payload,
             },
         )
 
-    def bank_deposit_verify_withdraw(
+    async def bank_deposit_verify_withdraw(
         self: Self,
         bank_deposit_id: str,
         withdraw_order_id: str,
@@ -271,7 +271,7 @@ class AsyncBinanceClient:
             "withdraw_order_id": withdraw_order_id,
             "bank_deposit_id": bank_deposit_id,
         }
-        self.rabbit.publish(
+        await self.rabbit.publish(
             {
                 "function": "bank_deposit_verify_withdraw",
                 "payload": payload,

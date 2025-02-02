@@ -77,16 +77,16 @@ class AsyncCrystalIntelligenceClient:
             queue=queue,
         )
 
-    def add_transaction(self: Self, transaction: CrystalTransaction) -> None:
-        self.rabbit.publish(
+    async def add_transaction(self: Self, transaction: CrystalTransaction) -> None:
+        await self.rabbit.publish(
             {
                 "function": "add_transaction",
                 "payload": transaction,
             },
         )
 
-    def get_transaction(self: Self, transaction: CrystalTransaction) -> None:
-        self.rabbit.publish(
+    async def get_transaction(self: Self, transaction: CrystalTransaction) -> None:
+        await self.rabbit.publish(
             {
                 "function": "get_transaction",
                 "payload": transaction,

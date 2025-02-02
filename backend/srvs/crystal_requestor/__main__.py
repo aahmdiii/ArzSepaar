@@ -1,3 +1,4 @@
+import asyncio
 from time import (
     sleep,
 )
@@ -49,7 +50,7 @@ rabbit = RabbitAdapter(
 )
 
 
-def decide_payment_next_step_by_status(
+async def decide_payment_next_step_by_status(
     transaction: CrystalTransaction,
     kyt_status: CrystalResponseStatus,
     riskscore: int | None,
@@ -64,7 +65,7 @@ def decide_payment_next_step_by_status(
             "kyt_status": kyt_status,
             "kyt_riskscore": riskscore,
         }
-        async_gateway.update_transaction_kyt(tx)
+        await async_gateway.update_transaction_kyt(tx)
 
         log.info(
             f"KYT has been done and status was '{kyt_status}',"
@@ -86,12 +87,12 @@ def decide_payment_next_step_by_status(
                 "kyt_status": kyt_status,
                 "kyt_riskscore": riskscore,
             }
-            async_gateway.update_transaction_kyt(tx)
+            await async_gateway.update_transaction_kyt(tx)
             return
 
         transaction["retried_num"] = num_of_retries
 
-        async_crystal.get_transaction(transaction)
+        await async_crystal.get_transaction(transaction)
 
         log.warning(
             f"KYT is still pending and status is '{kyt_status}',"
@@ -100,7 +101,7 @@ def decide_payment_next_step_by_status(
         )
 
 
-def callback(request: Request) -> None:
+async def callback(request: Request) -> None:
     match request["function"]:
         case "add_transaction":
             transaction: CrystalTransaction = request["payload"]
@@ -117,7 +118,7 @@ def callback(request: Request) -> None:
             status = response["status"]
             riskscore = response.get("risk_score")
 
-            decide_payment_next_step_by_status(
+            await decide_payment_next_step_by_status(
                 transaction=transaction,
                 kyt_status=status,
                 riskscore=riskscore,
@@ -138,7 +139,7 @@ def callback(request: Request) -> None:
             status = tx_resp["status"]
             riskscore = tx_resp.get("risk_score")
 
-            decide_payment_next_step_by_status(
+            await decide_payment_next_step_by_status(
                 transaction=transaction,
                 kyt_status=status,
                 riskscore=riskscore,
@@ -146,7 +147,7 @@ def callback(request: Request) -> None:
 
 
 def main() -> None:
-    rabbit.consume(callback=callback)
+    asyncio.run(rabbit.consume(callback=callback))
 
 
 if __name__ == "__main__":
