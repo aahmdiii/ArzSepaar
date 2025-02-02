@@ -15,6 +15,7 @@ from backend.libs.log import (
 from backend.libs.redis import (
     RedisAdapter,
 )
+
 from backend.srvs.detector.settings import (
     BLOCK_TIME,
     BLOCKCHAIN_API_URL,

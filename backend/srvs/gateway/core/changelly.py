@@ -1,8 +1,10 @@
-from uuid import UUID
+from uuid import (
+    UUID,
+)
 
-from typing_extensions import Self
-
-from backend.clients.changelly import ChangellyClient
+from backend.clients.changelly import (
+    ChangellyClient,
+)
 from backend.libs.changelly import (
     CurrencyType,
     ErrorResponse,
@@ -11,18 +13,28 @@ from backend.libs.changelly import (
     ProviderCode,
     SupportedFlow,
 )
-from backend.libs.redis import RedisAdapter
+from backend.libs.redis import (
+    RedisAdapter,
+)
+from typing_extensions import (
+    Self,
+)
+
 from backend.srvs.gateway.core.exceptions import (
     ChangellyAmountLimitError,
     NoOfferAvailableFiatInCountryPaymentError,
     NoOfferAvailableFiatPaymentError,
 )
-from backend.srvs.gateway.core.redis import redis
-from backend.srvs.gateway.core.settings import CHANGELLY_API_URL
+from backend.srvs.gateway.core.redis import (
+    redis,
+)
+from backend.srvs.gateway.core.settings import (
+    CHANGELLY_API_URL,
+)
 
 
 class Changelly:
-    def __init__(self, client: ChangellyClient, rdb: RedisAdapter):
+    def __init__(self, client: ChangellyClient, rdb: RedisAdapter) -> None:
         self.client = client
         self.rdb: RedisAdapter = rdb
 
@@ -40,7 +52,7 @@ class Changelly:
                 case ErrorType.LIMIT:
                     min = response["error"].get("min")
                     max = response["error"].get("max")
-                    
+
                     msg = "The entered amount is outside the allowed range:"
                     if min:
                         msg += f" min is {min}."
@@ -60,7 +72,7 @@ class Changelly:
             return cached_countries
 
         countries = self.client.countries(flow)
-        self.rdb.set(cache_key, countries, expire=2*60)
+        self.rdb.set(cache_key, countries, expire=2 * 60)
         return countries
 
     def currencies(self, flow: SupportedFlow, type: CurrencyType):
@@ -73,7 +85,7 @@ class Changelly:
             return cached_providers
 
         providers = self.client.providers()
-        self.rdb.set(cache_key, providers, expire=2*60)
+        self.rdb.set(cache_key, providers, expire=2 * 60)
         return providers
 
     def sell_offers(
@@ -94,7 +106,7 @@ class Changelly:
                 amount_from=amount_from,
                 country=country,
                 state=state,
-            )
+            ),
         )
 
     def buy_offers(
@@ -106,7 +118,7 @@ class Changelly:
         amount_from: float,
         country: str,
         state: str = None,
-        payment_id: UUID = None
+        payment_id: UUID = None,
     ) -> list[dict]:
         if not payment_id:
             offers = self.client.buy_offers(
@@ -134,7 +146,7 @@ class Changelly:
         )
         offers = self._handle_error(offers)
 
-        self.rdb.set(cache_key, offers, expire=5*60)
+        self.rdb.set(cache_key, offers, expire=5 * 60)
         return offers
 
     def buy_order(

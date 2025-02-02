@@ -604,7 +604,7 @@ class FiatPaymentPaySerializer(ModelSerializer):
         decimal_places=ROUND_DECIMAL,
         source="standard_amount",
         normalize_output=True,
-        read_only=True
+        read_only=True,
     )
     currency: ReadOnlyField = ReadOnlyField(source="currency.name")
     country: ReadOnlyField = ReadOnlyField()
@@ -614,8 +614,13 @@ class FiatPaymentPaySerializer(ModelSerializer):
     )
     destination_currency_name = ReadOnlyField(source="destination_currency_name_")
     destination_network_name = ReadOnlyField(source="destination_network_")
-    destination_network_token_standard = ReadOnlyField(source="destination_network_token_standard_")
-    destination_coin_is_native = BooleanField(source="destination_coin_is_native_", read_only=True)
+    destination_network_token_standard = ReadOnlyField(
+        source="destination_network_token_standard_",
+    )
+    destination_coin_is_native = BooleanField(
+        source="destination_coin_is_native_",
+        read_only=True,
+    )
     destination_coin_code = ReadOnlyField(source="destination_coin_code_")
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
@@ -644,7 +649,9 @@ class FiatPaymentPaySerializer(ModelSerializer):
         read_only=True,
         normalize_output=True,
     )
-    preliminary_reference: ReadOnlyField = ReadOnlyField(source="preliminary_reference_")
+    preliminary_reference: ReadOnlyField = ReadOnlyField(
+        source="preliminary_reference_",
+    )
     external_redirect_url: ReadOnlyField = ReadOnlyField()
     external_order_id: ReadOnlyField = ReadOnlyField()
 
@@ -764,7 +771,9 @@ class SubscriptionCustomerSerializer(BaseSerializer):
         source="subscription.currency.name",
         required=True,
     )
-    network_token_standard = ReadOnlyField(source="subscription.currency.network.token_standard")
+    network_token_standard = ReadOnlyField(
+        source="subscription.currency.network.token_standard",
+    )
     coin_is_native = BooleanField(source="subscription.currency.native", read_only=True)
     coin_name = ReadOnlyField(source="subscription.currency.coin.name")
     coin_code = ReadOnlyField(source="subscription.currency.coin.code")

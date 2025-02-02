@@ -1,7 +1,9 @@
 from django.core.management import (
     call_command,
 )
-from django.db.models import QuerySet
+from django.db.models import (
+    QuerySet,
+)
 from django.http import (
     HttpResponse,
     JsonResponse,
@@ -35,9 +37,12 @@ from typing_extensions import (
 from backend.srvs.gateway.core.authentication import (
     TestEnvironmentAuthentication,
 )
-from backend.srvs.gateway.core.changelly import changelly
+from backend.srvs.gateway.core.changelly import (
+    changelly,
+)
 from backend.srvs.gateway.core.exceptions import (
-    SubscriptionInactiveError, ChangellyNotAvailableError,
+    ChangellyNotAvailableError,
+    SubscriptionInactiveError,
 )
 from backend.srvs.gateway.core.models import (
     DonationLink,
@@ -50,8 +55,8 @@ from backend.srvs.gateway.core.models import (
 from backend.srvs.gateway.public.serializers import (
     DonationGeneratePayment,
     DonationLinkSerializer,
-    FiatPaymentSerializer,
     FiatPaymentPaySerializer,
+    FiatPaymentSerializer,
     InvoiceGeneratePaymentSerializer,
     InvoiceSerializer,
     PaymentSerializer,
@@ -89,8 +94,7 @@ class FiatPaymentViewSet(RetrieveModelMixin, GenericViewSet):
 
     def get_queryset(self: Self) -> QuerySet:
         return (
-            FiatPayment.objects
-            .annotate_currency()
+            FiatPayment.objects.annotate_currency()
             .annotate_destination_currency()
             .annotate_standard_amount()
             .annotate_standard_fee_and_commission()
@@ -112,10 +116,10 @@ class FiatPaymentViewSet(RetrieveModelMixin, GenericViewSet):
             raise ChangellyNotAvailableError
 
         resp = {
-          "count": len(providers),
-          "next": None,
-          "previous": None,
-          "results": providers
+            "count": len(providers),
+            "next": None,
+            "previous": None,
+            "results": providers,
         }
 
         return Response(

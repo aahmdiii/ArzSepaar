@@ -1,12 +1,12 @@
+from backend.types import (
+    TimedTransaction,
+)
 from typing_extensions import (
     Self,
 )
 
 from backend.libs.rabbit import (
     RabbitAdapter,
-)
-from backend.types import (
-    TimedTransaction,
 )
 
 

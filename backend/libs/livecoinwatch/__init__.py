@@ -42,7 +42,7 @@ class LiveCoinWatchAdapter:
     def get_currency_price_history(self: Self, coin: str, time: int) -> int:
         if coin == "USD":
             return 1 * (10**self.price_decimals)
-        elif coin in self.coin_mapper.keys():
+        elif coin in self.coin_mapper:
             coin = self.coin_mapper[coin]
 
         data = self.rest.post(
@@ -63,7 +63,7 @@ class LiveCoinWatchAdapter:
     def get_currency_price(self: Self, coin: str) -> int:
         if coin == "USD":
             return 1 * (10**self.price_decimals)
-        elif coin in self.coin_mapper.keys():
+        elif coin in self.coin_mapper:
             coin = self.coin_mapper[coin]
 
         now_in_utc = int(datetime.datetime.now(pytz.utc).timestamp())

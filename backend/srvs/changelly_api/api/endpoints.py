@@ -7,22 +7,24 @@ from starlette.responses import (
     Response,
 )
 
-from backend.libs.changelly import ChangellyAdapter
+from backend.libs.changelly import (
+    ChangellyAdapter,
+)
 from backend.srvs.changelly_api.api.models import (
-    OfferValidator,
-    CountryValidator,
-    CurrencyValidator,
     AddressValidator,
     BuyOrderValidator,
-    SellOrderValidator,
+    CountryValidator,
+    CurrencyValidator,
     GetOrderValidator,
+    OfferValidator,
+    SellOrderValidator,
     WebhookOrderValidator,
 )
 from backend.srvs.changelly_api.settings import (
-    PUBLIC_KEY,
     BASE_URL,
-    PROXY,
     PRIVATE_KEY,
+    PROXY,
+    PUBLIC_KEY,
 )
 
 changelly = ChangellyAdapter(

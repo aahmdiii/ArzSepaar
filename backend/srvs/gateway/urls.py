@@ -22,6 +22,7 @@ from backend.srvs.gateway.core.views import (
     CoinViewSet,
     ConversionViewSet,
     CurrencyViewSet,
+    FiatPaymentViewSet,
     HookViewSet,
     InvoiceViewSet,
     NetworkViewSet,
@@ -30,7 +31,6 @@ from backend.srvs.gateway.core.views import (
     TransactionViewSet,
     UsersViewSet,
     WithdrawalViewSet,
-    FiatPaymentViewSet,
 )
 from backend.srvs.gateway.merchant.urls import (
     basic_shop_router,

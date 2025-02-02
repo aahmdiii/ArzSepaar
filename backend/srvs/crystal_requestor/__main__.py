@@ -15,6 +15,12 @@ from backend.libs.log import (
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
+from backend.types import (
+    CrystalResponseStatus,
+    CrystalTransaction,
+    Request,
+)
+
 from backend.srvs.crystal_requestor.settings import (
     CRYSTAL_API_URL,
     CRYSTAL_REQUESTS_QUEUE,
@@ -22,11 +28,6 @@ from backend.srvs.crystal_requestor.settings import (
     KYT_RETRY_DELAY,
     MAX_KYT_RETRY,
     RABBIT_URL,
-)
-from backend.types import (
-    CrystalResponseStatus,
-    CrystalTransaction,
-    Request,
 )
 
 async_gateway = AsyncGatewayClient(

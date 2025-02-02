@@ -19,6 +19,7 @@ from backend.libs.networks.http import (
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
+
 from backend.srvs.hooker.settings import (
     GATEWAY_REQUESTS_QUEUE,
     QUEUE,

@@ -1,7 +1,10 @@
 from base64 import (
     b64encode,
 )
-from requests.exceptions import JSONDecodeError
+
+from requests.exceptions import (
+    JSONDecodeError,
+)
 
 from backend.libs.networks.rest import (
     Rest,
@@ -13,7 +16,7 @@ class ProstorSendMessageError(Exception):
 
 
 class ProstorAdapter:
-    def __init__(self, username: str, password: str, api_url: str):
+    def __init__(self, username: str, password: str, api_url: str) -> None:
         base64token = b64encode(f"{username}:{password}".encode()).decode()
         basic_token = f"Basic {base64token}"
 

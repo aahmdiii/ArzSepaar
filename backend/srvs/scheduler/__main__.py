@@ -8,6 +8,7 @@ from backend.clients.gateway import (
 from backend.libs.log import (
     log,
 )
+
 from backend.srvs.scheduler.settings import (
     GATEWAY_URL,
 )

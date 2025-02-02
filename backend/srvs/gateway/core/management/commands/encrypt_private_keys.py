@@ -1,3 +1,6 @@
+from backend.libs.cipher import (
+    encrypt,
+)
 from django.core.management.base import (
     BaseCommand,
 )
@@ -5,9 +8,6 @@ from typing_extensions import (
     Self,
 )
 
-from backend.libs.cipher import (
-    encrypt,
-)
 from backend.srvs.gateway.core.models import (
     Wallet,
 )

@@ -361,7 +361,7 @@ CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
         "LOCATION": env.str("REDIS_URL", "redis://redis:6379"),
-    }
+    },
 }
 
 # Apps

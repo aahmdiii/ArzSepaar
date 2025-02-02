@@ -39,7 +39,7 @@ class CoinMarketCapAdapter:
     def get_currency_price(self: Self, currency: str) -> int:
         if currency in ("USD",):
             return 1 * (10**self.price_decimals)
-        elif currency in self.currency_mapper.keys():
+        elif currency in self.currency_mapper:
             currency = self.currency_mapper[currency]
 
         try:

@@ -14,6 +14,7 @@ from backend.libs.log import (
 from backend.libs.redis import (
     RedisAdapter,
 )
+
 from backend.srvs.ton_detector.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_QUEUE,

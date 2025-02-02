@@ -1,3 +1,12 @@
+from backend.clients.binance import (
+    BinanceConnectionError,
+)
+from backend.libs.htx import (
+    HTXConnectionError,
+)
+from backend.libs.log import (
+    log,
+)
 from django.contrib import (
     admin,
     messages,
@@ -37,11 +46,6 @@ from typing_extensions import (
     Self,
 )
 
-from backend.clients.binance import (
-    BinanceConnectionError,
-)
-from backend.libs.htx import HTXConnectionError
-from backend.libs.log import log
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
     DuplicateInternalTransaction,
@@ -775,14 +779,11 @@ class FiatPaymentAdmin(admin.ModelAdmin):
     )
     search_fields = ("id", "reference")
     ordering = ("-created_at",)
-    actions = (
-        "extract_external_status",
-    )
+    actions = ("extract_external_status",)
 
     def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
         return (
-            FiatPayment.objects
-            .annotate_currency()
+            FiatPayment.objects.annotate_currency()
             .annotate_destination_currency()
             .annotate_standard_amount()
             .annotate_standard_fee_and_commission()
@@ -1202,7 +1203,7 @@ class TransactionAdmin(admin.ModelAdmin):
     actions = [
         "extract_price",
     ]
-    raw_id_fields = ("transaction_request", )
+    raw_id_fields = ("transaction_request",)
 
     def transaction_request_link(self: Self, obj):
         if hasattr(obj.transaction_request, "payment"):

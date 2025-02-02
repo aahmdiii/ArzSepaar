@@ -2,11 +2,11 @@ from time import (
     sleep,
 )
 
-from backend.clients.htx import (
-    HTXClient,
-)
 from backend.clients.gateway import (
     AsyncGatewayClient,
+)
+from backend.clients.htx import (
+    HTXClient,
 )
 from backend.libs.log import (
     log,
@@ -14,10 +14,11 @@ from backend.libs.log import (
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
+
 from backend.srvs.htx_requestor.settings import (
+    GATEWAY_REQUESTS_QUEUE,
     HTX_API_URL,
     HTX_REQUESTS_QUEUE,
-    GATEWAY_REQUESTS_QUEUE,
     ORDER_DELAY,
     RABBIT_URL,
     VERIFY_DELAY,

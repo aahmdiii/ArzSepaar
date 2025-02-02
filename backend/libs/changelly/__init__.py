@@ -1,29 +1,42 @@
 import base64
 import json
-from typing import Any, cast
-from urllib.parse import urlencode
+from typing import (
+    Any,
+    cast,
+)
+from urllib.parse import (
+    urlencode,
+)
 
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import padding
-from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
+from cryptography.hazmat.primitives import (
+    hashes,
+    serialization,
+)
+from cryptography.hazmat.primitives.asymmetric import (
+    padding,
+)
+from cryptography.hazmat.primitives.asymmetric.rsa import (
+    RSAPrivateKey,
+)
 from typing_extensions import (
     Self,
 )
 
 from backend.libs.changelly.types import (
     CurrencyType,
-    ErrorType,
     ErrorResponse,
+    ErrorType,
     LimitError,
     PaymentMethod,
     ProviderCode,
     SupportedFlow,
 )
-from backend.libs.networks.http import HTTPError
+from backend.libs.networks.http import (
+    HTTPError,
+)
 from backend.libs.networks.rest import (
     Rest,
 )
-
 
 CHANGELLY_CURRENCIES = {
     "USDTTRC20": "USDTRX",
@@ -101,7 +114,12 @@ class ChangellyAdapter:
             "X-Api-Signature": self._get_signature(payload),
         }
 
-    def _request(self, endpoint: str, method: str, message: dict[str, Any]) -> dict | list:
+    def _request(
+        self,
+        endpoint: str,
+        method: str,
+        message: dict[str, Any],
+    ) -> dict | list:
         path = f"{self.api_url}/{endpoint}"
 
         headers = self._get_headers(path, message)
@@ -131,7 +149,7 @@ class ChangellyAdapter:
         limit_errors = []
         country_error = False
         for provider in providers:
-            if "errorType" in provider.keys():
+            if "errorType" in provider:
                 if provider["errorType"] == "limits":
                     limits: list = provider["errorDetails"]
                     if limits:
@@ -247,9 +265,13 @@ class ChangellyAdapter:
             "refund_address": order.get("refundAddress"),
             "payment_method": order["paymentMethod"].upper(),
             "payin_amount": order.get("payinAmount"),
-            "payin_currency": get_standard_currency(order["payinCurrency"]) if order.get("payinCurrency") else None,
+            "payin_currency": get_standard_currency(order["payinCurrency"])
+            if order.get("payinCurrency")
+            else None,
             "payout_amount": order.get("payoutAmount"),
-            "payout_currency": get_standard_currency(order["payoutCurrency"]) if order.get("payoutCurrency") else None,
+            "payout_currency": get_standard_currency(order["payoutCurrency"])
+            if order.get("payoutCurrency")
+            else None,
             "created_at": order["createdAt"],
             "redirect_url": order["redirectUrl"],
         }

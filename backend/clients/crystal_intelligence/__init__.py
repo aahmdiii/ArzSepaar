@@ -1,3 +1,7 @@
+from backend.types import (
+    CrystalTransaction,
+    TransactionType,
+)
 from requests.exceptions import (
     ConnectionError,
 )
@@ -13,10 +17,6 @@ from backend.libs.networks.rest import (
 )
 from backend.libs.rabbit import (
     RabbitAdapter,
-)
-from backend.types import (
-    CrystalTransaction,
-    TransactionType,
 )
 
 

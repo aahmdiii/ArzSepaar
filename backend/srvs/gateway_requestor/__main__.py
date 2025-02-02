@@ -10,6 +10,7 @@ from backend.libs.networks.http import (
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
+
 from backend.srvs.gateway_requestor.settings import (
     CRYSTAL_RISK_DECIMAL,
     GATEWAY_URL,

@@ -1,6 +1,8 @@
 import json
 import math
-from asyncio import sleep
+from asyncio import (
+    sleep,
+)
 from typing import (
     TYPE_CHECKING,
 )
@@ -39,12 +41,6 @@ if TYPE_CHECKING:
     from web3.contract import Contract
     from web3.contract.contract import ContractFunction
 
-from backend.libs.networks.http import (
-    HTTPError,
-)
-from backend.libs.networks.rest import (
-    Rest,
-)
 from backend.types import (
     Block,
     BlockchainAdapterInterface,
@@ -60,6 +56,13 @@ from backend.types.exceptions import (
     InvalidAddress,
     NetworkError,
     NowNodesError,
+)
+
+from backend.libs.networks.http import (
+    HTTPError,
+)
+from backend.libs.networks.rest import (
+    Rest,
 )
 
 CONTRACT_ADDRESSES: dict = {

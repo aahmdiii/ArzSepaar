@@ -1,24 +1,29 @@
-from time import sleep
-
-from django.core.management import (
-    BaseCommand,
+from datetime import (
+    timedelta,
 )
-from django.utils import timezone
-from datetime import timedelta
-from typing_extensions import (
-    Self,
+from time import (
+    sleep,
 )
 
 from backend.clients.blockchain import (
     BlockchainClient,
 )
-from backend.srvs.gateway.core.settings import (
-    TRON_API_URL,
+from django.core.management import (
+    BaseCommand,
 )
+from django.utils import (
+    timezone,
+)
+from typing_extensions import (
+    Self,
+)
+
 from backend.srvs.gateway.core.models import (
     Transaction,
 )
-
+from backend.srvs.gateway.core.settings import (
+    TRON_API_URL,
+)
 
 tron_client: BlockchainClient = BlockchainClient(
     api_url=TRON_API_URL,

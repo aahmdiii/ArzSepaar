@@ -12,21 +12,23 @@ from captcha.widgets import (
 from django import (
     forms,
 )
-from phonenumber_field.formfields import PhoneNumberField
-
-from backend.srvs.gateway.core.settings import REGEX_VALIDATOR_STRING
 from django.contrib.auth import (
     get_user_model,
 )
 from django.core.exceptions import (
     ValidationError,
 )
-from django.core.validators import RegexValidator
+from django.core.validators import (
+    RegexValidator,
+)
 from django.forms import (
     CharField,
     Form,
     IntegerField,
     ModelForm,
+)
+from phonenumber_field.formfields import (
+    PhoneNumberField,
 )
 from typing_extensions import (
     Self,
@@ -35,6 +37,9 @@ from typing_extensions import (
 from backend.srvs.gateway.core.models import (
     ReferralLink,
     User,
+)
+from backend.srvs.gateway.core.settings import (
+    REGEX_VALIDATOR_STRING,
 )
 
 REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
@@ -79,30 +84,36 @@ class UserGreetingsForm(ModelForm):
     shop_name = CharField(
         required=True,
         validators=[RegexValidator("^[a-zA-Z1-9 ]{2,32}$")],
-        label='Enter the name of your store',
-        widget=forms.TextInput(attrs={
-            'placeholder': 'Name*',
-            'class': 'shop_name_input',
-        }),
+        label="Enter the name of your store",
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Name*",
+                "class": "shop_name_input",
+            },
+        ),
         error_messages={
-            "invalid": "Allowed characters are alphabets, numbers and space."
-        }
+            "invalid": "Allowed characters are alphabets, numbers and space.",
+        },
     )
     country = CharField(
         required=True,
-        label='Choose your jurisdiction country',
-        widget=forms.TextInput(attrs={
-            'placeholder': 'Country',
-            'class': 'country_input',
-        })
+        label="Choose your jurisdiction country",
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Country",
+                "class": "country_input",
+            },
+        ),
     )
     website = CharField(
         required=True,
-        label='Provide a link to your project or website',
-        widget=forms.TextInput(attrs={
-            'placeholder': 'Link',
-            'class': 'link_input',
-        })
+        label="Provide a link to your project or website",
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Link",
+                "class": "link_input",
+            },
+        ),
     )
 
     class Meta:
@@ -126,9 +137,11 @@ class UserGreetingsForm(ModelForm):
 class PhoneEnterForm(Form):
     phone = PhoneNumberField(
         required=True,
-        widget=forms.TextInput(attrs={
-            'placeholder': 'Phone number',
-        })
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Phone number",
+            },
+        ),
     )
 
 
@@ -136,9 +149,11 @@ class PhoneVerificationForm(Form):
     verification_code = IntegerField(
         required=True,
         min_value=0,
-        widget=forms.TextInput(attrs={
-            'placeholder': 'Verification code',
-        }),
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": "Verification code",
+            },
+        ),
     )
 
 

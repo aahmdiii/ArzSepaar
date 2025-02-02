@@ -3,17 +3,17 @@ from starlette.routing import (
 )
 
 from backend.srvs.changelly_api.api.endpoints import (
-    get_ping,
-    providers,
+    buy_offers,
+    buy_order,
     countries,
     currencies,
-    sell_offers,
-    buy_offers,
-    validate_address,
-    buy_order,
-    sell_order,
+    get_ping,
     orders,
     parse_webhook,
+    providers,
+    sell_offers,
+    sell_order,
+    validate_address,
 )
 
 routes = [

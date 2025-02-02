@@ -1,5 +1,8 @@
 import contextlib
 
+from backend.clients.hooker import (
+    HookerClient,
+)
 from django.contrib.auth.signals import (
     user_logged_in,
 )
@@ -17,9 +20,6 @@ from django.template.loader import (
     render_to_string,
 )
 
-from backend.clients.hooker import (
-    HookerClient,
-)
 from backend.srvs.gateway.core.models import (
     Payment,
     Session,

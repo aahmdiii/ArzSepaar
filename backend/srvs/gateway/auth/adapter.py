@@ -7,7 +7,9 @@ from allauth.socialaccount.adapter import (
 from allauth_2fa.adapter import (
     OTPAdapter,
 )
-from django.urls import reverse
+from django.urls import (
+    reverse,
+)
 
 from backend.srvs.gateway.auth.settings import (
     MERCHANT_LOGIN_REDIRECT_URL,

@@ -1,3 +1,6 @@
+from backend.types import (
+    BlockchainAdapterInterface,
+)
 from starlette.requests import (
     Request,
 )
@@ -54,9 +57,6 @@ from backend.srvs.blockchain_api.settings import (
     TON_TOLERANCE,
     WITNESS_TYPE,
 )
-from backend.types import (
-    BlockchainAdapterInterface,
-)
 
 blockchain: BlockchainAdapterInterface
 
@@ -99,7 +99,7 @@ match NETWORK:
         blockchain = TonCoinAdapter(
             api_url=REST_URL,
             api_key=API_KEY,
-            tolerance=TON_TOLERANCE
+            tolerance=TON_TOLERANCE,
         )
 
 

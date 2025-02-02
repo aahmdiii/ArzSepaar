@@ -1,11 +1,11 @@
-from typing import Optional
-
 from backend.libs.changelly import (
-    SupportedFlow,
     PaymentMethod,
     ProviderCode,
+    SupportedFlow,
 )
-from backend.libs.changelly.types import CurrencyType
+from backend.libs.changelly.types import (
+    CurrencyType,
+)
 from backend.libs.rest.validators import (
     PydanticValidator,
 )
@@ -26,7 +26,7 @@ class OfferValidator(PydanticValidator):
     currency_to: str
     amount_from: float
     country: str
-    state: Optional[str] = None
+    state: str | None = None
 
 
 class AddressValidator(PydanticValidator):
@@ -91,4 +91,3 @@ class WebhookOrderValidator(PydanticValidator):
     userAgent: dict | None = None
     metadata: dict | None = None
     redirectUrl: str | None = None
-

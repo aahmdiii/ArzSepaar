@@ -10,6 +10,7 @@ from backend.libs.log import (
 from backend.libs.rabbit import (
     RabbitAdapter,
 )
+
 from backend.srvs.ton_extractor.settings import (
     BLOCKCHAIN_API_URL,
     GATEWAY_QUEUE,

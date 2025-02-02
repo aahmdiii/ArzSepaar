@@ -1,5 +1,11 @@
 import decimal
 
+from backend.libs.htx import (
+    HTXAdapter,
+)
+from backend.libs.log import (
+    log,
+)
 from starlette.requests import (
     Request,
 )
@@ -9,29 +15,27 @@ from starlette.responses import (
     Response,
 )
 
-from backend.libs.htx import HTXAdapter
-from backend.libs.log import (
-    log,
-)
 from backend.srvs.htx_api.api.models import (
-    GetDepositValidator,
-    GetAddressValidator,
-    GetWithdrawalValidator,
     CreateWithdrawalValidator,
-    OrderValidator,
-    GetOrderValidator,
+    GetAddressValidator,
     GetBalanceValidator,
     GetCurrencyBalanceValidator,
     GetCurrencyValidator,
+    GetDepositValidator,
+    GetOrderValidator,
+    GetWithdrawalValidator,
+    OrderValidator,
 )
 from backend.srvs.htx_api.settings import (
     API_KEY,
-    BASE_URL,
-    PROXY,
     API_SECRET,
+    BASE_URL,
     HTX_ACCOUNT_ID,
+    PROXY,
 )
-from backend.types import HTXOrderType
+from backend.types import (
+    HTXOrderType,
+)
 
 htx = HTXAdapter(
     api_url=BASE_URL,

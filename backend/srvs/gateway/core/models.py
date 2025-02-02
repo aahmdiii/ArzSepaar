@@ -28,14 +28,60 @@ from typing import (
     NoReturn,
 )
 from uuid import (
-    uuid4,
     UUID,
+    uuid4,
 )
 
 import pytz
 import requests
 from allauth_2fa.utils import (
     get_device_base32_secret,
+)
+from backend.clients.address import (
+    AddressClient,
+)
+from backend.clients.binance import (
+    AsyncBinanceClient,
+    BinanceClient,
+)
+from backend.clients.blockchain import (
+    AsyncBlockchainClient,
+    BlockchainClient,
+)
+from backend.clients.crystal_intelligence import (
+    AsyncCrystalIntelligenceClient,
+)
+from backend.clients.extractor import (
+    AsyncExtractorClient,
+)
+from backend.clients.htx import (
+    AsyncHTXClient,
+    HTXClient,
+)
+from backend.libs.changelly import (
+    CurrencyType,
+    SupportedFlow,
+)
+from backend.libs.kyc import (
+    KYC,
+    KYCError,
+)
+from backend.libs.livecoinwatch import (
+    LiveCoinWatchAdapter,
+)
+from backend.libs.log import (
+    log,
+)
+from backend.libs.prostor import (
+    ProstorAdapter,
+    ProstorSendMessageError,
+)
+from backend.libs.telegram import (
+    Bot,
+)
+from backend.libs.twilio import (
+    TwilioAdapter,
+    TwilioSendMessageError,
 )
 from django.contrib.auth.models import (
     AbstractUser,
@@ -141,52 +187,13 @@ from view_table.models import (
     ViewTable,
 )
 
-from backend.clients.address import (
-    AddressClient,
-)
-from backend.clients.binance import (
-    AsyncBinanceClient,
-    BinanceClient,
-)
-from backend.clients.blockchain import (
-    AsyncBlockchainClient,
-    BlockchainClient,
-)
-from backend.clients.crystal_intelligence import (
-    AsyncCrystalIntelligenceClient,
-)
-from backend.clients.extractor import (
-    AsyncExtractorClient,
-)
-from backend.clients.htx import (
-    HTXClient,
-    AsyncHTXClient,
-)
-from backend.libs.changelly import SupportedFlow, CurrencyType
-from backend.libs.kyc import (
-    KYC,
-    KYCError,
-)
-from backend.libs.livecoinwatch import (
-    LiveCoinWatchAdapter,
-)
-from backend.libs.log import log
-from backend.libs.prostor import (
-    ProstorAdapter,
-    ProstorSendMessageError,
-)
-from backend.libs.telegram import (
-    Bot,
-)
-from backend.libs.twilio import (
-    TwilioAdapter,
-    TwilioSendMessageError
-)
-from backend.srvs.gateway.core.changelly import changelly
 from backend.srvs.gateway.auth.settings import (
     TWILIO_ACCOUNT_SID,
     TWILIO_AUTH_TOKEN,
     TWILIO_PHONE_NUMBER,
+)
+from backend.srvs.gateway.core.changelly import (
+    changelly,
 )
 from backend.srvs.gateway.core.exceptions import (
     AlreadyApproved,
@@ -216,10 +223,10 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidChangeCurrencyError,
     InvalidCurrency,
     InvalidDecimals,
-    InvalidInvoice,
-    InvalidKYC,
     InvalidFiatPaymentCurrencyError,
     InvalidFiatPaymentDestinationCurrencyError,
+    InvalidInvoice,
+    InvalidKYC,
     InvalidMethodOrProviderFiatPaymentError,
     InvalidPaymentCurrencyError,
     InvalidPaymentStatus,
@@ -227,8 +234,8 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidTransactionHash,
     MultipleDeposit,
     NoDepositError,
-    NonFiatMustHaveNetworkError,
     NoHTXWithdrawalTransactionFoundError,
+    NonFiatMustHaveNetworkError,
     NotFailedWithdrawalError,
     OTPNotEnabledException,
     PaymentNotConverted,
@@ -239,11 +246,13 @@ from backend.srvs.gateway.core.exceptions import (
     TooManyShops,
     TransferToBinanceNotFound,
     TroubleshootTimeLimitError,
+    UnableToSendMessage,
     UnavailableNetwork,
     UnderMinimumAcceptedAmount,
-    UnableToSendMessage,
 )
-from backend.srvs.gateway.core.redis import redis
+from backend.srvs.gateway.core.redis import (
+    redis,
+)
 from backend.srvs.gateway.core.settings import (
     ADDRESS_API_URL,
     BINANCE_API_URL,
@@ -273,9 +282,9 @@ from backend.srvs.gateway.core.settings import (
     PERCENTAGE_MAX_DIGITS,
     PRICE_DECIMALS,
     PRICE_MAX_DIGITS,
+    PROSTOR_API_PASSWORD,
     PROSTOR_API_URL,
     PROSTOR_API_USERNAME,
-    PROSTOR_API_PASSWORD,
     RABBIT_URL,
     REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
@@ -528,13 +537,10 @@ class PaymentQuerySet(QuerySet):
         return super().annotate(txs=ArraySubquery(txs))
 
     def annotate_deposit_detail(self: Self) -> QuerySet:
-        deposits = (
-            Transaction.objects.filter(
-                transaction_request=OuterRef("pk"),
-                type=Transaction.Type.DEPOSIT,
-            )
-            .order_by("created_at")
-        )
+        deposits = Transaction.objects.filter(
+            transaction_request=OuterRef("pk"),
+            type=Transaction.Type.DEPOSIT,
+        ).order_by("created_at")
         return super().annotate(
             deposit_hash_=Subquery(deposits.values_list("transaction_hash")[:1]),
             deposit_block_date_=Subquery(deposits.values_list("block_date")[:1]),
@@ -550,17 +556,17 @@ class PaymentQuerySet(QuerySet):
     def annotate_standard_value(self: Self) -> QuerySet:
         return super().annotate(
             standard_value=(
-                F("amount") * F("currency__coin__price") /
-                (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS))
-                 )
+                F("amount")
+                * F("currency__coin__price")
+                / (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS)))
             ),
         )
 
     def annotate_invoice_standard_amount(self: Self) -> QuerySet:
         return super().annotate(
             invoice_standard_amount_=(
-                F("preliminary_transaction__invoice__amount") /
-                (Value(10) ** F("currency__coin__decimals"))
+                F("preliminary_transaction__invoice__amount")
+                / (Value(10) ** F("currency__coin__decimals"))
             ),
             invoice_coin_code_=(
                 F("preliminary_transaction__invoice__currency__coin__code")
@@ -570,7 +576,11 @@ class PaymentQuerySet(QuerySet):
             ),
             invoice_coin_is_native_=(
                 ExpressionWrapper(
-                    Q(preliminary_transaction__invoice__currency__coin=F("preliminary_transaction__invoice__currency__network__native_coin")),
+                    Q(
+                        preliminary_transaction__invoice__currency__coin=F(
+                            "preliminary_transaction__invoice__currency__network__native_coin",
+                        ),
+                    ),
                     output_field=BooleanField(),
                 )
             ),
@@ -676,7 +686,7 @@ class PaymentQuerySet(QuerySet):
                     then=Value("MASSWITHDRAWAL"),
                 ),
                 default=Value("DIRECT"),
-            )
+            ),
         )
 
 
@@ -724,10 +734,16 @@ class FiatPaymentQuerySet(QuerySet):
             ),
             destination_currency_=F("destination_currency__name"),
             destination_network_=F("destination_currency__network__name"),
-            destination_network_token_standard_=F("destination_currency__network__token_standard"),
+            destination_network_token_standard_=F(
+                "destination_currency__network__token_standard",
+            ),
             destination_coin_code_=F("destination_currency__coin__code"),
             destination_coin_is_native_=ExpressionWrapper(
-                Q(destination_currency__coin=F("destination_currency__network__native_coin")),
+                Q(
+                    destination_currency__coin=F(
+                        "destination_currency__network__native_coin",
+                    ),
+                ),
                 output_field=BooleanField(),
             ),
         )
@@ -742,8 +758,8 @@ class FiatPaymentQuerySet(QuerySet):
     def annotate_standard_received_amount(self: Self) -> QuerySet:
         return super().annotate(
             standard_received_amount_=ExpressionWrapper(
-                Coalesce(F("received_amount"), Value(0)) /
-                (Value(10) ** F("currency__coin__decimals")),
+                Coalesce(F("received_amount"), Value(0))
+                / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
         )
@@ -772,9 +788,9 @@ class FiatPaymentQuerySet(QuerySet):
     def annotate_standard_value(self: Self) -> QuerySet:
         return super().annotate(
             standard_value=(
-                F("amount") * F("currency__coin__price") /
-                (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS))
-                 )
+                F("amount")
+                * F("currency__coin__price")
+                / (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS)))
             ),
         )
 
@@ -786,8 +802,7 @@ class FiatPaymentQuerySet(QuerySet):
                 output_field=DecimalField(),
             ),
             standard_commission_=ExpressionWrapper(
-                F("commission")
-                / (Value(10) ** F("currency__coin__decimals")),
+                F("commission") / (Value(10) ** F("currency__coin__decimals")),
                 output_field=DecimalField(),
             ),
         )
@@ -1106,10 +1121,14 @@ class User(AbstractUser):
                     f"Unable to send message to {phone} with twilio",
                 )
 
-        redis.set(f"user:{self.id}", {
-            "phone": str(phone),
-            "code": code,
-        }, expire=120)
+        redis.set(
+            f"user:{self.id}",
+            {
+                "phone": str(phone),
+                "code": code,
+            },
+            expire=120,
+        )
 
     def verify_phone_otp(self: Self, verification_code: int) -> bool:
         user_details = redis.get(f"user:{self.id}")
@@ -1413,7 +1432,9 @@ class Network(BaseAbstractModel):
             self.hot_wallet,
             self.native_coin.code,
         )
-        standard_hotwallet_nativecoin_balance = hotwallet_nativecoin_balance / (10**self.native_coin.decimals)
+        standard_hotwallet_nativecoin_balance = hotwallet_nativecoin_balance / (
+            10**self.native_coin.decimals
+        )
 
         return standard_hotwallet_nativecoin_balance
 
@@ -2638,7 +2659,11 @@ class Invoice(PreliminaryTransaction):
 
     @property
     def standard_amount_value(self: Self) -> float:
-        return Decimal(self.standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
+        return (
+            Decimal(self.standard_amount)
+            * self.currency.coin.price
+            / (10**PRICE_DECIMALS)
+        )
 
     @property
     def payment_created_at(self: Self) -> datetime | None:
@@ -2760,7 +2785,11 @@ class Subscription(PreliminaryTransaction):
 
     @property
     def standard_amount_value(self: Self) -> float:
-        return Decimal(self.standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
+        return (
+            Decimal(self.standard_amount)
+            * self.currency.coin.price
+            / (10**PRICE_DECIMALS)
+        )
 
     @property
     def customers(self: Self) -> QuerySet:
@@ -3252,7 +3281,9 @@ class Payment(TransactionRequest):
             self.amount,
         )
 
-        return Decimal(standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
+        return (
+            Decimal(standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
+        )
 
     @property
     def standard_outcome_amount(self: Self) -> float:
@@ -3368,12 +3399,13 @@ class Payment(TransactionRequest):
     def real_fee(self: Self) -> int:
         currency: Currency = self.currency
         if currency.native:
-            fee = Transaction.objects.filter(
-                transaction_request=self,
-                type=Transaction.Type.COLLECT,
-            ).aggregate(
-                total_fee=Sum("fee"),
-            )["total_fee"] or 0
+            fee = (
+                Transaction.objects.filter(
+                    transaction_request=self,
+                    type=Transaction.Type.COLLECT,
+                ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                or 0
+            )
 
             return fee
         else:
@@ -3387,16 +3419,17 @@ class Payment(TransactionRequest):
             if not last_deposit:
                 return 0
 
-            total_fee = self.transactions.filter(
-                type__in=(
-                    Transaction.Type.DELEGATE,
-                    Transaction.Type.COLLECT,
-                    Transaction.Type.RECLAIM
-                ),
-                block_date__gt=last_deposit.block_date,
-            ).aggregate(
-                total_fee=Sum("fee"),
-            )["total_fee"] or 0
+            total_fee = (
+                self.transactions.filter(
+                    type__in=(
+                        Transaction.Type.DELEGATE,
+                        Transaction.Type.COLLECT,
+                        Transaction.Type.RECLAIM,
+                    ),
+                    block_date__gt=last_deposit.block_date,
+                ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                or 0
+            )
 
             native_coin_price = currency.network.native_coin.price
             coin_price = currency.coin.price
@@ -3423,24 +3456,31 @@ class Payment(TransactionRequest):
         )
 
     @property
-    def affiliate_deposit_amount_in_self_currency(self: Self) -> int:  # it's not standard
+    def affiliate_deposit_amount_in_self_currency(
+        self: Self,
+    ) -> int:  # it's not standard
         origin_total_affiliate_value = InternalTransaction.objects.filter(
             transaction_request=self,
             type=InternalTransaction.Type.Affiliate,
         ).aggregate(
             total_value=Sum(
                 ExpressionWrapper(
-                    F("amount") * F("currency__coin__price") /
-                    (10 ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS))),
+                    F("amount")
+                    * F("currency__coin__price")
+                    / (10 ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS))),
                     output_field=DecimalField(),
                 ),
             ),
-        )["total_value"] or Decimal(0)
+        )[
+            "total_value"
+        ] or Decimal(
+            0,
+        )
 
         return int(
-            origin_total_affiliate_value / self.currency.coin.price * (
-                10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
-            )
+            origin_total_affiliate_value
+            / self.currency.coin.price
+            * (10 ** (self.currency.coin.decimals + PRICE_DECIMALS)),
         )
 
     @property
@@ -3449,8 +3489,10 @@ class Payment(TransactionRequest):
             return 0
 
         return (
-            self.commission - self.affiliate_deposit_amount_in_self_currency +
-            self.fee - self.real_fee
+            self.commission
+            - self.affiliate_deposit_amount_in_self_currency
+            + self.fee
+            - self.real_fee
         )
 
     @property
@@ -3593,10 +3635,14 @@ class Payment(TransactionRequest):
 
         external_conversion_status = self.ConversionStatus.INACTIVE
         if auto_convert:
-            destination_currency = self.preliminary_transaction.shop.auto_convert_currency
+            destination_currency = (
+                self.preliminary_transaction.shop.auto_convert_currency
+            )
 
             currency_conversion_status = self.currency.external_conversion_status
-            destination_currency_conversion_status = destination_currency.external_conversion_status
+            destination_currency_conversion_status = (
+                destination_currency.external_conversion_status
+            )
 
             if currency_conversion_status and destination_currency_conversion_status:
                 external_conversion_status = self.ConversionStatus.ACTIVE
@@ -4412,7 +4458,7 @@ class FiatPayment(TransactionRequest):
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
             denominator = 1
             if decimal_diff > 0:
-                denominator = 10 ** decimal_diff
+                denominator = 10**decimal_diff
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
@@ -4509,7 +4555,10 @@ class FiatPayment(TransactionRequest):
         if self.external_order_id:
             raise AlreadyOrderCreatedFiatPaymentError
 
-        self.validate_provider_and_method(provider=provider, payment_method=payment_method)
+        self.validate_provider_and_method(
+            provider=provider,
+            payment_method=payment_method,
+        )
 
         external_order = changelly.buy_order(
             external_user_id=self.pk,
@@ -4569,25 +4618,30 @@ class FiatPayment(TransactionRequest):
                 standard_payout_amount = external_order["payout_amount"]
                 payout_currency = external_order["payout_currency"]
 
-                if not (
-                    standard_payin_amount and
-                    payin_currency and
-                    standard_payout_amount and
-                    payout_currency
-                ) or (
-                    payin_currency != self.currency.name
-                ) or (
-                    payout_currency != self.destination_currency.name
+                if (
+                    not (
+                        standard_payin_amount
+                        and payin_currency
+                        and standard_payout_amount
+                        and payout_currency
+                    )
+                    or (payin_currency != self.currency.name)
+                    or (payout_currency != self.destination_currency.name)
                 ):
                     return
 
-                self.received_amount = standard_payin_amount * 10**self.currency.coin.decimals
+                self.received_amount = (
+                    standard_payin_amount * 10**self.currency.coin.decimals
+                )
 
                 commission_in_destination_currency = (
                     self.convert_to_destination_currency(self.commission)
                 )
 
-                payout_amount = Decimal(standard_payout_amount * 10**self.destination_currency.coin.decimals)
+                payout_amount = Decimal(
+                    standard_payout_amount
+                    * 10**self.destination_currency.coin.decimals,
+                )
                 internal_transaction_total_amount = (
                     InternalTransaction.objects.filter(
                         transaction_request=self,
@@ -4598,17 +4652,19 @@ class FiatPayment(TransactionRequest):
 
                 if (
                     internal_transaction_total_amount == 0
-                    or payout_amount - commission_in_destination_currency >
-                    internal_transaction_total_amount
+                    or payout_amount - commission_in_destination_currency
+                    > internal_transaction_total_amount
                 ):
                     # update commission base on received amount for non-fixed-rate payments
                     if not self.fixed_rate:
-                        commission = self.received_amount * self.commission / self.amount
+                        commission = (
+                            self.received_amount * self.commission / self.amount
+                        )
                         self.commission = commission
 
                     amount = payout_amount - (
-                        commission_in_destination_currency +
-                        internal_transaction_total_amount
+                        commission_in_destination_currency
+                        + internal_transaction_total_amount
                     )
                     if amount <= 0:
                         return
@@ -4641,15 +4697,17 @@ class FiatPayment(TransactionRequest):
 
         orders = changelly.orders(order_id=[self.external_order_id])
         if not orders:
-            return
+            return None
 
         return orders[0]
 
     def convert_to_destination_currency(self, origin_amount: int):
         return (
-            origin_amount *
-            self.currency.coin.price / self.destination_currency.coin.price *
-            10**self.destination_currency.coin.decimals / 10**self.currency.coin.decimals
+            origin_amount
+            * self.currency.coin.price
+            / self.destination_currency.coin.price
+            * 10**self.destination_currency.coin.decimals
+            / 10**self.currency.coin.decimals
         )
 
 
@@ -4704,7 +4762,7 @@ class Withdrawal(TransactionRequest):
         db_index=True,
     )
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs) -> None:
         self.check_shop_wallet = kwargs.pop("check_shop_wallet", False)
         super().__init__(*args, **kwargs)
 
@@ -4819,9 +4877,9 @@ class Withdrawal(TransactionRequest):
                     )
 
             if (
-                self.approved_at is None and
-                self.failed_at is None and
-                not self.preliminary_transaction.shop.auto_withdraw
+                self.approved_at is None
+                and self.failed_at is None
+                and not self.preliminary_transaction.shop.auto_withdraw
             ):
                 # Notify support users that an approving withdrawal need action.
                 User.objects.send_withdrawal_notification(
@@ -5129,7 +5187,9 @@ class Conversion(TransactionRequest):
         )
 
     def create_htx_withdraw(self, hash: str):
-        blockchain_client: BlockchainClient = self.destination_currency.blockchain_client
+        blockchain_client: BlockchainClient = (
+            self.destination_currency.blockchain_client
+        )
         transactions: list = blockchain_client.get_transaction(hash)
         if not transactions:
             raise NoHTXWithdrawalTransactionFoundError
@@ -5266,10 +5326,14 @@ class Conversion(TransactionRequest):
                 raise ConversionIsDisabledError
 
             if not self.currency.convertable:
-                raise CurrencyIsNotConvertableError("origin currency is not convertable")
+                raise CurrencyIsNotConvertableError(
+                    "origin currency is not convertable",
+                )
 
             if not self.destination_currency.convertable:
-                raise CurrencyIsNotConvertableError("destination currency is not convertable")
+                raise CurrencyIsNotConvertableError(
+                    "destination currency is not convertable",
+                )
 
         coin: Coin = self.currency.coin
 

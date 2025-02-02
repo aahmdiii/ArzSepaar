@@ -7,6 +7,13 @@ from enum import (
 )
 
 import pytz
+from backend.types import (
+    Block,
+    HeightTransaction,
+    TimedTransaction,
+    TransferAssetBankDeposit,
+    WithdrawalTxHash,
+)
 from typing_extensions import (
     Self,
     TypedDict,
@@ -17,13 +24,6 @@ from backend.libs.networks.rest import (
 )
 from backend.libs.rabbit import (
     RabbitAdapter,
-)
-from backend.types import (
-    Block,
-    HeightTransaction,
-    TimedTransaction,
-    TransferAssetBankDeposit,
-    WithdrawalTxHash,
 )
 
 
@@ -188,8 +188,7 @@ class GatewayClient:
 
     def create_htx_withdraw(self: Self, transaction: dict) -> dict:
         return self.rest.post(
-            url=f"conversions/{transaction['conversion_id']}/"
-            "create-htx-withdraw/",
+            url=f"conversions/{transaction['conversion_id']}/" "create-htx-withdraw/",
             data=transaction,
         )
 

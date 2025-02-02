@@ -1,3 +1,6 @@
+from backend.libs.crystal_intelligence import (
+    CrystalIntelligenceAdapter,
+)
 from starlette.requests import (
     Request,
 )
@@ -7,9 +10,6 @@ from starlette.responses import (
     Response,
 )
 
-from backend.libs.crystal_intelligence import (
-    CrystalIntelligenceAdapter,
-)
 from backend.srvs.crystal_api.api.models import (
     FilterValidator,
     TransactionValidator,

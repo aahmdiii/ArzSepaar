@@ -1,4 +1,13 @@
-from time import sleep
+from time import (
+    sleep,
+)
+
+from backend.types import (
+    BankTransaction,
+    PrivateTransaction,
+    Request,
+    WithdrawTransaction,
+)
 
 from backend.clients.blockchain import (
     BlockchainClient,
@@ -20,12 +29,6 @@ from backend.srvs.blockchain_requestor.settings import (
     GATEWAY_REQUESTS_QUEUE,
     HOTWALLET_PRIVATE_KEY,
     RABBIT_URL,
-)
-from backend.types import (
-    BankTransaction,
-    PrivateTransaction,
-    Request,
-    WithdrawTransaction,
 )
 
 gateway = AsyncGatewayClient(

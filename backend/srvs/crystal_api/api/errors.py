@@ -1,12 +1,11 @@
+from backend.libs.rest.errors import (
+    pydantic_validation_handlers,
+)
 from starlette.requests import (
     Request,
 )
 from starlette.responses import (
     JSONResponse,
-)
-
-from backend.libs.rest.errors import (
-    pydantic_validation_handlers,
 )
 
 

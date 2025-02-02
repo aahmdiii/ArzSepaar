@@ -46,7 +46,13 @@ class Rest(BaseHttpClient):
 
         return resp_dict
 
-    def get(self: Self, *, url: str, params: dict = None, headers: dict = {}) -> dict | list:
+    def get(
+        self: Self,
+        *,
+        url: str,
+        params: dict = None,
+        headers: dict = {},
+    ) -> dict | list:
         return self._request(method="get", url=url, params=params, headers=headers)
 
     def post(

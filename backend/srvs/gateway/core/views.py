@@ -3,6 +3,15 @@ from uuid import (
     UUID,
 )
 
+from backend.libs.coinmarketcap import (
+    CoinMarketCapAdapter,
+)
+from backend.libs.livecoinwatch import (
+    LiveCoinWatchAdapter,
+)
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 from django.shortcuts import (
     get_object_or_404,
 )
@@ -35,21 +44,15 @@ from typing_extensions import (
     Self,
 )
 
-from backend.libs.coinmarketcap import (
-    CoinMarketCapAdapter,
+from backend.srvs.gateway.core.changelly import (
+    changelly,
 )
-from backend.libs.livecoinwatch import (
-    LiveCoinWatchAdapter,
-)
-from backend.libs.rabbit import (
-    RabbitAdapter,
-)
-from backend.srvs.gateway.core.changelly import changelly
 from backend.srvs.gateway.core.models import (
     Block,
     Coin,
     Conversion,
     Currency,
+    FiatPayment,
     Hook,
     Invoice,
     Network,
@@ -58,7 +61,6 @@ from backend.srvs.gateway.core.models import (
     Transaction,
     User,
     Withdrawal,
-    FiatPayment,
 )
 from backend.srvs.gateway.core.serializers import (
     BlockSerializer,
@@ -67,10 +69,11 @@ from backend.srvs.gateway.core.serializers import (
     ConversionUpdateConvertedSerializer,
     ConversionUpdateHTXWithdrawIdSerializer,
     ConversionUpdateTransferTransactionSerializer,
-    CreateHTXWithdrawSerializer,
     CreateConversionTransferSerializer,
+    CreateHTXWithdrawSerializer,
     CurrencySerializer,
     EmptySerializer,
+    FiatPaymentUpdateStatusSerializer,
     HookSerializer,
     InvoiceSerializer,
     NetworkSerializer,
@@ -81,7 +84,6 @@ from backend.srvs.gateway.core.serializers import (
     UserUpdateKYCStateSerializer,
     WithdrawalSerializer,
     WithdrawalUpdateTransactionHashSerializer,
-    FiatPaymentUpdateStatusSerializer,
 )
 from backend.srvs.gateway.core.settings import (
     COIN_MARKET_CAP_API_URL,

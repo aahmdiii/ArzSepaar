@@ -683,8 +683,7 @@ class FiatPaymentViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self: Self) -> QuerySet:
         return (
-            FiatPayment.objects
-            .annotate_currency()
+            FiatPayment.objects.annotate_currency()
             .annotate_destination_currency()
             .annotate_standard_amount()
             .annotate_standard_fee_and_commission()
@@ -1097,7 +1096,9 @@ class CurrencyViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         currency: Currency = get_object_or_404(Currency, pk=pk)
 
         hotwallet_balance = currency.standard_hotwallet_balance
-        hotwallet_nativecoin_balance = currency.network.standard_hotwallet_nativecoin_balance
+        hotwallet_nativecoin_balance = (
+            currency.network.standard_hotwallet_nativecoin_balance
+        )
 
         return Response(
             data={

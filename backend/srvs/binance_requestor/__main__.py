@@ -2,6 +2,12 @@ from time import (
     sleep,
 )
 
+from backend.types import (
+    BinanceBuyOrder,
+    Request,
+    Withdrawal,
+)
+
 from backend.clients.binance import (
     BinanceClient,
 )
@@ -22,11 +28,6 @@ from backend.srvs.binance_requestor.settings import (
     RABBIT_URL,
     VERIFY_DELAY,
     WITHDRAW_DELAY,
-)
-from backend.types import (
-    BinanceBuyOrder,
-    Request,
-    Withdrawal,
 )
 
 gateway = AsyncGatewayClient(

@@ -62,11 +62,11 @@ from backend.srvs.gateway.core.settings import (
     PRICE_MAX_DIGITS,
     ROUND_DECIMAL,
 )
-from backend.srvs.gateway.support.settings import (
-    TELEGRAM_BOT_URL,
-)
 from backend.srvs.gateway.merchant.serializers import (
     FiatPaymentSerializer as BaseFiatPaymentSerializer,
+)
+from backend.srvs.gateway.support.settings import (
+    TELEGRAM_BOT_URL,
 )
 
 
@@ -852,7 +852,7 @@ class WithdrawalSerializer(BaseSerializer):
     coin_code = ReadOnlyField(source="currency.coin.code")
     currency_fiat = BooleanField(source="currency.fiat", read_only=True)
     currency_id: ReadOnlyField = ReadOnlyField(
-        source="currency.id"
+        source="currency.id",
     )
     fee: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -942,11 +942,16 @@ class ConversionSerializer(BaseSerializer):
         source="destination_currency.name",
         read_only=True,
     )
-    destination_network_token_standard = ReadOnlyField(source="destination_currency.network.token_standard")
+    destination_network_token_standard = ReadOnlyField(
+        source="destination_currency.network.token_standard",
+    )
     destination_coin_is_native = ReadOnlyField(source="destination_currency.native")
     destination_coin_name = ReadOnlyField(source="destination_currency.coin.name")
     destination_coin_code = ReadOnlyField(source="destination_currency.coin.code")
-    destination_currency_fiat = BooleanField(source="destination_currency.fiat", read_only=True)
+    destination_currency_fiat = BooleanField(
+        source="destination_currency.fiat",
+        read_only=True,
+    )
 
     commission: DecimalField = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,

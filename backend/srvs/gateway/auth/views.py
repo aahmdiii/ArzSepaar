@@ -1,6 +1,9 @@
 from allauth.account.views import (
     SignupView as AllAuthSignUpView,
 )
+from backend.libs.kyc import (
+    KYC,
+)
 from django.http import (
     HttpRequest,
     HttpResponse,
@@ -10,39 +13,42 @@ from django.http import (
 )
 from django.shortcuts import (
     get_object_or_404,
-    render,
     redirect,
+    render,
 )
 from django.utils import (
     timezone,
 )
-from django.utils.decorators import method_decorator
-from django.views import View
+from django.utils.decorators import (
+    method_decorator,
+)
+from django.views import (
+    View,
+)
 from django.views.decorators.http import (
     require_GET,
 )
-from django_ratelimit.decorators import ratelimit
+from django_ratelimit.decorators import (
+    ratelimit,
+)
 from typing_extensions import (
     Self,
 )
 
-from backend.libs.kyc import (
-    KYC,
-)
 from backend.srvs.gateway.auth.forms import (
-    UserRegisterForm,
-    UserGreetingsForm,
-    PhoneVerificationForm,
     PhoneEnterForm,
+    PhoneVerificationForm,
+    UserGreetingsForm,
+    UserRegisterForm,
 )
 from backend.srvs.gateway.auth.settings import (
+    MERCHANT_LOGIN_REDIRECT_URL,
     SIGNUP_URL,
     SUMSUB_APP_TOKEN,
     SUMSUB_BASE_URL,
     SUMSUB_LEVEL_NAME,
     SUMSUB_SECRET_KEY,
     WEBSITE_FIRST_PAGE,
-    MERCHANT_LOGIN_REDIRECT_URL,
 )
 from backend.srvs.gateway.core.exceptions import (
     ReferralLinkNotFound,
@@ -52,7 +58,9 @@ from backend.srvs.gateway.core.models import (
     ReferralLink,
     User,
 )
-from backend.srvs.gateway.core.redis import redis
+from backend.srvs.gateway.core.redis import (
+    redis,
+)
 
 kyc = KYC(
     secret_key=SUMSUB_SECRET_KEY,
@@ -130,7 +138,11 @@ class GreetingsTwoView(View):
             try:
                 user.send_phone_otp(phone)
             except UnableToSendMessage:
-                context = {"form": form, "send_message_failed": True, "phone_number": form.cleaned_data["phone"]}
+                context = {
+                    "form": form,
+                    "send_message_failed": True,
+                    "phone_number": form.cleaned_data["phone"],
+                }
                 return render(request, self.template_name, context)
 
             return redirect("greetings_three")

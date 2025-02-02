@@ -1,5 +1,8 @@
 import logging
 
+from backend.clients.gateway import (
+    AsyncGatewayClient,
+)
 from telegram import (
     Update,
 )
@@ -11,9 +14,6 @@ from telegram.ext import (
     filters,
 )
 
-from backend.clients.gateway import (
-    AsyncGatewayClient,
-)
 from backend.srvs.telegram_bot.settings import (
     GATEWAY_REQUESTS_QUEUE,
     RABBIT_URL,

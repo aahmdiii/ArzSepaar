@@ -1,3 +1,7 @@
+from backend.types.exceptions import (
+    BlockNotFoundError,
+    InvalidAddress,
+)
 from starlette.requests import (
     Request,
 )
@@ -7,10 +11,6 @@ from starlette.responses import (
 
 from backend.libs.rest.errors import (
     pydantic_validation_handlers,
-)
-from backend.types.exceptions import (
-    BlockNotFoundError,
-    InvalidAddress,
 )
 
 

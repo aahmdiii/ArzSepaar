@@ -15,11 +15,11 @@ from backend.libs.cipher import (
     verify,
 )
 from backend.srvs.callback_api.settings import (
+    CHANGELLY_PUBLIC_KEY,
+    CHANGELLY_WEBHOOK_SECRET,
     GATEWAY_QUEUE,
     RABBIT_URL,
     SUMSUB_WEBHOOK_SECRET,
-    CHANGELLY_WEBHOOK_SECRET,
-    CHANGELLY_PUBLIC_KEY,
 )
 
 gateway = AsyncGatewayClient(
@@ -53,7 +53,7 @@ async def update_fiat_payment_status(request: Request) -> Response:
 
     api_key = headers.get("x-callback-api-key")
 
-    if CHANGELLY_PUBLIC_KEY != api_key:
+    if api_key != CHANGELLY_PUBLIC_KEY:
         raise Exception("Invalid api key!")
 
     signature = headers.get("x-callback-signature")

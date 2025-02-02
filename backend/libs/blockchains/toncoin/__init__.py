@@ -1,17 +1,30 @@
 import datetime
-from contextlib import asynccontextmanager
 from asyncio import (
     sleep,
 )
-from typing import List
+from contextlib import (
+    asynccontextmanager,
+)
 
-from pytoniq import LiteClient, WalletV3R2, WalletV4R2
+from backend.types import (
+    Block,
+    BlockchainAdapterInterface,
+    BlockTransaction,
+    HeightTransaction,
+    TimedTransaction,
+    Wallet,
+)
+from pytoniq import (
+    LiteClient,
+    WalletV3R2,
+)
 from pytoniq_core import (
     Address,
-    Cell, Transaction, BlockIdExt, Slice, begin_cell,
-)
-from tonsdk.contract.token.ft import (
-    JettonWallet,
+    BlockIdExt,
+    Cell,
+    Slice,
+    Transaction,
+    begin_cell,
 )
 from tonsdk.contract.wallet import (
     Wallets,
@@ -21,25 +34,17 @@ from tonsdk.crypto import (
     mnemonic_new,
 )
 from tonsdk.utils import (
-    Address as Addr,
-    bytes_to_b64str,
-    to_nano, b64str_to_bytes,
+    b64str_to_bytes,
 )
 from typing_extensions import (
     Self,
 )
 
-from backend.libs.log import log
+from backend.libs.log import (
+    log,
+)
 from backend.libs.networks.rest import (
     Rest,
-)
-from backend.types import (
-    Block,
-    BlockchainAdapterInterface,
-    BlockTransaction,
-    HeightTransaction,
-    TimedTransaction,
-    Wallet,
 )
 
 CONTRACT_ADDRESSES: dict = {
@@ -51,13 +56,13 @@ CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()
 @asynccontextmanager
 async def get_client() -> LiteClient:
     client = None
-    for i in range(10):
+    for _i in range(10):
         client = LiteClient.from_mainnet_config(ls_i=5, trust_level=2, timeout=30)
         try:
             await client.connect()
             break
         except TimeoutError:
-            log.warn("Ton client timed out")
+            log.warning("Ton client timed out")
             continue
     try:
         yield client
@@ -67,10 +72,10 @@ async def get_client() -> LiteClient:
 
 class TonCoinAdapter(BlockchainAdapterInterface):
     def __init__(
-            self,
-            api_url: str,
-            api_key: str,
-            tolerance: int,
+        self,
+        api_url: str,
+        api_key: str,
+        tolerance: int,
     ) -> None:
         headers = {
             "api-key": api_key,
@@ -101,7 +106,11 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
         async with get_client() as client:
-            master_blk, _ = await client.lookup_block(wc=-1, shard=-9223372036854775808, seqno=height)
+            master_blk, _ = await client.lookup_block(
+                wc=-1,
+                shard=-9223372036854775808,
+                seqno=height,
+            )
             blocks = await client.get_all_shards_info(master_blk)
             response = BlockTransaction()
             response.transactions = []
@@ -115,14 +124,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             return response
 
     async def send_tx(
-            self: Self,
-            *,
-            priv_key: str,
-            sender: str,
-            receiver: str,
-            amount: int,
-            currency: str = None,
-            memo: int = None,
+        self: Self,
+        *,
+        priv_key: str,
+        sender: str,
+        receiver: str,
+        amount: int,
+        currency: str = None,
+        memo: int = None,
     ) -> str:
         async with get_client() as client:
             tolerance = self.tolerance
@@ -133,7 +142,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
             wallet = await WalletV3R2.from_mnemonic(client, priv_key)
             state = await wallet.get_account_state()
-            if state.state.type_ != 'active':
+            if state.state.type_ != "active":
                 try:
                     await wallet.send_init_external()
                     for _ in range(6):
@@ -145,7 +154,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                             continue
 
                     wallet = await WalletV3R2.from_mnemonic(client, priv_key)
-                except Exception as e:
+                except Exception:
                     raise Exception("Initial wallet failed")
 
             if currency == "TON":
@@ -168,8 +177,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 request_stack = [owner_address.to_cell().begin_parse()]
                 jetton_address_data = await client.run_get_method(
                     address=CONTRACT_ADDRESSES[currency],
-                    method='get_wallet_address',
-                    stack=request_stack
+                    method="get_wallet_address",
+                    stack=request_stack,
                 )
                 jetton_slice: Slice = jetton_address_data[0]
                 jetton_wallet_address = jetton_slice.load_address().to_str(
@@ -177,21 +186,25 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     1,
                     0,
                 )
-                forward_payload = (begin_cell()
-                                   .store_uint(0, 32)  # TextComment op-code
-                                   .store_snake_string("Comment")
-                                   .end_cell())
-                transfer_cell = (begin_cell()
-                                 .store_uint(0xf8a7ea5, 32)  # Jetton Transfer op-code
-                                 .store_uint(0, 64)  # query_id
-                                 .store_coins(amount)  # Jetton amount to transfer in nanojetton
-                                 .store_address(Address(receiver))  # Destination address
-                                 .store_address(Address(sender))  # Response address
-                                 .store_bit(0)  # Custom payload is None
-                                 .store_coins(10)  # Ton forward amount in nanoton
-                                 .store_bit(1)  # Store forward_payload as a reference
-                                 .store_ref(forward_payload)  # Forward payload
-                                 .end_cell())
+                forward_payload = (
+                    begin_cell()
+                    .store_uint(0, 32)  # TextComment op-code
+                    .store_snake_string("Comment")
+                    .end_cell()
+                )
+                transfer_cell = (
+                    begin_cell()
+                    .store_uint(0xF8A7EA5, 32)  # Jetton Transfer op-code
+                    .store_uint(0, 64)  # query_id
+                    .store_coins(amount)  # Jetton amount to transfer in nanojetton
+                    .store_address(Address(receiver))  # Destination address
+                    .store_address(Address(sender))  # Response address
+                    .store_bit(0)  # Custom payload is None
+                    .store_coins(10)  # Ton forward amount in nanoton
+                    .store_bit(1)  # Store forward_payload as a reference
+                    .store_ref(forward_payload)  # Forward payload
+                    .end_cell()
+                )
 
                 transfer = wallet.create_wallet_internal_message(
                     destination=Address(jetton_wallet_address),
@@ -209,7 +222,10 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     parsed_last_tx_receive = await self._parse_tx(last_tx_receive[0])
                     parsed_last_tx_receive = parsed_last_tx_receive[0]
 
-                    if sender == parsed_last_tx_receive["sender"] and receiver == parsed_last_tx_receive["receiver"]:
+                    if (
+                        sender == parsed_last_tx_receive["sender"]
+                        and receiver == parsed_last_tx_receive["receiver"]
+                    ):
                         tx_hash = parsed_last_tx_receive["hash"]
                         break
                 except Exception as e:
@@ -229,16 +245,24 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             count = 128
             from_lt = None
             from_hash = None
-            result: List[Transaction] = []
+            result: list[Transaction] = []
             for i in range(0, count, 16):
                 amount = min(16, count - i)
-                tr_result, block = await client.raw_get_transactions(address, amount, from_lt, from_hash)
+                tr_result, block = await client.raw_get_transactions(
+                    address,
+                    amount,
+                    from_lt,
+                    from_hash,
+                )
                 for inx, tx in enumerate(tr_result):
                     result += tr_result
                     parse_tx = await self._parse_tx(tx, block[inx])
                     if len(parse_tx) != 0:
                         transactions += parse_tx
-                from_lt, from_hash = result[-1].prev_trans_lt, result[-1].prev_trans_hash
+                from_lt, from_hash = (
+                    result[-1].prev_trans_lt,
+                    result[-1].prev_trans_hash,
+                )
                 if from_lt == 0:
                     break
 
@@ -270,7 +294,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_simple_block(self: Self) -> Block:
         async with get_client() as client:
             info = await client.get_masterchain_info()
-            height = info["last"]['seqno']
+            height = info["last"]["seqno"]
             time = int(datetime.datetime.now().timestamp())
             return Block(
                 height=height,
@@ -287,8 +311,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             request_stack = [owner_address.to_cell().begin_parse()]
             jetton_address_data = await client.run_get_method(
                 address=CONTRACT_ADDRESSES[currency],
-                method='get_wallet_address',
-                stack=request_stack
+                method="get_wallet_address",
+                stack=request_stack,
             )
             jetton_slice: Slice = jetton_address_data[0]
             jetton_address = jetton_slice.load_address().to_str(
@@ -298,15 +322,20 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             )
             jetton_data = await client.run_get_method(
                 address=jetton_address,
-                method='get_wallet_data',
-                stack=[]
+                method="get_wallet_data",
+                stack=[],
             )
             return jetton_data[0]
 
     async def get_energy(self, address: str) -> dict:
         return await super().get_energy(address)
 
-    async def _parse_tx(self, tx: Transaction, block: BlockIdExt = None, from_block=False) -> list[HeightTransaction]:
+    async def _parse_tx(
+        self,
+        tx: Transaction,
+        block: BlockIdExt = None,
+        from_block=False,
+    ) -> list[HeightTransaction]:
         transactions = []
         height = 0
         if block:
@@ -373,10 +402,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 }
                 transactions.append(transaction)
 
-        if (
-                len(tx.out_msgs) == 0
-                and tx.in_msg.info.dest
-        ):
+        if len(tx.out_msgs) == 0 and tx.in_msg.info.dest:
             in_msg = tx.in_msg
             if not in_msg.info.src:
                 return transactions
@@ -450,7 +476,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                         jetton_info = await client.run_get_method(
                             address=Address(jetton_wallet),
                             method="get_wallet_data",
-                            stack=[]
+                            stack=[],
                         )
                         master_slice: Slice = jetton_info[2]
                         master = master_slice.load_address().to_str(
@@ -490,8 +516,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             )
             jetton_data = await client.run_get_method(
                 address=jetton_address,
-                method='get_wallet_data',
-                stack=[]
+                method="get_wallet_data",
+                stack=[],
             )
             master_slice: Slice = jetton_data[2]
             master = master_slice.load_address().to_str(
@@ -594,9 +620,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 transactions.append(transaction)
 
         if (
-                len(tx["out_msgs"]) == 0
-                and "destination" in tx["in_msg"]
-                and tx["in_msg"]["destination"]
+            len(tx["out_msgs"]) == 0
+            and "destination" in tx["in_msg"]
+            and tx["in_msg"]["destination"]
         ):
             in_msg = tx["in_msg"]
             if not in_msg["source"]:

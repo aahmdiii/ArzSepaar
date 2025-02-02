@@ -1,5 +1,13 @@
 import urllib.parse
 
+from backend.types import (
+    BankTransaction,
+    Block,
+    BlockTransaction,
+    HeightTransaction,
+    PrivateTransaction,
+    WithdrawTransaction,
+)
 from typing_extensions import (
     Self,
 )
@@ -12,14 +20,6 @@ from backend.libs.networks.rest import (
 )
 from backend.libs.rabbit import (
     RabbitAdapter,
-)
-from backend.types import (
-    BankTransaction,
-    Block,
-    BlockTransaction,
-    HeightTransaction,
-    PrivateTransaction,
-    WithdrawTransaction,
 )
 
 BLOCK_NOT_FOUND_STATUS_CODE = 444

@@ -1,3 +1,18 @@
+from backend.types import (
+    Block,
+    BlockchainAdapterInterface,
+    BlockTransaction,
+    HeightTransaction,
+    TimedTransaction,
+    Wallet,
+)
+from backend.types.exceptions import (
+    BlockNotFoundError,
+    InvalidAddress,
+    NetworkError,
+    PriceNotFoundError,
+    UnsupportedTokenError,
+)
 from tronpy import (
     Tron as TronPy,
 )
@@ -31,21 +46,6 @@ from backend.libs.networks.http import (
 )
 from backend.libs.networks.rest import (
     Rest,
-)
-from backend.types import (
-    Block,
-    BlockchainAdapterInterface,
-    BlockTransaction,
-    HeightTransaction,
-    TimedTransaction,
-    Wallet,
-)
-from backend.types.exceptions import (
-    BlockNotFoundError,
-    InvalidAddress,
-    NetworkError,
-    PriceNotFoundError,
-    UnsupportedTokenError,
 )
 
 CONTRACT_ADDRESSES: dict = {"USDTTRC20": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"}

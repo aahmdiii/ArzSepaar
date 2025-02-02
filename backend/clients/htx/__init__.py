@@ -11,7 +11,9 @@ from backend.libs.networks.http import (
 from backend.libs.networks.rest import (
     Rest,
 )
-from backend.libs.rabbit import RabbitAdapter
+from backend.libs.rabbit import (
+    RabbitAdapter,
+)
 
 
 class TransactionNotFoundError(Exception):
@@ -68,7 +70,7 @@ class HTXClient:
         coin_code: str,
         tx_hash: str,
     ) -> dict:
-        url = f"/deposit/"
+        url = "/deposit/"
         params = {
             "currency": coin_code,
             "tx_hash": tx_hash,

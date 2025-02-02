@@ -1,10 +1,10 @@
+from backend.libs import (
+    cipher,
+)
 from typing_extensions import (
     Self,
 )
 
-from backend.libs import (
-    cipher,
-)
 from backend.srvs.gateway.core.management.commands._shared import (
     DecryptEncryptCommand,
 )

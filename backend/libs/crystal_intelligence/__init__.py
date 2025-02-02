@@ -1,3 +1,6 @@
+from backend.types import (
+    TransactionType,
+)
 from requests.exceptions import (
     ConnectionError,
 )
@@ -10,9 +13,6 @@ from backend.libs.networks.http import (
 )
 from backend.libs.networks.rest import (
     Rest,
-)
-from backend.types import (
-    TransactionType,
 )
 
 

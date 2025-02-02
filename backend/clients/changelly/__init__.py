@@ -6,8 +6,13 @@ from typing_extensions import (
 )
 
 from backend.libs.changelly import (
+    CurrencyType,
+    PaymentMethod,
+    ProviderCode,
     SupportedFlow,
-    CurrencyType, ProviderCode, PaymentMethod,
+)
+from backend.libs.log import (
+    log,
 )
 from backend.libs.networks.http import (
     HTTPError,
@@ -15,7 +20,6 @@ from backend.libs.networks.http import (
 from backend.libs.networks.rest import (
     Rest,
 )
-from backend.libs.log import log
 
 
 class TransactionNotFoundError(Exception):

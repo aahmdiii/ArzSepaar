@@ -1,26 +1,31 @@
 import base64
-from datetime import (
-    datetime,
-    UTC as UTC_TIMEZONE,
-)
-from urllib.parse import (
-    urlparse,
-    quote,
-)
 import hashlib
 import hmac
+from datetime import (
+    UTC as UTC_TIMEZONE,
+    datetime,
+)
+from urllib.parse import (
+    quote,
+    urlparse,
+)
+
+from backend.types import (
+    HTXOrderType,
+)
 from typing_extensions import (
     Self,
 )
 
+from backend.libs.log import (
+    log,
+)
 from backend.libs.networks.http import (
     HTTPError,
 )
 from backend.libs.networks.rest import (
     Rest,
 )
-from backend.types import HTXOrderType
-from backend.libs.log import log
 
 
 class HTXConnectionError(Exception):
@@ -63,7 +68,13 @@ class HTXAdapter:
 
         self.rest = Rest(base_url=api_url, proxy=proxy)
 
-    def _create_signature(self, method: str, endpoint: str, time: str, query_params: dict = {}) -> str:
+    def _create_signature(
+        self,
+        method: str,
+        endpoint: str,
+        time: str,
+        query_params: dict = {},
+    ) -> str:
         host = urlparse(self.api_url).hostname
 
         params = self.params.copy()
@@ -74,16 +85,18 @@ class HTXAdapter:
         }
 
         keys = sorted(params.keys())
-        query_str = '&'.join(['%s=%s' % (key, quote(params[key], safe='')) for key in keys])
+        query_str = "&".join(
+            ["{}={}".format(key, quote(params[key], safe="")) for key in keys],
+        )
 
         log.info(f"htx payload: {query_str}")
 
-        payload = '%s\n%s\n%s\n%s' % (method, host, endpoint, query_str)
-        encoded_payload = payload.encode('utf-8')
+        payload = f"{method}\n{host}\n{endpoint}\n{query_str}"
+        encoded_payload = payload.encode("utf-8")
 
         log.info(f"htx payload: {encoded_payload}")
 
-        secret_key = self.api_secret.encode('utf-8')
+        secret_key = self.api_secret.encode("utf-8")
         dig = hmac.new(
             secret_key,
             msg=encoded_payload,
@@ -96,7 +109,7 @@ class HTXAdapter:
 
     def account(self) -> dict:
         endpoint = "/v1/account/accounts"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         signature = self._create_signature(
             "GET",
@@ -126,7 +139,7 @@ class HTXAdapter:
 
     def balance(self, account_id) -> dict:
         endpoint = f"/v1/account/accounts/{account_id}/balance"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         signature = self._create_signature(
             "GET",
@@ -164,8 +177,8 @@ class HTXAdapter:
         return {"balances": currencies}
 
     def currency_info(self, currency: str, network_token: str) -> dict:
-        endpoint = f"/v2/reference/currencies"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        endpoint = "/v2/reference/currencies"
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         query_params = {
             "currency": currency,
@@ -244,7 +257,7 @@ class HTXAdapter:
         client_order_id: str,
     ) -> dict:
         endpoint = "/v1/order/orders/place"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         signature = self._create_signature(
             "POST",
@@ -285,7 +298,7 @@ class HTXAdapter:
 
     def get_order(self, client_order_id: str) -> dict:
         endpoint = "/v1/order/orders/getClientOrder"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         query_params = {"clientOrderId": client_order_id}
 
@@ -328,8 +341,8 @@ class HTXAdapter:
         }
 
     def get_withdrawal(self, client_order_id: str) -> dict:
-        endpoint = f"/v1/query/withdraw/client-order-id"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        endpoint = "/v1/query/withdraw/client-order-id"
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         query_params = {"clientOrderId": client_order_id}
 
@@ -387,10 +400,9 @@ class HTXAdapter:
         amount: float,
         network_token: str,
         client_order_id: str,
-
     ) -> dict | None:
         endpoint = "/v1/dw/withdraw/api/create"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         signature = self._create_signature(
             "POST",
@@ -440,7 +452,7 @@ class HTXAdapter:
 
     def get_deposit_address(self, currency: str, network: str) -> dict | None:
         endpoint = "/v2/account/deposit/address"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         query_params = {"currency": currency}
 
@@ -490,7 +502,7 @@ class HTXAdapter:
 
     def get_deposit(self, currency: str, tx_hash: str) -> dict | None:
         endpoint = "/v1/query/deposit-withdraw"
-        now = datetime.now(UTC_TIMEZONE).strftime('%Y-%m-%dT%H:%M:%S')
+        now = datetime.now(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%S")
 
         query_params = {
             "type": "deposit",

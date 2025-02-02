@@ -1,5 +1,8 @@
 import decimal
 
+from backend.libs.changelly import (
+    SupportedFlow,
+)
 from django.db import (
     transaction as db_transaction,
 )
@@ -36,14 +39,14 @@ from typing_extensions import (
     Self,
 )
 
-from backend.libs.changelly import SupportedFlow
-from backend.srvs.gateway.core.changelly import changelly
+from backend.srvs.gateway.core.changelly import (
+    changelly,
+)
 from backend.srvs.gateway.core.exceptions import (
     CurrencyDoesNotExist,
     DuplicateSubscriptionCustomerException,
     InvalidAddress,
     InvalidCountryError,
-    InvalidShopWalletForWithdrawalError,
     InvalidStateError,
     SelfUserNotAllowed,
     StateIsRequiredError,
@@ -51,10 +54,10 @@ from backend.srvs.gateway.core.exceptions import (
     UserDoesNotExist,
 )
 from backend.srvs.gateway.core.models import (
-    address_validator,
     Conversion,
     Currency,
     DonationLink,
+    FiatPayment,
     Hook,
     Invoice,
     MassWithdrawal,
@@ -71,7 +74,8 @@ from backend.srvs.gateway.core.models import (
     Subscription,
     SubscriptionCustomer,
     User,
-    Withdrawal, FiatPayment,
+    Withdrawal,
+    address_validator,
 )
 from backend.srvs.gateway.core.serializers import (
     BaseSerializer,
@@ -81,8 +85,8 @@ from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     FIX_FIAT_PAYMENT_DESTINATION_CURRENCY,
     PRICE_MAX_DIGITS,
-    SHOP_NAME_REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
+    SHOP_NAME_REGEX_VALIDATOR_STRING,
 )
 
 
@@ -113,7 +117,7 @@ class ShopTokenSerializer(ModelSerializer):
 
 class ShopSerializer(BaseSerializer):
     owner = HiddenField(default=CurrentUserDefault())
-    name: RegexField = RegexField(SHOP_NAME_REGEX_VALIDATOR_STRING, required=False,)
+    name: RegexField = RegexField(SHOP_NAME_REGEX_VALIDATOR_STRING, required=False)
     active: BooleanField = BooleanField(required=False)
     webhook_url: URLField = URLField(max_length=500, required=False)
     auto_convert_currency_name = CharField(
@@ -424,7 +428,9 @@ class PaymentSerializer(BasePaymentSerializer):
         normalize_output=True,
     )
     invoice_coin_code = ReadOnlyField(source="invoice_coin_code_")
-    invoice_network_token_standard = ReadOnlyField(source="invoice_network_token_standard_")
+    invoice_network_token_standard = ReadOnlyField(
+        source="invoice_network_token_standard_",
+    )
     invoice_coin_is_native = ReadOnlyField(source="invoice_coin_is_native_")
     received_amount: DecimalField = DecimalField(
         source="standard_received_amount_",
@@ -527,14 +533,23 @@ class FiatPaymentSerializer(ModelSerializer):
     )
     destination_currency_name = ReadOnlyField(source="destination_currency_name_")
     destination_network_name = ReadOnlyField(source="destination_network_")
-    destination_network_token_standard = ReadOnlyField(source="destination_network_token_standard_")
-    destination_coin_is_native = BooleanField(source="destination_coin_is_native_", read_only=True)
+    destination_network_token_standard = ReadOnlyField(
+        source="destination_network_token_standard_",
+    )
+    destination_coin_is_native = BooleanField(
+        source="destination_coin_is_native_",
+        read_only=True,
+    )
     destination_coin_code = ReadOnlyField(source="destination_coin_code_")
     fixed_rate: BooleanField = BooleanField(default=True)
     fee_paid_by_user: BooleanField = BooleanField(default=None)
     commission_paid_by_user: BooleanField = BooleanField(default=None)
     order_id: CharField = CharField(default=None, allow_null=True, allow_blank=True)
-    order_description: CharField = CharField(default=None, allow_null=True, allow_blank=True)
+    order_description: CharField = CharField(
+        default=None,
+        allow_null=True,
+        allow_blank=True,
+    )
     reference: CharField = CharField(read_only=True)
     status: CharField = CharField(read_only=True)
     rate: DecimalField = DecimalField(
@@ -613,13 +628,13 @@ class FiatPaymentSerializer(ModelSerializer):
             "outcome_amount",
         ]
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-    
+
         if FIX_FIAT_PAYMENT_DESTINATION_CURRENCY:
             self.fields["destination_currency"] = CharField(
                 read_only=True,
-                source='destination_currency.name',
+                source="destination_currency.name",
             )
 
     @staticmethod
@@ -672,24 +687,29 @@ class FiatPaymentSerializer(ModelSerializer):
         except Currency.DoesNotExist:
             raise CurrencyDoesNotExist
 
-        destination_currency_data: dict = validated_data.pop("destination_currency", None)
+        destination_currency_data: dict = validated_data.pop(
+            "destination_currency",
+            None,
+        )
         if destination_currency_data:
             destination_currency_name: str = destination_currency_data.pop("name")
 
             try:
-                destination_currency: Currency = Currency.objects.get(name=destination_currency_name)
+                destination_currency: Currency = Currency.objects.get(
+                    name=destination_currency_name,
+                )
             except Currency.DoesNotExist:
                 raise CurrencyDoesNotExist
             else:
                 validated_data["destination_currency"] = destination_currency
 
         validated_data["currency"] = currency
-        validated_data["preliminary_transaction"] = (
-            PreliminaryTransaction.objects.create(
-                shop=Shop.objects.get(
-                    id=self.context["view"].kwargs["shop_pk"],
-                ),
-            )
+        validated_data[
+            "preliminary_transaction"
+        ] = PreliminaryTransaction.objects.create(
+            shop=Shop.objects.get(
+                id=self.context["view"].kwargs["shop_pk"],
+            ),
         )
 
         amount = validated_data.pop("standard_amount")
