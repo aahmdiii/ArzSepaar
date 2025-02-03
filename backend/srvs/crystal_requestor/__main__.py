@@ -30,6 +30,8 @@ from backend.srvs.crystal_requestor.settings import (
     MAX_KYT_RETRY,
     RABBIT_URL,
 )
+import nest_asyncio
+nest_asyncio.apply()
 
 async_gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,

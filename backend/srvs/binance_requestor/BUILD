@@ -2,6 +2,7 @@ python_sources(
     name="lib",
     dependencies=[
         "//:poetry#environs",
+        "//:poetry#nest-asyncio",
         "backend/types",
         "backend/clients/binance",
         "backend/libs/rabbit",

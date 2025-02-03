@@ -31,6 +31,8 @@ from backend.srvs.blockchain_requestor.settings import (
     HOTWALLET_PRIVATE_KEY,
     RABBIT_URL,
 )
+import nest_asyncio
+nest_asyncio.apply()
 
 gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,

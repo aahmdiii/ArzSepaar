@@ -26,6 +26,8 @@ from backend.srvs.hooker.settings import (
     QUEUE,
     RABBIT_URL,
 )
+import nest_asyncio
+nest_asyncio.apply()
 
 client = HttpClient(
     headers={
@@ -80,7 +82,7 @@ async def hooker(hook: dict):
             )
             sleep(5)
 
-    await gateway.create_hook(
+    gateway.create_hook(
         details={
             "shop": hook["shop"],
             "webhook_url": hook["url"],

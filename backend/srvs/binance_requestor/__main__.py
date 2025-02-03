@@ -30,6 +30,8 @@ from backend.srvs.binance_requestor.settings import (
     VERIFY_DELAY,
     WITHDRAW_DELAY,
 )
+import nest_asyncio
+nest_asyncio.apply()
 
 gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
