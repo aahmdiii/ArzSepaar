@@ -1,3 +1,5 @@
+import asyncio
+
 from requests.exceptions import (
     ConnectionError,
 )
@@ -147,8 +149,9 @@ class AsyncHTXClient:
             url=rabbit_url,
             queue=queue,
         )
+        self._loop = asyncio.new_event_loop()
 
-    async def convert(
+    def convert(
         self: Self,
         client_order_id: str,
         origin_coin_code: str,
@@ -161,15 +164,16 @@ class AsyncHTXClient:
             "destination_coin_code": destination_coin_code,
             "amount": amount,
         }
-
-        await self.rabbit.publish(
-            {
-                "function": "convert",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "convert",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def withdraw_and_update_conversion(
+    def withdraw_and_update_conversion(
         self: Self,
         client_order_id: str,
         conversion_id: str,
@@ -186,15 +190,16 @@ class AsyncHTXClient:
             "client_order_id": client_order_id,
             "conversion_id": conversion_id,
         }
-
-        await self.rabbit.publish(
-            {
-                "function": "withdraw_and_update_conversion",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "withdraw_and_update_conversion",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def post_withdrawal(
+    def post_withdrawal(
         self: Self,
         withdraw_order_id: str,
         coin: str,
@@ -209,15 +214,16 @@ class AsyncHTXClient:
             "address": address,
             "withdraw_order_id": withdraw_order_id,
         }
-
-        await self.rabbit.publish(
-            {
-                "function": "post_withdrawal",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "post_withdrawal",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def verify_withdraw(
+    def verify_withdraw(
         self: Self,
         client_order_id: str,
         conversion_id: str,
@@ -226,9 +232,11 @@ class AsyncHTXClient:
             "client_order_id": client_order_id,
             "conversion_id": conversion_id,
         }
-        await self.rabbit.publish(
-            {
-                "function": "verify_withdraw",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "verify_withdraw",
+                    "payload": payload,
+                },
+            ),
         )

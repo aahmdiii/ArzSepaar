@@ -76,11 +76,11 @@ async def callback(request: Request):
                 }
 
                 if transaction["receiver"] == BANK_ADDRESS:
-                    await gateway.create_reclaim(
+                    gateway.create_reclaim(
                         transaction=new_transaction,
                     )
                 else:
-                    await gateway.create_collect_and_reclaim(
+                    gateway.create_collect_and_reclaim(
                         transaction=new_transaction,
                     )
 
@@ -102,7 +102,7 @@ async def callback(request: Request):
                     "conversion_id": data["conversion_id"],
                 }
 
-                await gateway.create_collect_and_convert_and_reclaim(
+                gateway.create_collect_and_convert_and_reclaim(
                     transaction=new_transaction,
                 )
                 log.info(f"HTX transaction has been send {result['tx_hash']}")
@@ -129,7 +129,7 @@ async def callback(request: Request):
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
-                await gateway.create_delegate_and_collect(
+                gateway.create_delegate_and_collect(
                     transaction=new_transaction,
                 )
 
@@ -152,7 +152,7 @@ async def callback(request: Request):
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
-                await gateway.create_delegate_and_collect(
+                gateway.create_delegate_and_collect(
                     transaction=new_transaction,
                 )
 
@@ -175,7 +175,7 @@ async def callback(request: Request):
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
                 }
-                await gateway.create_reclaim(
+                gateway.create_reclaim(
                     transaction=new_transaction,
                 )
 
@@ -194,9 +194,9 @@ async def callback(request: Request):
                 }
                 try:
                     result = send_transaction(blockchain, transaction)
-                    await gateway.mark_withdrawal_pending(details=details)
+                    gateway.mark_withdrawal_pending(details=details)
                 except Exception:
-                    await gateway.mark_withdrawal_failed(details=details)
+                    gateway.mark_withdrawal_failed(details=details)
 
                 if result is not None:
                     tx_hash = result["tx_hash"]
@@ -208,7 +208,7 @@ async def callback(request: Request):
                             "withdrawal_id": withdrawal_id,
                             "transaction_hash": tx_hash,
                         }
-                        await gateway.update_withdrawal_tx_hash(details)
+                        gateway.update_withdrawal_tx_hash(details)
                     except Exception:
                         log.error(
                             f"Error in save tx hash - withdraw id:"
@@ -248,7 +248,7 @@ async def callback(request: Request):
                             "conversion_id": conversion_id,
                         }
 
-                        await gateway.create_conversion_transfer_and_convert(
+                        gateway.create_conversion_transfer_and_convert(
                             transaction=new_transaction,
                         )
                         log.info(

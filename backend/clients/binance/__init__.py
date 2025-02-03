@@ -1,3 +1,5 @@
+import asyncio
+
 from requests.exceptions import (
     ConnectionError,
 )
@@ -161,8 +163,9 @@ class AsyncBinanceClient:
             url=rabbit_url,
             queue=queue,
         )
+        self._loop = asyncio.new_event_loop()
 
-    async def post_withdrawal(
+    def post_withdrawal(
         self: Self,
         withdraw_order_id: str,
         coin: str,
@@ -177,15 +180,16 @@ class AsyncBinanceClient:
             "address": address,
             "withdraw_order_id": withdraw_order_id,
         }
-
-        await self.rabbit.publish(
-            {
-                "function": "post_withdrawal",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "post_withdrawal",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def withdraw_and_update_conversion(
+    def withdraw_and_update_conversion(
         self: Self,
         conversion_id: str,
         coin_code: str,
@@ -200,15 +204,16 @@ class AsyncBinanceClient:
             "address": address,
             "conversion_id": conversion_id,
         }
-
-        await self.rabbit.publish(
-            {
-                "function": "withdraw_and_update_conversion",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "withdraw_and_update_conversion",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def buy(
+    def buy(
         self: Self,
         transaction_request_id: str,
         origin_coin_code: str,
@@ -222,15 +227,16 @@ class AsyncBinanceClient:
             "amount": amount,
             "is_quote": is_quote,
         }
-
-        await self.rabbit.publish(
-            {
-                "function": "buy",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "buy",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def convert(
+    def convert(
         self: Self,
         conversion_id: str,
         origin_coin_code: str,
@@ -243,26 +249,29 @@ class AsyncBinanceClient:
             "destination_coin_code": destination_coin_code,
             "amount": amount,
         }
-
-        await self.rabbit.publish(
-            {
-                "function": "convert",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "convert",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def verify_withdraw(self: Self, withdraw_order_id: str) -> None:
+    def verify_withdraw(self: Self, withdraw_order_id: str) -> None:
         payload = {
             "withdraw_order_id": withdraw_order_id,
         }
-        await self.rabbit.publish(
-            {
-                "function": "verify_withdraw",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "verify_withdraw",
+                    "payload": payload,
+                },
+            ),
         )
 
-    async def bank_deposit_verify_withdraw(
+    def bank_deposit_verify_withdraw(
         self: Self,
         bank_deposit_id: str,
         withdraw_order_id: str,
@@ -271,9 +280,11 @@ class AsyncBinanceClient:
             "withdraw_order_id": withdraw_order_id,
             "bank_deposit_id": bank_deposit_id,
         }
-        await self.rabbit.publish(
-            {
-                "function": "bank_deposit_verify_withdraw",
-                "payload": payload,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "function": "bank_deposit_verify_withdraw",
+                    "payload": payload,
+                },
+            ),
         )

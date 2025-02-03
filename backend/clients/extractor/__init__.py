@@ -1,3 +1,5 @@
+import asyncio
+
 from backend.types import (
     ActiveWallet,
     Block,
@@ -17,15 +19,18 @@ class AsyncExtractorClient:
             url=rabbit_url,
             queue=queue,
         )
+        self._loop = asyncio.new_event_loop()
 
-    async def public_active_wallet(
+    def public_active_wallet(
         self: Self,
         block: Block,
         active_wallets: list[ActiveWallet],
     ) -> None:
-        await self.rabbit.publish(
-            {
-                "block": block,
-                "active_wallets": active_wallets,
-            },
+        self._loop.run_until_complete(
+            self.rabbit.publish(
+                {
+                    "block": block,
+                    "active_wallets": active_wallets,
+                },
+            ),
         )

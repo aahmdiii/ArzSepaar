@@ -73,7 +73,7 @@ async def main():
                 },
             )
             log.info(f"Block {last_height} have been appended.")
-        await gateway.create_block(blocks)
+        gateway.create_block(blocks)
         redis.set(
             NETWORK,
             {

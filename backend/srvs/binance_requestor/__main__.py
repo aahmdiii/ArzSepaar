@@ -60,7 +60,7 @@ async def callback(request: Request):
             binance_withdraw_id = response["id"]
 
             try:
-                await gateway.bank_deposit_verify_withdraw(
+                gateway.bank_deposit_verify_withdraw(
                     details={
                         "bank_deposit_id": withdrawal["withdraw_order_id"],
                         "binance_withdraw_id": binance_withdraw_id,
@@ -91,7 +91,7 @@ async def callback(request: Request):
             # while adding request to gateway queue won't result in buying
             # the coin for several times in binance
             try:
-                await gateway.bank_deposit_binance_withdraw(
+                gateway.bank_deposit_binance_withdraw(
                     details={
                         "bank_deposit_id": order["transaction_request_id"],
                         "amount": bought_amount,
@@ -199,7 +199,7 @@ async def callback(request: Request):
                 "fee": result["transactionFee"],
                 "bank_deposit_id": payload["bank_deposit_id"],
             }
-            await gateway.create_bank_deposit_withdraw_transaction(transaction)
+            gateway.create_bank_deposit_withdraw_transaction(transaction)
             log.info(f"send to queue for create_binance_withdraw {transaction}")
 
 

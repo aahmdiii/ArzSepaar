@@ -50,7 +50,7 @@ async def callback(request):
                 transaction["payment"] = wallet["payment"]
                 transaction["height"] = block.height
                 transaction["time"] = block.time
-                await async_gateway.create_deposit(
+                async_gateway.create_deposit(
                     transaction=transaction,
                 )
 
