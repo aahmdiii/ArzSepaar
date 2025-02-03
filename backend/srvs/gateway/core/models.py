@@ -3678,7 +3678,7 @@ class Payment(TransactionRequest):
                 "private_key": self.wallet.private_key,
                 "conversion_id": str(conversion.pk),
             }
-            self.async_blockchain_client.send_binance_transaction(
+            self.async_blockchain_client.send_htx_transaction(
                 transaction,
             )
 
