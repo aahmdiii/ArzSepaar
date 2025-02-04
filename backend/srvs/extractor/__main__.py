@@ -1,5 +1,3 @@
-import asyncio
-
 from backend.clients.blockchain import (
     BlockchainClient,
 )
@@ -31,7 +29,7 @@ rabbit = RabbitAdapter(
 )
 
 
-async def callback(request):
+def callback(request):
     wallets = request["active_wallets"]
     height = request["block"]["height"]
 
@@ -50,13 +48,13 @@ async def callback(request):
                 transaction["payment"] = wallet["payment"]
                 transaction["height"] = block.height
                 transaction["time"] = block.time
-                await async_gateway.create_deposit(
+                async_gateway.create_deposit(
                     transaction=transaction,
                 )
 
 
 def main():
-    asyncio.run(rabbit.consume(callback=callback))
+    rabbit.consume(callback=callback)
 
 
 if __name__ == "__main__":

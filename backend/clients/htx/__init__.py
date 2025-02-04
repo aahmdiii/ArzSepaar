@@ -148,7 +148,7 @@ class AsyncHTXClient:
             queue=queue,
         )
 
-    async def convert(
+    def convert(
         self: Self,
         client_order_id: str,
         origin_coin_code: str,
@@ -162,14 +162,14 @@ class AsyncHTXClient:
             "amount": amount,
         }
 
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "convert",
                 "payload": payload,
             },
         )
 
-    async def withdraw_and_update_conversion(
+    def withdraw_and_update_conversion(
         self: Self,
         client_order_id: str,
         conversion_id: str,
@@ -187,14 +187,14 @@ class AsyncHTXClient:
             "conversion_id": conversion_id,
         }
 
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "withdraw_and_update_conversion",
                 "payload": payload,
             },
         )
 
-    async def post_withdrawal(
+    def post_withdrawal(
         self: Self,
         withdraw_order_id: str,
         coin: str,
@@ -210,23 +210,19 @@ class AsyncHTXClient:
             "withdraw_order_id": withdraw_order_id,
         }
 
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "post_withdrawal",
                 "payload": payload,
             },
         )
 
-    async def verify_withdraw(
-        self: Self,
-        client_order_id: str,
-        conversion_id: str,
-    ) -> None:
+    def verify_withdraw(self: Self, client_order_id: str, conversion_id: str) -> None:
         payload = {
             "client_order_id": client_order_id,
             "conversion_id": conversion_id,
         }
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "verify_withdraw",
                 "payload": payload,

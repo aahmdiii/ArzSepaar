@@ -55,7 +55,6 @@ brotli = "^1.1.0"
 tonsdk = "^1.0.14"
 django-ratelimit = "^4.1.0"
 pytoniq = "^0.1.40"
-aio-pika = "^9.5.4"
 
 [tool.poetry.group.dev.dependencies]
 django-stubs = "^1.16.0"

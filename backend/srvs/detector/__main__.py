@@ -1,5 +1,4 @@
-import asyncio
-from asyncio import (
+from time import (
     sleep,
 )
 
@@ -36,7 +35,7 @@ gateway = AsyncGatewayClient(
 redis = RedisAdapter(REDIS_URL)
 
 
-async def main():
+def main():
     last = redis.get(NETWORK)
 
     last_height = 0
@@ -45,7 +44,7 @@ async def main():
         last_height = last["last_height"]
         last_time = last["last_time"]
     while True:
-        await sleep(INTERVAL)
+        sleep(INTERVAL)
         try:
             block_info = blockchain.get_simple_block()
         except BlockNotFoundError:
@@ -73,7 +72,7 @@ async def main():
                 },
             )
             log.info(f"Block {last_height} have been appended.")
-        await gateway.create_block(blocks)
+        gateway.create_block(blocks)
         redis.set(
             NETWORK,
             {
@@ -86,4 +85,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

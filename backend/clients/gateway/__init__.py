@@ -339,129 +339,129 @@ class AsyncGatewayClient:
             queue=queue,
         )
 
-    async def create_deposit(
+    def create_deposit(
         self: Self,
         transaction: HeightTransaction,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "create_deposit",
                 "payload": transaction,
             },
         )
 
-    async def create_collect_and_reclaim(
+    def create_collect_and_reclaim(
         self: Self,
         transaction: TimedTransaction,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "create_collect_and_reclaim",
                 "payload": transaction,
             },
         )
 
-    async def create_delegate_and_collect(
+    def create_delegate_and_collect(
         self: Self,
         transaction: TimedTransaction,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "create_delegate_and_collect",
                 "payload": transaction,
             },
         )
 
-    async def create_reclaim(self: Self, transaction: TimedTransaction) -> None:
-        await self.rabbit.publish(
+    def create_reclaim(self: Self, transaction: TimedTransaction) -> None:
+        self.rabbit.publish(
             {
                 "function": "create_reclaim",
                 "payload": transaction,
             },
         )
 
-    async def create_collect_and_convert_and_reclaim(
+    def create_collect_and_convert_and_reclaim(
         self: Self,
         transaction: dict,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "create_collect_and_convert_and_reclaim",
                 "payload": transaction,
             },
         )
 
-    async def create_conversion_transfer_and_convert(
+    def create_conversion_transfer_and_convert(
         self: Self,
         transaction: dict,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "create_conversion_transfer_and_convert",
                 "payload": transaction,
             },
         )
 
-    async def create_block(self: Self, block: [Block]) -> None:
-        await self.rabbit.publish(
+    def create_block(self: Self, block: [Block]) -> None:
+        self.rabbit.publish(
             {
                 "function": "create_block",
                 "payload": block,
             },
         )
 
-    async def bank_deposit_binance_withdraw(
+    def bank_deposit_binance_withdraw(
         self: Self,
         details: TransferAssetBankDeposit,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "bank_deposit_binance_withdraw",
                 "payload": details,
             },
         )
 
-    async def bank_deposit_verify_withdraw(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def bank_deposit_verify_withdraw(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "bank_deposit_verify_withdraw",
                 "payload": details,
             },
         )
 
-    async def update_withdrawal_tx_hash(
+    def update_withdrawal_tx_hash(
         self: Self,
         details: WithdrawalTxHash,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "update_withdrawal_tx_hash",
                 "payload": details,
             },
         )
 
-    async def mark_withdrawal_failed(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def mark_withdrawal_failed(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "mark_withdrawal_failed",
                 "payload": details,
             },
         )
 
-    async def mark_withdrawal_pending(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def mark_withdrawal_pending(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "mark_withdrawal_pending",
                 "payload": details,
             },
         )
 
-    async def update_convert_and_withdraw_from_htx(
+    def update_convert_and_withdraw_from_htx(
         self: Self,
         conversion_id: str,
         amount: float,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "update_convert_and_withdraw_from_htx",
                 "payload": {
@@ -471,12 +471,12 @@ class AsyncGatewayClient:
             },
         )
 
-    async def update_conversion_htx_withdraw_id_and_verify_withdraw(
+    def update_conversion_htx_withdraw_id_and_verify_withdraw(
         self: Self,
         htx_withdraw_id: str,
         conversion_id: str,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "update_conversion_htx_withdraw_id_and_verify_withdraw",
                 "payload": {
@@ -486,80 +486,80 @@ class AsyncGatewayClient:
             },
         )
 
-    async def create_htx_withdraw(self: Self, transaction: dict) -> None:
+    def create_htx_withdraw(self: Self, transaction: dict) -> None:
         payload = {
             "hash": transaction["hash"],
             "conversion_id": transaction["conversion_id"],
         }
 
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "create_htx_withdraw",
                 "payload": payload,
             },
         )
 
-    async def mark_conversion_failed(self, details: dict):
-        await self.rabbit.publish(
+    def mark_conversion_failed(self, details: dict):
+        self.rabbit.publish(
             {
                 "function": "mark_conversion_failed",
                 "payload": details,
             },
         )
 
-    async def mark_conversion_pending(self, details: dict):
-        await self.rabbit.publish(
+    def mark_conversion_pending(self, details: dict):
+        self.rabbit.publish(
             {
                 "function": "mark_conversion_pending",
                 "payload": details,
             },
         )
 
-    async def create_bank_deposit_withdraw_transaction(
+    def create_bank_deposit_withdraw_transaction(
         self: Self,
         transaction: dict,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "create_bank_deposit_withdraw_transaction",
                 "payload": transaction,
             },
         )
 
-    async def update_kyc_state(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def update_kyc_state(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "update_kyc_state",
                 "payload": details,
             },
         )
 
-    async def update_fiat_payment_status(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def update_fiat_payment_status(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "update_fiat_payment_status",
                 "payload": details,
             },
         )
 
-    async def update_user_chat_id(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def update_user_chat_id(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "update_user_chat_id",
                 "payload": details,
             },
         )
 
-    async def create_hook(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def create_hook(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "create_hook",
                 "payload": details,
             },
         )
 
-    async def update_transaction_kyt(self: Self, details: dict) -> None:
-        await self.rabbit.publish(
+    def update_transaction_kyt(self: Self, details: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "update_transaction_kyt",
                 "payload": details,

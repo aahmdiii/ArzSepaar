@@ -1,5 +1,4 @@
-import asyncio
-from asyncio import (
+from time import (
     sleep,
 )
 
@@ -40,13 +39,13 @@ rabbit = RabbitAdapter(
 )
 
 
-async def callback(request):
+def callback(request):
     match request["function"]:
         case "convert":
             payload = request["payload"]
 
             log.info(f"sleep {ORDER_DELAY} for convert")
-            await sleep(ORDER_DELAY)
+            sleep(ORDER_DELAY)
 
             try:
                 result = htx.convert(
@@ -61,7 +60,7 @@ async def callback(request):
 
             log.info(f"Coin successfully convert  {result['symbol']}")
 
-            await gateway.update_convert_and_withdraw_from_htx(
+            gateway.update_convert_and_withdraw_from_htx(
                 conversion_id=payload["client_order_id"],
                 amount=result["amount"],
             )
@@ -75,7 +74,7 @@ async def callback(request):
             log.info(
                 f"sleep {WITHDRAW_DELAY} for withdraw and update conversion",
             )
-            await sleep(WITHDRAW_DELAY)
+            sleep(WITHDRAW_DELAY)
 
             log.info(f"withdraw_and_update_conversion {payload}")
             result = htx.post_withdrawal(
@@ -88,7 +87,7 @@ async def callback(request):
 
             log.info(f"htx withdraw: {result}")
 
-            await gateway.update_conversion_htx_withdraw_id_and_verify_withdraw(
+            gateway.update_conversion_htx_withdraw_id_and_verify_withdraw(
                 htx_withdraw_id=result["withdrawal_id"],
                 conversion_id=payload["conversion_id"],
             )
@@ -99,7 +98,7 @@ async def callback(request):
             log.info(f"verify_withdraw {payload}")
 
             log.info(f"sleep {VERIFY_DELAY} for verify withdraw")
-            await sleep(VERIFY_DELAY)
+            sleep(VERIFY_DELAY)
 
             client_order_id = payload["client_order_id"]
             conversion_id = payload["conversion_id"]
@@ -120,7 +119,7 @@ async def callback(request):
                 if withdrawal_tx_hash is not None:
                     break
 
-                await sleep(VERIFY_DELAY)
+                sleep(VERIFY_DELAY)
 
             if withdrawal_tx_hash is None:
                 log.info(f"withdrawal is not confirmed yet: {client_order_id}")
@@ -130,12 +129,12 @@ async def callback(request):
                 "hash": withdrawal_tx_hash,
                 "conversion_id": conversion_id,
             }
-            await gateway.create_htx_withdraw(transaction)
+            gateway.create_htx_withdraw(transaction)
             log.info(f"send to queue for create_htx_withdraw {transaction}")
 
 
 def main():
-    asyncio.run(rabbit.consume(callback=callback))
+    rabbit.consume(callback=callback)
 
 
 if __name__ == "__main__":

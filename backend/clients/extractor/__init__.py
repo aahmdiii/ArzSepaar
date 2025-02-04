@@ -18,12 +18,12 @@ class AsyncExtractorClient:
             queue=queue,
         )
 
-    async def public_active_wallet(
+    def public_active_wallet(
         self: Self,
         block: Block,
         active_wallets: list[ActiveWallet],
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "block": block,
                 "active_wallets": active_wallets,

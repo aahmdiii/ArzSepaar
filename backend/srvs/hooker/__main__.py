@@ -1,4 +1,3 @@
-import asyncio
 import json
 from time import (
     sleep,
@@ -43,7 +42,7 @@ gateway = AsyncGatewayClient(
 )
 
 
-async def hooker(hook: dict):
+def hooker(hook: dict):
     status: int = -1
     payment = hook["payment"]
     data = json.dumps(payment)
@@ -80,7 +79,7 @@ async def hooker(hook: dict):
             )
             sleep(5)
 
-    await gateway.create_hook(
+    gateway.create_hook(
         details={
             "shop": hook["shop"],
             "webhook_url": hook["url"],
@@ -93,7 +92,7 @@ async def hooker(hook: dict):
 def main():
     log.info("hooker is dancing!")
 
-    asyncio.run(queue.consume(hooker))
+    queue.consume(hooker)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,3 @@
-import asyncio
-
 from backend.clients.gateway import (
     GatewayClient,
 )
@@ -34,7 +32,7 @@ rabbit = RabbitAdapter(
 )
 
 
-async def callback(request: Request):
+def callback(request: Request):
     # TODO: deposit with this transaction hash already exists
     transaction: HeightTransaction = request["payload"]
     match request["function"]:
@@ -244,7 +242,7 @@ async def callback(request: Request):
 
 
 def main():
-    asyncio.run(rabbit.consume(callback=callback))
+    rabbit.consume(callback=callback)
 
 
 if __name__ == "__main__":

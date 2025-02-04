@@ -120,59 +120,59 @@ class AsyncBlockchainClient:
             queue=queue,
         )
 
-    async def send_transaction(self: Self, transaction: PrivateTransaction) -> None:
-        await self.rabbit.publish(
+    def send_transaction(self: Self, transaction: PrivateTransaction) -> None:
+        self.rabbit.publish(
             {
                 "function": "send_transaction",
                 "payload": transaction,
             },
         )
 
-    async def send_htx_transaction(self: Self, transaction: dict) -> None:
-        await self.rabbit.publish(
+    def send_htx_transaction(self: Self, transaction: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "send_htx_transaction",
                 "payload": transaction,
             },
         )
 
-    async def send_bank_transaction(self: Self, transaction: BankTransaction) -> None:
-        await self.rabbit.publish(
+    def send_bank_transaction(self: Self, transaction: BankTransaction) -> None:
+        self.rabbit.publish(
             {
                 "function": "send_bank_transaction",
                 "payload": transaction,
             },
         )
 
-    async def send_withdraw_transaction(
+    def send_withdraw_transaction(
         self: Self,
         transaction: WithdrawTransaction,
     ) -> None:
-        await self.rabbit.publish(
+        self.rabbit.publish(
             {
                 "function": "send_withdraw_transaction",
                 "payload": transaction,
             },
         )
 
-    async def send_conversion_transaction(self: Self, transaction: dict) -> None:
-        await self.rabbit.publish(
+    def send_conversion_transaction(self: Self, transaction: dict) -> None:
+        self.rabbit.publish(
             {
                 "function": "send_conversion_transaction",
                 "payload": transaction,
             },
         )
 
-    async def delegate(self: Self, transaction: BankTransaction) -> None:
-        await self.rabbit.publish(
+    def delegate(self: Self, transaction: BankTransaction) -> None:
+        self.rabbit.publish(
             {
                 "function": "send_bank_delegate",
                 "payload": transaction,
             },
         )
 
-    async def undelegate(self: Self, transaction: BankTransaction) -> None:
-        await self.rabbit.publish(
+    def undelegate(self: Self, transaction: BankTransaction) -> None:
+        self.rabbit.publish(
             {
                 "function": "send_bank_undelegate",
                 "payload": transaction,
