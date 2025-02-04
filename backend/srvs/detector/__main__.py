@@ -27,8 +27,6 @@ from backend.srvs.detector.settings import (
     REDIS_EXPIRE_TIME,
     REDIS_URL,
 )
-import nest_asyncio
-nest_asyncio.apply()
 
 blockchain = BlockchainClient(api_url=BLOCKCHAIN_API_URL)
 gateway = AsyncGatewayClient(

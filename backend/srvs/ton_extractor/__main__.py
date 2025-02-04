@@ -19,8 +19,6 @@ from backend.srvs.ton_extractor.settings import (
     RABBIT_URL,
     WALLET_QUEUE,
 )
-import nest_asyncio
-nest_asyncio.apply()
 
 CONTRACT_ADDRESSES: dict = {
     "USDTTEP74": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",

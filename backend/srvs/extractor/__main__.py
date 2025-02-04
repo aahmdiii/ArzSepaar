@@ -19,8 +19,6 @@ from backend.srvs.extractor.settings import (
     RABBIT_URL,
     WALLET_QUEUE,
 )
-import nest_asyncio
-nest_asyncio.apply()
 
 async_gateway = AsyncGatewayClient(
     rabbit_url=RABBIT_URL,
