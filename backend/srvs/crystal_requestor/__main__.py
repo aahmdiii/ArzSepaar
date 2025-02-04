@@ -65,7 +65,7 @@ async def decide_payment_next_step_by_status(
             "kyt_status": kyt_status,
             "kyt_riskscore": riskscore,
         }
-        async_gateway.update_transaction_kyt(tx)
+        await async_gateway.update_transaction_kyt(tx)
 
         log.info(
             f"KYT has been done and status was '{kyt_status}',"
@@ -87,12 +87,12 @@ async def decide_payment_next_step_by_status(
                 "kyt_status": kyt_status,
                 "kyt_riskscore": riskscore,
             }
-            async_gateway.update_transaction_kyt(tx)
+            await async_gateway.update_transaction_kyt(tx)
             return
 
         transaction["retried_num"] = num_of_retries
 
-        async_crystal.get_transaction(transaction)
+        await async_crystal.get_transaction(transaction)
 
         log.warning(
             f"KYT is still pending and status is '{kyt_status}',"

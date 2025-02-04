@@ -64,7 +64,7 @@ async def callback(request):
                 log.info(f"found transaction ({transaction['hash']})")
 
                 transaction["payment"] = wallet["payment"]
-                async_gateway.create_deposit(
+                await async_gateway.create_deposit(
                     transaction=transaction,
                 )
 

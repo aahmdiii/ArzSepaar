@@ -61,7 +61,7 @@ async def callback(request):
 
             log.info(f"Coin successfully convert  {result['symbol']}")
 
-            gateway.update_convert_and_withdraw_from_htx(
+            await gateway.update_convert_and_withdraw_from_htx(
                 conversion_id=payload["client_order_id"],
                 amount=result["amount"],
             )
@@ -88,7 +88,7 @@ async def callback(request):
 
             log.info(f"htx withdraw: {result}")
 
-            gateway.update_conversion_htx_withdraw_id_and_verify_withdraw(
+            await gateway.update_conversion_htx_withdraw_id_and_verify_withdraw(
                 htx_withdraw_id=result["withdrawal_id"],
                 conversion_id=payload["conversion_id"],
             )
@@ -130,7 +130,7 @@ async def callback(request):
                 "hash": withdrawal_tx_hash,
                 "conversion_id": conversion_id,
             }
-            gateway.create_htx_withdraw(transaction)
+            await gateway.create_htx_withdraw(transaction)
             log.info(f"send to queue for create_htx_withdraw {transaction}")
 
 

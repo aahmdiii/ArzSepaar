@@ -1,5 +1,3 @@
-import asyncio
-
 from backend.types import (
     CrystalTransaction,
     TransactionType,
@@ -78,24 +76,19 @@ class AsyncCrystalIntelligenceClient:
             url=rabbit_url,
             queue=queue,
         )
-        self._loop = asyncio.new_event_loop()
 
-    def add_transaction(self: Self, transaction: CrystalTransaction) -> None:
-        self._loop.run_until_complete(
-            self.rabbit.publish(
-                {
-                    "function": "add_transaction",
-                    "payload": transaction,
-                },
-            ),
+    async def add_transaction(self: Self, transaction: CrystalTransaction) -> None:
+        await self.rabbit.publish(
+            {
+                "function": "add_transaction",
+                "payload": transaction,
+            },
         )
 
-    def get_transaction(self: Self, transaction: CrystalTransaction) -> None:
-        self._loop.run_until_complete(
-            self.rabbit.publish(
-                {
-                    "function": "get_transaction",
-                    "payload": transaction,
-                },
-            ),
+    async def get_transaction(self: Self, transaction: CrystalTransaction) -> None:
+        await self.rabbit.publish(
+            {
+                "function": "get_transaction",
+                "payload": transaction,
+            },
         )
