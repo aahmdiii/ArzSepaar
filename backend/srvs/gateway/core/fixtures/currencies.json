@@ -238,6 +238,20 @@
     }
   },
   {
+    "model": "core.coin",
+    "pk": "f7fb80f2-bab2-49a5-b025-c7fc5bb9e999",
+    "fields": {
+      "created_at": "2024-03-11T06:25:28.310Z",
+      "modified_at": "2024-03-11T06:25:28.310Z",
+      "name": "Dai",
+      "code": "DAI",
+      "fluctuate": "0.00",
+      "decimals": 18,
+      "price": "10000000000",
+      "conversion_allowed_decimals": 0
+    }
+  },
+  {
     "model": "core.network",
     "pk": "0dd5a56d-90d6-4f96-8cd6-f131e896f2f9",
     "fields": {
@@ -838,6 +852,44 @@
         "Tron"
       ],
       "fee": "133959000",
+      "disable": false,
+      "popular": true,
+      "stable": true
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "ff6c805c-4711-4584-bed9-0e079e30cd99",
+    "fields": {
+      "created_at": "2025-02-06T06:25:28.355Z",
+      "modified_at": "2025-02-06T06:25:28.355Z",
+      "name": "DAIERC20",
+      "coin": [
+        "DAI"
+      ],
+      "network": [
+        "Ethereum"
+      ],
+      "fee": "2445291128922872",
+      "disable": false,
+      "popular": true,
+      "stable": true
+    }
+  },
+  {
+    "model": "core.currency",
+    "pk": "ff6c805c-4711-4584-bed9-0e079e30cd98",
+    "fields": {
+      "created_at": "2025-02-06T06:25:28.355Z",
+      "modified_at": "2025-02-06T06:25:28.355Z",
+      "name": "DAIBEP20",
+      "coin": [
+        "DAI"
+      ],
+      "network": [
+        "Binance Smart Chain"
+      ],
+      "fee": "103401000000000",
       "disable": false,
       "popular": true,
       "stable": true
