@@ -13,7 +13,7 @@ import xrp from '/assets/xrp.svg';
 import usdCoin from '/assets/usdc.svg';
 import zcash from '/assets/zec.svg';
 import ton from '/assets/toncoin.svg';
-
+import dai from '/assets/dai.svg';
 
 interface CoinInfo {
   color: string;
@@ -92,6 +92,10 @@ const currencyInfo: Record<string, CoinInfo> = {
   TON: {
     color: '#2675CA',
     img: ton,
+  },
+  DAIBEP20: {
+    color: '#E5AB24',
+    img: dai,
   },
   USDTTEP74: {
     color: '#2675CA',

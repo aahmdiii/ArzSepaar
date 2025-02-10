@@ -21,6 +21,7 @@ const Payments: FC = () => {
   const [invoiceField, setInvoiceField] = useState({
     amount: '',
     order_id: '',
+    success_url: '',
     order_description: '',
     currency: '',
     fixed_rate: false,
@@ -122,6 +123,18 @@ const Payments: FC = () => {
               value={invoiceField.order_id}
               onChange={(e) =>
                 updateCreateInvoiceField('order_id', e.target.value)
+              }
+            />
+          </Box>
+          <Typography variant="largeBold" mt="20px">
+            {t('Success redirect (optional)')}
+          </Typography>
+          <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
+            <TextField
+              placeholder={t('success redirect')}
+              value={invoiceField.success_url}
+              onChange={(e) =>
+                updateCreateInvoiceField('success_url', e.target.value)
               }
             />
           </Box>
