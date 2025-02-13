@@ -1789,6 +1789,8 @@ class Shop(BaseAbstractModel):
     stable_enabled: BooleanField = BooleanField(null=False, default=True)
     other_enabled: BooleanField = BooleanField(null=False, default=True)
     auto_withdraw: BooleanField = BooleanField(default=False)
+    success_url: URLField = URLField(null=True, blank=True)
+    cancel_url: URLField = URLField(null=True, blank=True)
 
     objects = ShopManager()
 
@@ -3863,9 +3865,13 @@ class Payment(TransactionRequest):
 
             if self.preliminary_transaction.success_url:
                 self.success_url = self.preliminary_transaction.success_url
+            elif self.preliminary_transaction.shop.success_url:
+                self.success_url = self.preliminary_transaction.shop.success_url
 
             if self.preliminary_transaction.cancel_url:
                 self.cancel_url = self.preliminary_transaction.cancel_url
+            elif self.preliminary_transaction.shop.cancel_url:
+                self.cancel_url = self.preliminary_transaction.shop.cancel_url
 
             if hasattr(self.preliminary_transaction, "donationlink"):
                 donation: DonationLink = self.preliminary_transaction.donationlink

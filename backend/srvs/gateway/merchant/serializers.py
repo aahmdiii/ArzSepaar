@@ -145,6 +145,8 @@ class ShopSerializer(BaseSerializer):
             "popular_enabled",
             "stable_enabled",
             "other_enabled",
+            "success_url",
+            "cancel_url",
         ]
 
     def get_membership(self: Self, obj: Shop) -> dict | None:
