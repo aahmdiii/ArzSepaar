@@ -267,6 +267,7 @@ class ShopCurrencySerializer(BaseSerializer):
     coin_is_native = BooleanField(source="currency.native", read_only=True)
     coin_name = ReadOnlyField(source="currency.coin.name")
     coin_code = ReadOnlyField(source="currency.coin.code")
+    payment_allowed = BooleanField(source="currency.payment_allowed", read_only=True)
     popular = CharField(source="currency.popular", read_only=True)
     stable = CharField(source="currency.stable", read_only=True)
     fiat = BooleanField(source="currency.fiat", read_only=True)
@@ -306,6 +307,7 @@ class ShopCurrencySerializer(BaseSerializer):
             "fee_paid_by_user",
             "fee",
             "price",
+            "payment_allowed",
         ]
 
 
