@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "Decryptor"
+version = "0.1"
+description = "A tool to decrypt hashes"
+authors = []
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "~3.10"
+environs = "^9.5.0"
+cryptography = { extras = ["ssh"], version = "^41.0.4" }
+
+[tool.ruff]
+line-length = 88
+
+[tool.isort]
+profile = "black"
+force_grid_wrap = 1
+multi_line_output = 3
+order_by_type = true
+combine_as_imports = true
