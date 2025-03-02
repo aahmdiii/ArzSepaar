@@ -1,3 +1,5 @@
+import asyncio
+
 from backend.types import (
     Block,
     BlockchainAdapterInterface,
@@ -23,6 +25,7 @@ from tronpy.exceptions import (
     BadAddress,
     BlockNotFound,
     TransactionError,
+    TransactionNotFound,
 )
 from tronpy.keys import (
     PrivateKey,
@@ -399,19 +402,26 @@ class TronAdapter(BlockchainAdapterInterface):
         self: Self,
         tx_hash: str,
     ) -> list[HeightTransaction]:
-        result = self.client.get_transaction(tx_hash)
-        tx_info = self.client.get_transaction_info(tx_hash)
-        tx = self._parse_transaction(result)
-        tx["fee"] = tx_info.get("fee", 0)
-        if tx["fee"] == 0:
-            type = result["raw_data"]["contract"][0]["type"]
-            if type == "TriggerSmartContract":
-                tx["fee"] = (
-                    tx_info["receipt"].get("energy_usage_total", 0) * self.energy_fee
-                )
+        tx = None
+        for _ in range(6):
+            try:
+                result = self.client.get_transaction(tx_hash)
+                tx_info = self.client.get_transaction_info(tx_hash)
+                tx = self._parse_transaction(result)
+                tx["fee"] = tx_info.get("fee", 0)
+                if tx["fee"] == 0:
+                    type = result["raw_data"]["contract"][0]["type"]
+                    if type == "TriggerSmartContract":
+                        tx["fee"] = (
+                            tx_info["receipt"].get("energy_usage_total", 0)
+                            * self.energy_fee
+                        )
 
-        tx["height"] = tx_info["blockNumber"]
-        tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
+                tx["height"] = tx_info["blockNumber"]
+                tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
+            except TransactionNotFound:
+                await asyncio.sleep(10)
+                continue
 
         return [tx]
 
