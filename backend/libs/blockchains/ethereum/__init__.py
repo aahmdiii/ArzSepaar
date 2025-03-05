@@ -404,7 +404,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
         try:
             address = Web3.to_checksum_address(address)
             if not currency or currency == self.network:
-                balance = self.w3.eth.get_balance(address)
+                for _ in range(12):
+                    balance = self.w3.eth.get_balance(address)
+                    if balance == 0:
+                        await sleep(5)
+                        continue
+                    break
+
             else:
                 contract_address = CONTRACT_ADDRESSES[self.network][currency]
                 contract_address: ChecksumAddress = self.w3.to_checksum_address(
