@@ -26,6 +26,9 @@ from web3.exceptions import (
     BlockNotFound,
     InvalidTransaction,
 )
+from web3.middleware import (
+    ExtraDataToPOAMiddleware,
+)
 from web3.types import (
     TxData,
     Wei,
@@ -143,6 +146,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         fee_wallet: str,
     ) -> None:
         self.w3 = Web3(Web3.HTTPProvider(rpc_url))
+        self.w3.middleware_onion.inject(ExtraDataToPOAMiddleware, layer=0)
         self.chain_id = self.w3.eth.chain_id
         self.rest_url = rest_url
         self.network = network

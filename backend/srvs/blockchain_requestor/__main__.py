@@ -1,7 +1,3 @@
-from time import (
-    sleep,
-)
-
 from backend.types import (
     BankTransaction,
     PrivateTransaction,
