@@ -276,7 +276,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return None
 
-        data_str: str = data.hex()
+        data_str: str = "0x" + data.hex()
         if data_str[0:10] != "0xa9059cbb":
             return None
 
