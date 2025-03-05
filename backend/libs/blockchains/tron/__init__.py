@@ -1,4 +1,6 @@
-import asyncio
+from asyncio import (
+    sleep,
+)
 
 from backend.types import (
     Block,
@@ -419,8 +421,9 @@ class TronAdapter(BlockchainAdapterInterface):
 
                 tx["height"] = tx_info["blockNumber"]
                 tx["time"] = int(tx_info["blockTimeStamp"] / 1000)
+                break
             except TransactionNotFound:
-                await asyncio.sleep(10)
+                await sleep(10)
                 continue
 
         return [tx]

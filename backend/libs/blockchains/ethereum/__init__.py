@@ -26,9 +26,6 @@ from web3.exceptions import (
     BlockNotFound,
     InvalidTransaction,
 )
-from web3.middleware import (
-    geth_poa_middleware,
-)
 from web3.types import (
     TxData,
     Wei,
@@ -70,12 +67,14 @@ CONTRACT_ADDRESSES: dict = {
         "USDTERC20": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "USDCERC20": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "DAIERC20": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "KTY": "0x9c5cecd3bC1a2bF50Ad853e7A64F87fa3E30E84e",
     },
     "BNB": {
         "BUSDBEP20": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
         "USDTBEP20": "0x55d398326f99059fF775485246999027B3197955",
         "USDCBEP20": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
         "DAIBEP20": "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3",
+        "KTY": "0x9c5cecd3bC1a2bF50Ad853e7A64F87fa3E30E84e",
     },
 }
 
@@ -144,8 +143,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         fee_wallet: str,
     ) -> None:
         self.w3 = Web3(Web3.HTTPProvider(rpc_url))
-        self.w3.middleware_onion.inject(geth_poa_middleware, layer=0)
-        self.chain_id = chain_id
+        self.chain_id = self.w3.eth.chain_id
         self.rest_url = rest_url
         self.network = network
         self.fee_wallet = fee_wallet
@@ -239,14 +237,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
         )
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(
-            tx_signed.rawTransaction,
+            tx_signed.raw_transaction,
         )
         tx_hash: HexStr = self.w3.to_hex(tx)
         receipt = self.w3.eth.wait_for_transaction_receipt(
             transaction_hash=tx_hash,
             timeout=600,
         )
-        await sleep(60)
 
         if receipt.status != 1:
             raise InvalidTransaction("Invalid transaction")
@@ -320,31 +317,28 @@ class EthereumAdapter(BlockchainAdapterInterface):
         )
 
         nonce = self.w3.eth.get_transaction_count(account.address)
-
+        gas = Wei(
+            transfer_func.estimate_gas(
+                {
+                    "nonce": nonce,
+                    "from": account.address,
+                    "chainId": self.chain_id,
+                },
+            )
+            * 2,
+        )
         try:
             if self.network == "BNB":
                 result = transfer_func.build_transaction(
                     {
                         "nonce": nonce,
+                        "gas": gas,
                         "gasPrice": self.w3.eth.gas_price,
                         "from": account.address,
                         "chainId": self.chain_id,
                     },
                 )
-                gas: Wei = Wei(self.w3.eth.estimate_gas(result))
-                result["gas"] = gas
             else:
-                gas = Wei(
-                    transfer_func.estimate_gas(
-                        {
-                            "nonce": nonce,
-                            "from": account.address,
-                            "chainId": self.chain_id,
-                        },
-                    )
-                    * 2,
-                )
-
                 base_fee_per_gas = self.get_base_fee_per_gas()
                 max_priority_fee = self.w3.eth.max_priority_fee
                 math.ceil(base_fee_per_gas * 1.251)
@@ -354,7 +348,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                         "nonce": nonce,
                         "from": account.address,
                         "gas": gas,
-                        "maxFeePerGas": max_fee_oer_gas,
+                        "maxFeePerGas": Wei(max_fee_oer_gas),
                         "maxPriorityFeePerGas": max_priority_fee,
                         "chainId": self.chain_id,
                     },
@@ -507,10 +501,19 @@ class EthereumAdapter(BlockchainAdapterInterface):
         self: Self,
         tx_hash: str,
     ) -> list[HeightTransaction]:
-        result = self._rest_get(f"tx/{tx_hash}")
-        tx = self._parse_transaction_(result)
+        txs = []
+        for _ in range(6):
+            try:
+                result = self._rest_get(f"tx/{tx_hash}")
+                txs = [self._parse_transaction_(result)]
+                break
+            except Exception as e:
+                if "not found" in str(e):
+                    await sleep(10)
+                    continue
+                raise e
 
-        return [tx]
+        return txs
 
     async def get_simple_block(self: Self) -> Block:
         height = await self.get_height()

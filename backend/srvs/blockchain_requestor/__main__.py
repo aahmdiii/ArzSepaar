@@ -68,7 +68,6 @@ def callback(request: Request):
             case "send_transaction":
                 transaction: PrivateTransaction = request["payload"]
                 result = send_transaction(blockchain, transaction)
-                sleep(20)
                 new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
