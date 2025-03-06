@@ -102,6 +102,50 @@ class RabbitAdapter:
                 log.error(
                     f"queue={method.routing_key} message={body_str} error={e}",
                 )
+                retry_count = 0
+                if properties.headers:
+                    retry_count = properties.headers.get("retry_count", 0)
+                max_retries = 3
+                retry_delays = [5, 15, 30]
+
+                if retry_count < max_retries:
+                    retry_count += 1
+                    delay = retry_delays[
+                        min(
+                            retry_count - 1,
+                            len(retry_delays) - 1,
+                        )
+                    ]
+
+                    log.info(
+                        f"Retrying message in {delay} seconds (retry count: {retry_count})..."
+                    )
+
+                    updated_headers = (
+                        properties.headers.copy() if properties.headers else {}
+                    )
+                    updated_headers["retry_count"] = retry_count
+
+                    channel.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
+
+                    sleep(delay)
+
+                    channel.basic_publish(
+                        exchange="",
+                        routing_key=method.routing_key,
+                        properties=pika.BasicProperties(
+                            delivery_mode=pika.spec.PERSISTENT_DELIVERY_MODE,
+                            headers=updated_headers,
+                        ),
+                        body=body,
+                    )
+
+                else:
+                    log.info("Max retries reached. Message discarded.")
+                    channel.basic_nack(
+                        delivery_tag=method.delivery_tag,
+                        requeue=False,
+                    )
 
         while True:
             try:
