@@ -27,11 +27,6 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - uses: pantsbuild/actions/init-pants@v4-scie-pants
-        with:
-          gha-cache-key: cache0-py${{ matrix.python-version }}
-          named-caches-hash: ${{ hashFiles('/3rdparty/requirements.txt') }}
-          cache-lmdb-store: 'true'
-          base-branch: production
       - name: Bootstrap Pants
         run: pants --version
       - name: Package backend
