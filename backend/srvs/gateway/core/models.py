@@ -1363,6 +1363,7 @@ class Network(BaseAbstractModel):
         blank=True,
     )
     hot_wallet: TextField[str] = TextField()
+    hot_wallet_secret: TextField[str] = TextField()
     bank_wallet: TextField[str] = TextField(null=True, blank=True)
     bank_balance: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -5067,6 +5068,57 @@ class Withdrawal(TransactionRequest):
 
         time.sleep(60)
         self.extract_transaction()
+
+    def sync_approve(self):
+        if self.disapproved_at is not None:
+            raise Disapproved
+
+        if self.refunded_at is not None:
+            raise RefundedWithdrawalError
+
+        if (self.approved_at is not None) and (self.failed_at is None):
+            raise AlreadyApproved
+
+        balance = self.currency.network.blockchain_client.get_balance(
+            self.currency.network.hot_wallet,
+            self.currency.name,
+        )
+        if self.currency.native:
+            if self.amount + (2 * self.currency.fee) > balance:
+                raise InsufficientBalance(
+                    f"Hot wallet balance for {self.currency.name} is insufficient.",
+                )
+        else:
+            if self.amount > balance:
+                raise InsufficientBalance(
+                    f"Hot wallet balance for {self.currency.name} is insufficient.",
+                )
+
+            native_balance = self.currency.network.blockchain_client.get_balance(
+                self.currency.network.hot_wallet,
+                self.currency.network.native_coin.code,
+            )
+            if 2 * self.currency.fee > native_balance:
+                raise InsufficientBalance(
+                    f"Hot wallet balance for {self.currency.network.native_coin.code} is insufficient.",
+                )
+
+        self.approved_at = timezone.now()
+        self.failed_at = None
+        self.save()
+
+        tx = {
+            "sender": self.currency.network.hot_wallet,
+            "receiver": self.address,
+            "amount": int(self.amount - self.fee),
+            "currency": self.currency.name,
+        }
+
+        response = self.currency.network.blockchain_client.send_transaction(
+            self.currency.network.hot_wallet_secret, tx
+        )
+        self.transaction_hash = response["tx_hash"]
+        self.save()
 
 
 class Conversion(TransactionRequest):

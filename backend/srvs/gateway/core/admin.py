@@ -989,6 +989,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
     actions = [
         "manual_withdraw",
         "approve_withdraw",
+        "sync_approve_withdraw",
         "disapprove_withdraw",
         "refund_withdraw",
         "extract_transaction",
@@ -1052,6 +1053,30 @@ class WithdrawalAdmin(admin.ModelAdmin):
         try:
             for withdraw in queryset:
                 withdraw.approve()
+            self.message_user(
+                request,
+                "Withdrawal Successfully Approved",
+            )
+            return HttpResponseRedirect(request.get_full_path())
+        except AlreadyApproved as e:
+            messages.warning(request, str(e))
+        except Exception as e:
+            messages.error(request, str(e))
+
+    @admin.action(description="sync approve withdraw")
+    def sync_approve_withdraw(self: Self, request, queryset):
+        for withdraw in queryset:
+            if withdraw.type not in (
+                Withdrawal.Type.WITHDRAW,
+                Withdrawal.Type.AFFILIATE_WITHDRAW,
+                Withdrawal.Type.MASS_WITHDRAWAL,
+            ):
+                messages.error(request, "Invalid type")
+                return None
+
+        try:
+            for withdraw in queryset:
+                withdraw.sync_approve()
             self.message_user(
                 request,
                 "Withdrawal Successfully Approved",

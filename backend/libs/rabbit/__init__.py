@@ -118,7 +118,7 @@ class RabbitAdapter:
                     ]
 
                     log.info(
-                        f"Retrying message in {delay} seconds (retry count: {retry_count})..."
+                        f"Retrying message in {delay} seconds (retry count: {retry_count})...",
                     )
 
                     updated_headers = (
