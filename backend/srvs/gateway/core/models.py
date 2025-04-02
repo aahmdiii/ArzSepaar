@@ -5115,7 +5115,8 @@ class Withdrawal(TransactionRequest):
         }
 
         response = self.currency.network.blockchain_client.send_transaction(
-            self.currency.network.hot_wallet_secret, tx
+            self.currency.network.hot_wallet_secret,
+            tx,
         )
         self.transaction_hash = response["tx_hash"]
         self.save()
