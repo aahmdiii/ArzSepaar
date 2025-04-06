@@ -31,11 +31,18 @@ const useApiHook = ({paymentInfo, setPaymentInfo, pause}: Props) => {
   const {} = useQuery(['paymentStatus'], () => paymentApi.getPaymentStatus({id: id as any}), { refetchInterval: 5000, onSuccess: ({data}) => setPaymentInfo(data) });
 
   const checkStatusPayment = (status:PAYMENT_STATUS) => {
-    if (status === PAYMENT_STATUS.COMPLETED || status === PAYMENT_STATUS.MULTIPLE || status === PAYMENT_STATUS.OVERPAID || status === PAYMENT_STATUS.UNDERPAID ) {
-      location.href = paymentInfo?.success_url as string;
+    if (status === PAYMENT_STATUS.COMPLETED || status === PAYMENT_STATUS.MULTIPLE || status === PAYMENT_STATUS.OVERPAID || status === PAYMENT_STATUS.UNDERPAID) {
+      if(paymentInfo?.success_url) {
+        location.href = paymentInfo?.success_url as string;
+        return true;
+      }
       return true
-    } else if (status === PAYMENT_STATUS.CANCELED || status === PAYMENT_STATUS.EXPIRED || status === PAYMENT_STATUS.REJECTED)
-      location.href = paymentInfo?.cancel_url as string;
+    } else if (status === PAYMENT_STATUS.CANCELED || status === PAYMENT_STATUS.EXPIRED || status === PAYMENT_STATUS.REJECTED && paymentInfo?.cancel_url) {
+      if (paymentInfo?.cancel_url) {
+        location.href = paymentInfo?.cancel_url as string;
+      }
+      return false;
+    }
     return false;
   }
   const checkTime = () => {
