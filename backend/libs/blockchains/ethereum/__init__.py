@@ -401,6 +401,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return int(fee_history["baseFeePerGas"][0])
 
     async def get_balance(self: Self, address: str, currency: str) -> int:
+        balance = 0
         try:
             address = Web3.to_checksum_address(address)
             if not currency or currency == self.network:
@@ -420,12 +421,16 @@ class EthereumAdapter(BlockchainAdapterInterface):
                     address=contract_address,
                     abi=self.abi,
                 )
-                balance = contract.functions.balanceOf(address).call()
+                for _ in range(12):
+                    balance = contract.functions.balanceOf(address).call()
+                    if balance == 0:
+                        await sleep(5)
+                        continue
+                    break
 
         except ValueError as e:
             raise InvalidAddress("invalid address") from e
-        else:
-            return balance
+        return balance
 
     async def get_transactions(
         self: Self,
