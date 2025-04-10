@@ -55,7 +55,7 @@ from backend.types.exceptions import (
     BlockNotFoundError,
     InvalidAddress,
     NetworkError,
-    NowNodesError,
+    NowNodesError, InsufficientBalanceError,
 )
 
 from backend.libs.networks.http import (
@@ -137,13 +137,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
     )
 
     def __init__(
-        self: Self,
-        rpc_url: str,
-        rest_url: str,
-        api_key: str,
-        chain_id: int,
-        network: str,
-        fee_wallet: str,
+            self: Self,
+            rpc_url: str,
+            rest_url: str,
+            api_key: str,
+            chain_id: int,
+            network: str,
+            fee_wallet: str,
     ) -> None:
         self.w3 = Web3(Web3.HTTPProvider(rpc_url))
         self.w3.middleware_onion.inject(ExtraDataToPOAMiddleware, layer=0)
@@ -195,18 +195,22 @@ class EthereumAdapter(BlockchainAdapterInterface):
             return block
 
     async def send_tx(
-        self: Self,
-        *,
-        priv_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        currency: str = "",
-        memo: int = None,
+            self: Self,
+            *,
+            priv_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            currency: str = "",
+            memo: int = None,
     ) -> str:
         receiver = self.w3.to_checksum_address(
             receiver,
         )
+
+        sender_balance = await self.get_balance(sender, currency)
+        if sender_balance == 0:
+            raise InsufficientBalanceError()
 
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
@@ -228,7 +232,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             tx_dict["value"] = amount - (gas * gas_price)
         else:
             contract_addresses = CONTRACT_ADDRESSES[self.network][currency]
-            tx_dict = self._generate_contract_tx_dict(
+            tx_dict = await self._generate_contract_tx_dict(
                 account=account,
                 to=receiver,
                 value=amount,
@@ -254,8 +258,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return str(tx_hash)
 
     def _parse_transaction(
-        self: Self,
-        transaction: TxData,
+            self: Self,
+            transaction: TxData,
     ) -> HashedTransaction | None:
         hash_ = self.w3.to_hex(transaction["hash"])
 
@@ -300,12 +304,12 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
         }
 
-    def _generate_contract_tx_dict(
-        self: Self,
-        account: LocalAccount,
-        to: str,
-        value: int,
-        contract_address: str,
+    async def _generate_contract_tx_dict(
+            self: Self,
+            account: LocalAccount,
+            to: str,
+            value: int,
+            contract_address: str,
     ) -> dict:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
             contract_address,
@@ -321,16 +325,18 @@ class EthereumAdapter(BlockchainAdapterInterface):
         )
 
         nonce = self.w3.eth.get_transaction_count(account.address)
-        gas = Wei(
-            transfer_func.estimate_gas(
-                {
-                    "nonce": nonce,
-                    "from": account.address,
-                    "chainId": self.chain_id,
-                },
-            )
-            * 2,
+
+        calculated_gas = (
+                transfer_func.estimate_gas(
+                    {
+                        "nonce": nonce,
+                        "from": account.address,
+                        "chainId": self.chain_id,
+                    },
+                )
+                * 2
         )
+        gas = Wei(calculated_gas)
         try:
             if self.network == "BNB":
                 result = transfer_func.build_transaction(
@@ -360,6 +366,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         except RequestsHttpError as e:
             raise BlockChainError(e.response.text) from e
+
+        native_balance = await self.get_balance(account.address, self.network)
+        if native_balance < calculated_gas * self.w3.eth.gas_price:
+            raise InsufficientBalanceError()
 
         return result
 
@@ -433,8 +443,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return balance
 
     async def get_transactions(
-        self: Self,
-        address: str,
+            self: Self,
+            address: str,
     ) -> list[TimedTransaction]:
         result = self._rest_get(f"address/{address}?details=txs")
         transactions = []
@@ -460,8 +470,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return resp
 
     def _parse_transaction_(
-        self: Self,
-        transaction: TxData,
+            self: Self,
+            transaction: TxData,
     ) -> HeightTransaction | None:
         hash_ = transaction["txid"]
         height = transaction["blockHeight"]
@@ -513,8 +523,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
     async def get_transaction(
-        self: Self,
-        tx_hash: str,
+            self: Self,
+            tx_hash: str,
     ) -> list[HeightTransaction]:
         txs = []
         for _ in range(6):
