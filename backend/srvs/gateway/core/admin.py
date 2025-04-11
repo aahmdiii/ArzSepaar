@@ -94,21 +94,15 @@ admin.site.unregister(Group)
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    _fieldsets = BaseUserAdmin.fieldsets
-    _fieldsets[1][1]["fields"] += ("phone",)
-    _fieldsets[1][1]["fields"] += ("allowed_ip",)
-    _fieldsets[1][1]["fields"] += ("company",)
-    _fieldsets[1][1]["fields"] += ("default_shop",)
-    _fieldsets[1][1]["fields"] += ("kyc_approved_at",)
-    _fieldsets[1][1]["fields"] += ("kyc_disapproved_at",)
-    _fieldsets[1][1]["fields"] += ("status",)
-    _fieldsets[1][1]["fields"] += ("greetings_at",)
-
-    fieldsets = _fieldsets
-
-    _list_display = BaseUserAdmin.list_display
-    _list_display += ("kyc_approved_at", "kyc_disapproved_at", "status")
-    list_display = _list_display
+    list_display = (
+        "email",
+        "first_name",
+        "last_name",
+        "date_joined",
+        "kyc_approved_at",
+        "kyc_disapproved_at",
+        "status",
+    )
 
     actions = [
         "get_otp_secret",
