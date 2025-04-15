@@ -114,10 +114,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             blocks = await client.get_all_shards_info(master_blk)
             response = BlockTransaction()
             response.transactions = []
-            print("block", len(blocks))
             for block in blocks:
                 transactions = await client.raw_get_block_transactions_ext(block)
-                print("tx", len(transactions))
                 for transaction in transactions:
                     txs = await self._parse_tx(transaction, block, True)
                     response.transactions = response.transactions + txs
@@ -229,7 +227,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                         tx_hash = parsed_last_tx_receive["hash"]
                         break
                 except Exception as e:
-                    print(e)
+                    log.warning(e)
 
             if not tx_hash:
                 raise Exception("Failed to fetch transaction hash")
@@ -551,7 +549,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     "tx_hash": adjacent_tx["transactions"][0]["hash"],
                 }
             except Exception as e:
-                print(e)
+                log.warning(e)
         raise Exception("Failed to get adjacent tx")
 
     def _parse_tx_json(self, tx, from_block=False) -> list[HeightTransaction]:
