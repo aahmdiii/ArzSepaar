@@ -294,7 +294,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
     async def get_balance(self: Self, address, currency: str) -> int:
         async with get_client() as client:
-            for _ in range(12):
+            for _ in range(30):
                 try:
                     if currency == "TON":
                         account = await client.get_account_state(address)
@@ -320,6 +320,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     )
                     return jetton_data[0]
                 except Exception as e:
+                    client.reconnect()
                     log.error(e)
         return 0
 

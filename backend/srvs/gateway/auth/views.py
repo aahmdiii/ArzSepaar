@@ -99,7 +99,7 @@ class GreetingsIntroView(View):
 
     def get(self, request):
         return HttpResponse(
-            "<h1>We are currently undergoing maintenance. Please check back soon!</h1>"
+            "<h1>We are currently undergoing maintenance. Please check back soon!</h1>",
         )
         return render(request, self.template_name)
 
@@ -134,7 +134,7 @@ class GreetingsTwoView(View):
     @method_decorator(ratelimit(key="user", rate="5/d", method="POST"))
     def post(self, request):
         return HttpResponse(
-            "<h1>We are currently undergoing maintenance. Please check back soon!</h1>"
+            "<h1>We are currently undergoing maintenance. Please check back soon!</h1>",
         )
         user = User.objects.get(id=request.user.id)
 
