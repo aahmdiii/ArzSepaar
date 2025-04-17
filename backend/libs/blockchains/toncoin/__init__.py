@@ -210,24 +210,17 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     body=transfer_cell,
                 )
 
-            await wallet.raw_transfer([transfer])
-            tx_hash = None
-            for _ in range(6):
-                await sleep(30)
-                try:
-                    await client.reconnect()
-                    last_tx_receive = await client.get_transactions(receiver, 1)
-                    parsed_last_tx_receive = await self._parse_tx(last_tx_receive[0])
-                    parsed_last_tx_receive = parsed_last_tx_receive[0]
+            transfer_msg = wallet.raw_create_transfer_msg(
+                private_key=wallet.private_key,
+                seqno=wallet.seqno,
+                wallet_id=wallet.wallet_id,
+                messages=[transfer],
+            )
 
-                    if (
-                        sender == parsed_last_tx_receive["sender"]
-                        and receiver == parsed_last_tx_receive["receiver"]
-                    ):
-                        tx_hash = parsed_last_tx_receive["hash"]
-                        break
-                except Exception as e:
-                    log.warning(e)
+            await wallet.send_external(body=transfer_msg)
+            body_hash = transfer_msg.hash.hex()
+
+            tx_hash = await self.get_transaction_by_message(body_hash)
 
             if not tx_hash:
                 raise Exception("Failed to fetch transaction hash")
@@ -301,29 +294,34 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
     async def get_balance(self: Self, address, currency: str) -> int:
         async with get_client() as client:
-            if currency == "TON":
-                account = await client.get_account_state(address)
-                return account.balance
+            for _ in range(12):
+                try:
+                    if currency == "TON":
+                        account = await client.get_account_state(address)
+                        return account.balance
 
-            owner_address = Address(address)
-            request_stack = [owner_address.to_cell().begin_parse()]
-            jetton_address_data = await client.run_get_method(
-                address=CONTRACT_ADDRESSES[currency],
-                method="get_wallet_address",
-                stack=request_stack,
-            )
-            jetton_slice: Slice = jetton_address_data[0]
-            jetton_address = jetton_slice.load_address().to_str(
-                1,
-                1,
-                0,
-            )
-            jetton_data = await client.run_get_method(
-                address=jetton_address,
-                method="get_wallet_data",
-                stack=[],
-            )
-            return jetton_data[0]
+                    owner_address = Address(address)
+                    request_stack = [owner_address.to_cell().begin_parse()]
+                    jetton_address_data = await client.run_get_method(
+                        address=CONTRACT_ADDRESSES[currency],
+                        method="get_wallet_address",
+                        stack=request_stack,
+                    )
+                    jetton_slice: Slice = jetton_address_data[0]
+                    jetton_address = jetton_slice.load_address().to_str(
+                        1,
+                        1,
+                        0,
+                    )
+                    jetton_data = await client.run_get_method(
+                        address=jetton_address,
+                        method="get_wallet_data",
+                        stack=[],
+                    )
+                    return jetton_data[0]
+                except Exception as e:
+                    log.error(e)
+        return 0
 
     async def get_energy(self, address: str) -> dict:
         return await super().get_energy(address)
@@ -538,19 +536,31 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         params = {
             "hash": tx_hash,
         }
+        tx = {}
         for _ in range(6):
-            await sleep(30)
             try:
-                adjacent_tx = self._rest.get(
-                    url="adjacentTransactions",
-                    params=params,
-                )
-                return {
-                    "tx_hash": adjacent_tx["transactions"][0]["hash"],
-                }
+                tx_data = self._rest.get(url="adjacentTransactions", params=params)
+                if tx_data["transactions"]:
+                    tx = tx_data["transactions"][0]
+                    break
+                await sleep(5)
             except Exception as e:
-                log.warning(e)
-        raise Exception("Failed to get adjacent tx")
+                log.error(e)
+
+        if "hash" not in tx:
+            ton_center = Rest(base_url="https://toncenter.com/api/v3/")
+            for _ in range(6):
+                try:
+                    tx_data = ton_center.get(url="adjacentTransactions", params=params)
+                    if tx_data["transactions"]:
+                        tx = tx_data["transactions"][0]
+                        break
+                    await sleep(5)
+                except Exception as e:
+                    log.error(e)
+        return {
+            "tx_hash": tx["hash"],
+        }
 
     def _parse_tx_json(self, tx, from_block=False) -> list[HeightTransaction]:
         transactions = []
@@ -719,3 +729,32 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         wallet = raw_wallet.to_str(1, 1, 0)
 
         return amount, wallet, currency, master, owner
+
+    async def get_transaction_by_message(self: Self, body_hash: str) -> str:
+        params = {
+            "body_hash": body_hash,
+            "direction": "in",
+        }
+
+        tx = {}
+        for _ in range(6):
+            try:
+                tx_data = self._rest.get(url="transactionsByMessage", params=params)
+                if tx_data["transactions"]:
+                    tx = tx_data["transactions"][0]
+                    break
+                await sleep(5)
+            except Exception as e:
+                log.error(e)
+        if "hash" not in tx:
+            ton_center = Rest(base_url="https://toncenter.com/api/v3/")
+            for _ in range(6):
+                try:
+                    tx_data = ton_center.get(url="transactionsByMessage", params=params)
+                    if tx_data["transactions"]:
+                        tx = tx_data["transactions"][0]
+                        break
+                    await sleep(5)
+                except Exception as e:
+                    log.error(e)
+        return tx["hash"]
