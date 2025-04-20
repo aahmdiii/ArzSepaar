@@ -16,6 +16,7 @@ from backend.types import (
 )
 from pytoniq import (
     LiteClient,
+    LiteServerError,
     WalletV3R2,
 )
 from pytoniq_core import (
@@ -105,21 +106,31 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             return info["last"]["seqno"]
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
+        response = BlockTransaction()
+        error = None
         async with get_client() as client:
-            master_blk, _ = await client.lookup_block(
-                wc=-1,
-                shard=-9223372036854775808,
-                seqno=height,
-            )
-            blocks = await client.get_all_shards_info(master_blk)
-            response = BlockTransaction()
-            response.transactions = []
-            for block in blocks:
-                transactions = await client.raw_get_block_transactions_ext(block)
-                for transaction in transactions:
-                    txs = await self._parse_tx(transaction, block, True)
-                    response.transactions = response.transactions + txs
-            return response
+            for _ in range(6):
+                try:
+                    master_blk, _ = await client.lookup_block(
+                        wc=-1,
+                        shard=-9223372036854775808,
+                        seqno=height,
+                    )
+                    blocks = await client.get_all_shards_info(master_blk)
+
+                    response.transactions = []
+                    for block in blocks:
+                        transactions = await client.raw_get_block_transactions_ext(
+                            block
+                        )
+                        for transaction in transactions:
+                            txs = await self._parse_tx(transaction, block, True)
+                            response.transactions = response.transactions + txs
+                    return response
+                except LiteServerError as e:
+                    error = e
+                    await sleep(3)
+        raise error
 
     async def send_tx(
         self: Self,
@@ -138,7 +149,12 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             if balance == 0:
                 raise Exception("Balance is 0")
 
-            wallet = await WalletV3R2.from_mnemonic(client, priv_key)
+            try:
+                wallet = await WalletV3R2.from_mnemonic(client, priv_key)
+            except LiteServerError:
+                await client.reconnect()
+                wallet = await WalletV3R2.from_mnemonic(client, priv_key)
+
             state = await wallet.get_account_state()
             if state.state.type_ != "active":
                 try:
@@ -267,9 +283,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         }
 
         tx = None
-        for _ in range(4):
+        for _ in range(8):
             tx_data = self._rest.get(url="transactions", params=params)
-            if tx_data["transactions"]:
+            if tx_data["transactions"] and len(tx_data["transactions"]) > 0:
                 tx = tx_data["transactions"][0]
                 break
             await sleep(5)
