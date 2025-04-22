@@ -121,7 +121,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     response.transactions = []
                     for block in blocks:
                         transactions = await client.raw_get_block_transactions_ext(
-                            block
+                            block,
                         )
                         for transaction in transactions:
                             txs = await self._parse_tx(transaction, block, True)

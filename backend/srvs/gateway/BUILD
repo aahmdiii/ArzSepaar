@@ -27,6 +27,7 @@ python_sources(
         "//:poetry#emoji",
         "//:poetry#django-debug-toolbar",
         "//:poetry#django-ratelimit",
+        "//:poetry#django-turnstile",
 
         "backend/clients/binance",
         "backend/clients/crystal_intelligence",

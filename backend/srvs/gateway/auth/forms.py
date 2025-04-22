@@ -3,12 +3,6 @@ from allauth.account.forms import (
     ResetPasswordForm,
     SignupForm,
 )
-from captcha.fields import (
-    ReCaptchaField,
-)
-from captcha.widgets import (
-    ReCaptchaV2Checkbox,
-)
 from django import (
     forms,
 )
@@ -30,6 +24,9 @@ from django.forms import (
 from phonenumber_field.formfields import (
     PhoneNumberField,
 )
+from turnstile.fields import (
+    TurnstileField,
+)
 from typing_extensions import (
     Self,
 )
@@ -46,7 +43,7 @@ REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
 
 
 class UserRegisterForm(SignupForm):
-    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+    turnstile = TurnstileField()
     referral = forms.UUIDField(
         required=False,
         error_messages={
@@ -158,8 +155,8 @@ class PhoneVerificationForm(Form):
 
 
 class UserLoginForm(LoginForm):
-    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+    turnstile = TurnstileField()
 
 
 class UserResetPasswordForm(ResetPasswordForm):
-    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+    turnstile = TurnstileField()

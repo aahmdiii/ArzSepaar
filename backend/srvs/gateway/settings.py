@@ -126,6 +126,7 @@ INSTALLED_APPS = [
     "django_otp.plugins.otp_static",
     "phonenumber_field",
     "backend.srvs.gateway.core",
+    "turnstile",
     # "easyaudit",
 ]
 
@@ -291,7 +292,10 @@ ACCOUNT_PREVENT_ENUMERATION = False
 ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1 / 12  # 2 hour
 ACCOUNT_ADAPTER = "backend.srvs.gateway.auth.adapter.AccountAdapter"
 SOCIALACCOUNT_ADAPTER = "backend.srvs.gateway.auth.adapter.SocialAccountAdapter"
-ACCOUNT_FORMS = {}
+ACCOUNT_FORMS = {
+    "login": "backend.srvs.gateway.auth.forms.UserLoginForm",
+    "reset_password": "backend.srvs.gateway.auth.forms.UserResetPasswordForm",
+}
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
 SOCIALACCOUNT_LOGIN_ON_GET = True
 SOCIALACCOUNT_PROVIDERS = {
@@ -447,3 +451,6 @@ SHARED = {
     "PROSTOR_API_PASSWORD": env.str("PROSTOR_API_PASSWORD", "prostor"),
     "TRON_API_URL": env.str("TRON_API_URL", "http:trx-api"),
 }
+
+TURNSTILE_SITEKEY = env.str("TURNSTILE_SITEKEY", "")
+TURNSTILE_SECRET = env.str("TURNSTILE_SECRET", "")
