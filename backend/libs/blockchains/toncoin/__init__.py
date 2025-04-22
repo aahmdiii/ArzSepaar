@@ -108,9 +108,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
         response = BlockTransaction()
         error = None
-        async with get_client() as client:
-            for _ in range(6):
-                try:
+        for _ in range(6):
+            try:
+                async with get_client() as client:
                     master_blk, _ = await client.lookup_block(
                         wc=-1,
                         shard=-9223372036854775808,
@@ -127,9 +127,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                             txs = await self._parse_tx(transaction, block, True)
                             response.transactions = response.transactions + txs
                     return response
-                except LiteServerError as e:
-                    error = e
-                    await sleep(3)
+            except LiteServerError as e:
+                error = e
+                await sleep(3)
         raise error
 
     async def send_tx(
@@ -521,33 +521,39 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return amount, wallet, currency, master, owner
 
     async def get_jeeton_wallet(self, jetton_wallet_address: str) -> dict | None:
-        async with get_client() as client:
-            jetton_address = Address(jetton_wallet_address).to_str(
-                1,
-                1,
-                0,
-            )
-            jetton_data = await client.run_get_method(
-                address=jetton_address,
-                method="get_wallet_data",
-                stack=[],
-            )
-            master_slice: Slice = jetton_data[2]
-            master = master_slice.load_address().to_str(
-                1,
-                1,
-                1,
-            )
-            owner_slice: Slice = jetton_data[1]
-            owner = owner_slice.load_address().to_str(
-                1,
-                1,
-                0,
-            )
-            return {
-                "master": master,
-                "owner": owner,
-            }
+        errno = None
+        for _ in range(10):
+            try:
+                async with get_client() as client:
+                    jetton_address = Address(jetton_wallet_address).to_str(
+                        1,
+                        1,
+                        0,
+                    )
+                    jetton_data = await client.run_get_method(
+                        address=jetton_address,
+                        method="get_wallet_data",
+                        stack=[],
+                    )
+                    master_slice: Slice = jetton_data[2]
+                    master = master_slice.load_address().to_str(
+                        1,
+                        1,
+                        1,
+                    )
+                    owner_slice: Slice = jetton_data[1]
+                    owner = owner_slice.load_address().to_str(
+                        1,
+                        1,
+                        0,
+                    )
+                    return {
+                        "master": master,
+                        "owner": owner,
+                    }
+            except Exception as e:
+                errno = e
+        raise errno
 
     async def get_adjacent_tx(self, tx_hash: str) -> dict:
         params = {
