@@ -1,14 +1,10 @@
 from allauth.account.views import (
     SignupView as AllAuthSignUpView,
 )
-from backend.libs.kyc import (
-    KYC,
-)
 from django.http import (
     HttpRequest,
     HttpResponse,
     HttpResponseBadRequest,
-    HttpResponseForbidden,
     HttpResponseRedirect,
 )
 from django.shortcuts import (
@@ -44,10 +40,6 @@ from backend.srvs.gateway.auth.forms import (
 from backend.srvs.gateway.auth.settings import (
     MERCHANT_LOGIN_REDIRECT_URL,
     SIGNUP_URL,
-    SUMSUB_APP_TOKEN,
-    SUMSUB_BASE_URL,
-    SUMSUB_LEVEL_NAME,
-    SUMSUB_SECRET_KEY,
     WEBSITE_FIRST_PAGE,
 )
 from backend.srvs.gateway.core.exceptions import (
@@ -60,13 +52,6 @@ from backend.srvs.gateway.core.models import (
 )
 from backend.srvs.gateway.core.redis import (
     redis,
-)
-
-kyc = KYC(
-    secret_key=SUMSUB_SECRET_KEY,
-    app_token=SUMSUB_APP_TOKEN,
-    base_url=SUMSUB_BASE_URL,
-    level_name=SUMSUB_LEVEL_NAME,
 )
 
 
@@ -98,9 +83,6 @@ class GreetingsIntroView(View):
     template_name = "account/greetings/intro.html"
 
     def get(self, request):
-        return HttpResponse(
-            "<h1>We are currently undergoing maintenance. Please check back soon!</h1>",
-        )
         return render(request, self.template_name)
 
 
@@ -133,9 +115,6 @@ class GreetingsTwoView(View):
     @method_decorator(ratelimit(key="user", rate="1/2m", method="POST"))
     @method_decorator(ratelimit(key="user", rate="5/d", method="POST"))
     def post(self, request):
-        return HttpResponse(
-            "<h1>We are currently undergoing maintenance. Please check back soon!</h1>",
-        )
         user = User.objects.get(id=request.user.id)
 
         form = PhoneEnterForm(data=request.POST)
@@ -220,19 +199,6 @@ def referral_view(request: HttpRequest, referral_slug: str) -> HttpResponse:
     )
 
     return response
-
-
-@require_GET
-def kyc_view(request: HttpRequest) -> HttpResponse:
-    user = request.user
-    if not user.is_authenticated:
-        return HttpResponseForbidden("Access denied!")
-    token = kyc.get_access_token(user.email)
-    return render(
-        request,
-        "account/kyc.html",
-        context={"access_token": token},
-    )
 
 
 def google_tags_view(request: HttpRequest) -> HttpResponse:

@@ -9,7 +9,6 @@ python_sources(
         "//:poetry#environs",
         "//:poetry#setuptools",
         "//:poetry#psycopg2-binary",
-        "//:poetry#django-recaptcha",
         "//:poetry#django-ipware",
         "//:poetry#psutil",
         "//:poetry#amqp",
@@ -32,7 +31,6 @@ python_sources(
         "backend/clients/binance",
         "backend/clients/crystal_intelligence",
         "backend/libs/cipher",
-        "backend/libs/kyc",
 
         "backend/srvs/gateway/core",
         "backend/srvs/gateway/auth",

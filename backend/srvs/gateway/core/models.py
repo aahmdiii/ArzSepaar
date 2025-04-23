@@ -62,10 +62,6 @@ from backend.libs.changelly import (
     CurrencyType,
     SupportedFlow,
 )
-from backend.libs.kyc import (
-    KYC,
-    KYCError,
-)
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
@@ -226,7 +222,6 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidFiatPaymentCurrencyError,
     InvalidFiatPaymentDestinationCurrencyError,
     InvalidInvoice,
-    InvalidKYC,
     InvalidMethodOrProviderFiatPaymentError,
     InvalidPaymentCurrencyError,
     InvalidPaymentStatus,
@@ -289,10 +284,6 @@ from backend.srvs.gateway.core.settings import (
     REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
     SHOP_NAME_REGEX_VALIDATOR_STRING,
-    SUMSUB_APP_TOKEN,
-    SUMSUB_BASE_URL,
-    SUMSUB_LEVEL_NAME,
-    SUMSUB_SECRET_KEY,
     TELEGRAM_BOT_TOKEN,
     TROUBLESHOOT_MINIMUM_TIMELIMIT,
 )
@@ -341,12 +332,7 @@ live_coin_watch = LiveCoinWatchAdapter(
 )
 REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
 SHOP_NAME_REGEX_VALIDATOR = RegexValidator(SHOP_NAME_REGEX_VALIDATOR_STRING)
-kyc = KYC(
-    secret_key=SUMSUB_SECRET_KEY,
-    app_token=SUMSUB_APP_TOKEN,
-    base_url=SUMSUB_BASE_URL,
-    level_name=SUMSUB_LEVEL_NAME,
-)
+
 bot = Bot(token=TELEGRAM_BOT_TOKEN)
 
 
@@ -1001,14 +987,6 @@ class User(AbstractUser):
 
         if self.greetings_at is not None:
             self.status = User.Status.GREETINGS
-        if self.kyc_created_at is not None:
-            self.status = User.Status.CREATED
-        if self.kyc_pending_at is not None:
-            self.status = User.Status.PENDING
-        if self.kyc_approved_at is not None:
-            self.status = User.Status.APPROVED
-        if self.kyc_disapproved_at is not None:
-            self.status = User.Status.DISAPPROVED
 
         with db_transaction.atomic():
             if adding:
@@ -1067,38 +1045,14 @@ class User(AbstractUser):
     def approve_kyc(self):
         self.kyc_approved_at = timezone.now()
         self.kyc_disapproved_at = None
+        self.status = self.Status.APPROVED
 
         self.save()
 
     def disapprove_kyc(self):
         self.kyc_disapproved_at = timezone.now()
         self.kyc_approved_at = None
-
-        self.save()
-
-    def update_kyc(self):
-        try:
-            result = kyc.get_applicant_data(self.email)
-        except KYCError as ex:
-            raise InvalidKYC from ex
-
-        match result["review"]["reviewStatus"]:
-            case "completed":
-                if result["review"]["reviewResult"]["reviewAnswer"] == "GREEN":
-                    self.kyc_approved_at = timezone.now()
-                    self.kyc_disapproved_at = None
-
-                    self.first_name = result["info"]["firstNameEn"]
-                    self.last_name = result["info"]["lastNameEn"]
-                    self.country = result["info"]["country"]
-                    self.language = result["lang"]
-                    if "phone" in result:
-                        self.phone = result["phone"]
-                else:
-                    self.kyc_disapproved_at = timezone.now()
-                    self.kyc_approved_at = None
-            case "init" | "onHold" | "pending":
-                self.kyc_pending_at = timezone.now()
+        self.status = self.Status.DISAPPROVED
 
         self.save()
 

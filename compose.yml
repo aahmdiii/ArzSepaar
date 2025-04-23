@@ -622,8 +622,8 @@ services:
     ports:
       - "127.0.0.1:8006:80"
     environment:
-      - TURNSTILE_SITEKEY:${TURNSTILE_SITEKEY?}
-      - TURNSTILE_SECRET:${TURNSTILE_SECRET?}
+      - TURNSTILE_SITEKEY=${TURNSTILE_SITEKEY?}
+      - TURNSTILE_SECRET=${TURNSTILE_SECRET?}
       - DEBUG=${DEBUG:-false}
       - DISABLE_WITHDRAW=${DEBUG:-false}
       - DISABLE_CSRF=${DISABLE_CSRF:-false}
