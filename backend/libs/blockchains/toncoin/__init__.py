@@ -1,3 +1,4 @@
+import base64
 import datetime
 from asyncio import (
     sleep,
@@ -26,6 +27,9 @@ from pytoniq_core import (
     Slice,
     Transaction,
     begin_cell,
+)
+from pytoniq_core.tlb.utils import (
+    uint64_to_int64,
 )
 from tonsdk.contract.wallet import (
     Wallets,
@@ -116,15 +120,32 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                         shard=-9223372036854775808,
                         seqno=height,
                     )
-                    blocks = await client.get_all_shards_info(master_blk)
+
+                    blocks = await self.get_master_chain_shards(master_blk.seqno)
 
                     response.transactions = []
                     for block in blocks:
+                        if block["workchain"] == -1:
+                            continue
+
+                        root_hash = base64.b64decode(block["root_hash"])
+                        file_hash = base64.b64decode(block["file_hash"])
+
+                        shard = uint64_to_int64(int(block["shard"], 16))
+
+                        block_id_ext = BlockIdExt(
+                            workchain=0,
+                            shard=shard,
+                            seqno=block["seqno"],
+                            root_hash=root_hash,
+                            file_hash=file_hash,
+                        )
+
                         transactions = await client.raw_get_block_transactions_ext(
-                            block,
+                            block_id_ext,
                         )
                         for transaction in transactions:
-                            txs = await self._parse_tx(transaction, block, True)
+                            txs = await self._parse_tx(transaction, block_id_ext, True)
                             response.transactions = response.transactions + txs
                     return response
             except LiteServerError as e:
@@ -234,6 +255,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             )
 
             await wallet.send_external(body=transfer_msg)
+
+            await sleep(15)
+
             body_hash = transfer_msg.hash.hex()
 
             tx_hash = await self.get_transaction_by_message(body_hash)
@@ -781,3 +805,33 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 except Exception as e:
                     log.error(e)
         return tx["hash"]
+
+    async def get_master_chain_shards(self: Self, seqno: int) -> dict:
+        params = {
+            "seqno": seqno,
+            "offset": "0",
+            "limit": "10",
+        }
+
+        blocks = []
+        for _ in range(6):
+            try:
+                shards = self._rest.get(url="masterchainBlockShards", params=params)
+                if shards["blocks"]:
+                    blocks = shards["blocks"]
+                    break
+                await sleep(5)
+            except Exception as e:
+                log.error(e)
+        if len(blocks) == 0:
+            ton_center = Rest(base_url="https://toncenter.com/api/v3/")
+            for _ in range(6):
+                try:
+                    shards = ton_center.get(url="masterchainBlockShards", params=params)
+                    if shards["blocks"]:
+                        blocks = shards["blocks"]
+                        break
+                    await sleep(5)
+                except Exception as e:
+                    log.error(e)
+        return blocks
