@@ -16,7 +16,7 @@ from backend.types import (
     Wallet,
 )
 from pytoniq import (
-    LiteClient,
+    LiteBalancer,
     LiteServerError,
     WalletV3R2,
 )
@@ -59,12 +59,12 @@ CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()
 
 
 @asynccontextmanager
-async def get_client() -> LiteClient:
+async def get_client() -> LiteBalancer:
     client = None
     for _i in range(10):
-        client = LiteClient.from_mainnet_config(ls_i=5, trust_level=2, timeout=30)
+        client = LiteBalancer.from_mainnet_config(trust_level=2, timeout=30)
         try:
-            await client.connect()
+            await client.start_up()
             break
         except TimeoutError:
             log.warning("Ton client timed out")
@@ -72,7 +72,7 @@ async def get_client() -> LiteClient:
     try:
         yield client
     finally:
-        await client.close()
+        await client.close_all()
 
 
 class TonCoinAdapter(BlockchainAdapterInterface):
@@ -173,7 +173,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             try:
                 wallet = await WalletV3R2.from_mnemonic(client, priv_key)
             except LiteServerError:
-                await client.reconnect()
+                await client.start_up()
                 wallet = await WalletV3R2.from_mnemonic(client, priv_key)
 
             state = await wallet.get_account_state()
@@ -253,6 +253,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 wallet_id=wallet.wallet_id,
                 messages=[transfer],
             )
+
+            await client.start_up()
 
             await wallet.send_external(body=transfer_msg)
 
@@ -360,7 +362,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     )
                     return jetton_data[0]
                 except Exception as e:
-                    client.reconnect()
+                    client.start_up()
                     log.error(e)
         return 0
 
