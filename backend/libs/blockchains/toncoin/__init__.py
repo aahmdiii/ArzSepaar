@@ -3,9 +3,6 @@ import datetime
 from asyncio import (
     sleep,
 )
-from contextlib import (
-    asynccontextmanager,
-)
 
 from backend.types import (
     Block,
@@ -58,23 +55,6 @@ CONTRACT_ADDRESSES: dict = {
 CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()}
 
 
-@asynccontextmanager
-async def get_client() -> LiteBalancer:
-    client = None
-    for _i in range(10):
-        client = LiteBalancer.from_mainnet_config(trust_level=2, timeout=30)
-        try:
-            await client.start_up()
-            break
-        except TimeoutError:
-            log.warning("Ton client timed out")
-            continue
-    try:
-        yield client
-    finally:
-        await client.close_all()
-
-
 class TonCoinAdapter(BlockchainAdapterInterface):
     def __init__(
         self,
@@ -87,6 +67,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         }
         self._rest = Rest(base_url=api_url, headers=headers)
         self.tolerance = tolerance
+
+        self.client = LiteBalancer.from_mainnet_config(trust_level=2, timeout=30)
 
     async def gen_wallet(self: Self) -> Wallet:
         wallet_mnemonics = mnemonic_new()
@@ -105,49 +87,52 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return wallet
 
     async def get_height(self: Self) -> int:
-        async with get_client() as client:
-            info = await client.get_masterchain_info()
-            return info["last"]["seqno"]
+        if not self.client.inited:
+            await self.client.start_up()
+        info = await self.client.get_masterchain_info()
+        return info["last"]["seqno"]
 
     async def get_block(self: Self, height: int = None) -> BlockTransaction:
+        if not self.client.inited:
+            await self.client.start_up()
+
         response = BlockTransaction()
         error = None
         for _ in range(6):
             try:
-                async with get_client() as client:
-                    master_blk, _ = await client.lookup_block(
-                        wc=-1,
-                        shard=-9223372036854775808,
-                        seqno=height,
+                master_blk, _ = await self.client.lookup_block(
+                    wc=-1,
+                    shard=-9223372036854775808,
+                    seqno=height,
+                )
+
+                blocks = await self.get_master_chain_shards(master_blk.seqno)
+
+                response.transactions = []
+                for block in blocks:
+                    if block["workchain"] == -1:
+                        continue
+
+                    root_hash = base64.b64decode(block["root_hash"])
+                    file_hash = base64.b64decode(block["file_hash"])
+
+                    shard = uint64_to_int64(int(block["shard"], 16))
+
+                    block_id_ext = BlockIdExt(
+                        workchain=0,
+                        shard=shard,
+                        seqno=block["seqno"],
+                        root_hash=root_hash,
+                        file_hash=file_hash,
                     )
 
-                    blocks = await self.get_master_chain_shards(master_blk.seqno)
-
-                    response.transactions = []
-                    for block in blocks:
-                        if block["workchain"] == -1:
-                            continue
-
-                        root_hash = base64.b64decode(block["root_hash"])
-                        file_hash = base64.b64decode(block["file_hash"])
-
-                        shard = uint64_to_int64(int(block["shard"], 16))
-
-                        block_id_ext = BlockIdExt(
-                            workchain=0,
-                            shard=shard,
-                            seqno=block["seqno"],
-                            root_hash=root_hash,
-                            file_hash=file_hash,
-                        )
-
-                        transactions = await client.raw_get_block_transactions_ext(
-                            block_id_ext,
-                        )
-                        for transaction in transactions:
-                            txs = await self._parse_tx(transaction, block_id_ext, True)
-                            response.transactions = response.transactions + txs
-                    return response
+                    transactions = await self.client.raw_get_block_transactions_ext(
+                        block_id_ext,
+                    )
+                    for transaction in transactions:
+                        txs = await self._parse_tx(transaction, block_id_ext, True)
+                        response.transactions = response.transactions + txs
+                return response
             except LiteServerError as e:
                 error = e
                 await sleep(3)
@@ -163,143 +148,147 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         currency: str = None,
         memo: int = None,
     ) -> str:
-        async with get_client() as client:
-            tolerance = self.tolerance
-            balance = await self.get_balance(address=sender, currency="TON")
+        if not self.client.inited:
+            await self.client.start_up()
 
-            if balance == 0:
-                raise Exception("Balance is 0")
+        tolerance = self.tolerance
+        balance = await self.get_balance(address=sender, currency="TON")
 
+        if balance == 0:
+            raise Exception("Balance is 0")
+
+        try:
+            wallet = await WalletV3R2.from_mnemonic(self.client, priv_key)
+        except LiteServerError:
+            await self.client.start_up()
+            wallet = await WalletV3R2.from_mnemonic(self.client, priv_key)
+
+        state = await wallet.get_account_state()
+        if state.state.type_ != "active":
             try:
-                wallet = await WalletV3R2.from_mnemonic(client, priv_key)
-            except LiteServerError:
-                await client.start_up()
-                wallet = await WalletV3R2.from_mnemonic(client, priv_key)
+                await wallet.send_init_external()
+                for _ in range(6):
+                    await sleep(30)
+                    try:
+                        await wallet.get_seqno()
+                        break
+                    except:
+                        continue
 
-            state = await wallet.get_account_state()
-            if state.state.type_ != "active":
-                try:
-                    await wallet.send_init_external()
-                    for _ in range(6):
-                        await sleep(30)
-                        try:
-                            await wallet.get_seqno()
-                            break
-                        except:
-                            continue
+                wallet = await WalletV3R2.from_mnemonic(self.client, priv_key)
+            except Exception:
+                raise Exception("Initial wallet failed")
 
-                    wallet = await WalletV3R2.from_mnemonic(client, priv_key)
-                except Exception:
-                    raise Exception("Initial wallet failed")
+        if currency == "TON":
+            if balance < amount - tolerance:
+                raise Exception("Not enough fund")
 
-            if currency == "TON":
-                if balance < amount - tolerance:
-                    raise Exception("Not enough fund")
-
-                if amount - tolerance < balance < amount + tolerance:
-                    transfer = wallet.create_wallet_internal_message(
-                        destination=Address(receiver),
-                        send_mode=128,
-                        value=0,
-                    )
-                else:
-                    transfer = wallet.create_wallet_internal_message(
-                        destination=Address(receiver),
-                        value=amount,
-                    )
-            else:
-                owner_address = Address(sender)
-                request_stack = [owner_address.to_cell().begin_parse()]
-                jetton_address_data = await client.run_get_method(
-                    address=CONTRACT_ADDRESSES[currency],
-                    method="get_wallet_address",
-                    stack=request_stack,
-                )
-                jetton_slice: Slice = jetton_address_data[0]
-                jetton_wallet_address = jetton_slice.load_address().to_str(
-                    1,
-                    1,
-                    0,
-                )
-                forward_payload = (
-                    begin_cell()
-                    .store_uint(0, 32)  # TextComment op-code
-                    .store_snake_string("Comment")
-                    .end_cell()
-                )
-                transfer_cell = (
-                    begin_cell()
-                    .store_uint(0xF8A7EA5, 32)  # Jetton Transfer op-code
-                    .store_uint(0, 64)  # query_id
-                    .store_coins(amount)  # Jetton amount to transfer in nanojetton
-                    .store_address(Address(receiver))  # Destination address
-                    .store_address(Address(sender))  # Response address
-                    .store_bit(0)  # Custom payload is None
-                    .store_coins(10)  # Ton forward amount in nanoton
-                    .store_bit(1)  # Store forward_payload as a reference
-                    .store_ref(forward_payload)  # Forward payload
-                    .end_cell()
-                )
-
+            if amount - tolerance < balance < amount + tolerance:
                 transfer = wallet.create_wallet_internal_message(
-                    destination=Address(jetton_wallet_address),
-                    value=int(0.05 * 10e9),
-                    body=transfer_cell,
+                    destination=Address(receiver),
+                    send_mode=128,
+                    value=0,
                 )
-
-            transfer_msg = wallet.raw_create_transfer_msg(
-                private_key=wallet.private_key,
-                seqno=wallet.seqno,
-                wallet_id=wallet.wallet_id,
-                messages=[transfer],
+            else:
+                transfer = wallet.create_wallet_internal_message(
+                    destination=Address(receiver),
+                    value=amount,
+                )
+        else:
+            owner_address = Address(sender)
+            request_stack = [owner_address.to_cell().begin_parse()]
+            jetton_address_data = await self.client.run_get_method(
+                address=CONTRACT_ADDRESSES[currency],
+                method="get_wallet_address",
+                stack=request_stack,
+            )
+            jetton_slice: Slice = jetton_address_data[0]
+            jetton_wallet_address = jetton_slice.load_address().to_str(
+                1,
+                1,
+                0,
+            )
+            forward_payload = (
+                begin_cell()
+                .store_uint(0, 32)  # TextComment op-code
+                .store_snake_string("Comment")
+                .end_cell()
+            )
+            transfer_cell = (
+                begin_cell()
+                .store_uint(0xF8A7EA5, 32)  # Jetton Transfer op-code
+                .store_uint(0, 64)  # query_id
+                .store_coins(amount)  # Jetton amount to transfer in nanojetton
+                .store_address(Address(receiver))  # Destination address
+                .store_address(Address(sender))  # Response address
+                .store_bit(0)  # Custom payload is None
+                .store_coins(10)  # Ton forward amount in nanoton
+                .store_bit(1)  # Store forward_payload as a reference
+                .store_ref(forward_payload)  # Forward payload
+                .end_cell()
             )
 
-            await client.start_up()
+            transfer = wallet.create_wallet_internal_message(
+                destination=Address(jetton_wallet_address),
+                value=int(0.05 * 10e9),
+                body=transfer_cell,
+            )
 
-            await wallet.send_external(body=transfer_msg)
+        transfer_msg = wallet.raw_create_transfer_msg(
+            private_key=wallet.private_key,
+            seqno=wallet.seqno,
+            wallet_id=wallet.wallet_id,
+            messages=[transfer],
+        )
 
-            await sleep(15)
+        await self.client.start_up()
 
-            body_hash = transfer_msg.hash.hex()
+        await wallet.send_external(body=transfer_msg)
 
-            tx_hash = await self.get_transaction_by_message(body_hash)
+        await sleep(15)
 
-            if not tx_hash:
-                raise Exception("Failed to fetch transaction hash")
+        body_hash = transfer_msg.hash.hex()
 
-            return tx_hash
+        tx_hash = await self.get_transaction_by_message(body_hash)
+
+        if not tx_hash:
+            raise Exception("Failed to fetch transaction hash")
+
+        return tx_hash
 
     async def get_fee(self: Self, token: str = None) -> int:
         return 50000000
 
     async def get_transactions(self: Self, address: str) -> list[TimedTransaction]:
-        async with get_client() as client:
-            transactions = []
-            count = 128
-            from_lt = None
-            from_hash = None
-            result: list[Transaction] = []
-            for i in range(0, count, 16):
-                amount = min(16, count - i)
-                tr_result, block = await client.raw_get_transactions(
-                    address,
-                    amount,
-                    from_lt,
-                    from_hash,
-                )
-                for inx, tx in enumerate(tr_result):
-                    result += tr_result
-                    parse_tx = await self._parse_tx(tx, block[inx])
-                    if len(parse_tx) != 0:
-                        transactions += parse_tx
-                from_lt, from_hash = (
-                    result[-1].prev_trans_lt,
-                    result[-1].prev_trans_hash,
-                )
-                if from_lt == 0:
-                    break
+        if not self.client.inited:
+            await self.client.start_up()
 
-            return transactions
+        transactions = []
+        count = 128
+        from_lt = None
+        from_hash = None
+        result: list[Transaction] = []
+        for i in range(0, count, 16):
+            amount = min(16, count - i)
+            tr_result, block = await self.client.raw_get_transactions(
+                address,
+                amount,
+                from_lt,
+                from_hash,
+            )
+            for inx, tx in enumerate(tr_result):
+                result += tr_result
+                parse_tx = await self._parse_tx(tx, block[inx])
+                if len(parse_tx) != 0:
+                    transactions += parse_tx
+            from_lt, from_hash = (
+                result[-1].prev_trans_lt,
+                result[-1].prev_trans_hash,
+            )
+            if from_lt == 0:
+                break
+
+        return transactions
 
     async def get_transaction(self: Self, tx_hash: str) -> list[TimedTransaction]:
         params = {
@@ -325,45 +314,49 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return transactions
 
     async def get_simple_block(self: Self) -> Block:
-        async with get_client() as client:
-            info = await client.get_masterchain_info()
-            height = info["last"]["seqno"]
-            time = int(datetime.datetime.now().timestamp())
-            return Block(
-                height=height,
-                time=time,
-            )
+        if not self.client.inited:
+            await self.client.start_up()
+
+        info = await self.client.get_masterchain_info()
+        height = info["last"]["seqno"]
+        time = int(datetime.datetime.now().timestamp())
+        return Block(
+            height=height,
+            time=time,
+        )
 
     async def get_balance(self: Self, address, currency: str) -> int:
-        async with get_client() as client:
-            for _ in range(30):
-                try:
-                    if currency == "TON":
-                        account = await client.get_account_state(address)
-                        return account.balance
+        if not self.client.inited:
+            await self.client.start_up()
 
-                    owner_address = Address(address)
-                    request_stack = [owner_address.to_cell().begin_parse()]
-                    jetton_address_data = await client.run_get_method(
-                        address=CONTRACT_ADDRESSES[currency],
-                        method="get_wallet_address",
-                        stack=request_stack,
-                    )
-                    jetton_slice: Slice = jetton_address_data[0]
-                    jetton_address = jetton_slice.load_address().to_str(
-                        1,
-                        1,
-                        0,
-                    )
-                    jetton_data = await client.run_get_method(
-                        address=jetton_address,
-                        method="get_wallet_data",
-                        stack=[],
-                    )
-                    return jetton_data[0]
-                except Exception as e:
-                    client.start_up()
-                    log.error(e)
+        for _ in range(30):
+            try:
+                if currency == "TON":
+                    account = await self.client.get_account_state(address)
+                    return account.balance
+
+                owner_address = Address(address)
+                request_stack = [owner_address.to_cell().begin_parse()]
+                jetton_address_data = await self.client.run_get_method(
+                    address=CONTRACT_ADDRESSES[currency],
+                    method="get_wallet_address",
+                    stack=request_stack,
+                )
+                jetton_slice: Slice = jetton_address_data[0]
+                jetton_address = jetton_slice.load_address().to_str(
+                    1,
+                    1,
+                    0,
+                )
+                jetton_data = await self.client.run_get_method(
+                    address=jetton_address,
+                    method="get_wallet_data",
+                    stack=[],
+                )
+                return jetton_data[0]
+            except Exception as e:
+                self.client.start_up()
+                log.error(e)
         return 0
 
     async def get_energy(self, address: str) -> dict:
@@ -504,6 +497,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return transactions
 
     async def _parse_body(self, body_slice, jetton_wallet: str, from_block=False):
+        if not self.client.inited:
+            await self.client.start_up()
+
         master = None
         owner = None
         currency = None
@@ -511,25 +507,24 @@ class TonCoinAdapter(BlockchainAdapterInterface):
             success = False
             for _ in range(6):
                 try:
-                    async with get_client() as client:
-                        jetton_info = await client.run_get_method(
-                            address=Address(jetton_wallet),
-                            method="get_wallet_data",
-                            stack=[],
-                        )
-                        master_slice: Slice = jetton_info[2]
-                        master = master_slice.load_address().to_str(
-                            1,
-                            1,
-                            1,
-                        )
-                        owner_slice: Slice = jetton_info[1]
-                        owner = owner_slice.load_address().to_str(
-                            1,
-                            1,
-                            0,
-                        )
-                        currency = CONTRACT_ADDRESSES_REVERSED.get(master)
+                    jetton_info = await self.client.run_get_method(
+                        address=Address(jetton_wallet),
+                        method="get_wallet_data",
+                        stack=[],
+                    )
+                    master_slice: Slice = jetton_info[2]
+                    master = master_slice.load_address().to_str(
+                        1,
+                        1,
+                        1,
+                    )
+                    owner_slice: Slice = jetton_info[1]
+                    owner = owner_slice.load_address().to_str(
+                        1,
+                        1,
+                        0,
+                    )
+                    currency = CONTRACT_ADDRESSES_REVERSED.get(master)
                     success = True
                     break
                 except:
@@ -547,36 +542,38 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return amount, wallet, currency, master, owner
 
     async def get_jeeton_wallet(self, jetton_wallet_address: str) -> dict | None:
+        if not self.client.inited:
+            await self.client.start_up()
+
         errno = None
         for _ in range(10):
             try:
-                async with get_client() as client:
-                    jetton_address = Address(jetton_wallet_address).to_str(
-                        1,
-                        1,
-                        0,
-                    )
-                    jetton_data = await client.run_get_method(
-                        address=jetton_address,
-                        method="get_wallet_data",
-                        stack=[],
-                    )
-                    master_slice: Slice = jetton_data[2]
-                    master = master_slice.load_address().to_str(
-                        1,
-                        1,
-                        1,
-                    )
-                    owner_slice: Slice = jetton_data[1]
-                    owner = owner_slice.load_address().to_str(
-                        1,
-                        1,
-                        0,
-                    )
-                    return {
-                        "master": master,
-                        "owner": owner,
-                    }
+                jetton_address = Address(jetton_wallet_address).to_str(
+                    1,
+                    1,
+                    0,
+                )
+                jetton_data = await self.client.run_get_method(
+                    address=jetton_address,
+                    method="get_wallet_data",
+                    stack=[],
+                )
+                master_slice: Slice = jetton_data[2]
+                master = master_slice.load_address().to_str(
+                    1,
+                    1,
+                    1,
+                )
+                owner_slice: Slice = jetton_data[1]
+                owner = owner_slice.load_address().to_str(
+                    1,
+                    1,
+                    0,
+                )
+                return {
+                    "master": master,
+                    "owner": owner,
+                }
             except Exception as e:
                 errno = e
         raise errno
