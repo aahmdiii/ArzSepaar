@@ -39,7 +39,10 @@ from backend.srvs.gateway.auth.forms import (
 )
 from backend.srvs.gateway.auth.settings import (
     MERCHANT_LOGIN_REDIRECT_URL,
+    SEND_OTP_RATELIMIT_PER_DAY,
+    SEND_OTP_RATELIMIT_PER_MINUTE,
     SIGNUP_URL,
+    VERIFY_OTP_RATELIMIT_PER_MINUTE,
     WEBSITE_FIRST_PAGE,
 )
 from backend.srvs.gateway.core.exceptions import (
@@ -112,8 +115,12 @@ class GreetingsTwoView(View):
         context = {"form": form}
         return render(request, self.template_name, context)
 
-    @method_decorator(ratelimit(key="user", rate="1/2m", method="POST"))
-    @method_decorator(ratelimit(key="user", rate="5/d", method="POST"))
+    @method_decorator(
+        ratelimit(key="user", rate=SEND_OTP_RATELIMIT_PER_MINUTE, method="POST")
+    )
+    @method_decorator(
+        ratelimit(key="user", rate=SEND_OTP_RATELIMIT_PER_DAY, method="POST")
+    )
     def post(self, request):
         user = User.objects.get(id=request.user.id)
 
@@ -145,8 +152,9 @@ class GreetingsThreeView(View):
         }
         return render(request, self.template_name, context)
 
-    @method_decorator(ratelimit(key="user", rate="1/m", method="POST"))
-    @method_decorator(ratelimit(key="user", rate="5/d", method="POST"))
+    @method_decorator(
+        ratelimit(key="user", rate=VERIFY_OTP_RATELIMIT_PER_MINUTE, method="POST")
+    )
     def post(self, request):
         user = User.objects.get(id=request.user.id)
 
