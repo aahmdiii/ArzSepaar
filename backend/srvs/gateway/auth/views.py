@@ -116,10 +116,10 @@ class GreetingsTwoView(View):
         return render(request, self.template_name, context)
 
     @method_decorator(
-        ratelimit(key="user", rate=SEND_OTP_RATELIMIT_PER_MINUTE, method="POST")
+        ratelimit(key="user", rate=SEND_OTP_RATELIMIT_PER_MINUTE, method="POST"),
     )
     @method_decorator(
-        ratelimit(key="user", rate=SEND_OTP_RATELIMIT_PER_DAY, method="POST")
+        ratelimit(key="user", rate=SEND_OTP_RATELIMIT_PER_DAY, method="POST"),
     )
     def post(self, request):
         user = User.objects.get(id=request.user.id)
@@ -153,7 +153,7 @@ class GreetingsThreeView(View):
         return render(request, self.template_name, context)
 
     @method_decorator(
-        ratelimit(key="user", rate=VERIFY_OTP_RATELIMIT_PER_MINUTE, method="POST")
+        ratelimit(key="user", rate=VERIFY_OTP_RATELIMIT_PER_MINUTE, method="POST"),
     )
     def post(self, request):
         user = User.objects.get(id=request.user.id)

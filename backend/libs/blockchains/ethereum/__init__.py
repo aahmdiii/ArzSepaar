@@ -530,8 +530,14 @@ class EthereumAdapter(BlockchainAdapterInterface):
         txs = []
         for _ in range(6):
             try:
-                result = self._rest_get(f"tx/{tx_hash}")
-                txs = [self._parse_transaction_(result)]
+                tx_data = self.w3.eth.get_transaction(tx_hash)
+                receipt = self.w3.eth.get_transaction_receipt(tx_hash)
+                block = self.w3.eth.get_block(tx_data["blockNumber"])
+                tx = self._parse_transaction(tx_data)
+                tx["height"] = tx_data["blockNumber"]
+                tx["time"] = block["timestamp"]
+                tx["fee"] = receipt["gasUsed"] * receipt["effectiveGasPrice"]
+                txs = [tx]
                 break
             except Exception as e:
                 if "not found" in str(e):
