@@ -16,6 +16,10 @@ x-blockchain-api: &blockchain-api
   <<: *common
   image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
 
+x-ethereum-api: &ethereum-api
+  <<: *common
+  image: ${REGISTRY_URL}/ethereum-api:${DEV_IMAGE_TAG}
+
 x-blockchain-requestor: &blockchain-requestor
   <<: *common
   image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
@@ -924,12 +928,13 @@ services:
       WITNESS_TYPE: segwit
     profiles: [ "full", "bch" ]
   eth-api:
-    <<: *blockchain-api
+    <<: *ethereum-api
     ports:
       - "127.0.0.1:3008:80"
     environment:
       ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      RPC_URL: ${ETHEREUM_RPC_URL?}
+      RPC_URL_1: ${ETHEREUM_RPC_URL?}
+      RPC_URL_2: ${ETHEREUM_RPC_URL?}
       CHAIN_ID: 1
       REST_URL: ${ETHEREUM_REST_URL?}
       API_KEY: ${NOW_NODES_API_KEY?}
@@ -955,12 +960,13 @@ services:
       NETWORK: TRX
     profiles: [ "full", "trx" ]
   bnb-api:
-    <<: *blockchain-api
+    <<: *ethereum-api
     ports:
       - "127.0.0.1:3003:80"
     environment:
       ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      RPC_URL: ${BSC_RPC_URL?}
+      RPC_URL_1: ${BSC_RPC_URL?}
+      RPC_URL_2: ${BSC_RPC_URL?}
       REST_URL: ${BSC_REST_URL?}
       API_KEY: ${NOW_NODES_API_KEY?}
       CHAIN_ID: 56
