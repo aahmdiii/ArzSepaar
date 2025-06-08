@@ -482,10 +482,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
             return transactions
         result = result["transactions"]
         for transaction in result:
-            tx = self._parse_transaction_(transaction)
-            if not tx:
+            txs = self._parse_transaction_(transaction)
+            if not txs:
                 continue
-            transactions.append(tx)
+            transactions = transactions + txs
         return transactions
 
     def _rest_get(self: Self, url: str) -> dict:
@@ -502,7 +502,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
     def _parse_transaction_(
         self: Self,
         transaction: dict,
-    ) -> HeightTransaction | None:
+    ) -> list[HeightTransaction] | None:
         hash_ = transaction["txid"]
         height = transaction["blockHeight"]
         vin = transaction["vin"][0]
@@ -510,16 +510,18 @@ class EthereumAdapter(BlockchainAdapterInterface):
         time = transaction["blockTime"]
 
         if "tokenTransfers" not in transaction:
-            return {
-                "hash": hash_,
-                "sender": Web3.to_checksum_address(vin["addresses"][0]),
-                "receiver": Web3.to_checksum_address(vout["addresses"][0]),
-                "amount": vout["value"],
-                "currency": self.network,
-                "time": time,
-                "height": height,
-                "fee": transaction["fees"],
-            }
+            return [
+                {
+                    "hash": hash_,
+                    "sender": Web3.to_checksum_address(vin["addresses"][0]),
+                    "receiver": Web3.to_checksum_address(vout["addresses"][0]),
+                    "amount": vout["value"],
+                    "currency": self.network,
+                    "time": time,
+                    "height": height,
+                    "fee": transaction["fees"],
+                }
+            ]
 
         data = transaction["ethereumSpecific"]["data"]
         contract_address = vout["addresses"][0]
@@ -567,16 +569,18 @@ class EthereumAdapter(BlockchainAdapterInterface):
         types = ["address", "uint256"]
         to, amount = decode(types, args_bytes)
 
-        return {
-            "hash": hash_,
-            "sender": Web3.to_checksum_address(vin["addresses"][0]),
-            "receiver": Web3.to_checksum_address(to),
-            "amount": amount,
-            "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
-            "time": time,
-            "height": height,
-            "fee": transaction["fees"],
-        }
+        return [
+            {
+                "hash": hash_,
+                "sender": Web3.to_checksum_address(vin["addresses"][0]),
+                "receiver": Web3.to_checksum_address(to),
+                "amount": amount,
+                "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
+                "time": time,
+                "height": height,
+                "fee": transaction["fees"],
+            }
+        ]
 
     async def get_transaction(
         self: Self,
