@@ -520,7 +520,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                     "time": time,
                     "height": height,
                     "fee": transaction["fees"],
-                }
+                },
             ]
 
         data = transaction["ethereumSpecific"]["data"]
@@ -579,7 +579,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "time": time,
                 "height": height,
                 "fee": transaction["fees"],
-            }
+            },
         ]
 
     async def get_transaction(
@@ -592,7 +592,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 tx_data = self.w3.eth.get_transaction(tx_hash)
                 receipt = self.w3.eth.get_transaction_receipt(tx_hash)
                 block = self.w3.eth.get_block(tx_data["blockNumber"])
-                tx = self._parse_transaction(tx_data)
+                tx = self._parse_transaction(tx_data)[0]
                 tx["height"] = tx_data["blockNumber"]
                 tx["time"] = block["timestamp"]
                 tx["fee"] = receipt["gasUsed"] * receipt["effectiveGasPrice"]
