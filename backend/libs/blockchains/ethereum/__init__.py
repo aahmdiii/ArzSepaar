@@ -182,10 +182,10 @@ class EthereumAdapter(BlockchainAdapterInterface):
             block_timestamp = block_timestamp_ms
             transactions = []
             for transaction in raw_block["transactions"]:
-                tx = self._parse_transaction(transaction)
-                if not tx:
+                txs = self._parse_transaction(transaction)
+                if not txs:
                     continue
-                transactions.append(tx)
+                transactions = transactions + txs
         except BlockNotFound as e:
             raise BlockNotFoundError("block not found") from e
         else:
@@ -262,27 +262,53 @@ class EthereumAdapter(BlockchainAdapterInterface):
     def _parse_transaction(
         self: Self,
         transaction: TxData,
-    ) -> HashedTransaction | None:
-        hash_ = self.w3.to_hex(transaction["hash"])
+    ) -> list[HashedTransaction] | None:
+        hash_ = str(self.w3.to_hex(transaction["hash"]))
 
         if not transaction["to"]:
             return None
 
         if transaction["input"].to_0x_hex() == "0x":
-            return {
-                "hash": hash_,
-                "sender": Web3.to_checksum_address(transaction["from"]),
-                "receiver": Web3.to_checksum_address(transaction["to"]),
-                "amount": transaction["value"],
-                "currency": self.network,
-            }
+            return [
+                {
+                    "hash": hash_,
+                    "sender": str(Web3.to_checksum_address(transaction["from"])),
+                    "receiver": str(Web3.to_checksum_address(transaction["to"])),
+                    "amount": int(transaction["value"]),
+                    "currency": self.network,
+                },
+            ]
 
         data: HexBytes = transaction["input"]
         contract_address = transaction["to"]
+
+        data_str: str = "0x" + data.hex()
+
+        if data_str[0:10] == "0x6b13fcb1":
+            tx_details = self.decode_batch_transfer(data_str)
+            txs = []
+            for transfer in tx_details["transfers"]:
+                if (
+                    Web3.to_checksum_address(transfer["token_address"])
+                    not in CONTRACT_ADDRESSES[self.network].values()
+                ):
+                    continue
+                tran = {
+                    "hash": hash_,
+                    "sender": Web3.to_checksum_address(transfer["sender_address"]),
+                    "receiver": Web3.to_checksum_address(transfer["recipient_address"]),
+                    "amount": transfer["amount_decimal"],
+                    "currency": self.CONTRACT_ADDRESSES_REVERSED[
+                        Web3.to_checksum_address(transfer["token_address"])
+                    ],
+                }
+                txs.append(tran)
+
+            return txs
+
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return None
 
-        data_str: str = "0x" + data.hex()
         if data_str[0:10] != "0xa9059cbb":
             return None
 
@@ -298,13 +324,15 @@ class EthereumAdapter(BlockchainAdapterInterface):
         types = ["address", "uint256"]
         to, amount = decode(types, args_bytes)
 
-        return {
-            "hash": hash_,
-            "sender": Web3.to_checksum_address(transaction["from"]),
-            "receiver": Web3.to_checksum_address(to),
-            "amount": amount,
-            "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
-        }
+        return [
+            {
+                "hash": hash_,
+                "sender": Web3.to_checksum_address(transaction["from"]),
+                "receiver": Web3.to_checksum_address(to),
+                "amount": amount,
+                "currency": self.CONTRACT_ADDRESSES_REVERSED[contract_address],
+            },
+        ]
 
     async def _generate_contract_tx_dict(
         self: Self,
@@ -473,7 +501,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
     def _parse_transaction_(
         self: Self,
-        transaction: TxData,
+        transaction: dict,
     ) -> HeightTransaction | None:
         hash_ = transaction["txid"]
         height = transaction["blockHeight"]
@@ -495,6 +523,32 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         data = transaction["ethereumSpecific"]["data"]
         contract_address = vout["addresses"][0]
+
+        if data[0:10] == "0x6b13fcb1":
+            tx_details = self.decode_batch_transfer(data)
+            txs = []
+            for transfer in tx_details["transfers"]:
+                if (
+                    Web3.to_checksum_address(transfer["token_address"])
+                    not in CONTRACT_ADDRESSES[self.network].values()
+                ):
+                    continue
+                tran = {
+                    "hash": hash_,
+                    "sender": Web3.to_checksum_address(transfer["sender_address"]),
+                    "receiver": Web3.to_checksum_address(transfer["recipient_address"]),
+                    "amount": transfer["amount_decimal"],
+                    "time": time,
+                    "height": height,
+                    "fee": transaction["fees"],
+                    "currency": self.CONTRACT_ADDRESSES_REVERSED[
+                        Web3.to_checksum_address(transfer["token_address"])
+                    ],
+                }
+                txs.append(tran)
+
+            return txs
+
         if contract_address not in CONTRACT_ADDRESSES[self.network].values():
             return None
 
@@ -557,3 +611,68 @@ class EthereumAdapter(BlockchainAdapterInterface):
             height=raw_block["number"],
             time=raw_block["timestamp"],
         )
+
+    @staticmethod
+    def decode_batch_transfer(hex_data):
+        if not hex_data.startswith("0x"):
+            hex_data = "0x" + hex_data
+
+        decoded_info = {}
+
+        try:
+            # Method ID (first 4 bytes - 8 hex characters + '0x')
+            decoded_info["method_id"] = hex_data[:10]
+
+            num_transfers_hex = hex_data[74:138]
+            decoded_info["number_of_transfers"] = int(num_transfers_hex, 16)
+
+            transfers = []
+            current_pos = 138  # Start of the actual transfer data
+
+            for _i in range(decoded_info["number_of_transfers"]):
+                transfer_details = {}
+
+                # Token Address (20 bytes - 40 hex characters)
+                start_index = current_pos
+                end_index = (
+                    start_index + 64
+                )  # Full 32-byte slot, address is last 20 bytes
+                # Extract the last 40 characters (20 bytes) for the address
+                transfer_details["token_address"] = (
+                    "0x" + hex_data[end_index - 40 : end_index]
+                )
+                current_pos = end_index
+
+                # Sender Address (20 bytes - 40 hex characters)
+                start_index = current_pos
+                end_index = start_index + 64
+                transfer_details["sender_address"] = (
+                    "0x" + hex_data[end_index - 40 : end_index]
+                )
+                current_pos = end_index
+
+                # Recipient Address (20 bytes - 40 hex characters)
+                start_index = current_pos
+                end_index = start_index + 64
+                transfer_details["recipient_address"] = (
+                    "0x" + hex_data[end_index - 40 : end_index]
+                )
+                current_pos = end_index
+
+                # Amount (32 bytes - 64 hex characters for the slot, actual amount value)
+                start_index = current_pos
+                end_index = start_index + 64
+                amount_hex = hex_data[start_index:end_index]
+                transfer_details["amount_hex"] = "0x" + amount_hex.lstrip(
+                    "0",
+                )  # Remove leading zeros for cleaner display
+                transfer_details["amount_decimal"] = int(amount_hex, 16)
+                current_pos = end_index
+
+                transfers.append(transfer_details)
+
+            decoded_info["transfers"] = transfers
+            return decoded_info
+
+        except Exception:
+            return None
