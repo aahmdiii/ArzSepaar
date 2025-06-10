@@ -4,6 +4,9 @@ from backend.libs import (
 from backend.libs.blockchains.ethereum import (
     EthereumAdapter,
 )
+from backend.libs.log import (
+    log,
+)
 from starlette.requests import (
     Request,
 )
@@ -65,8 +68,10 @@ async def get_wallet(request: Request) -> Response:
 
 async def get_height(request: Request) -> Response:
     try:
+        log.info("RPC_1")
         height = await eth_1.get_height()
     except:
+        log.info("RPC_2")
         height = await eth_2.get_height()
 
     return JSONResponse({"height": height})
@@ -75,8 +80,10 @@ async def get_height(request: Request) -> Response:
 async def get_block(request: Request) -> Response:
     validated = BlockValidator(**dict(request.query_params))
     try:
+        log.info("RPC_1")
         block = await eth_1.get_block(height=validated.height)
     except:
+        log.info("RPC_2")
         block = await eth_2.get_block(height=validated.height)
     return JSONResponse(block.__dict__)
 
@@ -89,9 +96,11 @@ async def post_transaction(request: Request) -> Response:
         encrypted_text=validated.private_key,
     )
     try:
+        log.info("RPC_1")
         _ = await eth_1.get_height()
         client = eth_1
     except:
+        log.info("RPC_2")
         _ = await eth_2.get_height()
         client = eth_2
 
@@ -109,8 +118,10 @@ async def post_transaction(request: Request) -> Response:
 async def get_fee(request: Request) -> Response:
     validated = FeeValidator(**dict(request.query_params))
     try:
+        log.info("RPC_1")
         fee = await eth_1.get_fee(validated.token)
     except:
+        log.info("RPC_2")
         fee = await eth_2.get_fee(validated.token)
     return JSONResponse({"fee": fee})
 
@@ -118,8 +129,10 @@ async def get_fee(request: Request) -> Response:
 async def get_balance(request: Request) -> Response:
     validated = BalanceValidator(**dict(request.query_params))
     try:
+        log.info("RPC_1")
         balance = await eth_1.get_balance(validated.address, validated.currency)
     except:
+        log.info("RPC_2")
         balance = await eth_2.get_balance(validated.address, validated.currency)
     return JSONResponse({"balance": balance})
 
@@ -128,13 +141,17 @@ async def get_transactions(request: Request) -> Response:
     validated = TransactionQueryValidator(**dict(request.query_params))
     if validated.address:
         try:
+            log.info("RPC_1")
             txs = await eth_1.get_transactions(address=validated.address)
         except:
+            log.info("RPC_2")
             txs = await eth_2.get_transactions(address=validated.address)
     elif validated.tx_hash:
         try:
+            log.info("RPC_1")
             txs = await eth_1.get_transaction(tx_hash=validated.tx_hash)
         except:
+            log.info("RPC_2")
             txs = await eth_2.get_transaction(tx_hash=validated.tx_hash)
     else:
         raise Exception("invalid query parameters")
@@ -147,7 +164,9 @@ async def get_simple_block(request: Request) -> Response:
     del request
 
     try:
+        log.info("RPC_1")
         block = await eth_1.get_simple_block()
     except:
+        log.info("RPC_2")
         block = await eth_2.get_simple_block()
     return JSONResponse(block)

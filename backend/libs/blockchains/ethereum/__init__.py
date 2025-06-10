@@ -223,10 +223,12 @@ class EthereumAdapter(BlockchainAdapterInterface):
         }
 
         if not currency or currency == self.network:
+            nonce = self.w3.eth.get_transaction_count(account.address)
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
                 "data": b"",
+                "nonce": nonce,
             }
             gas = Wei(21000)
             tx_dict["gas"] = gas
