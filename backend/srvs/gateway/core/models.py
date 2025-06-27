@@ -3667,7 +3667,7 @@ class Payment(TransactionRequest):
             available_energy = self.blockchain_client.get_energy(
                 address=self.currency.network.bank_wallet,
             )["available_energy"]
-            if available_energy > self.currency.network.delegate_energy_amount:
+            if available_energy > self.currency.network.delegate_energy_amount * 3:
                 delegate_transaction = {
                     "receiver": self.wallet.address,
                     "amount": int(self.currency.network.delegate_energy_amount),
