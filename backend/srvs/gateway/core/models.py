@@ -4854,57 +4854,74 @@ class Withdrawal(TransactionRequest):
                 )
 
     def approve(self: Self):
-        if self.disapproved_at is not None:
-            raise Disapproved
-
-        if self.refunded_at is not None:
-            raise RefundedWithdrawalError
-
-        if (self.approved_at is not None) and (self.failed_at is None):
-            raise AlreadyApproved
-
-        async_network_client: AsyncBlockchainClient = (
-            self.currency.network.async_blockchain_client
-        )
-        network_client: BlockchainClient = self.currency.network.blockchain_client
-
-        hotwallet_balance = network_client.get_balance(
-            self.currency.network.hot_wallet,
-            self.currency.name,
-        )
-        if self.currency.native:
-            if self.amount + (2 * self.currency.fee) > hotwallet_balance:
-                raise InsufficientBalance(
-                    f"Hotwallet balance for {self.currency.name} is insufficient.",
-                )
-        else:
-            if self.amount > hotwallet_balance:
-                raise InsufficientBalance(
-                    f"Hotwallet balance for {self.currency.name} is insufficient.",
-                )
-
-            hotwallet_nativecoin_balance = network_client.get_balance(
-                self.currency.network.hot_wallet,
-                self.currency.network.native_coin.code,
-            )
-            if 2 * self.currency.fee > hotwallet_nativecoin_balance:
-                raise InsufficientBalance(
-                    f"Hotwallet balance for {self.currency.network.native_coin.code} is insufficient.",
-                )
-
         with db_transaction.atomic():
-            self.approved_at = timezone.now()
-            self.failed_at = None
-            self.save()
+            try:
+                instance_to_approve = self.__class__.objects.select_for_update().get(
+                    pk=self.id
+                )
+            except self.__class__.DoesNotExist:
+                raise AlreadyApproved
 
-            transaction: WithdrawTransaction = {
-                "withdrawal_id": str(self.id),
-                "sender": self.currency.network.hot_wallet,
-                "receiver": self.address,
-                "amount": int(self.amount - self.fee),
-                "currency": self.currency.name,
+            # All subsequent checks are now performed on the locked, up-to-date instance
+            if instance_to_approve.disapproved_at is not None:
+                raise Disapproved
+
+            if instance_to_approve.refunded_at is not None:
+                raise RefundedWithdrawalError
+
+            if (instance_to_approve.approved_at is not None) and (
+                instance_to_approve.failed_at is None
+            ):
+                raise AlreadyApproved
+
+            async_network_client: AsyncBlockchainClient = (
+                instance_to_approve.currency.network.async_blockchain_client
+            )
+            network_client: BlockchainClient = (
+                instance_to_approve.currency.network.blockchain_client
+            )
+
+            hotwallet_balance = network_client.get_balance(
+                self.currency.network.hot_wallet,
+                self.currency.name,
+            )
+            if instance_to_approve.currency.native:
+                if (
+                    instance_to_approve.amount + (2 * instance_to_approve.currency.fee)
+                    > hotwallet_balance
+                ):
+                    raise InsufficientBalance(
+                        f"Hotwallet balance for {self.currency.name} is insufficient.",
+                    )
+            else:
+                if instance_to_approve.amount > hotwallet_balance:
+                    raise InsufficientBalance(
+                        f"Hotwallet balance for {instance_to_approve.currency.name} is insufficient.",
+                    )
+
+                hotwallet_nativecoin_balance = network_client.get_balance(
+                    instance_to_approve.currency.network.hot_wallet,
+                    instance_to_approve.currency.network.native_coin.code,
+                )
+                if 2 * instance_to_approve.currency.fee > hotwallet_nativecoin_balance:
+                    raise InsufficientBalance(
+                        f"Hotwallet balance for {instance_to_approve.currency.network.native_coin.code} is insufficient.",
+                    )
+
+            instance_to_approve.approved_at = timezone.now()
+            instance_to_approve.failed_at = None
+            instance_to_approve.save()
+
+            transaction_payload: WithdrawTransaction = {
+                "withdrawal_id": str(instance_to_approve.id),
+                "sender": instance_to_approve.currency.network.hot_wallet,
+                "receiver": instance_to_approve.address,
+                "amount": int(instance_to_approve.amount - instance_to_approve.fee),
+                "currency": instance_to_approve.currency.name,
+                "private_key": "",
+                "payment": None,
             }
-            async_network_client.send_withdraw_transaction(transaction)
+            async_network_client.send_withdraw_transaction(transaction_payload)
 
     def disapprove(self: Self):
         if (self.approved_at is not None) and (self.failed_at is None):
