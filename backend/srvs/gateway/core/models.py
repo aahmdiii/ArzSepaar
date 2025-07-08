@@ -4059,62 +4059,80 @@ class Payment(TransactionRequest):
 
     @db_transaction.atomic
     def extract_internal_transactions(self: Self):
-        transactions = self.transactions.filter(
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_COLLECT,
-            ),
-        )
-        if transactions.exists():
-            deposits_total_amount = transactions.aggregate(
-                total_amount=Sum("amount"),
-            )["total_amount"]
-            internal_transaction_total_amount = (
-                InternalTransaction.objects.filter(
-                    transaction_request=self,
-                    type=InternalTransaction.Type.Deposit,
-                ).aggregate(total_amount=Sum("amount"))["total_amount"]
-                or 0
+        with db_transaction.atomic():
+            try:
+                payment_to_update = Payment.objects.select_for_update().get(
+                    pk=self.id,
+                )
+            except Payment.DoesNotExist:
+                return
+            transactions = payment_to_update.transactions.filter(
+                type__in=(
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_COLLECT,
+                ),
             )
-            if (
-                internal_transaction_total_amount == 0
-                or (
-                    deposits_total_amount
-                    - (self.fee + self.extra_fee + self.commission)
+            if transactions.exists():
+                deposits_total_amount = transactions.aggregate(
+                    total_amount=Sum("amount"),
+                )["total_amount"]
+                internal_transaction_total_amount = (
+                    InternalTransaction.objects.filter(
+                        transaction_request=self,
+                        type=InternalTransaction.Type.Deposit,
+                    ).aggregate(total_amount=Sum("amount"))["total_amount"]
+                    or 0
                 )
-                > internal_transaction_total_amount
-            ):
-                # update commission base on received amount for non-fixed-rate payments
-                commission = self.commission
-                if not self.fixed_rate:
-                    commission = deposits_total_amount * self.commission / self.amount
-                    self.commission = commission
+                if (
+                    internal_transaction_total_amount == 0
+                    or (
+                        deposits_total_amount
+                        - (
+                            payment_to_update.fee
+                            + payment_to_update.extra_fee
+                            + payment_to_update.commission
+                        )
+                    )
+                    > internal_transaction_total_amount
+                ):
+                    # update commission base on received amount for non-fixed-rate payments
+                    commission = payment_to_update.commission
+                    if not payment_to_update.fixed_rate:
+                        commission = (
+                            deposits_total_amount
+                            * payment_to_update.commission
+                            / payment_to_update.amount
+                        )
+                        payment_to_update.commission = commission
 
-                fee = self.fee
-                transaction_count = transactions.count()
-                if transaction_count > 1:
-                    fee += self.real_fee * (transaction_count - 1)
-                    commission += self.commission * (transaction_count - 1)
-                amount = (
-                    deposits_total_amount - (fee + commission + self.extra_fee)
-                ) - internal_transaction_total_amount
-                if amount == 0:
-                    return
-                InternalTransaction.add_deposit(
-                    amount=amount,
-                    shop=self.preliminary_transaction.shop,
-                    currency=self.currency,
-                    transaction_request=self,
-                )
+                    fee = payment_to_update.fee
+                    transaction_count = transactions.count()
+                    if transaction_count > 1:
+                        fee += payment_to_update.real_fee * (transaction_count - 1)
+                        commission += payment_to_update.commission * (
+                            transaction_count - 1
+                        )
+                    amount = (
+                        deposits_total_amount
+                        - (fee + commission + payment_to_update.extra_fee)
+                    ) - internal_transaction_total_amount
+                    if amount == 0:
+                        return
+                    InternalTransaction.add_deposit(
+                        amount=amount,
+                        shop=payment_to_update.preliminary_transaction.shop,
+                        currency=payment_to_update.currency,
+                        transaction_request=payment_to_update,
+                    )
 
-                InternalTransaction.add_affiliate(
-                    amount=self.commission,
-                    shop=self.preliminary_transaction.shop,
-                    transaction_request=self,
-                )
+                    InternalTransaction.add_affiliate(
+                        amount=payment_to_update.commission,
+                        shop=payment_to_update.preliminary_transaction.shop,
+                        transaction_request=payment_to_update,
+                    )
 
-                self.confirmed_at = timezone.now()
-                self.save()
+                    payment_to_update.confirmed_at = timezone.now()
+                    payment_to_update.save()
 
     def update_status(self: Self):
         deposits = None
@@ -4857,7 +4875,7 @@ class Withdrawal(TransactionRequest):
         with db_transaction.atomic():
             try:
                 instance_to_approve = self.__class__.objects.select_for_update().get(
-                    pk=self.id
+                    pk=self.id,
                 )
             except self.__class__.DoesNotExist:
                 raise AlreadyApproved
