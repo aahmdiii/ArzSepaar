@@ -1,0 +1,73 @@
+type: 'configuration'
+language: 'bash'
+
+project:
+  name: zion
+  description: 'Zion for everyone'
+
+tasks:
+  docker-merchant:
+    command: |
+      docker
+      build
+      -f frontend/Dockerfile
+      --build-arg VITE_BASE_URL=${API_URL}
+      --build-arg VITE_AUTH=${AUTH_URL}
+      --build-arg VITE_CHECKOUT=${CHECKOUT_URL}
+      --build-arg VITE_MERCHANT=${MERCHANT_URL}
+      --build-arg VITE_LANDING=${LANDING_URL}
+      --build-arg VITE_SWAGGER=${SWAGGER_URL}
+      --build-arg VITE_EMBEDS=${EMBEDS_URL}
+      --build-arg APP_NAME=merchant
+      -t registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} 
+      .
+  docker-support:
+    command: |
+      docker
+      build
+      -f frontend/Dockerfile
+      --build-arg VITE_BASE_URL=${SUPPORT_URL}
+      --build-arg VITE_AUTH=${AUTH_URL}
+      --build-arg VITE_MERCHANT=${MERCHANT_URL}
+      --build-arg VITE_LANDING=${LANDING_URL}
+      --build-arg APP_NAME=support
+      -t registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST} 
+      .
+  docker-checkout:
+    command: |
+      docker
+      build
+      -f frontend/Dockerfile
+      --build-arg VITE_BASE_URL=${PUBLIC_URL}
+      --build-arg VITE_AUTH=${AUTH_URL}
+      --build-arg VITE_MERCHANT=${MERCHANT_URL}
+      --build-arg VITE_LANDING=${LANDING_URL}
+      --build-arg APP_NAME=checkout
+      -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} 
+      .
+  publish-merchant:
+    command: 'docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST}'
+    deps:
+      - '~:docker-merchant'
+  publish-support:
+    command: 'docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST}'
+    deps:
+      - '~:docker-support'
+  publish-checkout:
+    command: 'docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST}'
+    deps:
+      - '~:docker-checkout'
+  docker-frontend:
+    deps:
+      - '~:docker-merchant'
+      - '~:docker-support'
+      - '~:docker-checkout'
+  publish-frontend:
+    deps:
+      - '~:publish-merchant'
+      - '~:publish-support'
+      - '~:publish-checkout'
+  generate:
+    command: 'buf generate'
+    options:
+      cache: false

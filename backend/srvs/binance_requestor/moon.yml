@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: binance-requestor
+  description: 'The binance requestor'

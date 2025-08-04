@@ -4,6 +4,7 @@ on:
   release:
     types: [ released ]
 
+
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
@@ -15,6 +16,15 @@ jobs:
         run: |
           echo "CI_IMAGE_TAG=${GITHUB_REF##*/}" >> $GITHUB_ENV
           echo "CI_IMAGE_TAG_LATEST=latest" >> $GITHUB_ENV
+          echo "API_URL=https://api.zionpayment.com/" >> $GITHUB_ENV
+          echo "AUTH_URL=https://auth.zionpayment.com/" >> $GITHUB_ENV
+          echo "MERCHANT_URL=https://merchant.zionpayment.com/" >> $GITHUB_ENV
+          echo "LANDING_URL=https://zionpayment.com/" >> $GITHUB_ENV
+          echo "CHECKOUT_URL=https://checkout.zionpayment.com/" >> $GITHUB_ENV
+          echo "SWAGGER_URL=https://reference.zionpayment.com/" >> $GITHUB_ENV
+          echo "EMBEDS_URL=https://embeds.zionpayment.com/" >> $GITHUB_ENV
+          echo "SUPPORT_URL=https://support-api.zionpayment.com/" >> $GITHUB_ENV
+          echo "PUBLIC_URL=https://public-api.zionpayment.com/" >> $GITHUB_ENV
       - name: Checkout the repo
         uses: actions/checkout@v3
       - name: Install doctl
@@ -23,29 +33,13 @@ jobs:
           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
       - name: Log in to DO Container Registry
         run: doctl registry login --expiry-seconds 6000
-      - uses: actions/setup-python@v4
+      - name: Install proto dependencies and cache them
+        uses: moonrepo/setup-toolchain@v0
         with:
-          python-version: ${{ matrix.python-version }}
-      - uses: pantsbuild/actions/init-pants@v4-scie-pants
-      - name: Bootstrap Pants
-        run: pants --version
-      - name: Package backend
-        run: 'pants package backend::'
-      - name: Package checkout panel
-        run: 'pants package frontend:checkout-digitalocean-prod'
-      - name: Package merchant panel
-        run: 'pants package frontend:merchant-digitalocean-prod'
-      - name: Package support panel
-        run: 'pants package frontend:support-digitalocean-prod'
-      - name: Package embeds panel
-        run: 'pants package frontend:embeds-digitalocean-prod'
-      - name: Publish backend panel
-        run: 'pants publish backend::'
-      - name: Publish checkout panel
-        run: 'pants publish frontend:checkout-digitalocean-prod'
-      - name: Publish merchant panel
-        run: 'pants publish frontend:merchant-digitalocean-prod'
-      - name: Publish support panel
-        run: 'pants publish frontend:support-digitalocean-prod'
-      - name: Publish embeds panel
-        run: 'pants publish frontend:embeds-digitalocean-prod'
+          auto-install: true
+      - name: Install go packages
+        run: go mod download
+      - name: Publish docker images
+        run: moon :publish
+      - name: Publish frontend docker images
+        run: moon :publish-frontend-dev

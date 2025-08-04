@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: detector
+  description: 'The detector'

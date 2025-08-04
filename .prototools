@@ -1,9 +1,12 @@
-poetry = "2.1.3"
-python = "3.11.12"
-ruff = "0.11.12"
+go = "1.23.11"
+moon = "~1.27"
+uv = "0.7.19"
+python = "3.13.3"
+buf = "1.36"
+
 
 [plugins]
-ruff = "https://raw.githubusercontent.com/xurvan/proto-toml-plugins/refs/heads/master/plugins/ruff.toml"
+buf = "https://raw.githubusercontent.com/stk0vrfl0w/proto-toml-plugins/main/plugins/buf.toml"
 
 [settings]
 detect-strategy = "only-prototools"

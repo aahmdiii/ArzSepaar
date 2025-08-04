@@ -1,0 +1,23 @@
+tasks:
+  clean:
+    command: 'rm -rf db.sqlite3 build dist *.spec || true'
+    options:
+      cache: false
+  docker:
+    command: |
+      docker 
+      build 
+      -f $projectRoot/Dockerfile 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST}
+      --build-arg CI_IMAGE_TAG_LATEST=${CI_IMAGE_TAG_LATEST}
+      .
+    options:
+      runFromWorkspaceRoot: true
+    inputs:
+      - 'Dockerfile'
+  publish:
+    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST}'
+    inputs:
+      - 'Dockerfile'
+    deps:
+      - '~:docker'

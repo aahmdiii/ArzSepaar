@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package ton_api;
+
+import "google/protobuf/empty.proto";
+
+option go_package = "github.com/xeptan/zion/backend/srvs/ton_api/pb";
+
+service TonAPIService {
+  rpc CreateWallet(google.protobuf.Empty) returns (Wallet) {}
+  rpc SendTonTransaction(SendTransactionRequest) returns (SendTransactionResponse) {}
+  rpc SendJettonTransaction(SendTransactionRequest) returns (SendTransactionResponse) {}
+}
+message Wallet {
+  string address = 1;
+  string private_key = 2;
+}
+
+message SendTransactionRequest {
+  string sender = 1;
+  string private_key = 2;
+  string receiver = 3;
+  uint64 amount = 4;
+}
+
+message SendTransactionResponse {
+  string tx_hash = 1;
+}

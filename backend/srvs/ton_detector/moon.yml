@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: ton-detector
+  description: 'The ton detector'

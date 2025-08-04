@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: crystal-requestor
+  description: 'The crystal requestor'

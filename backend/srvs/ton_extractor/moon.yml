@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: ton-extractor
+  description: 'The ton extractor'

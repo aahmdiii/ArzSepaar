@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: static-api
+  description: 'The static api'

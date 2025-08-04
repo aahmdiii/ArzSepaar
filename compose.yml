@@ -61,7 +61,7 @@ services:
     ports:
       - '127.0.0.1:5432:5432'
     volumes:
-      - /tmp/postgres:/var/lib/postgresql/data
+      - /data/postgres:/var/lib/postgresql/data
     profiles: [ "full", "basic" ]
   scheduler:
     <<: *common
@@ -547,6 +547,7 @@ services:
     ports:
       - "127.0.0.1:8005:80"
     environment:
+      TON_GRPC_URL: ton-new-api:9090
       DEBUG: ${DEBUG:-false}
       DISABLE_WITHDRAW: ${DEBUG:-false}
       DISABLE_CSRF: ${DISABLE_CSRF:-false}
@@ -779,7 +780,7 @@ services:
     profiles: [ "full", "basic" ]
   gateway-migrate:
     <<: *gateway
-    command: /bin/bash -c "bin/manage.pex migrate && bin/manage.pex createviewtable"
+    command: python /backend/srvs/gateway/manage.py migrate && python /backend/srvs/gateway/manage.py createviewtable
     restart: "no"
     environment:
       DEBUG: ${DEBUG:-false}
@@ -885,8 +886,16 @@ services:
       BLOCKCHAIN_NETWORK: toncoin
       SYMBOL: TON
       NETWORK: TON
-      REST_URL: https://ton-index.nownodes.io/
+      REST_URL: https://ton-index.nownodes.io/api/v3/
       API_KEY: ${NOW_NODES_API_KEY?}
+    profiles: [ "full", "ton" ]
+  ton-new-api:
+    image: ${REGISTRY_URL}/ton-api:${DEV_IMAGE_TAG}
+    <<: *common
+    environment:
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
+    ports:
+      - "127.0.0.1:9090:9090"
     profiles: [ "full", "ton" ]
   ltc-api:
     <<: *blockchain-api
@@ -1017,9 +1026,11 @@ services:
       - doge-api
     profiles: [ "full", "doge" ]
   ton-requestor:
-    <<: *blockchain-requestor
+    <<: *common
+    image: ${REGISTRY_URL}/ton-requestor:${DEV_IMAGE_TAG}
     environment:
       - BLOCKCHAIN_API_URL=http://ton-api/
+      - BLOCKCHAIN_GRPC_URL=ton-new-api:9090
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - BLOCKCHAIN_REQUESTS_QUEUE=ton-requests
       - GATEWAY_REQUESTS_QUEUE=gateway-requests

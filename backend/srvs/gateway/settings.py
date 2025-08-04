@@ -114,7 +114,6 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_spectacular",
-    "view_table",
     "allauth",
     "allauth.account",
     "allauth.socialaccount",
@@ -453,3 +452,4 @@ TURNSTILE_SECRET = env.str("TURNSTILE_SECRET", "")
 SEND_OTP_RATELIMIT_PER_MINUTE = env.str("SEND_OTP_RATELIMIT_PER_MINUTE", "1/2m")
 SEND_OTP_RATELIMIT_PER_DAY = env.str("SEND_OTP_RATELIMIT_PER_DAY", "5/d")
 VERIFY_OTP_RATELIMIT_PER_MINUTE = env.str("VERIFY_OTP_RATELIMIT_PER_MINUTE", "10/1m")
+TON_GRPC_URL = env.str("TON_GRPC_URL", "ton-grpc")

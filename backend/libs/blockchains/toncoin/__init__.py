@@ -57,10 +57,10 @@ CONTRACT_ADDRESSES_REVERSED: dict = {v: k for k, v in CONTRACT_ADDRESSES.items()
 
 class TonCoinAdapter(BlockchainAdapterInterface):
     def __init__(
-        self,
-        api_url: str,
-        api_key: str,
-        tolerance: int,
+            self,
+            api_url: str,
+            api_key: str,
+            tolerance: int,
     ) -> None:
         headers = {
             "api-key": api_key,
@@ -139,14 +139,14 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         raise error
 
     async def send_tx(
-        self: Self,
-        *,
-        priv_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        currency: str = None,
-        memo: int = None,
+            self: Self,
+            *,
+            priv_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            currency: str = None,
+            memo: int = None,
     ) -> str:
         if not self.client.inited:
             await self.client.start_up()
@@ -363,10 +363,10 @@ class TonCoinAdapter(BlockchainAdapterInterface):
         return await super().get_energy(address)
 
     async def _parse_tx(
-        self,
-        tx: Transaction,
-        block: BlockIdExt = None,
-        from_block=False,
+            self,
+            tx: Transaction,
+            block: BlockIdExt = None,
+            from_block=False,
     ) -> list[HeightTransaction]:
         transactions = []
         height = 0
@@ -494,6 +494,48 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 "jetton_wallet_address": jetton_wallet,
             }
             transactions.append(transaction)
+        elif tx.in_msg.info.src is not None:
+            currency = None
+            jetton_wallet = tx.in_msg.info.dest.to_str(1, 1, 0)
+            fee = tx.in_msg.info.fwd_fee
+
+            if len(tx.in_msg.body.bits) <= 32:
+                return transactions
+
+            body_slice = tx.in_msg.body.begin_parse()
+            raw_source = tx.in_msg.info.src
+            sender = raw_source.to_str(
+                is_user_friendly=True,
+                is_bounceable=False,
+                is_url_safe=True,
+            )
+            op_code = body_slice.load_uint(32)
+            if op_code != 260734629:
+                return transactions
+            query_id = body_slice.load_uint(64)
+            amount = body_slice.load_coins()
+            raw_desc = body_slice.load_address()
+            receiver = raw_desc.to_str(
+                is_user_friendly=True,
+                is_bounceable=False,
+                is_url_safe=True,
+            )
+            print(sender)
+            print(receiver)
+            transaction: HeightTransaction = {
+                "hash": tx_hash,
+                "time": tx.now,
+                "fee": fee,
+                "amount": amount,
+                "sender": sender,
+                "receiver": receiver,
+                "currency": currency,
+                "height": height,
+                "payment": None,
+                "jetton_wallet_address": jetton_wallet,
+            }
+            transactions.append(transaction)
+
         return transactions
 
     async def _parse_body(self, body_slice, jetton_wallet: str, from_block=False):
@@ -588,7 +630,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 tx_data = self._rest.get(url="adjacentTransactions", params=params)
                 if tx_data["transactions"]:
                     tx = tx_data["transactions"][0]
-                    break
+                    if "hash" in tx:
+                        break
                 await sleep(5)
             except Exception as e:
                 log.error(e)
@@ -600,7 +643,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                     tx_data = ton_center.get(url="adjacentTransactions", params=params)
                     if tx_data["transactions"]:
                         tx = tx_data["transactions"][0]
-                        break
+                        if "hash" in tx:
+                            break
                     await sleep(5)
                 except Exception as e:
                     log.error(e)
@@ -674,9 +718,9 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 transactions.append(transaction)
 
         if (
-            len(tx["out_msgs"]) == 0
-            and "destination" in tx["in_msg"]
-            and tx["in_msg"]["destination"]
+                len(tx["out_msgs"]) == 0
+                and "destination" in tx["in_msg"]
+                and tx["in_msg"]["destination"]
         ):
             in_msg = tx["in_msg"]
             if not in_msg["source"]:

@@ -1,7 +1,5 @@
-FROM python:3.11-slim-bullseye as BUILD
-
-# copy codes
-COPY backend.srvs.gateway/manage.pex /bin
+ARG CI_IMAGE_TAG_LATEST
+FROM registry.digitalocean.com/zion-registry/gateway:$CI_IMAGE_TAG_LATEST as BUILD
 
 ENV DEBUG=false
 ENV DISABLE_CSRF=true
@@ -27,10 +25,9 @@ ENV LIVE_COIN_WATCH_API_URL=xxx
 ENV CHECKOUT_SUBSCRIPTION_URL=xxx
 ENV FACEBOOK_PIXEL_ID=xxx
 ENV GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=xxx
-ENV TELEGRAM_BOT_URL=xxx
-
+ENV TELEGRAM_BOT_URL=xxxed006006ae78755c9dfbbda2b655b1c359ebead9148982170e47ce03fbba91c70c
 # extract static files
-RUN /bin/manage.pex collectstatic --noinput
+RUN /backend/srvs/gateway/manage.py collectstatic --noinput
 
 FROM nginx:1.25-bookworm
 

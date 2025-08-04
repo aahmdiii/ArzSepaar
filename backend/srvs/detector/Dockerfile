@@ -1,5 +1,17 @@
-FROM python:3.11-slim-bullseye
+FROM python:3.13.3-alpine
 
-COPY backend.srvs.detector/run.pex /bin
+RUN apk add uv build-base gmp-dev python3-dev musl-dev linux-headers
 
-ENTRYPOINT ["/bin/run.pex"]
+COPY pyproject.toml /
+COPY uv.lock /
+ENV UV_PROJECT_ENVIRONMENT="/usr/local"
+RUN uv sync --locked --all-extras
+
+COPY backend/srvs/detector /backend/srvs/detector
+COPY backend/clients /backend/clients
+COPY backend/libs /backend/libs
+COPY backend/types /backend/types
+
+ENV PYTHONPATH="/"
+
+CMD [ "python","/backend/srvs/detector/__main__.py"]

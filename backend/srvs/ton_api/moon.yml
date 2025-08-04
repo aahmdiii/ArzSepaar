@@ -1,0 +1,39 @@
+type: 'application'
+language: 'go'
+
+project:
+  name: 'ton-api'
+  description: 'Connect us to the Ton blockchain'
+
+workspace:
+  inheritedTasks:
+    include:
+      - clean
+      - generate
+tasks:
+  clean:
+    command: 'rm -rf gen/ bin/ pb/*.pb.go pb/*.gw.go'
+  build:
+    env:
+      CGO_ENABLED: '0'
+      GOOS: 'linux'
+      GOARCH: 'amd64'
+    command: 'go build -ldflags="-s" -ldflags="-w" -gcflags="-N" -gcflags="-l" -o bin/app cmd/main.go'
+    inputs:
+      - 'cmd/main.go'
+    outputs:
+      - 'bin/app'
+  docker:
+    command: 'docker build --no-cache -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} .'
+    inputs:
+      - 'Dockerfile'
+      - 'bin/app'
+    deps:
+      - '~:build'
+  publish:
+    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST}'
+    inputs:
+      - 'Dockerfile'
+      - 'bin/app'
+    deps:
+      - '~:docker'
