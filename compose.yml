@@ -887,7 +887,7 @@ services:
       SYMBOL: TON
       NETWORK: TON
       REST_URL: https://ton-index.nownodes.io/api/v3/
-      API_KEY: ${NOW_NODES_API_KEY?}
+      API_KEY: ${TON_CENTER_API_KEY?}
     profiles: [ "full", "ton" ]
   ton-new-api:
     image: ${REGISTRY_URL}/ton-api:${DEV_IMAGE_TAG}
@@ -1439,6 +1439,7 @@ services:
       - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
       - GATEWAY_QUEUE=gateway-requests
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - GATEWAY_REQUESTS_QUEUE=${GATEWAY_REQUESTS_QUEUE}
     depends_on:
       - rabbit
       - gateway-requestor

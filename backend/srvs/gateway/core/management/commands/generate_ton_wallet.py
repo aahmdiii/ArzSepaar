@@ -32,7 +32,7 @@ class Command(BaseCommand):
         ton_grpc_channel = grpc.insecure_channel(TON_GRPC_URL)
         stub = ton_grpc.TonAPIServiceStub(ton_grpc_channel)
 
-        network_name = "Ton"
+        network_name = "TON"
         number = kwargs["number"]
         network: Network = Network.objects.get(name=network_name)
 

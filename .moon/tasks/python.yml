@@ -9,6 +9,7 @@ tasks:
       build 
       -f $projectRoot/Dockerfile 
       -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST}
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG}
       --build-arg CI_IMAGE_TAG_LATEST=${CI_IMAGE_TAG_LATEST}
       .
     options:
@@ -16,7 +17,7 @@ tasks:
     inputs:
       - 'Dockerfile'
   publish:
-    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST}'
+    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG}'
     inputs:
       - 'Dockerfile'
     deps:

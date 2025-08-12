@@ -1,3 +1,5 @@
+from time import sleep
+
 from backend.types import (
     BankTransaction,
     PrivateTransaction,
@@ -65,6 +67,7 @@ def callback(request: Request):
                     result = stub.SendJettonTransaction(send_tx_request)
 
                 log.info(result.tx_hash)
+                sleep(20)
                 new_transaction = blockchain.get_transaction(result.tx_hash)[0]
                 new_transaction = dict(new_transaction) | {
                     "payment": transaction["payment"],
@@ -120,9 +123,9 @@ def callback(request: Request):
                     result = stub.SendJettonTransaction(send_tx_request)
 
                 log.info(result.tx_hash)
+                sleep(20)
 
-                if "ton" in BLOCKCHAIN_REQUESTS_QUEUE:
-                    result = blockchain.get_adjacent_transaction(result.tx_hash)
+                result = blockchain.get_adjacent_transaction(result.tx_hash)
 
                 new_transaction = blockchain.get_transaction(result["tx_hash"])[0]
                 new_transaction = dict(new_transaction) | {
@@ -150,7 +153,7 @@ def callback(request: Request):
                         sender=transaction["sender"],
                         receiver=transaction["receiver"],
                         amount=transaction["amount"],
-                        private_key=transaction["private_key"],
+                        private_key=HOTWALLET_PRIVATE_KEY,
                     )
                     if transaction["currency"] == "TON":
                         result = stub.SendTonTransaction(send_tx_request)

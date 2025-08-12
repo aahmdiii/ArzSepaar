@@ -11,13 +11,19 @@ tasks:
     options:
       cache: false
   docker:
-    command: 'docker build -f backend/srvs/gateway/Dockerfile -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} .'
+    command: | 
+      docker 
+      build 
+      -f backend/srvs/gateway/Dockerfile 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG} 
+      .
     options:
       runFromWorkspaceRoot: true
     inputs:
       - 'Dockerfile'
   publish:
-    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST}'
+    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG}'
     inputs:
       - 'Dockerfile'
     deps:

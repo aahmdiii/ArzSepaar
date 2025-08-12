@@ -11,6 +11,7 @@ import (
 	"github.com/xssnick/tonutils-go/ton/wallet"
 	"log"
 	"strings"
+	"time"
 )
 
 type Blockchain struct {
@@ -98,7 +99,7 @@ func (b *Blockchain) SendTonV5(ctx context.Context, sender string, pk string, re
 		if err != nil {
 			return nil, err
 		}
-
+		time.Sleep(8 * time.Second)
 	}
 
 	addr := address.MustParseAddr(receiver)
@@ -155,6 +156,7 @@ func (b *Blockchain) SendJettonV5(ctx context.Context, sender string, pk string,
 		if err != nil {
 			return nil, err
 		}
+		time.Sleep(8 * time.Second)
 
 	}
 

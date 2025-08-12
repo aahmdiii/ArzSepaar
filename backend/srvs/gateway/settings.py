@@ -114,6 +114,7 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_spectacular",
+    "view_table",
     "allauth",
     "allauth.account",
     "allauth.socialaccount",
