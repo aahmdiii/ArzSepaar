@@ -24,14 +24,20 @@ tasks:
     outputs:
       - 'bin/app'
   docker:
-    command: 'docker build --no-cache -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} .'
+    command: |
+      docker 
+      build 
+      --no-cache 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG} 
+      .
     inputs:
       - 'Dockerfile'
       - 'bin/app'
     deps:
       - '~:build'
   publish:
-    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST}'
+    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG}'
     inputs:
       - 'Dockerfile'
       - 'bin/app'

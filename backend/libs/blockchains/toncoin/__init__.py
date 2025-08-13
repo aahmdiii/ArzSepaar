@@ -132,7 +132,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                         block_id_ext,
                     )
                     for transaction in transactions:
-                        txs = await self._parse_tx(transaction, block_id_ext, True)
+                        txs = await self._parse_tx(transaction, master_blk, True)
                         response.transactions = response.transactions + txs
                 return response
             except LiteServerError as e:
@@ -678,7 +678,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
 
     def _parse_tx_json(self, tx, from_block=False) -> list[HeightTransaction]:
         transactions = []
-        height = int(tx["block_ref"]["seqno"])
+        height = int(tx["mc_block_seqno"])
         jetton_wallet = None
         if not from_block:
             for out in tx["out_msgs"]:

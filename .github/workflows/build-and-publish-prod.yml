@@ -42,4 +42,4 @@ jobs:
       - name: Publish docker images
         run: moon :publish
       - name: Publish frontend docker images
-        run: moon :publish-frontend-dev
+        run: moon :publish-frontend

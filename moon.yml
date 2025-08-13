@@ -20,6 +20,7 @@ tasks:
       --build-arg VITE_EMBEDS=${EMBEDS_URL}
       --build-arg APP_NAME=merchant
       -t registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG} 
       .
   docker-support:
     command: |
@@ -32,6 +33,7 @@ tasks:
       --build-arg VITE_LANDING=${LANDING_URL}
       --build-arg APP_NAME=support
       -t registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG} 
       .
   docker-checkout:
     command: |
@@ -44,17 +46,18 @@ tasks:
       --build-arg VITE_LANDING=${LANDING_URL}
       --build-arg APP_NAME=checkout
       -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} 
       .
   publish-merchant:
-    command: 'docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST}'
+    command: 'docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG}'
     deps:
       - '~:docker-merchant'
   publish-support:
-    command: 'docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST}'
+    command: 'docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG}'
     deps:
       - '~:docker-support'
   publish-checkout:
-    command: 'docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST}'
+    command: 'docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG}'
     deps:
       - '~:docker-checkout'
   docker-frontend:
