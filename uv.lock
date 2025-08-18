@@ -13,7 +13,7 @@ wheels = [
 
 [[package]]
 name = "aiohttp"
-version = "3.12.15"
+version = "3.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohappyeyeballs" },
@@ -2506,7 +2506,7 @@ wheels = [
 
 [[package]]
 name = "zion"
-version = "1.4.14"
+version = "1.4.16"
 source = { virtual = "." }
 dependencies = [
     { name = "amqp" },
