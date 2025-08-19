@@ -184,7 +184,7 @@ func (b *Blockchain) SendJettonV5(ctx context.Context, sender string, pk string,
 		return nil, err
 	}
 
-	msg := wallet.SimpleMessage(tokenWallet.Address(), tlb.MustFromTON("0.05"), transferPayload)
+	msg := wallet.SimpleMessage(tokenWallet.Address(), tlb.FromNanoTONU(0), transferPayload)
 
 	tx, _, err := w.SendWaitTransaction(ctx, msg)
 	if err != nil {
