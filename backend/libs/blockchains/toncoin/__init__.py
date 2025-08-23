@@ -486,22 +486,7 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 op_code = body_slice.load_uint(32)
             query_id= None
             if op_code and body_slice:
-                body_slice = body.begin_parse()
-                op_code = body_slice.load_uint(32)
-                if op_code != 0x7362D09C:
-                    return transactions
-                query_id = body_slice.preload_uint(64)
-                jetton_wallet = in_msg.info.src.to_str(1, 1, 0)
-                amount, sender, currency, master, owner = await self._parse_body(
-                    body_slice,
-                    jetton_wallet,
-                    from_block,
-                )
-                if not from_block:
-                    if master not in CONTRACT_ADDRESSES.values():
-                        return transactions
-                    if receiver != owner:  # FAKE Jetton Transfer
-                        return transactions
+                return transactions
             else:  # It's native coin
                 raw_source = in_msg.info.src
                 sender = raw_source.to_str(
@@ -540,8 +525,6 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 is_bounceable=False,
                 is_url_safe=True,
             )
-            if sender == "UQCUO5-lg8Cli21x3cirehc-5TGwbycZSpzipJxcbq6Bjwpq":
-                print("xx")
             if len(tx.out_msgs[0].body.bits) <= 32:
                 return transactions
             op_code = body_slice.load_uint(32)

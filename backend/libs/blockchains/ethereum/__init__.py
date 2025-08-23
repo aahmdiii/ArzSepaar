@@ -216,14 +216,14 @@ class EthereumAdapter(BlockchainAdapterInterface):
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
         tx_dict: dict = {
-            "nonce": self.w3.eth.get_transaction_count(account.address),
+            "nonce": self.w3.eth.get_transaction_count(account.address,"pending"),
             "gasPrice": gas_price,
             "from": account.address,
             "chainId": self.chain_id,
         }
 
         if not currency or currency == self.network:
-            nonce = self.w3.eth.get_transaction_count(account.address)
+            nonce = self.w3.eth.get_transaction_count(account.address,"pending")
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
@@ -356,7 +356,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             value,
         )
 
-        nonce = self.w3.eth.get_transaction_count(account.address)
+        nonce = self.w3.eth.get_transaction_count(account.address,"pending")
 
         calculated_gas = (
             transfer_func.estimate_gas(
