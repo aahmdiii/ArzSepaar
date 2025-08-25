@@ -255,7 +255,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             transaction_hash=tx_hash,
             timeout=600,
         )
-        await sleep(15)
+        await sleep(25)
 
         if receipt.status != 1:
             raise InvalidTransaction("Invalid transaction")
