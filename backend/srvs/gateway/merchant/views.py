@@ -89,7 +89,6 @@ from backend.srvs.gateway.core.permissions import (
     HasDoneGreetingsPermission,
     IsIPValidPermission,
     IsOwnerOrMemberPermission,
-    WithKYCPermission,
     WithOTPPermission,
 )
 from backend.srvs.gateway.core.serializers import (
@@ -585,7 +584,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     WithOTPPermission,
                 ]
 
@@ -955,7 +953,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     WithOTPPermission,
                 ]
 
@@ -998,7 +995,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     IsIPValidPermission,
                 ]
 
@@ -1040,7 +1036,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     WithOTPPermission,
                 ]
 
