@@ -94,6 +94,10 @@ const currencyInfo: Record<string, CoinInfo> = {
     color: '#E5AB24',
     img: dai,
   },
+  DAIERC20: {
+    color: '#E5AB24',
+    img: dai,
+  },
   TON: {
     color: '#2675CA',
     img: ton,

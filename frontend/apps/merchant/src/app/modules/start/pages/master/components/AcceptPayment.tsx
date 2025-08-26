@@ -43,40 +43,6 @@ const AcceptPayment:FC<IAcceptPayment> = ({ action }) => {
             </StepButton>
             <Stack width={'85%'}>
               <Typography variant={'largeBold'} color={'primary.contrastText'}>
-                {t('start.verifyYourIdentity')}
-              </Typography>
-              <Typography
-                variant={'smallMedium'}
-                color={'primary.contrastText'}
-                sx={{ opacity: 0.76 }}
-              >
-                {t('start.completeKYC')}
-              </Typography>
-            </Stack>
-          </Box>
-          <Box>
-            <a href={`${import.meta.env.VITE_AUTH}kyc/`} target={'_blank'}>
-              <Button
-                sx={{
-                  background: '#09BA69 !important',
-                  whiteSpace: 'nowrap',
-                  marginLeft: '10px',
-                }}
-                variant={'contained'}
-              >
-                {t('start.startVerification')}
-              </Button>
-            </a>
-          </Box>
-        </ListItemPayment>
-        <Divider />
-        <ListItemPayment>
-          <Box display={'flex'} alignItems={'flex-start'} gap={'25px'}>
-            <StepButton>
-              <Typography>{t('start.step')} 2</Typography>
-            </StepButton>
-            <Stack width={'85%'}>
-              <Typography variant={'largeBold'} color={'primary.contrastText'}>
                 {t('start.addAWallet')}
               </Typography>
               <Box display={'flex'} flexWrap={'wrap'} gap={'5px'}>
@@ -111,7 +77,7 @@ const AcceptPayment:FC<IAcceptPayment> = ({ action }) => {
         <ListItemPayment>
           <Box display={'flex'} alignItems={'flex-start'} gap={'25px'}>
             <StepButton>
-              <Typography>{t('start.step')} 3</Typography>
+              <Typography>{t('start.step')} 2</Typography>
             </StepButton>
             <Stack width={'85%'}>
               <Typography variant={'largeBold'} color={'primary.contrastText'}>

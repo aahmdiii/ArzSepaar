@@ -165,22 +165,6 @@ const Sidebar: FC<ISidebar> = ({
                   </Link>
                 )
               }
-              {isKyc && onActionWidget !== undefined && (
-                <Box
-                  paddingX={3}
-                  marginBottom={2}
-                  onClick={() => setIsModalKyc(true)}
-                >
-                  <UserShopSelect
-                    shopName={shopName as string}
-                    isShow={isMiniSidebar}
-                    isMoreOne={true}
-                    isShopWidget={false}
-                    kycIcon={kycIcon}
-                    isKyc={isKyc}
-                  />
-                </Box>
-              )}
               {
                 isModalKyc && (
                   <ZionModal
