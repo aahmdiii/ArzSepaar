@@ -569,7 +569,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             return transactions
         result = result["transactions"]
         for transaction in result:
-            txs = self._parse_transaction_(transaction)
+            txs = self._parse_transaction_(transaction, address)
             if not txs:
                 continue
             transactions = transactions + txs
@@ -589,6 +589,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
     def _parse_transaction_(
             self: Self,
             transaction: dict,
+            wallet_address: str,
     ) -> list[HeightTransaction] | None:
         hash_ = transaction["txid"]
         height = transaction["blockHeight"]
@@ -627,6 +628,33 @@ class EthereumAdapter(BlockchainAdapterInterface):
                     "sender": Web3.to_checksum_address(transfer["sender_address"]),
                     "receiver": Web3.to_checksum_address(transfer["recipient_address"]),
                     "amount": transfer["amount_decimal"],
+                    "time": time,
+                    "height": height,
+                    "fee": transaction["fees"],
+                    "currency": self.CONTRACT_ADDRESSES_REVERSED[
+                        Web3.to_checksum_address(transfer["token_address"])
+                    ],
+                }
+                txs.append(tran)
+
+            return txs
+
+        if data[0:10] in ["0xb61d27f6", "0x34fcd5be"]:
+            tx_details = self.decode_batch_transfer_binance(data)
+            txs = []
+            for transfer in tx_details:
+                if Web3.to_checksum_address(transfer["receiver"]) != Web3.to_checksum_address(wallet_address):
+                    continue
+                if (
+                        Web3.to_checksum_address(transfer["token_address"])
+                        not in CONTRACT_ADDRESSES[self.network].values()
+                ):
+                    continue
+                tran = {
+                    "hash": hash_,
+                    "sender": Web3.to_checksum_address(vin["addresses"][0]),
+                    "receiver": Web3.to_checksum_address(transfer["receiver"]),
+                    "amount": transfer["amount"],
                     "time": time,
                     "height": height,
                     "fee": transaction["fees"],
