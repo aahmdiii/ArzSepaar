@@ -2506,7 +2506,7 @@ wheels = [
 
 [[package]]
 name = "zion"
-version = "1.4.20"
+version = "1.4.21"
 source = { virtual = "." }
 dependencies = [
     { name = "amqp" },
