@@ -11,6 +11,7 @@ from backend.libs.log import (
 
 from backend.srvs.scheduler.settings import (
     GATEWAY_URL,
+    INTERVAL,
 )
 
 gateway = GatewayClient(api_url=GATEWAY_URL)
@@ -48,7 +49,7 @@ def main():
         except Exception as e:
             log.error(e)
 
-        sleep(60)
+        sleep(INTERVAL)
 
 
 if __name__ == "__main__":
