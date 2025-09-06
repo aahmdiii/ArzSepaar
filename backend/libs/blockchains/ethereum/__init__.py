@@ -86,6 +86,69 @@ CONTRACT_ADDRESSES: dict = {
 class EthereumAdapter(BlockchainAdapterInterface):
     network: str
     CONTRACT_ADDRESSES_REVERSED: dict
+    binance_abi: str = json.dumps(
+        [
+            {
+                "name": "execute",
+                "type": "function",
+                "inputs": [
+                    {
+                        "name": "to",
+                        "type": "address",
+                        "internalType": "address"
+                    },
+                    {
+                        "name": "value",
+                        "type": "uint256",
+                        "internalType": "uint256"
+                    },
+                    {
+                        "name": "data",
+                        "type": "bytes",
+                        "internalType": "bytes"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "name": "",
+                        "type": "bytes",
+                        "internalType": "bytes"
+                    }
+                ],
+                "stateMutability": "payable"
+            },
+            {
+                "name": "executeBatch",
+                "type": "function",
+                "inputs": [
+                    {
+                        "name": "data",
+                        "type": "tuple[]",
+                        "components": [
+                            {
+                                "name": "to",
+                                "type": "address",
+                                "internalType": "address"
+                            },
+                            {
+                                "name": "value",
+                                "type": "uint256",
+                                "internalType": "uint256"
+                            },
+                            {
+                                "name": "data",
+                                "type": "bytes",
+                                "internalType": "bytes"
+                            }
+                        ],
+                        "internalType": "struct Core.Call[]"
+                    }
+                ],
+                "outputs": [],
+                "stateMutability": "payable"
+            }
+        ]
+    )
 
     w3: Web3
     chain_id: int = 56
@@ -138,13 +201,13 @@ class EthereumAdapter(BlockchainAdapterInterface):
     )
 
     def __init__(
-        self: Self,
-        rpc_url: str,
-        rest_url: str,
-        api_key: str,
-        chain_id: int,
-        network: str,
-        fee_wallet: str,
+            self: Self,
+            rpc_url: str,
+            rest_url: str,
+            api_key: str,
+            chain_id: int,
+            network: str,
+            fee_wallet: str,
     ) -> None:
         self.w3 = Web3(Web3.HTTPProvider(rpc_url))
         self.w3.middleware_onion.inject(ExtraDataToPOAMiddleware, layer=0)
@@ -196,14 +259,14 @@ class EthereumAdapter(BlockchainAdapterInterface):
             return block
 
     async def send_tx(
-        self: Self,
-        *,
-        priv_key: str,
-        sender: str,
-        receiver: str,
-        amount: int,
-        currency: str = "",
-        memo: int = None,
+            self: Self,
+            *,
+            priv_key: str,
+            sender: str,
+            receiver: str,
+            amount: int,
+            currency: str = "",
+            memo: int = None,
     ) -> str:
         receiver = self.w3.to_checksum_address(
             receiver,
@@ -216,14 +279,14 @@ class EthereumAdapter(BlockchainAdapterInterface):
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
         tx_dict: dict = {
-            "nonce": self.w3.eth.get_transaction_count(account.address,"pending"),
+            "nonce": self.w3.eth.get_transaction_count(account.address, "pending"),
             "gasPrice": gas_price,
             "from": account.address,
             "chainId": self.chain_id,
         }
 
         if not currency or currency == self.network:
-            nonce = self.w3.eth.get_transaction_count(account.address,"pending")
+            nonce = self.w3.eth.get_transaction_count(account.address, "pending")
             tx_dict |= {
                 "to": receiver,
                 "value": amount,
@@ -262,8 +325,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return str(tx_hash)
 
     def _parse_transaction(
-        self: Self,
-        transaction: TxData,
+            self: Self,
+            transaction: TxData,
     ) -> list[HashedTransaction] | None:
         hash_ = str(self.w3.to_hex(transaction["hash"]))
 
@@ -291,8 +354,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
             txs = []
             for transfer in tx_details["transfers"]:
                 if (
-                    Web3.to_checksum_address(transfer["token_address"])
-                    not in CONTRACT_ADDRESSES[self.network].values()
+                        Web3.to_checksum_address(transfer["token_address"])
+                        not in CONTRACT_ADDRESSES[self.network].values()
                 ):
                     continue
                 tran = {
@@ -300,6 +363,28 @@ class EthereumAdapter(BlockchainAdapterInterface):
                     "sender": Web3.to_checksum_address(transfer["sender_address"]),
                     "receiver": Web3.to_checksum_address(transfer["recipient_address"]),
                     "amount": transfer["amount_decimal"],
+                    "currency": self.CONTRACT_ADDRESSES_REVERSED[
+                        Web3.to_checksum_address(transfer["token_address"])
+                    ],
+                }
+                txs.append(tran)
+
+            return txs
+
+        if data_str[0:10] in ["0xb61d27f6", "0x34fcd5be"]:
+            tx_details = self.decode_batch_transfer_binance(data_str)
+            txs = []
+            for transfer in tx_details:
+                if (
+                        Web3.to_checksum_address(transfer["token_address"])
+                        not in CONTRACT_ADDRESSES[self.network].values()
+                ):
+                    continue
+                tran = {
+                    "hash": hash_,
+                    "sender": str(Web3.to_checksum_address(transaction["from"])),
+                    "receiver": Web3.to_checksum_address(transfer["receiver"]),
+                    "amount": transfer["amount"],
                     "currency": self.CONTRACT_ADDRESSES_REVERSED[
                         Web3.to_checksum_address(transfer["token_address"])
                     ],
@@ -337,11 +422,11 @@ class EthereumAdapter(BlockchainAdapterInterface):
         ]
 
     async def _generate_contract_tx_dict(
-        self: Self,
-        account: LocalAccount,
-        to: str,
-        value: int,
-        contract_address: str,
+            self: Self,
+            account: LocalAccount,
+            to: str,
+            value: int,
+            contract_address: str,
     ) -> dict:
         contract_address: ChecksumAddress = self.w3.to_checksum_address(
             contract_address,
@@ -356,17 +441,17 @@ class EthereumAdapter(BlockchainAdapterInterface):
             value,
         )
 
-        nonce = self.w3.eth.get_transaction_count(account.address,"pending")
+        nonce = self.w3.eth.get_transaction_count(account.address, "pending")
 
         calculated_gas = (
-            transfer_func.estimate_gas(
-                {
-                    "nonce": nonce,
-                    "from": account.address,
-                    "chainId": self.chain_id,
-                },
-            )
-            * 2
+                transfer_func.estimate_gas(
+                    {
+                        "nonce": nonce,
+                        "from": account.address,
+                        "chainId": self.chain_id,
+                    },
+                )
+                * 2
         )
         gas = Wei(calculated_gas)
         try:
@@ -475,8 +560,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return balance
 
     async def get_transactions(
-        self: Self,
-        address: str,
+            self: Self,
+            address: str,
     ) -> list[TimedTransaction]:
         result = self._rest_get(f"address/{address}?details=txs")
         transactions = []
@@ -502,8 +587,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         return resp
 
     def _parse_transaction_(
-        self: Self,
-        transaction: dict,
+            self: Self,
+            transaction: dict,
     ) -> list[HeightTransaction] | None:
         hash_ = transaction["txid"]
         height = transaction["blockHeight"]
@@ -533,8 +618,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
             txs = []
             for transfer in tx_details["transfers"]:
                 if (
-                    Web3.to_checksum_address(transfer["token_address"])
-                    not in CONTRACT_ADDRESSES[self.network].values()
+                        Web3.to_checksum_address(transfer["token_address"])
+                        not in CONTRACT_ADDRESSES[self.network].values()
                 ):
                     continue
                 tran = {
@@ -585,8 +670,8 @@ class EthereumAdapter(BlockchainAdapterInterface):
         ]
 
     async def get_transaction(
-        self: Self,
-        tx_hash: str,
+            self: Self,
+            tx_hash: str,
     ) -> list[HeightTransaction]:
         txs = []
         for _ in range(6):
@@ -641,11 +726,11 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 # Token Address (20 bytes - 40 hex characters)
                 start_index = current_pos
                 end_index = (
-                    start_index + 64
+                        start_index + 64
                 )  # Full 32-byte slot, address is last 20 bytes
                 # Extract the last 40 characters (20 bytes) for the address
                 transfer_details["token_address"] = (
-                    "0x" + hex_data[end_index - 40 : end_index]
+                        "0x" + hex_data[end_index - 40: end_index]
                 )
                 current_pos = end_index
 
@@ -653,7 +738,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 start_index = current_pos
                 end_index = start_index + 64
                 transfer_details["sender_address"] = (
-                    "0x" + hex_data[end_index - 40 : end_index]
+                        "0x" + hex_data[end_index - 40: end_index]
                 )
                 current_pos = end_index
 
@@ -661,7 +746,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 start_index = current_pos
                 end_index = start_index + 64
                 transfer_details["recipient_address"] = (
-                    "0x" + hex_data[end_index - 40 : end_index]
+                        "0x" + hex_data[end_index - 40: end_index]
                 )
                 current_pos = end_index
 
@@ -682,3 +767,30 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         except Exception:
             return None
+
+    def decode_batch_transfer_binance(self, hex_data):
+        contract = self.w3.eth.contract(abi=self.binance_abi)
+
+        func_obj, func_params = contract.decode_function_input(hex_data)
+
+        transfers = []
+        txs = []
+        if func_obj.fn_name == "executeBatch":
+            txs = func_params['data']
+        elif func_obj.fn_name == "execute":
+            txs.append(func_params)
+        for tx in txs:
+            erc20_hex_data = self.w3.to_hex(tx['data'])
+            erc20_contract = self.w3.eth.contract(abi=self.abi)
+            func_obj, func_params = erc20_contract.decode_function_input(erc20_hex_data)
+            if func_obj.fn_name != "transfer":
+                continue
+
+            transfer = {
+                "token_address": tx["to"],
+                "amount": func_params["amount"],
+                "receiver": func_params["recipient"],
+            }
+            transfers.append(transfer)
+
+        return transfers

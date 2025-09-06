@@ -297,6 +297,8 @@ class TonCoinAdapter(BlockchainAdapterInterface):
                 asset = details["asset"]
                 master = Address(asset).to_str(1, 1, 1)
                 currency = CONTRACT_ADDRESSES_REVERSED[master]
+            else:
+                continue
 
             transaction = {
                 "hash": hex_hash,
