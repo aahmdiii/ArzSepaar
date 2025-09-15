@@ -810,15 +810,18 @@ class EthereumAdapter(BlockchainAdapterInterface):
         for tx in txs:
             erc20_hex_data = self.w3.to_hex(tx['data'])
             erc20_contract = self.w3.eth.contract(abi=self.abi)
-            func_obj, func_params = erc20_contract.decode_function_input(erc20_hex_data)
-            if func_obj.fn_name != "transfer":
-                continue
+            try:
+                func_obj, func_params = erc20_contract.decode_function_input(erc20_hex_data)
+                if func_obj.fn_name != "transfer":
+                    continue
 
-            transfer = {
-                "token_address": tx["to"],
-                "amount": func_params["amount"],
-                "receiver": func_params["recipient"],
-            }
-            transfers.append(transfer)
+                transfer = {
+                    "token_address": tx["to"],
+                    "amount": func_params["amount"],
+                    "receiver": func_params["recipient"],
+                }
+                transfers.append(transfer)
+            except:
+                pass
 
         return transfers
