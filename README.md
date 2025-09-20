@@ -1,5 +1,14 @@
 # Zion: A New Generation Digital Bank
 
+[![Go Version](https://img.shields.io/badge/Go-1.24.5-blue.svg)](https://golang.org/doc/devel/release.html)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/BacktickGroup/zion/ci.yml?branch=main)](https://github.com/BacktickGroup/zion/actions)
+[![Go Report Card](https://goreportcard.com/badge/github.com/BacktickGroup/zion)](https://goreportcard.com/report/github.com/BacktickGroup/zion)
+[![GitHub Issues](https://img.shields.io/github/issues/BacktickGroup/zion)](https://github.com/BacktickGroup/zion/issues)
+[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/BacktickGroup/zion)](https://github.com/BacktickGroup/zion/pulls)
+[![GitHub Forks](https://img.shields.io/github/forks/BacktickGroup/zion?style=social)](https://github.com/BacktickGroup/zion/network/members)
+[![Latest Release](https://img.shields.io/github/v/release/BacktickGroup/zion)](https://github.com/BacktickGroup/zion/releases/latest)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/BacktickGroup/zion/graphs/commit-activity)
+
 In this project, we are combining
 [microservices](https://en.wikipedia.org/wiki/Microservices) architecture with
 the [monorepo](https://en.wikipedia.org/wiki/Monorepo) pattern. That is, we have
