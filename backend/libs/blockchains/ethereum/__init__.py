@@ -284,8 +284,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             "from": account.address,
             "chainId": self.chain_id,
         }
-
-        if not currency or currency == self.network:
+        if (not currency or currency == self.network) and self.network == "BNB":
             nonce = self.w3.eth.get_transaction_count(account.address, "pending")
             tx_dict |= {
                 "to": receiver,
@@ -296,6 +295,30 @@ class EthereumAdapter(BlockchainAdapterInterface):
             gas = Wei(21000)
             tx_dict["gas"] = gas
             tx_dict["value"] = amount - (gas * gas_price)
+        elif (not currency or currency == self.network) and self.network == "ETH":
+            gas_limit = 21000
+
+            base_fee_per_gas = self.get_base_fee_per_gas()
+            max_priority_fee = self.w3.eth.max_priority_fee
+            math.ceil(base_fee_per_gas * 1.251)
+            max_fee_oer_gas = base_fee_per_gas + max_priority_fee
+
+            total_gas_cost = gas_limit * max_fee_oer_gas
+
+            amount_to_send = amount - total_gas_cost
+
+            nonce = self.w3.eth.get_transaction_count(account.address, "pending")
+            tx_dict |= {
+                'type': '0x2',  # Explicitly define as EIP-1559
+                'chainId': self.w3.eth.chain_id,
+                "from": account.address,
+                "to": receiver,
+                "value": amount_to_send,
+                "gas": gas_limit,
+                "maxFeePerGas": max_fee_oer_gas,
+                "maxPriorityFeePerGas": max_priority_fee,
+                "nonce": nonce,
+            }
         else:
             contract_addresses = CONTRACT_ADDRESSES[self.network][currency]
             tx_dict = await self._generate_contract_tx_dict(
