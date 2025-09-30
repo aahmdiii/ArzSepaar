@@ -784,7 +784,7 @@ class ShopViewSet(
             serializer = self.get_serializer(data=request.data)
             serializer.is_valid(raise_exception=True)
             self.perform_create(serializer)
-            payment: Payment = Payment.objects.get(id=serializer.data["id"])
+            payment: Payment = self.get_queryset().get(id=serializer.data["id"])
 
             response_serializer = self.get_serializer(payment)
             headers = self.get_success_headers(serializer.data)
