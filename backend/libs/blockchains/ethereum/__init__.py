@@ -308,7 +308,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
             amount_to_send = amount - total_gas_cost
 
             nonce = self.w3.eth.get_transaction_count(account.address, "pending")
-            tx_dict |= {
+            tx_dict = {
                 'type': '0x2',  # Explicitly define as EIP-1559
                 'chainId': self.w3.eth.chain_id,
                 "from": account.address,
@@ -328,10 +328,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 contract_address=contract_addresses,
             )
 
-        tx_signed: SignedTransaction = self.w3.eth.account.sign_transaction(
-            tx_dict,
-            account.__bytes__(),
-        )
+        tx_signed = account.sign_transaction(tx_dict)
 
         tx: HexBytes = self.w3.eth.send_raw_transaction(
             tx_signed.raw_transaction,
