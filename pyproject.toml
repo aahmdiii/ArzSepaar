@@ -1,6 +1,6 @@
 [project]
 name = "zion"
-version = "1.4.22"
+version = "1.4.23"
 description = "New generation digital bank"
 authors = []
 requires-python = "~=3.13"
