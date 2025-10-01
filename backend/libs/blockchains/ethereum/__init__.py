@@ -306,9 +306,9 @@ class EthereumAdapter(BlockchainAdapterInterface):
             gas_limit = 21000
 
             base_fee_per_gas = self.get_base_fee_per_gas()
-            max_priority_fee = self.w3.eth.max_priority_fee
-            math.ceil(base_fee_per_gas * 1.251)
-            max_fee_oer_gas = base_fee_per_gas + max_priority_fee
+
+            max_priority_fee_per_gas = self.w3.to_wei(1, 'gwei')
+            max_fee_oer_gas = base_fee_per_gas + max_priority_fee_per_gas
 
             total_gas_cost = gas_limit * max_fee_oer_gas
 
@@ -323,7 +323,7 @@ class EthereumAdapter(BlockchainAdapterInterface):
                 "value": amount_to_send,
                 "gas": gas_limit,
                 "maxFeePerGas": max_fee_oer_gas,
-                "maxPriorityFeePerGas": max_priority_fee,
+                "maxPriorityFeePerGas": max_priority_fee_per_gas,
                 "nonce": nonce,
             }
         else:
