@@ -25,6 +25,7 @@ from web3 import (
 from web3.exceptions import (
     BlockNotFound,
     InvalidTransaction,
+    Web3RPCError,
 )
 from web3.middleware import (
     ExtraDataToPOAMiddleware,
@@ -33,9 +34,10 @@ from web3.types import (
     TxData,
     Wei,
 )
+from eth_account.datastructures import SignedTransaction
+
 
 if TYPE_CHECKING:
-    from eth_account.datastructures import SignedTransaction
     from eth_typing import ChecksumAddress, HexStr
     from hexbytes import HexBytes
     from web3.contract import Contract
@@ -274,7 +276,12 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         sender_balance = await self.get_balance(sender, currency)
         if sender_balance == 0:
-            raise InsufficientBalanceError
+            await sleep(15)
+
+            sender_balance = await self.get_balance(sender, currency)
+            if sender_balance == 0:
+                raise InsufficientBalanceError
+
 
         account: LocalAccount = self.w3.eth.account.from_key(priv_key)
         gas_price = self.w3.eth.gas_price
@@ -330,6 +337,17 @@ class EthereumAdapter(BlockchainAdapterInterface):
 
         tx_signed = account.sign_transaction(tx_dict)
 
+        try:
+            tx_hash = await self._send_raw_transaction(tx_signed)
+        except Web3RPCError as e:
+            if "INTERNAL_ERROR: insufficient funds" in e.message:
+                await sleep(15)
+                tx_hash = await self._send_raw_transaction(tx_signed)
+            else:
+                raise e
+        return tx_hash
+
+    async def _send_raw_transaction(self, tx_signed: SignedTransaction) -> str:
         tx: HexBytes = self.w3.eth.send_raw_transaction(
             tx_signed.raw_transaction,
         )
