@@ -239,6 +239,10 @@ if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         "rest_framework.authentication.BasicAuthentication",
     ]
+else:
+    REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = [
+        "rest_framework.renderers.JSONRenderer",
+    ]
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         ("backend.srvs.gateway.core.authentication.CsrfExemptSessionAuthentication"),
@@ -252,7 +256,7 @@ REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
 with open(
-    BASE_DIR / "core" / "templates" / "swagger" / "description.html",
+        BASE_DIR / "core" / "templates" / "swagger" / "description.html",
 ) as f:
     description = f.read()
 
@@ -448,7 +452,6 @@ SHARED = {
 
 TURNSTILE_SITEKEY = env.str("TURNSTILE_SITEKEY", "")
 TURNSTILE_SECRET = env.str("TURNSTILE_SECRET", "")
-
 
 SEND_OTP_RATELIMIT_PER_MINUTE = env.str("SEND_OTP_RATELIMIT_PER_MINUTE", "1/2m")
 SEND_OTP_RATELIMIT_PER_DAY = env.str("SEND_OTP_RATELIMIT_PER_DAY", "5/d")
