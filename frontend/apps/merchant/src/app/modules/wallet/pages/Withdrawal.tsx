@@ -84,7 +84,7 @@ const Withdrawal: FC = () => {
       {
         id: currentShop?.id,
         params: {
-          limit: 10,
+          limit: 10000,
           offset: 0,
         },
       },
