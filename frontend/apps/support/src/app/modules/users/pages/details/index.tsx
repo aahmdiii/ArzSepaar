@@ -13,6 +13,7 @@ import Typography from '@mui/material/Typography';
 
 const Details = () => {
   const location = useLocation();
+  const [refresh,setRefresh] = useState({});
   const [dataUser, setDataUser] = useState({
     id: '',
     first_name: '',
@@ -29,7 +30,6 @@ const Details = () => {
   const { mutate: getUser, isLoading } = useMutation(usersApi.useUsersApiWithId);
   const { mutate: postApprove, isLoading: approveLoading } = useMutation(usersApi.usePostApprove);
   const { mutate: postDisapprove, isLoading: disapproveLoading } = useMutation(usersApi.usePostDisapprove);
-  const { mutate: updateKyc, isLoading: updateLoading } = useMutation(usersApi.useUpdateKyc);
   const id = location.pathname.split('/')[2];
   useEffect(() => {
     getUser(
@@ -67,7 +67,7 @@ const Details = () => {
         },
       }
     );
-  }, []);
+  }, [refresh]);
 
   const title: Record<string, string> = {
     id: 'Id',
@@ -87,6 +87,7 @@ const Details = () => {
     postApprove({id}, {
       onSuccess: ({data}) => {
         toast.success('User KYC has been successfully approved')
+        setRefresh({})
       }
     });
   }
@@ -94,13 +95,7 @@ const Details = () => {
     postDisapprove({id}, {
       onSuccess: ({data}) => {
         toast.success('User KYC has been successfully disapproved')
-      }
-    });
-  }
-  const update = () => {
-    updateKyc({id}, {
-      onSuccess: ({data}) => {
-        toast.success('User KYC has been successfully updated')
+        setRefresh({})
       }
     });
   }
@@ -134,13 +129,6 @@ const Details = () => {
               disapproveLoading ? (
                 <CircularProgress color="inherit" size={25} />
               ) : <Typography variant="xxSmallMedium"> Disapprove KYC </Typography>
-            }
-          </Button>
-          <Button variant="contained" onClick={() => update()}>
-            {
-              updateLoading ? (
-                <CircularProgress color="inherit" size={25} />
-              ) : <Typography variant="xxSmallMedium"> Update KYC </Typography>
             }
           </Button>
         </Box>

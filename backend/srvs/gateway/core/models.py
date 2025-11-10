@@ -987,6 +987,10 @@ class User(AbstractUser):
 
         if self.greetings_at is not None:
             self.status = User.Status.GREETINGS
+        if self.kyc_approved_at is not None:
+            self.status = User.Status.APPROVED
+        if self.kyc_disapproved_at is not None:
+            self.status = User.Status.DISAPPROVED
 
         with db_transaction.atomic():
             if adding:
@@ -1045,6 +1049,11 @@ class User(AbstractUser):
     def approve_kyc(self):
         self.kyc_approved_at = timezone.now()
         self.kyc_disapproved_at = None
+        self.is_active = True
+
+        if not self.greetings_at:
+            self.greetings_at = timezone.now()
+
         self.status = self.Status.APPROVED
 
         self.save()
@@ -1052,6 +1061,7 @@ class User(AbstractUser):
     def disapprove_kyc(self):
         self.kyc_disapproved_at = timezone.now()
         self.kyc_approved_at = None
+        self.is_active = False
         self.status = self.Status.DISAPPROVED
 
         self.save()
