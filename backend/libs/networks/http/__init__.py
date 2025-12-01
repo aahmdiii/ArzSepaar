@@ -11,7 +11,7 @@ from typing_extensions import (
     Self,
 )
 
-TIMEOUT = 600
+TIMEOUT = 21
 
 
 class HTTPError(RequestsHTTPError):
