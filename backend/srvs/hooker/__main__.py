@@ -30,6 +30,7 @@ client = HttpClient(
     headers={
         "content-type": "application/json",
     },
+    timeout=20,
 )
 queue = RabbitAdapter(
     url=RABBIT_URL,

@@ -11,7 +11,7 @@ from typing_extensions import (
     Self,
 )
 
-TIMEOUT = 21
+TIMEOUT = 180
 
 
 class HTTPError(RequestsHTTPError):
@@ -26,11 +26,12 @@ def _request(
     params: dict = None,
     headers: dict = None,
     proxy: str = None,
+    timeout: int = TIMEOUT,
 ) -> Response:
     kwargs = {
         "data": data,
         "headers": headers,
-        "timeout": TIMEOUT,
+        "timeout": timeout,
         "params": params,
     }
     if proxy is not None:
@@ -59,6 +60,7 @@ class BaseHttpClient:
         "User-Agent": "Sun 0.1.1",
         "Accept-Encoding": "gzip, deflate, br",
     }
+    timeout: int = TIMEOUT
 
     def __init__(
         self: Self,
@@ -66,9 +68,11 @@ class BaseHttpClient:
         base_url: str = None,
         headers: dict = None,
         proxy: str = None,
+        timeout: int = TIMEOUT,
     ) -> None:
         self.base_url = base_url
         self.proxy = proxy
+        self.timeout = timeout
         if headers:
             self.headers |= headers
 
@@ -94,6 +98,7 @@ class BaseHttpClient:
             params=params,
             headers=_headers,
             proxy=self.proxy,
+            timeout=self.timeout,
         )
 
 
