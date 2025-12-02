@@ -24,13 +24,15 @@ from backend.srvs.hooker.settings import (
     GATEWAY_REQUESTS_QUEUE,
     QUEUE,
     RABBIT_URL,
+    TIMEOUT,
+    RETRY,
 )
 
 client = HttpClient(
     headers={
         "content-type": "application/json",
     },
-    timeout=20,
+    timeout=TIMEOUT,
 )
 queue = RabbitAdapter(
     url=RABBIT_URL,
@@ -48,7 +50,7 @@ def hooker(hook: dict):
     payment = hook["payment"]
     data = json.dumps(payment)
 
-    for _ in range(3):
+    for _ in range(RETRY):
         try:
             hmac_secret = hook["hmac_secret"]
             signature = cipher.sign(data, hmac_secret)
