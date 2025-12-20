@@ -4,14 +4,3 @@ language: 'go'
 project:
   name: 'httpclient'
   description: 'Sending HTTP requests'
-
-workspace:
-  inheritedTasks:
-    include:
-      - gofumpt
-      - golangci-fix
-      - format
-      - golangci-lint
-      - vet
-      - lint
-      - test

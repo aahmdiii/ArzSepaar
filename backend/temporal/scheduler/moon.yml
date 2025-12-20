@@ -1,0 +1,42 @@
+type: 'application'
+language: 'go'
+
+project:
+  name: 'temporal-scheduler'
+  description: 'The app that register our Temporal schedules'
+
+workspace:
+  inheritedTasks:
+    include:
+      - clean
+      - docker
+      - publish
+tasks:
+  generate:
+    command: |
+      go 
+      tool 
+      oapi-codegen
+      -package client
+      -generate models,client
+      -include-tags eth
+      -o backend/libs/pkg/gen/eth-api/client.go
+      ./api/eth.yml
+    options:
+      runFromWorkspaceRoot: true
+    inputs:
+      - '/api/eth.yml'
+    outputs:
+      - '/backend/libs/pkg/gen/eth-api'
+  build:
+    env:
+      CGO_ENABLED: '0'
+      GOOS: 'linux'
+      GOARCH: 'amd64'
+    command: 'go build -ldflags="-s" -ldflags="-w" -gcflags="-N" -gcflags="-l" -o bin/app cmd/main.go'
+    inputs:
+      - 'cmd/main.go'
+    outputs:
+      - 'bin/app'
+    deps:
+      - '~:generate'

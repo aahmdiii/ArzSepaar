@@ -26,6 +26,10 @@ projects:
   ton-requestor: backend/srvs/ton_requestor
   static-api: backend/srvs/static_api
   frontend: frontend
+  eth-api: apps/backend/ethereum
+  temporal-worker: backend/temporal/worker
+  temporal-scheduler: backend/temporal/scheduler
+
 
 
 vcs:

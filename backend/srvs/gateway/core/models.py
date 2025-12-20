@@ -987,10 +987,6 @@ class User(AbstractUser):
 
         if self.greetings_at is not None:
             self.status = User.Status.GREETINGS
-        if self.kyc_approved_at is not None:
-            self.status = User.Status.APPROVED
-        if self.kyc_disapproved_at is not None:
-            self.status = User.Status.DISAPPROVED
 
         with db_transaction.atomic():
             if adding:
@@ -1049,11 +1045,6 @@ class User(AbstractUser):
     def approve_kyc(self):
         self.kyc_approved_at = timezone.now()
         self.kyc_disapproved_at = None
-        self.is_active = True
-
-        if not self.greetings_at:
-            self.greetings_at = timezone.now()
-
         self.status = self.Status.APPROVED
 
         self.save()
@@ -1061,7 +1052,6 @@ class User(AbstractUser):
     def disapprove_kyc(self):
         self.kyc_disapproved_at = timezone.now()
         self.kyc_approved_at = None
-        self.is_active = False
         self.status = self.Status.DISAPPROVED
 
         self.save()
@@ -1453,13 +1443,20 @@ class Network(BaseAbstractModel):
 
     def generate_wallet(self: Self, number: int):
         for _ in range(number):
-            try:
-                raw_wallet = self.blockchain_client.get_wallet()
-            except requests.exceptions.ConnectionError:
-                raise ServiceUnavailable(
-                    detail=f"{self.name} API is unavailable",
-                )
-
+            if self.native_coin.code != "ETH":
+                try:
+                    raw_wallet = self.blockchain_client.get_wallet()
+                except requests.exceptions.ConnectionError:
+                    raise ServiceUnavailable(
+                        detail=f"{self.name} API is unavailable",
+                    )
+            else:
+                try:
+                    raw_wallet = self.blockchain_client.post_wallet()
+                except requests.exceptions.ConnectionError:
+                    raise ServiceUnavailable(
+                        detail=f"{self.name} API is unavailable",
+                    )
             wallet = Wallet(
                 private_key=raw_wallet["private_key"],
                 address=raw_wallet["address"],
@@ -3977,6 +3974,14 @@ class Payment(TransactionRequest):
 
             self.wallet = currency.network.get_wallet()
 
+            if self.currency.network.native_coin.code == "ETH":
+                start_workflow_request = {
+                    "id": str(self.id),
+                    "currency": self.currency.coin.code,
+                    "receiver_address": self.wallet.address,
+                }
+                _ = self.currency.network.blockchain_client.start_workflow(start_workflow_request)
+
         self.update_status()
         super().save()
 
@@ -4064,8 +4069,8 @@ class Payment(TransactionRequest):
                 )
                 transaction.save()
                 self.expired_at = None
-            except (IntegrityError, DustTransaction):
-                pass
+            except (IntegrityError, DustTransaction) as e:
+                print(e)
         self.save()
 
     @db_transaction.atomic
@@ -4941,16 +4946,25 @@ class Withdrawal(TransactionRequest):
             instance_to_approve.failed_at = None
             instance_to_approve.save()
 
-            transaction_payload: WithdrawTransaction = {
-                "withdrawal_id": str(instance_to_approve.id),
-                "sender": instance_to_approve.currency.network.hot_wallet,
-                "receiver": instance_to_approve.address,
-                "amount": int(instance_to_approve.amount - instance_to_approve.fee),
-                "currency": instance_to_approve.currency.name,
-                "private_key": "",
-                "payment": None,
-            }
-            async_network_client.send_withdraw_transaction(transaction_payload)
+            if instance_to_approve.currency.network.native_coin.code == "ETH":
+                start_withdrawal_workflow_payload = {
+                    "id": str(instance_to_approve.id),
+                    "receiver": instance_to_approve.address,
+                    "currency": instance_to_approve.currency.coin.code,
+                    "amount": int(instance_to_approve.amount - instance_to_approve.fee)
+                }
+                network_client.start_withdrawal_workflow(start_withdrawal_workflow_payload)
+            else:
+                transaction_payload: WithdrawTransaction = {
+                    "withdrawal_id": str(instance_to_approve.id),
+                    "sender": instance_to_approve.currency.network.hot_wallet,
+                    "receiver": instance_to_approve.address,
+                    "amount": int(instance_to_approve.amount - instance_to_approve.fee),
+                    "currency": instance_to_approve.currency.name,
+                    "private_key": "",
+                    "payment": None,
+                }
+                async_network_client.send_withdraw_transaction(transaction_payload)
 
     def disapprove(self: Self):
         if (self.approved_at is not None) and (self.failed_at is None):
@@ -5067,7 +5081,10 @@ class Withdrawal(TransactionRequest):
         self.save()
 
         time.sleep(60)
-        self.extract_transaction()
+        if self.currency.network.native_coin.code == "ETH":
+            self.extract_internal_transaction()
+        else:
+            self.extract_transaction()
 
     def sync_approve(self):
         if self.disapproved_at is not None:
@@ -5609,7 +5626,8 @@ class Transaction(BaseAbstractModel):
                     payment: Payment = Payment.objects.filter(
                         pk=self.transaction_request_id,
                     ).first()
-                    payment.collect_or_delegate()
+                    if self.currency.network.native_coin.code != "ETH":
+                        payment.collect_or_delegate()
                 else:
                     # send deposit transaction for kyt
                     self.send_deposit_for_kyt()
@@ -5618,14 +5636,23 @@ class Transaction(BaseAbstractModel):
                 super().save(*args, **kwargs)
 
                 payment = self.transaction_request.payment
-                if payment.status == Payment.Status.MULTIPLE:
+                if (
+                        payment.status == Payment.Status.MULTIPLE or
+                        payment.currency.network.native_coin.code == "ETH"
+                ):
                     payment.extract_internal_transactions()
 
             elif self.type == self.Type.COLLECT:
                 super().save(*args, **kwargs)
 
                 payment = self.transaction_request.payment
-                if payment.status == Payment.Status.MULTIPLE and self.currency.native:
+                if (
+                        (
+                                payment.status == Payment.Status.MULTIPLE or
+                                payment.currency.network.native_coin.code == "ETH"
+                        ) and
+                        self.currency.native
+                ):
                     payment.extract_internal_transactions()
             else:
                 super().save(*args, **kwargs)

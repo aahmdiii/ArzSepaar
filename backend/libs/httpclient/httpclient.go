@@ -35,7 +35,7 @@ func (c *HTTPClient) SendRequest(
 		return nil, fmt.Errorf("httpclient: %w", err)
 	}
 
-	if resp.StatusCode != http.StatusOK {
+	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
 		return nil, fmt.Errorf("%w: status %d", ErrFailedTransaction, resp.StatusCode)
 	}
 

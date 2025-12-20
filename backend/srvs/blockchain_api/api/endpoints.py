@@ -56,6 +56,7 @@ from backend.srvs.blockchain_api.settings import (
     SYMBOL,
     TON_TOLERANCE,
     WITNESS_TYPE,
+    NETWORK_TYPE,
 )
 
 blockchain: BlockchainAdapterInterface
@@ -87,7 +88,7 @@ match NETWORK:
             network=BLOCKCHAIN_NETWORK,
         )
     case "TRX":
-        blockchain = TronAdapter(api_key=API_KEY)
+        blockchain = TronAdapter(api_key=API_KEY, network_type=NETWORK_TYPE)
     case "XRP":
         blockchain = XRPAdapter()
     case "ZEC":

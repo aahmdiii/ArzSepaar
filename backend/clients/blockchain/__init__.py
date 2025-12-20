@@ -97,7 +97,19 @@ class BlockchainClient:
         return result["fee"]
 
     def get_wallet(self: Self) -> dict:
-        return self.rest.get(url="/wallet/?")
+        return self.rest.get(url="/wallet/")
+
+    def post_wallet(self: Self) -> dict:
+        return self.rest.post(url="/wallet/")
+
+    def start_workflow(self: Self, data) -> dict:
+        return self.rest.post(url="/start-workflow/", data=data)
+
+    def start_withdrawal_workflow(self: Self, data) -> dict:
+        return self.rest.post(url="/withdrawal/", data=data)
+
+    def troubleshoot_payment(self: Self, data) -> dict:
+            return self.rest.post(url="/troubleshoot-payment/", data=data)
 
     def get_energy(self, address: str) -> dict:
         result = self.rest.get(url=f"/energy/?address={address}")
@@ -145,8 +157,8 @@ class AsyncBlockchainClient:
         )
 
     def send_withdraw_transaction(
-        self: Self,
-        transaction: WithdrawTransaction,
+            self: Self,
+            transaction: WithdrawTransaction,
     ) -> None:
         self.rabbit.publish(
             {

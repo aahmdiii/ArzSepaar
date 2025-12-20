@@ -1,0 +1,16 @@
+type: 'tool'
+language: 'go'
+
+project:
+  name: 'temporal-workflows'
+  description: 'The Temporal business logic'
+
+workspace:
+  inheritedTasks:
+    include:
+      - gofumpt
+      - golangci-fix
+      - format
+      - golangci-lint
+      - vet
+      - lint

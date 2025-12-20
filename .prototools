@@ -1,12 +1,16 @@
-go = "1.23.11"
+go = "1.25.4"
 moon = "~1.27"
 uv = "0.7.19"
 python = "3.13.3"
 buf = "1.36"
+migrate = "4.18.3"
+sqlc = "1.29.0"
 
 
 [plugins]
 buf = "https://raw.githubusercontent.com/stk0vrfl0w/proto-toml-plugins/main/plugins/buf.toml"
+migrate = "https://raw.githubusercontent.com/jamesukiyo/proto-plugins/master/migrate.toml"
+sqlc = "https://raw.githubusercontent.com/jamesukiyo/proto-plugins/master/sqlc.toml"
 
 [settings]
 detect-strategy = "only-prototools"

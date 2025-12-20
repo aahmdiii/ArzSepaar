@@ -21,6 +21,7 @@ func (c *HTTPClient) SendRestRequest(
 	if err != nil {
 		return fmt.Errorf("jsonrpc: %w", err)
 	}
+	fmt.Println(string(bodyBytes))
 
 	resp, err := c.SendRequest(ctx, method, url, bodyBytes, headers)
 	if err != nil {

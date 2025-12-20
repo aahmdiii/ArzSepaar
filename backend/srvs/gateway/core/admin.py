@@ -448,6 +448,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "update_status",
         "trigger_hook",
         "change_currency",
+        "troubleshoot_payment_workflow",
     )
 
     def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
@@ -588,6 +589,17 @@ class PaymentAdmin(admin.ModelAdmin):
         )
 
     explorer_link.short_description = "Address"
+
+    @admin.action(description="troubleshoot workflow")
+    def troubleshoot_payment_workflow(self: Self, request, queryset: QuerySet):
+        for payment in queryset:
+            if payment.currency.network.native_coin.code == "ETH":
+                start_workflow_request = {
+                    "id":str(payment.id),
+                    "currency":payment.currency.coin.code,
+                    "receiver_address":payment.wallet.address,
+                }
+                _ = payment.currency.network.blockchain_client.troubleshoot_payment(start_workflow_request)
 
     @admin.action(description="extract transactions")
     def extract_transactions(self: Self, request, queryset: QuerySet):

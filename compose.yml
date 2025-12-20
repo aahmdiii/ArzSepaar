@@ -936,19 +936,6 @@ services:
       BLOCKCHAIN_NETWORK: main
       WITNESS_TYPE: segwit
     profiles: [ "full", "bch" ]
-  eth-api:
-    <<: *ethereum-api
-    ports:
-      - "127.0.0.1:3008:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      RPC_URL_1: ${ETHEREUM_RPC_URL?}
-      RPC_URL_2: ${ETHEREUM_RPC_URL?}
-      CHAIN_ID: 1
-      REST_URL: ${ETHEREUM_REST_URL?}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      NETWORK: ETH
-    profiles: [ "full", "eth" ]
   zec-api:
     <<: *blockchain-api
     ports:
@@ -1065,20 +1052,6 @@ services:
       - rabbit
       - bch-api
     profiles: [ "full", "bch" ]
-  eth-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://eth-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=eth-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${ETHEREUM_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${ETHEREUM_BANK_ADDRESS?}
-      - HOTWALLET_PRIVATE_KEY=${ETH_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - eth-api
-    profiles: [ "full", "eth" ]
   zec-requestor:
     <<: *blockchain-requestor
     environment:
@@ -1229,20 +1202,6 @@ services:
       - redis
       - dash-api
     profiles: [ "full", "dash" ]
-  eth-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://eth-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=ETH
-      - BLOCK_TIME=12
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - eth-api
-    profiles: [ "full", "eth" ]
   bnb-detector:
     <<: *detector
     environment:
@@ -1358,18 +1317,6 @@ services:
       - bch-api
       - gateway-private
     profiles: [ "full", "bch" ]
-  eth-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://eth-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=eth-wallets
-    depends_on:
-      - rabbit
-      - eth-api
-      - gateway-private
-    profiles: [ "full", "eth" ]
   zec-extractor:
     <<: *extractor
     environment:
@@ -1444,5 +1391,105 @@ services:
       - rabbit
       - gateway-requestor
     profiles: [ "full" ]
+  temporal-postgres:
+    <<: *common
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DATABASES_PASSWORD?}
+      POSTGRES_USER: ${DATABASES_USER?}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - /data/postgres/temporal:/var/lib/postgresql/data
+    profiles: [ "full", "eth", "temporal"]
+  temporal:
+    <<: *common
+    image: temporalio/auto-setup:1.26.3.0
+    depends_on:
+      - temporal-postgres
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=${DATABASES_USER?}
+      - POSTGRES_PWD=${DATABASES_PASSWORD?}
+      - POSTGRES_SEEDS=temporal-postgres
+    ports:
+      - "127.0.0.1:7233:7233"
+    profiles: [ "full", "eth", "temporal"]
+  temporal-ui:
+    <<: *common
+    image: temporalio/ui:2.40.0
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_CORS_ORIGINS=${TEMPORAL_CORS_ORIGINS:-127.0.0.1:8099}
+      - TEMPORAL_CSRF_COOKIE_INSECURE=${TEMPORAL_CSRF_COOKIE_INSECURE:-false}
+    ports:
+      - "127.0.0.1:8099:8080"
+    profiles: [ "full", "eth", "temporal"]
+  temporal-worker:
+    <<: *common
+    image: ${REGISTRY_URL}/temporal-worker:${DEV_IMAGE_TAG}
+    depends_on:
+      - temporal
+      - gateway-private
+      - eth-api
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - GATEWAY_URL=http://gateway-private
+      - ETHEREUM_HOT_WALLET_ADDRESS=${ETHEREUM_HOT_WALLET_ADDRESS}
+      - ETHEREUM_HOT_WALLET_PRIVATE_KEY=${ETHEREUM_HOT_WALLET_PRIVATE_KEY}
+      - ETHEREUM_DELEGATE_AMOUNT=${ETHEREUM_DELEGATE_AMOUNT}
+      - ETHEREUM_BANK_WALLET_PRIVATE_KEY=${ETHEREUM_BANK_WALLET_PRIVATE_KEY}
+      - ETHEREUM_BANK_WALLET_ADDRESS=${ETHEREUM_BANK_WALLET_ADDRESS}
+      - ETHEREUM_BLOCKCHAIN_URL=http://eth-api:9090
+    profiles: [ "full", "eth" ]
+  temporal-scheduler:
+    <<: *common
+    image: ${REGISTRY_URL}/temporal-scheduler:${DEV_IMAGE_TAG}
+    restart: no
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - SCHEDULE_INTERVAL=30
+    profiles: [ "full", "eth" ]
+  eth-db:
+    <<: *common
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DATABASES_USER?}
+      POSTGRES_PASSWORD: ${DATABASES_PASSWORD?}
+      POSTGRES_DB: postgres
+    ports:
+      - '127.0.0.1:5434:5432'
+    volumes:
+      - /data/eth-db:/var/lib/postgresql/data
+    profiles: [ "full", "eth" ]
+  eth-api:
+    <<: *common
+    image: ${REGISTRY_URL}/eth-api:${DEV_IMAGE_TAG}
+    environment:
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
+      ETHEREUM_RPC_URL: ${ETHEREUM_RPC_URL}
+      TEMPORAL_ADDRESS: temporal:7233
+      DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@eth-db:5432/postgres
+      DEBUG: true
+    ports:
+      - "127.0.0.1:9091:9090"
+    profiles: [ "full", "eth" ]
+    depends_on:
+      - eth-db
+      - temporal
+  eth-migrate:
+    image: ${REGISTRY_URL}/eth-api-migration:${DEV_IMAGE_TAG}
+    restart: "no"
+    <<: *common
+    environment:
+      DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@eth-db:5432/postgres?sslmode=disable
+    depends_on:
+      - eth-db
+    profiles: [ "full", "eth" ]
 networks:
   zion-overlay:
