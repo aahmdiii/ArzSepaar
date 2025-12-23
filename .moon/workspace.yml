@@ -13,6 +13,7 @@ projects:
   crystal-requestor: backend/srvs/crystal_requestor
   detector: backend/srvs/detector
   ethereum-api: backend/srvs/ethereum_api
+  address-api: backend/srvs/address_api
   extractor: backend/srvs/extractor
   gateway-requestor: backend/srvs/gateway_requestor
   hooker: backend/srvs/hooker

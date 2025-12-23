@@ -1,0 +1,18 @@
+type: 'application'
+language: 'nodejs'
+
+project:
+  name: address-api
+  description: 'The binance api'
+tasks:
+  docker:
+    command: |
+      docker 
+      build 
+      --no-cache 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG} 
+      .
+    inputs:
+      - 'Dockerfile'
+      - 'app.js'
