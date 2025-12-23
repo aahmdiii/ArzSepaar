@@ -16,3 +16,10 @@ tasks:
     inputs:
       - 'Dockerfile'
       - 'app.js'
+  publish:
+    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG}'
+    inputs:
+      - 'Dockerfile'
+      - 'app.js'
+    deps:
+      - '~:docker'
