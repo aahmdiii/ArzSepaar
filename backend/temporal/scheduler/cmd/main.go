@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"strings"
 	"time"
 
 	"github.com/xeptan/zion/backend/temporal/workflows/ethereum"
@@ -45,6 +46,10 @@ func main() {
 
 	scheduleHandle, err := client.ScheduleClient().Create(ctx, opts)
 	if err != nil {
+		if strings.Contains(err.Error(), "already") {
+			log.Printf("Warn: %s", string(err.Error()))
+			return
+		}
 		log.Fatalln("unable to create schedule", err)
 	}
 
