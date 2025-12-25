@@ -352,17 +352,17 @@ class TronAdapter(BlockchainAdapterInterface):
             address: str,
             only_native: bool = False,
     ) -> list[TimedTransaction]:
-        result = self._rest_get(f"accounts/{address}/transactions?limit=200&only_from=true")
+        result = self._rest_get(f"accounts/{address}/transactions?limit=200")
         transactions = []
         for transaction in result["data"]:
             tx = self._parse_transaction(transaction)
-            if not tx:
+            if not tx or tx["amount"] < 1000:
                 continue
             transactions.append(tx)
 
         if not only_native:
             token_result = self._rest_get(
-                f"accounts/{address}/transactions/trc20?limit=200&only_from=true",
+                f"accounts/{address}/transactions/trc20?limit=200",
             )
             for transaction in token_result["data"]:
                 if (
@@ -374,7 +374,7 @@ class TronAdapter(BlockchainAdapterInterface):
                 ):
                     continue
                 tx = self._parse_transaction_trc20(transaction)
-                if not tx:
+                if not tx or tx["currency"] == "None" or tx["amount"] < 1000:
                     continue
                 transactions.append(tx)
         return transactions
