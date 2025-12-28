@@ -17,8 +17,6 @@ from backend.srvs.gateway.auth.views import (
     GreetingsThreeView,
     GreetingsTwoView,
     SignUpView,
-    google_analytics_view,
-    google_tags_view,
     referral_view,
 )
 
@@ -47,8 +45,6 @@ urlpatterns = [
         name="account_change_password_done",
     ),
     re_path(r"ref/(?P<referral_slug>[-\w]+)/?$", referral_view, name="referral"),
-    re_path(r"google_tags/?$", google_tags_view, name="google_tags"),
-    re_path(r"google_analytics/?$", google_analytics_view, name="google_analytics"),
     re_path(
         r"greetings/intro/?$",
         GreetingsIntroView.as_view(),

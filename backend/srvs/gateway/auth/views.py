@@ -207,11 +207,3 @@ def referral_view(request: HttpRequest, referral_slug: str) -> HttpResponse:
     )
 
     return response
-
-
-def google_tags_view(request: HttpRequest) -> HttpResponse:
-    return render(request, "google_tags.html")
-
-
-def google_analytics_view(request: HttpRequest) -> HttpResponse:
-    return render(request, "google_analytics.html")
