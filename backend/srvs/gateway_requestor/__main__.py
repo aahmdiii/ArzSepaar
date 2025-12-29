@@ -121,7 +121,7 @@ def callback(request: Request):
             blocks = request["payload"]
             for block in blocks:
                 gateway.create_block(block)
-                log.info(f"{request['function']}: height={block['height']}")
+                log.info(f"{request['function']}: height={block['height']} on {block['network']}")
 
         case "bank_deposit_binance_withdraw":
             details: TransferAssetBankDeposit = request["payload"]
