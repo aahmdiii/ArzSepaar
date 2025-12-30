@@ -261,12 +261,17 @@ func (b Blockchain) GetBlock(
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
+	chainId, err := client.ChainID(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("ethereum: %w", err)
+	}
+
 	var res oapi.Block
 
 	for _, blockTx := range block.Transactions() {
 		bn := block.Number().Uint64()
 
-		tx, err := b.parseTransaction(ctx, blockTx, &bn)
+		tx, err := b.parseTransaction(ctx, blockTx, &bn, chainId)
 		if err != nil {
 			fmt.Println(fmt.Errorf("ethereum: %w", err))
 			continue
@@ -343,7 +348,12 @@ func (b Blockchain) GetTransaction(ctx context.Context, txHash string) (*oapi.Tr
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	res, err := b.parseTransaction(ctx, tx, nil)
+	chainId, err := client.ChainID(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("ethereum: %w", err)
+	}
+
+	res, err := b.parseTransaction(ctx, tx, nil, chainId)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
@@ -355,12 +365,13 @@ func (b Blockchain) parseTransaction(
 	ctx context.Context,
 	blockTx *types.Transaction,
 	blockNumber *uint64,
+	chainId *big.Int,
 ) (*oapi.Transaction, error) {
 	if len(blockTx.Data()) > 4 {
 		return nil, nil
 	}
 
-	msg, err := core.TransactionToMessage(blockTx, types.LatestSignerForChainID(blockTx.ChainId()), nil)
+	msg, err := core.TransactionToMessage(blockTx, types.LatestSignerForChainID(chainId), nil)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
