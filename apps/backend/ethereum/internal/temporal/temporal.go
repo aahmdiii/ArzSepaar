@@ -45,7 +45,7 @@ func (t *Temporal) HandlePayment(
 		return fmt.Errorf("temporal: %w", err)
 	}
 
-	err = t.executeWorkflow(ctx, t.aw.HandlePayment, &pmt)
+	err = t.executeWorkflow(ctx, t.aw.HandlePayment, &pmt, payment.ReceiverAddress)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}
@@ -64,7 +64,7 @@ func (t *Temporal) HandleWithdrawWorkflow(
 		return fmt.Errorf("temporal: %w", err)
 	}
 
-	err = t.executeWorkflow(ctx, t.aw.HandleWithdrawal, &wdr)
+	err = t.executeWorkflow(ctx, t.aw.HandleWithdrawal, &wdr, withdrawal.Receiver)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}
@@ -83,16 +83,21 @@ func (t *Temporal) TroubleshootPayment(
 		return fmt.Errorf("temporal: %w", err)
 	}
 
-	err = t.executeWorkflow(ctx, t.aw.PaymentTroubleshootWorkflow, &pmt)
+	err = t.executeWorkflow(ctx, t.aw.PaymentTroubleshootWorkflow, &pmt, payment.ReceiverAddress)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}
 	return nil
 }
-func (t *Temporal) executeWorkflow(ctx context.Context, workflowFunc interface{}, input interface{}) error {
+func (t *Temporal) executeWorkflow(
+	ctx context.Context,
+	workflowFunc interface{},
+	input interface{},
+	idPostfix string,
+) error {
 	id := uuid.New()
 	workflowOptions := client.StartWorkflowOptions{
-		ID:        "eth" + id,
+		ID:        "eth" + id + "-" + idPostfix,
 		TaskQueue: "process_payment",
 	}
 	_, err := t.cln.ExecuteWorkflow(ctx, workflowOptions, workflowFunc, input)

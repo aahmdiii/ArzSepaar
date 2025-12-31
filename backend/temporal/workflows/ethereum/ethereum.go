@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/ethereum/go-ethereum/common"
 	"github.com/jinzhu/copier"
 	"github.com/xeptan/zion/backend/libs/httpclient"
 	client "github.com/xeptan/zion/backend/libs/pkg/gen/eth-api"
@@ -27,12 +28,15 @@ func New(opts *Options) (*Workflow, error) {
 		return nil, fmt.Errorf("eth workflow: %w", err)
 	}
 
+	bankAddress := common.HexToAddress(opts.BankWalletAddress)
+	hotWalletAddress := common.HexToAddress(opts.HotWalletAddress)
+
 	svc := &Workflow{
 		blockchainClient:     blockchain,
 		delegateAmount:       opts.DelegateAmount,
-		hotWalletAddress:     opts.HotWalletAddress,
+		hotWalletAddress:     hotWalletAddress.Hex(),
 		hotWalletPrivateKey:  opts.HotWalletPrivateKey,
-		bankWalletAddress:    opts.BankWalletAddress,
+		bankWalletAddress:    bankAddress.Hex(),
 		bankWalletPrivateKey: opts.BankWalletPrivateKey,
 		gatewayURL:           opts.GatewayURL,
 	}
@@ -228,15 +232,11 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 		block := blockResponse.Block
 
 		for _, tx := range block.Transactions {
-			if strings.ToLower("0x0Bf9C11b74D9849b9B5f7E30ff93253FBd82904b") == tx.Receiver {
-				fmt.Println("block tx received")
-			}
-
 			for _, wallet := range wallets {
 				if wallet.Address == tx.Receiver ||
 					wallet.Address == tx.Sender ||
-					strings.ToLower(w.hotWalletAddress) == strings.ToLower(tx.Receiver) ||
-					strings.ToLower(w.hotWalletAddress) == strings.ToLower(tx.Sender) {
+					w.hotWalletAddress == tx.Receiver ||
+					w.hotWalletAddress == tx.Sender {
 					var createTransaction client.Transaction
 
 					err := copier.Copy(&createTransaction, &tx)
@@ -312,6 +312,11 @@ func (w *Workflow) ProcessPayment(
 		var response client.SendTransactionResponse
 
 		err = workflow.ExecuteActivity(ctx, w.blockchainClient.SendETH, delegate).Get(ctx, &response)
+		if err != nil {
+			return fmt.Errorf("eth workflow: %w", err)
+		}
+
+		err := workflow.Sleep(ctx, 30*time.Second)
 		if err != nil {
 			return fmt.Errorf("eth workflow: %w", err)
 		}
@@ -495,7 +500,16 @@ func (w *Workflow) IndexWalletTransactionsWorkflow(ctx workflow.Context) error {
 	endHeight := latestHeight
 
 	if startHeight <= endHeight {
-		ctx = workflow.WithChildOptions(ctx, workflow.ChildWorkflowOptions{})
+		if endHeight-startHeight > 50 {
+			endHeight = startHeight + 50
+		}
+
+		now := time.Now().String()
+		workflowId := fmt.Sprintf("index-block-workflow-%d-%d-%s", startHeight, endHeight, now)
+
+		ctx = workflow.WithChildOptions(ctx, workflow.ChildWorkflowOptions{
+			WorkflowID: workflowId,
+		})
 
 		err := workflow.ExecuteChildWorkflow(ctx, w.IndexBlockWorkflow, startHeight, endHeight).Get(ctx, nil)
 		if err != nil {
