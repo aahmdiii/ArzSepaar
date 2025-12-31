@@ -186,6 +186,9 @@ func (w *Workflow) Register(worker worker.Worker) {
 }
 
 func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end uint64) error {
+	const maxBlocksPerRun = 10
+	blocksProcessed := 0
+
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 5 * time.Minute,
 		RetryPolicy: &temporal.RetryPolicy{
@@ -201,7 +204,11 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 		return fmt.Errorf("eth workflow: %w", err)
 	}
 
-	for {
+	for start <= end {
+		if blocksProcessed >= maxBlocksPerRun {
+			return workflow.NewContinueAsNewError(ctx, w.IndexBlockWorkflow, start, end)
+		}
+
 		var blockResponse blockchainclient.BlockResponse
 
 		updateBody := client.LatestBlock{
@@ -254,11 +261,8 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 			}
 		}
 
-		if start >= end {
-			break
-		}
-
 		start++
+		blocksProcessed++
 	}
 
 	return nil
@@ -500,10 +504,6 @@ func (w *Workflow) IndexWalletTransactionsWorkflow(ctx workflow.Context) error {
 	endHeight := latestHeight
 
 	if startHeight <= endHeight {
-		if endHeight-startHeight > 50 {
-			endHeight = startHeight + 50
-		}
-
 		now := time.Now().String()
 		workflowId := fmt.Sprintf("index-block-workflow-%d-%d-%s", startHeight, endHeight, now)
 
