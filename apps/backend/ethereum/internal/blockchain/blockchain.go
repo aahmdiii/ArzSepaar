@@ -96,35 +96,57 @@ func (b Blockchain) SendTransaction(ctx context.Context, sender string, ok strin
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	priorityFee, gasFeeCap, err := b.gases(ctx)
+	balance, err := b.GetBalance(ctx, sender, nil)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	hexData := "0x"
+	var tx *types.Transaction
+	if balance.Cmp(&amount) == 0 {
+		gasPrice, err := client.SuggestGasPrice(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("ethereum: %w", err)
+		}
 
-	bytesData, err := hexutil.Decode(hexData)
-	if err != nil {
-		return nil, fmt.Errorf("ethereum: %w", err)
+		gasLimit := uint64(21000)
+
+		totalFee := new(big.Int).Mul(gasPrice, big.NewInt(int64(gasLimit)))
+		sendAmount := new(big.Int).Sub(&amount, totalFee)
+
+		txData := types.LegacyTx{
+			Nonce:    nonce,
+			GasPrice: gasPrice,
+			Gas:      gasLimit,
+			To:       &toAddress,
+			Value:    sendAmount,
+			Data:     nil,
+		}
+
+		tx = types.NewTx(&txData)
+	} else {
+		priorityFee, gasFeeCap, err := b.gases(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("ethereum: %w", err)
+		}
+
+		gasLimit := uint64(21000)
+
+		maxFee := new(big.Int).Mul(gasFeeCap, new(big.Int).SetUint64(gasLimit))
+		sendAmount := new(big.Int).Sub(&amount, maxFee)
+
+		txData := types.DynamicFeeTx{
+			ChainID:   chainID,
+			Nonce:     nonce,
+			GasTipCap: priorityFee,
+			GasFeeCap: gasFeeCap,
+			Gas:       gasLimit,
+			To:        &toAddress,
+			Value:     sendAmount,
+			Data:      nil,
+		}
+
+		tx = types.NewTx(&txData)
 	}
-
-	gasLimit := uint64(21500)
-
-	maxFee := new(big.Int).Mul(gasFeeCap, new(big.Int).SetUint64(gasLimit))
-	sendAmount := new(big.Int).Sub(&amount, maxFee)
-
-	txData := types.DynamicFeeTx{
-		ChainID:   chainID,
-		Nonce:     nonce,
-		GasTipCap: priorityFee,
-		GasFeeCap: gasFeeCap,
-		Gas:       gasLimit,
-		To:        &toAddress,
-		Value:     sendAmount,
-		Data:      bytesData,
-	}
-
-	tx := types.NewTx(&txData)
 
 	signedTx, err := types.SignTx(tx, types.LatestSignerForChainID(chainID), privateKey)
 	if err != nil {
@@ -195,7 +217,7 @@ func (b Blockchain) SendTokenTransaction(
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	gasLimit := uint64(320500)
+	gasLimit := uint64(100000)
 
 	tx, err := token.Transfer(&bind.TransactOpts{
 		From:      fromAddress,
