@@ -3745,6 +3745,12 @@ class Payment(TransactionRequest):
         if not to_currency:
             raise InvalidCurrency
 
+        if (
+                        from_currency.network.native_coin.code == "ETH" or
+                        to_currency.network.native_coin.code == "ETH"
+                ):
+                    raise InvalidCurrency
+
         if to_currency.disable:
             raise DisabledCoin(
                 "selected currency is disable please select another coin",

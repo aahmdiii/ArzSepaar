@@ -13,6 +13,7 @@ type Config struct {
 	ListenAddress    string        `default:":9090"              envconfig:"LISTEN_ADDRESS"`
 	EthereumRPCURL   string        `envconfig:"ETHEREUM_RPC_URL" required:"true"`
 	DatabaseURL      string        `envconfig:"DATABASE_URL"     required:"true"`
+	PoolSize         int32         `default:"4"              envconfig:"DATABASE_POOL_SIZE"`
 	ReadTimeout      time.Duration `default:"15s"            envconfig:"READ_TIMEOUT"`
 	WriteTimeout     time.Duration `default:"15s"            envconfig:"WRITE_TIMEOUT"`
 	IdleTimeout      time.Duration `default:"60s"            envconfig:"IDLE_TIMEOUT"`

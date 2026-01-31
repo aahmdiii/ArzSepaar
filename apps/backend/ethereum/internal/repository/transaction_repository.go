@@ -5,9 +5,10 @@ import (
 	"fmt"
 	"math/big"
 	"strings"
+	"time"
 
-	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jinzhu/copier"
 	"github.com/xeptan/zion/apps/backend/ethereum/internal/config"
 	db2 "github.com/xeptan/zion/apps/backend/ethereum/internal/gen/db"
@@ -16,17 +17,31 @@ import (
 )
 
 type TransactionRepository struct {
-	qr *db2.Queries
+	pool *pgxpool.Pool
+	qr   *db2.Queries
 }
 
 func NewTransactionRepository(cfg *config.Config) (*TransactionRepository, error) {
-	conn, err := pgx.Connect(context.Background(), cfg.DatabaseURL)
+	poolConfig, err := pgxpool.ParseConfig(cfg.DatabaseURL)
 	if err != nil {
-		return nil, fmt.Errorf("database: %w", err)
+		return nil, fmt.Errorf("postgres: %w", err)
+	}
+
+	poolConfig.MaxConnLifetime = time.Hour
+	poolConfig.MaxConns = cfg.PoolSize
+	poolConfig.MinConns = cfg.PoolSize / 2
+	poolConfig.MaxConnIdleTime = time.Minute * 30
+	poolConfig.HealthCheckPeriod = time.Minute
+	poolConfig.ConnConfig.ConnectTimeout = time.Second * 10
+
+	pool, err := pgxpool.NewWithConfig(context.Background(), poolConfig)
+	if err != nil {
+		return nil, fmt.Errorf("postgres: %w", err)
 	}
 
 	postgres := TransactionRepository{
-		qr: db2.New(conn),
+		pool: pool,
+		qr:   db2.New(pool),
 	}
 
 	return &postgres, nil

@@ -16,6 +16,7 @@ import (
 	"github.com/ethereum/go-ethereum/ethclient"
 	"github.com/ethereum/go-ethereum/params"
 	"github.com/ethereum/go-ethereum/rpc"
+	"github.com/xeptan/zion/apps/backend/ethereum/internal/config"
 	oapi "github.com/xeptan/zion/apps/backend/ethereum/internal/gen/ethoapi"
 )
 
@@ -439,6 +440,16 @@ func (b Blockchain) parseReceipt(
 ) ([]oapi.Transaction, error) {
 	var txs []oapi.Transaction
 	for _, log := range receipt.Logs {
+		valid := false
+		for _, v := range config.ValidTokens {
+			if v == log.Address.Hex() {
+				valid = true
+				break
+			}
+		}
+		if !valid {
+			continue
+		}
 		erc20, _ := NewErc20(log.Address, backend)
 
 		var tx oapi.Transaction
