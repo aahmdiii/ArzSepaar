@@ -1443,7 +1443,7 @@ class Network(BaseAbstractModel):
 
     def generate_wallet(self: Self, number: int):
         for _ in range(number):
-            if self.native_coin.code != "ETH":
+            if self.native_coin.code not in ("ETH", "TON"):
                 try:
                     raw_wallet = self.blockchain_client.get_wallet()
                 except requests.exceptions.ConnectionError:
@@ -3980,7 +3980,7 @@ class Payment(TransactionRequest):
 
             self.wallet = currency.network.get_wallet()
 
-            if self.currency.network.native_coin.code == "ETH":
+            if self.currency.network.native_coin.code in ("ETH", "TON"):
                 start_workflow_request = {
                     "id": str(self.id),
                     "currency": self.currency.coin.code,
@@ -4952,7 +4952,7 @@ class Withdrawal(TransactionRequest):
             instance_to_approve.failed_at = None
             instance_to_approve.save()
 
-            if instance_to_approve.currency.network.native_coin.code == "ETH":
+            if instance_to_approve.currency.network.native_coin.code in ("ETH", "TON"):
                 start_withdrawal_workflow_payload = {
                     "id": str(instance_to_approve.id),
                     "receiver": instance_to_approve.address,
@@ -5087,7 +5087,7 @@ class Withdrawal(TransactionRequest):
         self.save()
 
         time.sleep(60)
-        if self.currency.network.native_coin.code == "ETH":
+        if self.currency.network.native_coin.code in ("ETH", "TON"):
             self.extract_internal_transaction()
         else:
             self.extract_transaction()
@@ -5632,7 +5632,7 @@ class Transaction(BaseAbstractModel):
                     payment: Payment = Payment.objects.filter(
                         pk=self.transaction_request_id,
                     ).first()
-                    if self.currency.network.native_coin.code != "ETH":
+                    if self.currency.network.native_coin.code not in ("ETH", "TON"):
                         payment.collect_or_delegate()
                 else:
                     # send deposit transaction for kyt
@@ -5644,7 +5644,7 @@ class Transaction(BaseAbstractModel):
                 payment = self.transaction_request.payment
                 if (
                         payment.status == Payment.Status.MULTIPLE or
-                        payment.currency.network.native_coin.code == "ETH"
+                        payment.currency.network.native_coin.code in ("ETH", "TON")
                 ):
                     payment.extract_internal_transactions()
 
@@ -5655,7 +5655,7 @@ class Transaction(BaseAbstractModel):
                 if (
                         (
                                 payment.status == Payment.Status.MULTIPLE or
-                                payment.currency.network.native_coin.code == "ETH"
+                                payment.currency.network.native_coin.code in ("ETH", "TON")
                         ) and
                         self.currency.native
                 ):

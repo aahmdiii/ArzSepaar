@@ -862,26 +862,6 @@ services:
       REST_URL: https://dogebook.nownodes.io/api/
       RPC_URL: https://doge.nownodes.io/
     profiles: [ "full", "doge" ]
-  ton-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3011:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      BLOCKCHAIN_NETWORK: toncoin
-      SYMBOL: TON
-      NETWORK: TON
-      REST_URL: https://ton-index.nownodes.io/api/v3/
-      API_KEY: ${TON_CENTER_API_KEY?}
-    profiles: [ "full", "ton" ]
-  ton-new-api:
-    image: ${REGISTRY_URL}/ton-api:${DEV_IMAGE_TAG}
-    <<: *common
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-    ports:
-      - "127.0.0.1:9090:9090"
-    profiles: [ "full", "ton" ]
   ltc-api:
     <<: *blockchain-api
     ports:
@@ -997,22 +977,6 @@ services:
       - rabbit
       - doge-api
     profiles: [ "full", "doge" ]
-  ton-requestor:
-    <<: *common
-    image: ${REGISTRY_URL}/ton-requestor:${DEV_IMAGE_TAG}
-    environment:
-      - BLOCKCHAIN_API_URL=http://ton-api/
-      - BLOCKCHAIN_GRPC_URL=ton-new-api:9090
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=ton-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${TON_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${TON_BANK_ADDRESS?}
-      - HOTWALLET_PRIVATE_KEY=${TON_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - ton-api
-    profiles: [ "full", "ton" ]
   dash-requestor:
     <<: *blockchain-requestor
     environment:
@@ -1117,20 +1081,6 @@ services:
       - redis
       - doge-api
     profiles: [ "full", "doge" ]
-  ton-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://ton-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=TON
-      - BLOCK_TIME=3
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - ton-api
-    profiles: [ "full", "ton" ]
   ltc-detector:
     <<: *detector
     environment:
@@ -1265,19 +1215,6 @@ services:
       - doge-api
       - gateway-private
     profiles: [ "full", "doge" ]
-  ton-extractor:
-    <<: *common
-    image: ${REGISTRY_URL}/ton-extractor:${DEV_IMAGE_TAG}
-    environment:
-      - BLOCKCHAIN_API_URL=http://ton-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=ton-wallets
-    depends_on:
-      - rabbit
-      - ton-api
-      - gateway-private
-    profiles: [ "full", "ton" ]
   dash-extractor:
     <<: *extractor
     environment:
@@ -1433,7 +1370,7 @@ services:
   temporal-scheduler:
     <<: *common
     image: ${REGISTRY_URL}/temporal-scheduler:${DEV_IMAGE_TAG}
-    restart: no
+    restart: "no"
     depends_on:
       - temporal
     environment:
@@ -1476,5 +1413,69 @@ services:
     depends_on:
       - eth-db
     profiles: [ "full", "eth" ]
+
+  ton-temporal-worker:
+    <<: *common
+    image: ${REGISTRY_URL}/ton-temporal-worker:${DEV_IMAGE_TAG}
+    depends_on:
+      - temporal
+      - gateway-private
+      - ton-api
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - GATEWAY_URL=http://gateway-private
+      - TON_HOT_WALLET_ADDRESS=${TON_HOT_WALLET_ADDRESS}
+      - TON_HOT_WALLET_PRIVATE_KEY=${TON_HOT_WALLET_PRIVATE_KEY}
+      - TON_DELEGATE_AMOUNT=${TON_DELEGATE_AMOUNT}
+      - TON_BANK_WALLET_PRIVATE_KEY=${TON_BANK_WALLET_PRIVATE_KEY}
+      - TON_BANK_WALLET_ADDRESS=${TON_BANK_WALLET_ADDRESS}
+      - TON_BLOCKCHAIN_URL=http://ton-api:9090
+    profiles: [ "full", "ton" ]
+  ton-temporal-scheduler:
+    <<: *common
+    image: ${REGISTRY_URL}/ton-temporal-scheduler:${DEV_IMAGE_TAG}
+    restart: "no"
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - SCHEDULE_INTERVAL=15
+    profiles: [ "full", "ton" ]
+  ton-db:
+    <<: *common
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DATABASES_USER?}
+      POSTGRES_PASSWORD: ${DATABASES_PASSWORD?}
+      POSTGRES_DB: postgres
+    ports:
+      - '127.0.0.1:5436:5432'
+    volumes:
+      - /data/ton-db:/var/lib/postgresql/data
+    profiles: [ "full", "ton" ]
+  ton-api:
+    <<: *common
+    image: ${REGISTRY_URL}/ton-api:${DEV_IMAGE_TAG}
+    environment:
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
+      TON_CONFIG_URL: ${TON_CONFIG_URL}
+      TEMPORAL_ADDRESS: temporal:7233
+      DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@ton-db:5432/postgres
+      DEBUG: true
+    ports:
+      - "127.0.0.1:9092:9090"
+    profiles: [ "full", "ton" ]
+    depends_on:
+      - ton-db
+      - temporal
+  ton-migrate:
+    image: ${REGISTRY_URL}/ton-api-migration:${DEV_IMAGE_TAG}
+    restart: "no"
+    <<: *common
+    environment:
+      DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@ton-db:5432/postgres?sslmode=disable
+    depends_on:
+      - ton-db
+    profiles: [ "full", "ton" ]
 networks:
   zion-overlay:

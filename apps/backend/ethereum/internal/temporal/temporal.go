@@ -7,15 +7,15 @@ import (
 	"github.com/jinzhu/copier"
 	"github.com/pborman/uuid"
 	oapi "github.com/xeptan/zion/apps/backend/ethereum/internal/gen/ethoapi"
+	"github.com/xeptan/zion/apps/temporal/ethereum/workflows"
 	"go.temporal.io/sdk/client"
 
 	ethclient "github.com/xeptan/zion/backend/libs/pkg/gen/eth-api"
-	"github.com/xeptan/zion/backend/temporal/workflows/ethereum"
 )
 
 type Temporal struct {
 	cln client.Client
-	aw  ethereum.Workflow
+	aw  workflows.Workflow
 }
 
 func New(address string) (*Temporal, error) {
@@ -28,7 +28,7 @@ func New(address string) (*Temporal, error) {
 
 	temporal := Temporal{
 		cln: c,
-		aw:  ethereum.Workflow{},
+		aw:  workflows.Workflow{},
 	}
 
 	return &temporal, nil

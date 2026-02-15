@@ -256,6 +256,7 @@ class TransactionSerializer(BaseSerializer):
         required=False,
     )
     currency_symbol: CharField = CharField(write_only=True, allow_null=True, required=False)
+    network_name: CharField = CharField(write_only=True, allow_null=True, required=False)
     currency: UUIDField = UUIDField(
         allow_null=True,
         required=False
@@ -273,6 +274,7 @@ class TransactionSerializer(BaseSerializer):
             "amount",
             "currency",
             "currency_symbol",
+            "network_name",
             "block_date",
             "type",
             "height",
@@ -291,9 +293,10 @@ class TransactionSerializer(BaseSerializer):
 
         if "currency" not in validated_data or validated_data["currency"] is None:
             currency_symbol = validated_data.pop("currency_symbol")
+            network_name = validated_data.pop("network_name")
             validated_data["currency"] = Currency.objects.get(
                 coin__code=currency_symbol,
-                network__native_coin__code="ETH"
+                network__native_coin__code=network_name
             )
         else:
             validated_data["currency"] = Currency.objects.get(

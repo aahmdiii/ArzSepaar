@@ -21,15 +21,14 @@ projects:
   htx-requestor: backend/srvs/htx_requestor
   scheduler: backend/srvs/scheduler
   telegram-bot: backend/srvs/telegram_bot
-  ton-detector: backend/srvs/ton_detector
-  ton-extractor: backend/srvs/ton_extractor
-  ton-api: backend/srvs/ton_api
-  ton-requestor: backend/srvs/ton_requestor
   static-api: backend/srvs/static_api
   frontend: frontend
   eth-api: apps/backend/ethereum
-  temporal-worker: backend/temporal/worker
-  temporal-scheduler: backend/temporal/scheduler
+  temporal-worker: apps/temporal/ethereum/worker
+  temporal-scheduler: apps/temporal/ethereum/scheduler
+  ton-api: apps/backend/ton
+  ton-temporal-worker: apps/temporal/ton/worker
+  ton-temporal-scheduler: apps/temporal/ton/scheduler
 
 
 

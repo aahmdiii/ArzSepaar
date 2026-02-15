@@ -1,6 +1,0 @@
-type: 'application'
-language: 'python'
-
-project:
-  name: ton-requestor
-  description: 'The ton requestor'
