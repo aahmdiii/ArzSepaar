@@ -21,9 +21,6 @@ from backend.libs.blockchains.bitcoin_cash import (
 from backend.libs.blockchains.ethereum import (
     EthereumAdapter,
 )
-from backend.libs.blockchains.toncoin import (
-    TonCoinAdapter,
-)
 from backend.libs.blockchains.tron import (
     TronAdapter,
 )
@@ -95,12 +92,6 @@ match NETWORK:
         blockchain = ZcashAdapter(
             api_key=API_KEY,
             network=BLOCKCHAIN_NETWORK,
-        )
-    case "TON":
-        blockchain = TonCoinAdapter(
-            api_url=REST_URL,
-            api_key=API_KEY,
-            tolerance=TON_TOLERANCE,
         )
 
 
@@ -228,15 +219,3 @@ async def get_energy(request: Request) -> Response:
     validated = EnergyValidator(**dict(request.query_params))
     data = await blockchain.get_energy(validated.address)
     return JSONResponse(data)
-
-
-async def get_jeeton_wallet(request: Request):
-    validated = JettonWalletValidator(**dict(request.query_params))
-    data = await blockchain.get_jeeton_wallet(validated.address)
-    return JSONResponse(data)
-
-
-async def get_adjacent_transaction(request: Request):
-    validated = AdjacentTransaction(**dict(request.query_params))
-    adjacent_tx = await blockchain.get_adjacent_tx(validated.tx_hash)
-    return JSONResponse(adjacent_tx)
