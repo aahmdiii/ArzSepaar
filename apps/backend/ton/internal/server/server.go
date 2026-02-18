@@ -7,7 +7,6 @@ import (
 	"log"
 	"os"
 	"os/signal"
-	"strings"
 	"syscall"
 
 	"github.com/gofiber/fiber/v2"
@@ -251,7 +250,7 @@ func (s *Server) GetBalance(
 ) (oapi.GetBalanceResponseObject, error) {
 	var contractAddress *string
 
-	if strings.Index(req.Params.Currency, "0x") == 0 {
+	if req.Params.Currency != "TON" && req.Params.Currency != "" {
 		contractAddress = &req.Params.Currency
 	} else {
 		ca, ok := config.ValidTokens[req.Params.Currency]
