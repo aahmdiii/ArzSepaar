@@ -116,11 +116,15 @@ func (b *Blockchain) SendTonV5(
 		if err != nil {
 			return nil, err
 		}
-		_, _, err = w.SendWaitTransaction(ctx, transfer)
+
+		waitForMindCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
+		defer cancel()
+
+		_, _, err = w.SendWaitTransaction(waitForMindCtx, transfer)
 		if err != nil {
 			return nil, err
 		}
-		time.Sleep(16 * time.Second)
+		time.Sleep(35 * time.Second)
 	}
 
 	addr := address.MustParseAddr(receiver)
@@ -135,7 +139,10 @@ func (b *Blockchain) SendTonV5(
 		transfer.Mode = 130
 	}
 
-	tx, _, err := w.SendWaitTransaction(ctx, transfer)
+	waitForMindCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
+	defer cancel()
+
+	tx, _, err := w.SendWaitTransaction(waitForMindCtx, transfer)
 	if err != nil {
 		return nil, err
 	}
@@ -173,11 +180,15 @@ func (b *Blockchain) SendJettonV5(ctx context.Context, sender string, pk string,
 		if err != nil {
 			return nil, err
 		}
-		_, _, err = w.SendWaitTransaction(ctx, transfer)
+
+		waitForMindCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
+		defer cancel()
+
+		_, _, err = w.SendWaitTransaction(waitForMindCtx, transfer)
 		if err != nil {
 			return nil, err
 		}
-		time.Sleep(16 * time.Second)
+		time.Sleep(35 * time.Second)
 
 	}
 
@@ -207,7 +218,10 @@ func (b *Blockchain) SendJettonV5(ctx context.Context, sender string, pk string,
 
 	msg := wallet.SimpleMessage(tokenWallet.Address(), tlb.FromNanoTONU(10000000), transferPayload)
 
-	tx, _, err := w.SendWaitTransaction(ctx, msg)
+	waitForMindCtx, cancel := context.WithTimeout(ctx, 10*time.Minute)
+	defer cancel()
+
+	tx, _, err := w.SendWaitTransaction(waitForMindCtx, msg)
 	if err != nil {
 		return nil, err
 	}

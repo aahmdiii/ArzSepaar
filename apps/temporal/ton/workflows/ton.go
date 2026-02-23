@@ -799,6 +799,11 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 				if err != nil {
 					return fmt.Errorf("ton workflow: %w", err)
 				}
+
+				err = workflow.Sleep(ctx, 30*time.Second)
+				if err != nil {
+					return err // Handle cancellation or other errors
+				}
 			}
 
 			collect := client.SendTokenTransaction{
@@ -812,6 +817,11 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 			err = workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, collect).Get(ctx, &response)
 			if err != nil {
 				return fmt.Errorf("ton workflow: %w", err)
+			}
+
+			err = workflow.Sleep(ctx, 30*time.Second)
+			if err != nil {
+				return err // Handle cancellation or other errors
 			}
 
 			var balance openapi.BigInt
