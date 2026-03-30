@@ -24,8 +24,8 @@ projects:
   static-api: backend/srvs/static_api
   frontend: frontend
   eth-api: apps/backend/ethereum
-  temporal-worker: apps/temporal/ethereum/worker
-  temporal-scheduler: apps/temporal/ethereum/scheduler
+  ethereum-temporal-worker: apps/temporal/ethereum/worker
+  ethereum-temporal-scheduler: apps/temporal/ethereum/scheduler
   ton-api: apps/backend/ton
   ton-temporal-worker: apps/temporal/ton/worker
   ton-temporal-scheduler: apps/temporal/ton/scheduler

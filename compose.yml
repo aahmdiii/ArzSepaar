@@ -920,19 +920,6 @@ services:
       API_KEY: ${TRON_API_KEY?}
       NETWORK: TRX
     profiles: [ "full", "trx" ]
-  bnb-api:
-    <<: *ethereum-api
-    ports:
-      - "127.0.0.1:3003:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      RPC_URL_1: ${BSC_RPC_URL?}
-      RPC_URL_2: ${BSC_RPC_URL?}
-      REST_URL: ${BSC_REST_URL?}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      CHAIN_ID: 56
-      NETWORK: BNB
-    profiles: [ "full", "bnb" ]
   xrp-api:
     <<: *blockchain-api
     ports:
@@ -1027,20 +1014,6 @@ services:
       - rabbit
       - trx-api
     profiles: [ "full", "trx" ]
-  bnb-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bnb-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=bnb-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${BSC_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${BSC_BANK_ADDRESS?}
-      - HOTWALLET_PRIVATE_KEY=${BNB_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - bnb-api
-    profiles: [ "full", "bnb" ]
   xrp-requestor:
     <<: *blockchain-requestor
     environment:
@@ -1137,20 +1110,6 @@ services:
       - redis
       - dash-api
     profiles: [ "full", "dash" ]
-  bnb-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://bnb-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=BNB
-      - BLOCK_TIME=3
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - bnb-api
-    profiles: [ "full", "bnb" ]
   trx-detector:
     <<: *detector
     environment:
@@ -1263,18 +1222,6 @@ services:
       - trx-api
       - gateway-private
     profiles: [ "full", "trx" ]
-  bnb-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bnb-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=bnb-wallets
-    depends_on:
-      - rabbit
-      - bnb-api
-      - gateway-private
-    profiles: [ "full", "bnb" ]
   xrp-extractor:
     <<: *extractor
     environment:
@@ -1350,9 +1297,9 @@ services:
     ports:
       - "127.0.0.1:8099:8080"
     profiles: [ "full", "eth", "temporal"]
-  temporal-worker:
+  eth-temporal-worker:
     <<: *common
-    image: ${REGISTRY_URL}/temporal-worker:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/ethereum-temporal-worker:${DEV_IMAGE_TAG}
     depends_on:
       - temporal
       - gateway-private
@@ -1366,16 +1313,18 @@ services:
       - ETHEREUM_BANK_WALLET_PRIVATE_KEY=${ETHEREUM_BANK_WALLET_PRIVATE_KEY}
       - ETHEREUM_BANK_WALLET_ADDRESS=${ETHEREUM_BANK_WALLET_ADDRESS}
       - ETHEREUM_BLOCKCHAIN_URL=http://eth-api:9090
+      - NATIVE_COIN=ETH
     profiles: [ "full", "eth" ]
-  temporal-scheduler:
+  eth-temporal-scheduler:
     <<: *common
-    image: ${REGISTRY_URL}/temporal-scheduler:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/ethereum-temporal-scheduler:${DEV_IMAGE_TAG}
     restart: "no"
     depends_on:
       - temporal
     environment:
       - TEMPORAL_ADDRESS=temporal:7233
       - SCHEDULE_INTERVAL=30
+      - NATIVE_COIN=ETH
     profiles: [ "full", "eth" ]
   eth-db:
     <<: *common
@@ -1398,6 +1347,7 @@ services:
       TEMPORAL_ADDRESS: temporal:7233
       DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@eth-db:5432/postgres
       DEBUG: true
+      NATIVE_COIN: ETH
     ports:
       - "127.0.0.1:9091:9090"
     profiles: [ "full", "eth" ]
@@ -1477,5 +1427,53 @@ services:
     depends_on:
       - ton-db
     profiles: [ "full", "ton" ]
+
+
+  bnb-api:
+    <<: *common
+    image: ${REGISTRY_URL}/eth-api:${DEV_IMAGE_TAG}
+    environment:
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
+      ETHEREUM_RPC_URL: ${BNB_RPC_URL}
+      TEMPORAL_ADDRESS: temporal:7233
+      DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@eth-db:5432/postgres
+      DEBUG: true
+      NATIVE_COIN: BNB
+    ports:
+      - "127.0.0.1:9093:9090"
+    profiles: [ "full", "bnb" ]
+    depends_on:
+      - eth-db
+      - temporal
+  bnb-temporal-worker:
+    <<: *common
+    image: ${REGISTRY_URL}/ethereum-temporal-worker:${DEV_IMAGE_TAG}
+    depends_on:
+      - temporal
+      - gateway-private
+      - bnb-api
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - GATEWAY_URL=http://gateway-private
+      - ETHEREUM_HOT_WALLET_ADDRESS=${ETHEREUM_HOT_WALLET_ADDRESS}
+      - ETHEREUM_HOT_WALLET_PRIVATE_KEY=${ETHEREUM_HOT_WALLET_PRIVATE_KEY}
+      - ETHEREUM_DELEGATE_AMOUNT=${ETHEREUM_DELEGATE_AMOUNT}
+      - ETHEREUM_BANK_WALLET_PRIVATE_KEY=${ETHEREUM_BANK_WALLET_PRIVATE_KEY}
+      - ETHEREUM_BANK_WALLET_ADDRESS=${ETHEREUM_BANK_WALLET_ADDRESS}
+      - ETHEREUM_BLOCKCHAIN_URL=http://bnb-api:9090
+      - NATIVE_COIN=BNB
+    profiles: [ "full", "bnb" ]
+  bnb-temporal-scheduler:
+    <<: *common
+    image: ${REGISTRY_URL}/ethereum-temporal-scheduler:${DEV_IMAGE_TAG}
+    restart: "no"
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - SCHEDULE_INTERVAL=30
+      - NATIVE_COIN=BNB
+    profiles: [ "full", "bnb" ]
+
 networks:
   zion-overlay:

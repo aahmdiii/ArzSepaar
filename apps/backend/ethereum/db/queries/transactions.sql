@@ -32,6 +32,7 @@ WHERE (sqlc.narg('tx_hash')::text IS NULL OR tx_hash = sqlc.narg('tx_hash')::tex
   AND ((sqlc.narg('address')::text IS NULL OR sender ilike sqlc.narg('address')::text)
     OR (sqlc.narg('address')::text IS NULL OR receiver ilike sqlc.narg('address')::text))
   AND (sqlc.narg('synced')::BOOLEAN IS NULL OR synced = sqlc.narg('synced')::BOOLEAN)
+  AND native_coin = sqlc.arg('native_coin')
 ORDER BY created_at LIMIT sqlc.arg('limit')
 OFFSET sqlc.arg('offset');
 
@@ -43,7 +44,8 @@ INSERT INTO transactions (tx_hash,
                           currency,
                           block_time,
                           height,
-                          fee)
+                          fee,
+                          native_coin)
 VALUES (sqlc.arg('tx_hash'),
         sqlc.arg('sender'),
         sqlc.arg('receiver'),
@@ -51,7 +53,8 @@ VALUES (sqlc.arg('tx_hash'),
         sqlc.arg('currency'),
         sqlc.arg('block_time'),
         sqlc.arg('height'),
-        sqlc.arg('fee')) RETURNING *;
+        sqlc.arg('fee'),
+        sqlc.arg('native_coin')) RETURNING *;
 
 -- name: UpdateTransaction :one
 UPDATE transactions
@@ -63,7 +66,7 @@ SET tx_hash    = COALESCE(sqlc.narg('tx_hash'), tx_hash),
     block_time = COALESCE(sqlc.narg('block_time'), block_time),
     height     = COALESCE(sqlc.narg('height'), height),
     fee        = COALESCE(sqlc.narg('fee'), fee),
-    synced        = COALESCE(sqlc.narg('synced'), synced),
+    synced     = COALESCE(sqlc.narg('synced'), synced),
     updated_at = NOW()
 WHERE tx_hash = sqlc.arg('tx_hash') RETURNING *;
 

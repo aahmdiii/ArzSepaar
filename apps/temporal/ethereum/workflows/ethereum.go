@@ -39,12 +39,24 @@ func New(opts *Options) (*Workflow, error) {
 		bankWalletAddress:    bankAddress.Hex(),
 		bankWalletPrivateKey: opts.BankWalletPrivateKey,
 		gatewayURL:           opts.GatewayURL,
+		nativeCoin:           opts.NativeCoin,
 	}
-	validTokens = map[string]string{
-		"KTY":  "0x9c5cecd3bC1a2bF50Ad853e7A64F87fa3E30E84e",
-		"USDT": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-		"USDC": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-		"DAI":  "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+
+	if opts.NativeCoin == "ETH" {
+		validTokens = map[string]string{
+			"KTY":  "0x9c5cecd3bC1a2bF50Ad853e7A64F87fa3E30E84e",
+			"USDT": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+			"USDC": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+			"DAI":  "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+		}
+	} else if opts.NativeCoin == "BNB" {
+		validTokens = map[string]string{
+			"BUSD": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+			"USDT": "0x55d398326f99059fF775485246999027B3197955",
+			"USDC": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+			"DAI":  "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3",
+			"KTY":  "0x9c5cecd3bC1a2bF50Ad853e7A64F87fa3E30E84e",
+		}
 	}
 
 	return svc, nil
@@ -211,16 +223,6 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 
 		var blockResponse blockchainclient.BlockResponse
 
-		updateBody := client.LatestBlock{
-			Height: start,
-			Hash:   "TODO",
-		}
-
-		err = workflow.ExecuteActivity(ctx, w.blockchainClient.CreateOrUpdateLatestBlock, &updateBody).Get(ctx, nil)
-		if err != nil {
-			return fmt.Errorf("eth workflow: %w", err)
-		}
-
 		height := int64(start)
 
 		err := workflow.ExecuteActivity(ctx, w.blockchainClient.GetBlock, &height).Get(ctx, &blockResponse)
@@ -285,7 +287,7 @@ func (w *Workflow) ProcessPayment(
 		return fmt.Errorf("eth workflow: %w", err)
 	}
 
-	if payment.Currency == "ETH" {
+	if payment.Currency == w.nativeCoin {
 		req := client.SendTransaction{
 			Amount:     tx.Amount,
 			Sender:     wallet.Address,
@@ -340,7 +342,7 @@ func (w *Workflow) ProcessPayment(
 
 		var balance openapi.BigInt
 
-		err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, wallet.Address, "ETH").Get(ctx, &balance)
+		err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, wallet.Address, w.nativeCoin).Get(ctx, &balance)
 
 		reclaim := client.SendTransaction{
 			Amount:     balance,
@@ -376,8 +378,8 @@ func (w *Workflow) HandlePayment(ctx workflow.Context, payment *client.Payment) 
 		}
 
 		for _, tx := range txs {
-			symbol := "ETH"
-			if tx.Currency != "ETH" {
+			symbol := w.nativeCoin
+			if tx.Currency != w.nativeCoin {
 				for tokenSymbol, contractAddress := range validTokens {
 					if strings.ToLower(contractAddress) == strings.ToLower(tx.Currency) {
 						symbol = tokenSymbol
@@ -428,9 +430,9 @@ func (w *Workflow) SaveTransactionToGateway(
 	hc := httpclient.New()
 	url := fmt.Sprintf("%s/transactions/", w.gatewayURL)
 
-	symbol := "ETH"
+	symbol := w.nativeCoin
 
-	if transaction.Currency != "ETH" {
+	if transaction.Currency != w.nativeCoin {
 		for tokenSymbol, contractAddress := range validTokens {
 			if strings.ToLower(contractAddress) == strings.ToLower(transaction.Currency) {
 				symbol = tokenSymbol
@@ -445,11 +447,11 @@ func (w *Workflow) SaveTransactionToGateway(
 
 	if transaction.Receiver == payment.ReceiverAddress && payment.Currency == symbol {
 		txType = "DEPOSIT"
-	} else if transaction.Receiver == payment.ReceiverAddress && symbol == "ETH" {
+	} else if transaction.Receiver == payment.ReceiverAddress && symbol == w.nativeCoin {
 		txType = "DELEGATE"
 	} else if transaction.Sender == payment.ReceiverAddress && payment.Currency == symbol {
 		txType = "COLLECT"
-	} else if transaction.Sender == payment.ReceiverAddress && symbol == "ETH" {
+	} else if transaction.Sender == payment.ReceiverAddress && symbol == w.nativeCoin {
 		txType = "RECLAIM"
 	}
 
@@ -462,7 +464,7 @@ func (w *Workflow) SaveTransactionToGateway(
 		TransactionHash: transaction.TxHash,
 		Height:          *transaction.Height,
 		CurrencySymbol:  symbol,
-		NetworkName:     "ETH",
+		NetworkName:     w.nativeCoin,
 		Type:            txType,
 		Fee:             *transaction.Fee,
 	}
@@ -505,6 +507,19 @@ func (w *Workflow) IndexWalletTransactionsWorkflow(ctx workflow.Context) error {
 	endHeight := latestHeight
 
 	if startHeight <= endHeight {
+		if endHeight-startHeight > 50 {
+			endHeight = startHeight + 50
+		}
+		updateBody := client.LatestBlock{
+			Height: endHeight,
+			Hash:   "TODO",
+		}
+
+		err = workflow.ExecuteActivity(ctx, w.blockchainClient.CreateOrUpdateLatestBlock, &updateBody).Get(ctx, nil)
+		if err != nil {
+			return fmt.Errorf("ton workflow: %w", err)
+		}
+
 		now := time.Now().String()
 		workflowId := fmt.Sprintf("index-block-workflow-%d-%d-%s", startHeight, endHeight, now)
 
@@ -532,7 +547,7 @@ func (w *Workflow) HandleWithdrawal(ctx workflow.Context, withdrawal *client.Wit
 
 	var response client.SendTransactionResponse
 
-	if withdrawal.Currency == "ETH" {
+	if withdrawal.Currency == w.nativeCoin {
 		withdrawTransaction := client.SendTransaction{
 			Amount:     withdrawal.Amount,
 			Sender:     w.hotWalletAddress,
@@ -649,9 +664,9 @@ func (w *Workflow) SaveWithdrawalTransactionToGateway(
 	hc := httpclient.New()
 	url := fmt.Sprintf("%s/transactions/", w.gatewayURL)
 
-	symbol := "ETH"
+	symbol := w.nativeCoin
 
-	if transaction.Currency != "ETH" {
+	if transaction.Currency != w.nativeCoin {
 		for tokenSymbol, contractAddress := range validTokens {
 			if strings.ToLower(contractAddress) == strings.ToLower(transaction.Currency) {
 				symbol = tokenSymbol
@@ -673,7 +688,7 @@ func (w *Workflow) SaveWithdrawalTransactionToGateway(
 		TransactionHash: transaction.TxHash,
 		Height:          *transaction.Height,
 		CurrencySymbol:  symbol,
-		NetworkName:     "ETH",
+		NetworkName:     w.nativeCoin,
 		Type:            txType,
 		Fee:             *transaction.Fee,
 	}
@@ -709,7 +724,7 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 
 	var balance openapi.BigInt
 
-	if payment.Currency == "ETH" {
+	if payment.Currency == w.nativeCoin {
 		err := workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, payment.ReceiverAddress, payment.Currency).Get(ctx, &balance)
 		if err != nil {
 			return fmt.Errorf("eth workflow: %w", err)
@@ -755,7 +770,7 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 
 		zero := big.NewInt(0)
 
-		err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, payment.ReceiverAddress, "ETH").Get(ctx, &delegateBalance)
+		err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, payment.ReceiverAddress, w.nativeCoin).Get(ctx, &delegateBalance)
 		if err != nil {
 			return fmt.Errorf("eth workflow: %w", err)
 		}
@@ -794,7 +809,7 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 
 			var balance openapi.BigInt
 
-			err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, wallet.Address, "ETH").Get(ctx, &balance)
+			err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, wallet.Address, w.nativeCoin).Get(ctx, &balance)
 
 			reclaim := client.SendTransaction{
 				Amount:     balance,

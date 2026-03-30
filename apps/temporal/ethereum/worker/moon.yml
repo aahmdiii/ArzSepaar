@@ -2,7 +2,7 @@ type: 'application'
 language: 'go'
 
 project:
-  name: 'temporal-worker'
+  name: 'ethereum-temporal-worker'
   description: 'The basic worker for our Temporal ton cluster'
 
 workspace:

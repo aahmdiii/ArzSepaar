@@ -15,6 +15,7 @@ type Workflow struct {
 	hotWalletAddress     string
 	hotWalletPrivateKey  string
 	gatewayURL           string
+	nativeCoin           string
 }
 
 type GatewayTx struct {
@@ -46,6 +47,7 @@ type Options struct {
 	HotWalletAddress     string
 	HotWalletPrivateKey  string
 	GatewayURL           string
+	NativeCoin           string
 }
 
 type GatewayUpdateWithdrawalTxHash struct {

@@ -36,9 +36,10 @@ func main() {
 				},
 			},
 		},
+		Overlap: enums.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL,
 		Action: &temporalsdk.ScheduleWorkflowAction{
-			ID:        "index_eth_block_workflow",
-			TaskQueue: "process_payment",
+			ID:        "index_" + cfg.NativeCoin + "_block_workflow",
+			TaskQueue: cfg.NativeCoin + "_queue",
 			Workflow:  aw.IndexWalletTransactionsWorkflow,
 		},
 	}
@@ -55,7 +56,7 @@ func main() {
 	err = scheduleHandle.Trigger(
 		ctx,
 		temporalsdk.ScheduleTriggerOptions{
-			Overlap: enums.SCHEDULE_OVERLAP_POLICY_SKIP,
+			Overlap: enums.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL,
 		},
 	)
 	if err != nil {

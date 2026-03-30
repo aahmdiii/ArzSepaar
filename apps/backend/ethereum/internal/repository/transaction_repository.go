@@ -17,8 +17,9 @@ import (
 )
 
 type TransactionRepository struct {
-	pool *pgxpool.Pool
-	qr   *db2.Queries
+	pool       *pgxpool.Pool
+	qr         *db2.Queries
+	nativeCoin string
 }
 
 func NewTransactionRepository(cfg *config.Config) (*TransactionRepository, error) {
@@ -40,8 +41,9 @@ func NewTransactionRepository(cfg *config.Config) (*TransactionRepository, error
 	}
 
 	postgres := TransactionRepository{
-		pool: pool,
-		qr:   db2.New(pool),
+		pool:       pool,
+		qr:         db2.New(pool),
+		nativeCoin: cfg.NativeCoin,
 	}
 
 	return &postgres, nil
@@ -53,6 +55,8 @@ func (d *TransactionRepository) Create(ctx context.Context, transaction *oapi.Tr
 	if err != nil {
 		return nil, fmt.Errorf("database: %w", err)
 	}
+
+	params.NativeCoin = d.nativeCoin
 
 	params.Amount = pgtype.Numeric{
 		Int:   &transaction.Amount.Int,
@@ -126,6 +130,8 @@ func (d *TransactionRepository) List(ctx context.Context, filter *oapi.ListTrans
 	if err != nil {
 		return nil, fmt.Errorf("database: %w", err)
 	}
+
+	params.NativeCoin = d.nativeCoin
 
 	rows, err := d.qr.ListTransactions(ctx, params)
 	if err != nil {

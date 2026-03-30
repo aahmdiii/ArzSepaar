@@ -14,11 +14,12 @@ import (
 )
 
 type Temporal struct {
-	cln client.Client
-	aw  workflows.Workflow
+	cln        client.Client
+	aw         workflows.Workflow
+	nativeCoin string
 }
 
-func New(address string) (*Temporal, error) {
+func New(address string, nativeCoin string) (*Temporal, error) {
 	c, err := client.Dial(client.Options{
 		HostPort: address,
 	})
@@ -27,8 +28,9 @@ func New(address string) (*Temporal, error) {
 	}
 
 	temporal := Temporal{
-		cln: c,
-		aw:  workflows.Workflow{},
+		cln:        c,
+		aw:         workflows.Workflow{},
+		nativeCoin: nativeCoin,
 	}
 
 	return &temporal, nil
@@ -97,8 +99,8 @@ func (t *Temporal) executeWorkflow(
 ) error {
 	id := uuid.New()
 	workflowOptions := client.StartWorkflowOptions{
-		ID:        "eth" + id + "-" + idPostfix,
-		TaskQueue: "process_payment",
+		ID:        t.nativeCoin + id + "-" + idPostfix,
+		TaskQueue: t.nativeCoin + "_queue",
 	}
 	_, err := t.cln.ExecuteWorkflow(ctx, workflowOptions, workflowFunc, input)
 	if err != nil {

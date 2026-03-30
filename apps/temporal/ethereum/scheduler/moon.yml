@@ -2,7 +2,7 @@ type: 'application'
 language: 'go'
 
 project:
-  name: 'temporal-scheduler'
+  name: 'ethereum-temporal-scheduler'
   description: 'The app that register our Temporal schedules'
 
 workspace:

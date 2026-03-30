@@ -21,12 +21,14 @@ import (
 )
 
 type Blockchain struct {
-	url string
+	url        string
+	nativeCoin string
 }
 
-func New(url string) *Blockchain {
+func New(url string, nativeCoin string) *Blockchain {
 	blockchain := Blockchain{
-		url: url,
+		url:        url,
+		nativeCoin: nativeCoin,
 	}
 
 	return &blockchain
@@ -429,7 +431,7 @@ func (b Blockchain) parseTransaction(
 	tx.Fee = &fee
 	tx.BlockTime = uint32(blockTx.Time().Unix())
 	tx.Amount.Int = *msg.Value
-	tx.Currency = "ETH"
+	tx.Currency = b.nativeCoin
 
 	return &tx, nil
 }

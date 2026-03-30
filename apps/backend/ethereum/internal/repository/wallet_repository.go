@@ -13,8 +13,9 @@ import (
 )
 
 type WalletRepository struct {
-	pool *pgxpool.Pool
-	qr   *db2.Queries
+	pool       *pgxpool.Pool
+	qr         *db2.Queries
+	nativeCoin string
 }
 
 // NewWalletRepository Use connection pool
@@ -37,8 +38,9 @@ func NewWalletRepository(cfg *config.Config) (*WalletRepository, error) {
 	}
 
 	postgres := WalletRepository{
-		pool: pool,
-		qr:   db2.New(pool),
+		pool:       pool,
+		qr:         db2.New(pool),
+		nativeCoin: cfg.NativeCoin,
 	}
 
 	return &postgres, nil
@@ -50,6 +52,8 @@ func (d *WalletRepository) Create(ctx context.Context, wallet oapi.Wallet) (*oap
 	if err != nil {
 		return nil, fmt.Errorf("database: %w", err)
 	}
+
+	params.NativeCoin = d.nativeCoin
 
 	row, err := d.qr.CreateWallet(ctx, params)
 	if err != nil {
@@ -66,7 +70,12 @@ func (d *WalletRepository) Create(ctx context.Context, wallet oapi.Wallet) (*oap
 	return &res, nil
 }
 func (d *WalletRepository) GetOne(ctx context.Context, address string) (*oapi.Wallet, error) {
-	row, err := d.qr.GetWallet(ctx, address)
+	params := db2.GetWalletParams{
+		Address:    address,
+		NativeCoin: d.nativeCoin,
+	}
+
+	row, err := d.qr.GetWallet(ctx, params)
 	if err != nil {
 		return nil, fmt.Errorf("database: %w", err)
 	}
@@ -85,6 +94,7 @@ func (d *WalletRepository) List(ctx context.Context) ([]oapi.Wallet, error) {
 
 	params.Limit = 1000
 	params.Offset = 0
+	params.NativeCoin = d.nativeCoin
 
 	rows, err := d.qr.ListWallets(ctx, params)
 	if err != nil {

@@ -19,7 +19,7 @@ func main() {
 		log.Fatalln("unable to create client", err)
 	}
 
-	w := worker.New(c, "process_payment", worker.Options{})
+	w := worker.New(c, cfg.NativeCoin+"_queue", worker.Options{})
 
 	awEth, err := workflows.New(
 		&workflows.Options{
@@ -30,6 +30,7 @@ func main() {
 			HotWalletPrivateKey:  cfg.EthereumHotWalletPrivateKey,
 			DelegateAmount:       cfg.EthereumDelegateAmount,
 			GatewayURL:           cfg.GatewayURL,
+			NativeCoin:           cfg.NativeCoin,
 		},
 	)
 	if err != nil {

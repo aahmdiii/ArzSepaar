@@ -593,7 +593,7 @@ class PaymentAdmin(admin.ModelAdmin):
     @admin.action(description="troubleshoot workflow")
     def troubleshoot_payment_workflow(self: Self, request, queryset: QuerySet):
         for payment in queryset:
-            if payment.currency.network.native_coin.code in ("ETH", "TON"):
+            if payment.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
                 start_workflow_request = {
                     "id":str(payment.id),
                     "currency":payment.currency.coin.code,

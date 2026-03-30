@@ -14,7 +14,7 @@ import (
 func main() {
 	cfg := config.LoadConfig()
 
-	bc := blockchain.New(cfg.EthereumRPCURL)
+	bc := blockchain.New(cfg.EthereumRPCURL, cfg.NativeCoin)
 
 	enc := encryption.New(cfg.EncryptionSecret)
 
@@ -33,7 +33,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	tml, err := temporal.New(cfg.TemporalAddress)
+	tml, err := temporal.New(cfg.TemporalAddress, cfg.NativeCoin)
 	if err != nil {
 		log.Fatal(err)
 	}

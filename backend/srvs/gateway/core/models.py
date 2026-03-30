@@ -1443,7 +1443,7 @@ class Network(BaseAbstractModel):
 
     def generate_wallet(self: Self, number: int):
         for _ in range(number):
-            if self.native_coin.code not in ("ETH", "TON"):
+            if self.native_coin.code not in ("ETH", "TON", "BNB"):
                 try:
                     raw_wallet = self.blockchain_client.get_wallet()
                 except requests.exceptions.ConnectionError:
@@ -1451,12 +1451,9 @@ class Network(BaseAbstractModel):
                         detail=f"{self.name} API is unavailable",
                     )
             else:
-                try:
-                    raw_wallet = self.blockchain_client.post_wallet()
-                except requests.exceptions.ConnectionError:
-                    raise ServiceUnavailable(
-                        detail=f"{self.name} API is unavailable",
-                    )
+                raise ServiceUnavailable(
+                    detail=f"{self.name} API is unavailable",
+                )
             wallet = Wallet(
                 private_key=raw_wallet["private_key"],
                 address=raw_wallet["address"],
@@ -1464,27 +1461,48 @@ class Network(BaseAbstractModel):
             )
             wallet.save()
 
-    def get_wallet(self: Self) -> Wallet:
-        with db_transaction.atomic():
-            wallet: Wallet = Wallet.objects.filter(
-                network=self,
-                read_at__isnull=True,
-            ).first()
-            if not wallet:
-                wallet = (
-                    Wallet.objects.filter(
-                        network=self,
-                        read_at__isnull=False,
-                    )
-                    .order_by("read_at")
-                    .first()
-                )
-                if not wallet:
-                    raise UnavailableNetwork
+    def generate_one_wallet(self: Self) -> Wallet:
+        try:
+            raw_wallet = self.blockchain_client.post_wallet()
+        except requests.exceptions.ConnectionError:
+            raise ServiceUnavailable(
+                detail=f"{self.name} API is unavailable",
+            )
+        wallet = Wallet(
+            private_key=raw_wallet["private_key"],
+            address=raw_wallet["address"],
+            network=self,
+        )
+        wallet.save()
+        return wallet
 
+    def get_wallet(self: Self) -> Wallet:
+        if self.native_coin.code in ("ETH", "TON", "BNB"):
+            wallet = self.generate_one_wallet()
             wallet.read_at = timezone.now()
             wallet.save()
             return wallet
+        else:
+            with db_transaction.atomic():
+                wallet: Wallet = Wallet.objects.filter(
+                    network=self,
+                    read_at__isnull=True,
+                ).first()
+                if not wallet:
+                    wallet = (
+                        Wallet.objects.filter(
+                            network=self,
+                            read_at__isnull=False,
+                        )
+                        .order_by("read_at")
+                        .first()
+                    )
+                    if not wallet:
+                        raise UnavailableNetwork
+
+                wallet.read_at = timezone.now()
+                wallet.save()
+                return wallet
 
     @property
     def wallet_count(self: Self):
@@ -3156,6 +3174,7 @@ class Payment(TransactionRequest):
         on_delete=RESTRICT,
         related_name="payments",
         db_index=True,
+        blank=True,
     )
     subscription_customer: ForeignKey[SubscriptionCustomer] = ForeignKey(
         to=SubscriptionCustomer,
@@ -3746,10 +3765,10 @@ class Payment(TransactionRequest):
             raise InvalidCurrency
 
         if (
-                        from_currency.network.native_coin.code == "ETH" or
-                        to_currency.network.native_coin.code == "ETH"
-                ):
-                    raise InvalidCurrency
+                from_currency.network.native_coin.code == "ETH" or
+                to_currency.network.native_coin.code == "ETH"
+        ):
+            raise InvalidCurrency
 
         if to_currency.disable:
             raise DisabledCoin(
@@ -3980,7 +3999,7 @@ class Payment(TransactionRequest):
 
             self.wallet = currency.network.get_wallet()
 
-            if self.currency.network.native_coin.code in ("ETH", "TON"):
+            if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
                 start_workflow_request = {
                     "id": str(self.id),
                     "currency": self.currency.coin.code,
@@ -4952,7 +4971,7 @@ class Withdrawal(TransactionRequest):
             instance_to_approve.failed_at = None
             instance_to_approve.save()
 
-            if instance_to_approve.currency.network.native_coin.code in ("ETH", "TON"):
+            if instance_to_approve.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
                 start_withdrawal_workflow_payload = {
                     "id": str(instance_to_approve.id),
                     "receiver": instance_to_approve.address,
@@ -5087,7 +5106,7 @@ class Withdrawal(TransactionRequest):
         self.save()
 
         time.sleep(60)
-        if self.currency.network.native_coin.code in ("ETH", "TON"):
+        if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
             self.extract_internal_transaction()
         else:
             self.extract_transaction()
@@ -5632,7 +5651,7 @@ class Transaction(BaseAbstractModel):
                     payment: Payment = Payment.objects.filter(
                         pk=self.transaction_request_id,
                     ).first()
-                    if self.currency.network.native_coin.code not in ("ETH", "TON"):
+                    if self.currency.network.native_coin.code not in ("ETH", "TON", "BNB"):
                         payment.collect_or_delegate()
                 else:
                     # send deposit transaction for kyt
@@ -5641,24 +5660,16 @@ class Transaction(BaseAbstractModel):
             elif self.type == self.Type.DELEGATE:
                 super().save(*args, **kwargs)
 
-                payment = self.transaction_request.payment
-                if (
-                        payment.status == Payment.Status.MULTIPLE or
-                        payment.currency.network.native_coin.code in ("ETH", "TON")
-                ):
-                    payment.extract_internal_transactions()
-
             elif self.type == self.Type.COLLECT:
                 super().save(*args, **kwargs)
 
                 payment = self.transaction_request.payment
                 if (
-                        (
-                                payment.status == Payment.Status.MULTIPLE or
-                                payment.currency.network.native_coin.code in ("ETH", "TON")
-                        ) and
-                        self.currency.native
+                        payment.status == Payment.Status.MULTIPLE or
+                        payment.currency.network.native_coin.code in ("ETH", "TON", "BNB")
                 ):
+                    payment.expired_at = None
+                    payment.save()
                     payment.extract_internal_transactions()
             else:
                 super().save(*args, **kwargs)

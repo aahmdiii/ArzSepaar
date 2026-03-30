@@ -13,8 +13,9 @@ import (
 )
 
 type BlockRepository struct {
-	pool *pgxpool.Pool
-	qr   *db2.Queries
+	pool       *pgxpool.Pool
+	qr         *db2.Queries
+	nativeCoin string
 }
 
 func NewBlockRepository(cfg *config.Config) (*BlockRepository, error) {
@@ -36,8 +37,9 @@ func NewBlockRepository(cfg *config.Config) (*BlockRepository, error) {
 	}
 
 	postgres := BlockRepository{
-		pool: pool,
-		qr:   db2.New(pool),
+		pool:       pool,
+		qr:         db2.New(pool),
+		nativeCoin: cfg.NativeCoin,
 	}
 
 	return &postgres, nil
@@ -45,10 +47,9 @@ func NewBlockRepository(cfg *config.Config) (*BlockRepository, error) {
 func (d *BlockRepository) CreateOrUpdate(ctx context.Context, latestBlock *oapi.LatestBlock) (*oapi.LatestBlock, error) {
 	var params db2.CreateOrUpdateBlockParams
 
-	err := copier.Copy(&params, latestBlock)
-	if err != nil {
-		return nil, fmt.Errorf("database: %w", err)
-	}
+	params.NativeCoin = d.nativeCoin
+	params.Hash = latestBlock.Hash
+	params.Height = int64(latestBlock.Height)
 
 	row, err := d.qr.CreateOrUpdateBlock(ctx, params)
 	if err != nil {
@@ -65,7 +66,7 @@ func (d *BlockRepository) CreateOrUpdate(ctx context.Context, latestBlock *oapi.
 	return &res, nil
 }
 func (d *BlockRepository) GetOne(ctx context.Context) (*oapi.LatestBlock, error) {
-	row, err := d.qr.GetLatestBlock(ctx)
+	row, err := d.qr.GetLatestBlock(ctx, d.nativeCoin)
 	if err != nil {
 		return nil, fmt.Errorf("database: %w", err)
 	}

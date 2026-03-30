@@ -10,6 +10,7 @@ import (
 type Config struct {
 	TemporalAddress  string `envconfig:"TEMPORAL_ADDRESS"  required:"true"`
 	ScheduleInterval int    `envconfig:"SCHEDULE_INTERVAL" required:"true"`
+	NativeCoin       string `default:"4"              envconfig:"NATIVE_COIN"`
 }
 
 func LoadConfig() *Config {
