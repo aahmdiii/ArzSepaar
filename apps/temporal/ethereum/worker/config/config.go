@@ -16,7 +16,7 @@ type Config struct {
 	EthereumHotWalletPrivateKey  string `envconfig:"ETHEREUM_HOT_WALLET_PRIVATE_KEY"     required:"true"`
 	TemporalAddress              string `envconfig:"TEMPORAL_ADDRESS"        required:"true"`
 	GatewayURL                   string `envconfig:"GATEWAY_URL"       required:"true"`
-	NativeCoin                   string `default:"4"              envconfig:"NATIVE_COIN"`
+	NativeCoin                   string `default:"ETH"              envconfig:"NATIVE_COIN"`
 }
 
 func LoadConfig() *Config {

@@ -342,15 +342,17 @@ func (s *Server) CreateOrUpdateLatestBlock(
 
 func (s *Server) ListWallet(
 	ctx context.Context,
-	_ oapi.ListWalletRequestObject,
+	req oapi.ListWalletRequestObject,
 ) (oapi.ListWalletResponseObject, error) {
-	wallets, err := s.walletRepository.List(ctx)
+	wallets, more, err := s.walletRepository.List(ctx, req.Params.Limit, req.Params.Offest)
 	if err != nil {
 		return nil, fmt.Errorf("eth blockchain: %w", err)
 	}
-	var res oapi.ListWallet200JSONResponse
 
-	res = append(res, wallets...)
+	res := oapi.ListWallet200JSONResponse{
+		Items: wallets,
+		More:  *more,
+	}
 
 	return res, nil
 }
@@ -421,6 +423,21 @@ func (s *Server) TroubleshootPayment(
 	}
 
 	res := oapi.TroubleshootPayment201Response{}
+
+	return res, nil
+}
+func (s *Server) UpdateWallet(
+	ctx context.Context,
+	request oapi.UpdateWalletRequestObject,
+) (oapi.UpdateWalletResponseObject, error) {
+	wallet, err := s.walletRepository.Update(ctx, request.Address, request.Body.NativeCoin)
+	if err != nil {
+		return nil, fmt.Errorf("eth blockchain: %w", err)
+	}
+
+	var res oapi.UpdateWallet200JSONResponse
+	res.PrivateKey = ""
+	res.Address = wallet.Address
 
 	return res, nil
 }

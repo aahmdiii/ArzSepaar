@@ -28,7 +28,7 @@ func main() {
 	aw := workflows.Workflow{}
 
 	opts := temporalsdk.ScheduleOptions{
-		ID: "index_block_workflow_schedule",
+		ID: "index_" + cfg.NativeCoin + "_block_workflow_schedule",
 		Spec: temporalsdk.ScheduleSpec{
 			Intervals: []temporalsdk.ScheduleIntervalSpec{
 				{

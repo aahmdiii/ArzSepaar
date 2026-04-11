@@ -51,11 +51,11 @@ func New(opts *Options) (*Workflow, error) {
 		}
 	} else if opts.NativeCoin == "BNB" {
 		validTokens = map[string]string{
-			"BUSD": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
-			"USDT": "0x55d398326f99059fF775485246999027B3197955",
-			"USDC": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
-			"DAI":  "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3",
-			"KTY":  "0x9c5cecd3bC1a2bF50Ad853e7A64F87fa3E30E84e",
+			"BUSD":    "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+			"BSC-USD": "0x55d398326f99059fF775485246999027B3197955",
+			"USDC":    "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+			"DAI":     "0x1AF3F329e8BE154074D8769D1FFa4eE058B1DBc3",
+			"KTY":     "0x9c5cecd3bC1a2bF50Ad853e7A64F87fa3E30E84e",
 		}
 	}
 
@@ -209,11 +209,21 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
 
-	var wallets []client.Wallet
+	var allWallets []client.Wallet
+	more := true
+	offset := int(0)
+	for more {
+		var wallets client.ListWallet
 
-	err := workflow.ExecuteActivity(ctx, w.blockchainClient.GetAllWallets).Get(ctx, &wallets)
-	if err != nil {
-		return fmt.Errorf("eth workflow: %w", err)
+		err := workflow.ExecuteActivity(ctx, w.blockchainClient.GetAllWallets, offset).Get(ctx, &wallets)
+		if err != nil {
+			return fmt.Errorf("eth workflow: %w", err)
+		}
+
+		allWallets = append(allWallets, wallets.Items...)
+
+		more = wallets.More
+		offset += len(wallets.Items)
 	}
 
 	for start <= end {
@@ -241,7 +251,7 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 		block := blockResponse.Block
 
 		for _, tx := range block.Transactions {
-			for _, wallet := range wallets {
+			for _, wallet := range allWallets {
 				if wallet.Address == tx.Receiver ||
 					wallet.Address == tx.Sender ||
 					w.hotWalletAddress == tx.Receiver ||
@@ -261,6 +271,7 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 					break
 				}
 			}
+
 		}
 
 		start++

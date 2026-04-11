@@ -129,8 +129,13 @@ func (c *Client) CreateOrUpdateLatestBlock(ctx context.Context, latestBlock *cli
 	return res.JSON200, nil
 }
 
-func (c *Client) GetAllWallets(ctx context.Context) (*[]client.Wallet, error) {
-	res, err := c.ethClient.ListWalletWithResponse(ctx)
+func (c *Client) GetAllWallets(ctx context.Context, offset int) (*client.ListWallet, error) {
+	params := client.ListWalletParams{
+		Limit:  1000,
+		Offest: offset,
+	}
+
+	res, err := c.ethClient.ListWalletWithResponse(ctx, &params)
 	if err != nil {
 		return nil, err
 	}
