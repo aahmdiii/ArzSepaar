@@ -351,6 +351,11 @@ func (w *Workflow) ProcessPayment(
 			return fmt.Errorf("eth workflow: %w", err)
 		}
 
+		err = workflow.Sleep(ctx, 30*time.Second)
+		if err != nil {
+			return fmt.Errorf("eth workflow: %w", err)
+		}
+
 		var balance openapi.BigInt
 
 		err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, wallet.Address, w.nativeCoin).Get(ctx, &balance)
@@ -805,6 +810,11 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 				}
 			}
 
+			err := workflow.Sleep(ctx, 30*time.Second)
+			if err != nil {
+				return fmt.Errorf("eth workflow: %w", err)
+			}
+
 			collect := client.SendTokenTransaction{
 				Amount:          depositBalance,
 				Sender:          wallet.Address,
@@ -814,6 +824,11 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 			}
 
 			err = workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, collect).Get(ctx, &response)
+			if err != nil {
+				return fmt.Errorf("eth workflow: %w", err)
+			}
+
+			err = workflow.Sleep(ctx, 30*time.Second)
 			if err != nil {
 				return fmt.Errorf("eth workflow: %w", err)
 			}
