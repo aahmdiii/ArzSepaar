@@ -14,7 +14,10 @@ import (
 func main() {
 	cfg := config.LoadConfig()
 
-	bc := blockchain.New(cfg.EthereumRPCURL, cfg.NativeCoin)
+	bc, err := blockchain.New(cfg.EthereumRPCURL, cfg.NativeCoin)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	enc := encryption.New(cfg.EncryptionSecret)
 

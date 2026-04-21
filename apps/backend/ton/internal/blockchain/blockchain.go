@@ -85,6 +85,10 @@ func (b *Blockchain) SendTonV5(
 	receiver string,
 	amount big.Int,
 ) (*string, error) {
+	if receiver == "" {
+		return nil, fmt.Errorf("ethereum: Receiver address is required")
+	}
+
 	words := strings.Split(pk, " ")
 
 	log.Println(sender)
@@ -151,6 +155,10 @@ func (b *Blockchain) SendTonV5(
 	return &txHash, nil
 }
 func (b *Blockchain) SendJettonV5(ctx context.Context, sender string, pk string, receiver string, amount big.Int, contractAddress string) (*string, error) {
+	if receiver == "" {
+		return nil, fmt.Errorf("ethereum: Receiver address is required")
+	}
+
 	words := strings.Split(pk, " ")
 
 	log.Println(sender)

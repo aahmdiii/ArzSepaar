@@ -102,6 +102,11 @@ class BlockchainClient:
     def post_wallet(self: Self) -> dict:
         return self.rest.post(url="/wallet/")
 
+    def post_change_native_coin(self: Self, address: str, native_coin: str) -> dict:
+        return self.rest.patch(url=f"/wallet/{address}", data={
+            "native_coin": native_coin,
+        })
+
     def start_workflow(self: Self, data) -> dict:
         return self.rest.post(url="/start-workflow/", data=data)
 
@@ -109,7 +114,7 @@ class BlockchainClient:
         return self.rest.post(url="/withdrawal/", data=data)
 
     def troubleshoot_payment(self: Self, data) -> dict:
-            return self.rest.post(url="/troubleshoot-payment/", data=data)
+        return self.rest.post(url="/troubleshoot-payment/", data=data)
 
     def get_energy(self, address: str) -> dict:
         result = self.rest.get(url=f"/energy/?address={address}")

@@ -594,12 +594,7 @@ class PaymentAdmin(admin.ModelAdmin):
     def troubleshoot_payment_workflow(self: Self, request, queryset: QuerySet):
         for payment in queryset:
             if payment.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
-                start_workflow_request = {
-                    "id":str(payment.id),
-                    "currency":payment.currency.coin.code,
-                    "receiver_address":payment.wallet.address,
-                }
-                _ = payment.currency.network.blockchain_client.troubleshoot_payment(start_workflow_request)
+                payment.start_troubleshoot_workflow()
 
     @admin.action(description="extract transactions")
     def extract_transactions(self: Self, request, queryset: QuerySet):

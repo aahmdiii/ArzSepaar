@@ -72,3 +72,21 @@ class Rest(BaseHttpClient):
             headers=_headers,
             params=params,
         )
+
+    def patch(
+        self: Self,
+        *,
+        url: str,
+        data: dict = None,
+        headers: dict = None,
+        params: dict = None,
+    ) -> dict:
+        _headers = headers or {}
+        _headers = _headers | {"content-type": "application/json"}
+        return self._request(
+            method="patch",
+            url=url,
+            data=data,
+            headers=_headers,
+            params=params,
+        )

@@ -729,6 +729,10 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 		return fmt.Errorf("ton workflow: %w", err)
 	}
 
+	if wallet.Address == "" {
+		return fmt.Errorf("eth workflow: Wallet not found")
+	}
+
 	var balance openapi.BigInt
 
 	if payment.Currency == "TON" {

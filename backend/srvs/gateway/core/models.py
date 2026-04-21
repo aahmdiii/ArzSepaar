@@ -3569,6 +3569,9 @@ class Payment(TransactionRequest):
 
                 self.save()
 
+                if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
+                    self.extract_internal_transactions()
+
                 return transaction
             else:
                 return None
@@ -3768,7 +3771,10 @@ class Payment(TransactionRequest):
                 from_currency.network.native_coin.code == "ETH" or
                 to_currency.network.native_coin.code == "ETH"
         ):
-            raise InvalidCurrency
+            _ = self.currency.network.blockchain_client.post_change_native_coin(
+                address=self.wallet.address,
+                native_coin=to_currency.network.native_coin.code,
+            )
 
         if to_currency.disable:
             raise DisabledCoin(
@@ -4258,6 +4264,14 @@ class Payment(TransactionRequest):
                        + " then try again.",
             )
 
+    def start_troubleshoot_workflow(self):
+        start_workflow_request = {
+            "id": str(self.id),
+            "currency": self.currency.coin.code,
+            "receiver_address": self.wallet.address,
+        }
+        _ = self.currency.network.blockchain_client.troubleshoot_payment(start_workflow_request)
+
     def troubleshoot(self: Self):
         self.extract_transactions()
 
@@ -4266,33 +4280,36 @@ class Payment(TransactionRequest):
 
         self.check_troubleshoot_time_limit()
 
-        deposit_count = 0
-        delegate_count = 0
-        collect_count = 0
-        reclaim_count = 0
-        for tx in self.transactions.all():
-            if tx.type == Transaction.Type.DEPOSIT:
-                deposit_count += 1
-            elif tx.type == Transaction.Type.DELEGATE:
-                delegate_count += 1
-            elif tx.type == Transaction.Type.COLLECT:
-                collect_count += 1
-            elif tx.type == Transaction.Type.RECLAIM:
-                reclaim_count += 1
+        if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
+            self.start_troubleshoot_workflow()
+        else:
+            deposit_count = 0
+            delegate_count = 0
+            collect_count = 0
+            reclaim_count = 0
+            for tx in self.transactions.all():
+                if tx.type == Transaction.Type.DEPOSIT:
+                    deposit_count += 1
+                elif tx.type == Transaction.Type.DELEGATE:
+                    delegate_count += 1
+                elif tx.type == Transaction.Type.COLLECT:
+                    collect_count += 1
+                elif tx.type == Transaction.Type.RECLAIM:
+                    reclaim_count += 1
 
-        if not self.currency.native and delegate_count < deposit_count:
-            self.delegate()
-            return
+            if not self.currency.native and delegate_count < deposit_count:
+                self.delegate()
+                return
 
-        if collect_count < deposit_count:
-            self.collect()
-            return
+            if collect_count < deposit_count:
+                self.collect()
+                return
 
-        if not self.currency.native and reclaim_count < deposit_count:
-            self.reclaim()
-            return
+            if not self.currency.native and reclaim_count < deposit_count:
+                self.reclaim()
+                return
 
-        self.extract_internal_transactions()
+            self.extract_internal_transactions()
 
 
 class FiatPayment(TransactionRequest):

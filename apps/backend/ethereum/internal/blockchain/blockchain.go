@@ -23,15 +23,27 @@ import (
 type Blockchain struct {
 	url        string
 	nativeCoin string
+	chainID    *big.Int
 }
 
-func New(url string, nativeCoin string) *Blockchain {
+func New(url string, nativeCoin string) (*Blockchain, error) {
+	client, err := ethclient.Dial(url)
+	if err != nil {
+		return nil, fmt.Errorf("ethereum: %w", err)
+	}
+
+	chainId, err := client.ChainID(context.Background())
+	if err != nil {
+		return nil, fmt.Errorf("ethereum: %w", err)
+	}
+
 	blockchain := Blockchain{
 		url:        url,
 		nativeCoin: nativeCoin,
+		chainID:    chainId,
 	}
 
-	return &blockchain
+	return &blockchain, nil
 }
 
 func (b Blockchain) CreateWallet(_ context.Context) (*oapi.Wallet, error) {
@@ -75,6 +87,10 @@ func (b Blockchain) GetHeight(ctx context.Context) (*uint64, error) {
 	return &height, nil
 }
 func (b Blockchain) SendTransaction(ctx context.Context, sender string, ok string, receiver string, amount big.Int) (*string, error) {
+	if receiver == "" {
+		return nil, fmt.Errorf("ethereum: Receiver address is required")
+	}
+
 	client, err := ethclient.Dial(b.url)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
@@ -93,11 +109,6 @@ func (b Blockchain) SendTransaction(ctx context.Context, sender string, ok strin
 	}
 
 	toAddress := common.HexToAddress(receiver)
-
-	chainID, err := client.ChainID(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("ethereum: %w", err)
-	}
 
 	balance, err := b.GetBalance(ctx, sender, nil)
 	if err != nil {
@@ -138,7 +149,7 @@ func (b Blockchain) SendTransaction(ctx context.Context, sender string, ok strin
 		sendAmount := new(big.Int).Sub(&amount, maxFee)
 
 		txData := types.DynamicFeeTx{
-			ChainID:   chainID,
+			ChainID:   b.chainID,
 			Nonce:     nonce,
 			GasTipCap: priorityFee,
 			GasFeeCap: gasFeeCap,
@@ -151,7 +162,7 @@ func (b Blockchain) SendTransaction(ctx context.Context, sender string, ok strin
 		tx = types.NewTx(&txData)
 	}
 
-	signedTx, err := types.SignTx(tx, types.LatestSignerForChainID(chainID), privateKey)
+	signedTx, err := types.SignTx(tx, types.LatestSignerForChainID(b.chainID), privateKey)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
@@ -181,6 +192,10 @@ func (b Blockchain) SendTokenTransaction(
 	amount big.Int,
 	contractAddress string,
 ) (*string, error) {
+	if receiver == "" {
+		return nil, fmt.Errorf("ethereum: Receiver address is required")
+	}
+
 	client, err := ethclient.Dial(b.url)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
@@ -203,12 +218,7 @@ func (b Blockchain) SendTokenTransaction(
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	chainID, err := client.ChainID(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("ethereum: %w", err)
-	}
-
-	key, err := bind.NewKeyedTransactorWithChainID(privateKey, chainID)
+	key, err := bind.NewKeyedTransactorWithChainID(privateKey, b.chainID)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
@@ -286,17 +296,12 @@ func (b Blockchain) GetBlock(
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	chainId, err := client.ChainID(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("ethereum: %w", err)
-	}
-
 	var res oapi.Block
 
 	for _, blockTx := range block.Transactions() {
 		bn := block.Number().Uint64()
 
-		tx, err := b.parseTransaction(ctx, blockTx, &bn, chainId)
+		tx, err := b.parseTransaction(ctx, blockTx, &bn, b.chainID)
 		if err != nil {
 			fmt.Println(fmt.Errorf("ethereum: %w", err))
 			continue
@@ -373,12 +378,7 @@ func (b Blockchain) GetTransaction(ctx context.Context, txHash string) (*oapi.Tr
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	chainId, err := client.ChainID(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("ethereum: %w", err)
-	}
-
-	res, err := b.parseTransaction(ctx, tx, nil, chainId)
+	res, err := b.parseTransaction(ctx, tx, nil, b.chainID)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
