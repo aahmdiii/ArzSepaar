@@ -26,7 +26,7 @@ func main() {
 			log.Fatal(err)
 		}
 	} else if cfg.NativeCoin == "TRX" {
-		bk, err = tron.New(cfg.RPCURL)
+		bk, err = tron.New(cfg.RPCURL, cfg.ApiKey)
 		if err != nil {
 			log.Fatal(err)
 		}

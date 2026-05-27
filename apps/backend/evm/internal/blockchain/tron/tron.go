@@ -26,8 +26,14 @@ type TrxBackend struct {
 	chainID *big.Int
 }
 
-func New(url string) (*TrxBackend, error) {
+func New(url string, apiKey string) (*TrxBackend, error) {
 	c := client.NewGrpcClientWithTimeout(url, 1*time.Minute)
+	if apiKey != "" {
+		err := c.SetAPIKey(apiKey)
+		if err != nil {
+			return nil, err
+		}
+	}
 
 	err := c.Start(client.GRPCInsecure())
 	if err != nil {

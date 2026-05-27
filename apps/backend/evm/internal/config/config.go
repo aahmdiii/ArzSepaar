@@ -21,6 +21,7 @@ type Config struct {
 	EncryptionSecret string        `envconfig:"ENCRYPTION_SECRET" required:"true"`
 	TemporalAddress  string        `envconfig:"TEMPORAL_ADDRESS" required:"true"`
 	NativeCoin       string        `default:"ETH"              envconfig:"NATIVE_COIN"`
+	ApiKey           string        `envconfig:"API_KEY"`
 }
 
 var ValidTokens map[string]string
