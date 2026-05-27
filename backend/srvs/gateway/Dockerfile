@@ -14,7 +14,6 @@ COPY backend/srvs/gateway /backend/srvs/gateway
 COPY backend/clients /backend/clients
 COPY backend/libs /backend/libs
 COPY backend/types /backend/types
-COPY api/gen/pb /api/gen/pb
 
 
 ENV PYTHONPATH="/"

@@ -1,0 +1,42 @@
+type: 'application'
+language: 'go'
+
+project:
+  name: 'evm-temporal-worker'
+  description: 'The basic worker for our Temporal ton cluster'
+
+workspace:
+  inheritedTasks:
+    include:
+      - clean
+      - docker
+      - publish
+tasks:
+  generate:
+    command: |
+      go 
+      tool 
+      oapi-codegen
+      -package client
+      -generate models,client
+      -include-tags evm
+      -o backend/libs/pkg/gen/evm-api/client.go
+      ./api/evm.yml
+    options:
+      runFromWorkspaceRoot: true
+    inputs:
+      - '/api/evm.yml'
+    outputs:
+      - '/backend/libs/pkg/gen/evm-api'
+  build:
+    env:
+      CGO_ENABLED: '0'
+      GOOS: 'linux'
+      GOARCH: 'amd64'
+    command: 'go build -ldflags="-s" -ldflags="-w" -gcflags="-N" -gcflags="-l" -o bin/app cmd/main.go'
+    inputs:
+      - 'cmd/main.go'
+    outputs:
+      - 'bin/app'
+    deps:
+      - '~:generate'

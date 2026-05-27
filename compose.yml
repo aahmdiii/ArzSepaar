@@ -12,25 +12,8 @@ x-gateway: &gateway
     - postgres
     - rabbit
 
-x-blockchain-api: &blockchain-api
-  <<: *common
-  image: ${REGISTRY_URL}/blockchain-api:${DEV_IMAGE_TAG}
 
-x-ethereum-api: &ethereum-api
-  <<: *common
-  image: ${REGISTRY_URL}/ethereum-api:${DEV_IMAGE_TAG}
 
-x-blockchain-requestor: &blockchain-requestor
-  <<: *common
-  image: ${REGISTRY_URL}/blockchain-requestor:${DEV_IMAGE_TAG}
-
-x-extractor: &extractor
-  <<: *common
-  image: ${REGISTRY_URL}/extractor:${DEV_IMAGE_TAG}
-
-x-detector: &detector
-  <<: *common
-  image: ${REGISTRY_URL}/detector:${DEV_IMAGE_TAG}
 
 services:
   redis:
@@ -63,16 +46,6 @@ services:
     volumes:
       - /data/postgres:/var/lib/postgresql/data
     profiles: [ "full", "basic" ]
-  scheduler:
-    <<: *common
-    image: ${REGISTRY_URL}/scheduler:${DEV_IMAGE_TAG}
-    environment:
-      GATEWAY_URL: http://gateway-private
-      BROKER_URL: redis://redis:6379/0
-    depends_on:
-      - redis
-      - gateway-private
-    profiles: [ "full" ]
   hooker:
     <<: *common
     image: ${REGISTRY_URL}/hooker:${DEV_IMAGE_TAG}
@@ -834,406 +807,6 @@ services:
       HTX_QUEUE: ${HTX_QUEUE:-htx-requests}
       DISABLE_CONVERSION: ${DISABLE_CONVERSION:-true}
     profiles: [ "full", "basic" ]
-  btc-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3001:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      BLOCKCHAIN_NETWORK: bitcoin
-      WITNESS_TYPE: segwit
-      NETWORK: BTC
-      SYMBOL: BTC
-      REST_URL: https://btcbook.nownodes.io/api/
-      RPC_URL: https://btc.nownodes.io/
-    profiles: [ "full", "btc" ]
-  doge-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3005:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      BLOCKCHAIN_NETWORK: dogecoin
-      WITNESS_TYPE: legacy
-      SYMBOL: DOGE
-      NETWORK: DOGE
-      REST_URL: https://dogebook.nownodes.io/api/
-      RPC_URL: https://doge.nownodes.io/
-    profiles: [ "full", "doge" ]
-  ltc-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3004:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      BLOCKCHAIN_NETWORK: litecoin
-      WITNESS_TYPE: legacy
-      SYMBOL: LTC
-      NETWORK: LTC
-      REST_URL: https://ltcbook.nownodes.io/api/
-      RPC_URL: https://ltc.nownodes.io/
-    profiles: [ "full", "ltc" ]
-  dash-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3006:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      BLOCKCHAIN_NETWORK: dash
-      WITNESS_TYPE: legacy
-      SYMBOL: DASH
-      NETWORK: DASH
-      REST_URL: https://dashbook.nownodes.io/api/
-      RPC_URL: https://dash.nownodes.io
-    profiles: [ "full", "dash" ]
-  bch-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3007:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      NETWORK: BCH
-      BLOCKCHAIN_NETWORK: main
-      WITNESS_TYPE: segwit
-    profiles: [ "full", "bch" ]
-  zec-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3009:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      API_KEY: ${NOW_NODES_API_KEY?}
-      BLOCKCHAIN_NETWORK: zcash
-      NETWORK: ZEC
-    profiles: [ "full", "zec" ]
-  trx-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3002:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      API_KEY: ${TRON_API_KEY?}
-      NETWORK: TRX
-    profiles: [ "full", "trx" ]
-  xrp-api:
-    <<: *blockchain-api
-    ports:
-      - "127.0.0.1:3010:80"
-    environment:
-      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      NETWORK: XRP
-    profiles: [ "full", "xrp" ]
-  btc-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://btc-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=btc-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - HOTWALLET_PRIVATE_KEY=${BTC_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - btc-api
-    profiles: [ "full", "btc" ]
-  ltc-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://ltc-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=ltc-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - HOTWALLET_PRIVATE_KEY=${LTC_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - ltc-api
-    profiles: [ "full", "ltc" ]
-  doge-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://doge-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=doge-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - HOTWALLET_PRIVATE_KEY=${DOGE_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - doge-api
-    profiles: [ "full", "doge" ]
-  dash-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://dash-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=dash-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - HOTWALLET_PRIVATE_KEY=${DASH_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - dash-api
-    profiles: [ "full", "dash" ]
-  bch-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bch-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=bch-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - HOTWALLET_PRIVATE_KEY=${BCH_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - bch-api
-    profiles: [ "full", "bch" ]
-  zec-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://zec-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=zec-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - HOTWALLET_PRIVATE_KEY=${ZEC_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - zec-api
-    profiles: [ "full", "zec" ]
-  trx-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://trx-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=trx-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - BANK_PRIVATE_KEY=${TRON_BANK_PRIVATE_KEY?}
-      - BANK_ADDRESS=${TRON_BANK_ADDRESS?}
-      - HOTWALLET_PRIVATE_KEY=${TRX_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - trx-api
-    profiles: [ "full", "trx" ]
-  xrp-requestor:
-    <<: *blockchain-requestor
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api/
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - BLOCKCHAIN_REQUESTS_QUEUE=xrp-requests
-      - GATEWAY_REQUESTS_QUEUE=gateway-requests
-      - HOTWALLET_PRIVATE_KEY=${XRP_HOTWALLET_PRIVATE_KEY}
-    depends_on:
-      - rabbit
-      - xrp-api
-    profiles: [ "full", "xrp" ]
-  btc-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://btc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=BTC
-      - BLOCK_TIME=600
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - btc-api
-    profiles: [ "full", "btc" ]
-  doge-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://doge-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=DOGE
-      - BLOCK_TIME=60
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - doge-api
-    profiles: [ "full", "doge" ]
-  ltc-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://ltc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=LTC
-      - BLOCK_TIME=150
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - ltc-api
-    profiles: [ "full", "ltc" ]
-  bch-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://bch-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=BCH
-      - BLOCK_TIME=600
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - bch-api
-    profiles: [ "full", "bch" ]
-  zec-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://zec-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=ZEC
-      - BLOCK_TIME=70
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - zec-api
-    profiles: [ "full", "zec" ]
-  dash-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://dash-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=DASH
-      - BLOCK_TIME=150
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - dash-api
-    profiles: [ "full", "dash" ]
-  trx-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://trx-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=TRX
-      - BLOCK_TIME=3
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - trx-api
-    profiles: [ "full", "trx" ]
-  xrp-detector:
-    <<: *detector
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-block-requests
-      - NETWORK=XRP
-      - BLOCK_TIME=10
-      - REDIS_URL=redis://redis:6379/0
-    depends_on:
-      - rabbit
-      - redis
-      - xrp-api
-    profiles: [ "full", "xrp" ]
-  btc-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://btc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=btc-wallets
-    depends_on:
-      - rabbit
-      - btc-api
-      - gateway-private
-    profiles: [ "full", "btc" ]
-  ltc-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://ltc-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=ltc-wallets
-    depends_on:
-      - rabbit
-      - ltc-api
-      - gateway-private
-    profiles: [ "full", "ltc" ]
-  doge-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://doge-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=doge-wallets
-    depends_on:
-      - rabbit
-      - doge-api
-      - gateway-private
-    profiles: [ "full", "doge" ]
-  dash-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://dash-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=dash-wallets
-    depends_on:
-      - rabbit
-      - dash-api
-      - gateway-private
-    profiles: [ "full", "dash" ]
-  bch-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://bch-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=bch-wallets
-    depends_on:
-      - rabbit
-      - bch-api
-      - gateway-private
-    profiles: [ "full", "bch" ]
-  zec-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://zec-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=zec-wallets
-    depends_on:
-      - rabbit
-      - zec-api
-      - gateway-private
-    profiles: [ "full", "zec" ]
-  trx-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://trx-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=trx-wallets
-    depends_on:
-      - rabbit
-      - trx-api
-      - gateway-private
-    profiles: [ "full", "trx" ]
-  xrp-extractor:
-    <<: *extractor
-    environment:
-      - BLOCKCHAIN_API_URL=http://xrp-api
-      - RABBIT_URL=amqp://guest:guest@rabbit:5672?heartbeat=0
-      - GATEWAY_QUEUE=gateway-requests
-      - WALLET_QUEUE=xrp-wallets
-    depends_on:
-      - rabbit
-      - xrp-api
-      - gateway-private
-    profiles: [ "full", "xrp" ]
   callback-api:
     <<: *common
     image: ${REGISTRY_URL}/callback-api:${DEV_IMAGE_TAG}
@@ -1260,6 +833,8 @@ services:
       - rabbit
       - gateway-requestor
     profiles: [ "full" ]
+
+
   temporal-postgres:
     <<: *common
     image: postgres:16-alpine
@@ -1297,9 +872,10 @@ services:
     ports:
       - "127.0.0.1:8099:8080"
     profiles: [ "full", "eth", "temporal"]
+
   eth-temporal-worker:
     <<: *common
-    image: ${REGISTRY_URL}/ethereum-temporal-worker:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/evm-temporal-worker:${DEV_IMAGE_TAG}
     depends_on:
       - temporal
       - gateway-private
@@ -1307,17 +883,17 @@ services:
     environment:
       - TEMPORAL_ADDRESS=temporal:7233
       - GATEWAY_URL=http://gateway-private
-      - ETHEREUM_HOT_WALLET_ADDRESS=${ETHEREUM_HOT_WALLET_ADDRESS}
-      - ETHEREUM_HOT_WALLET_PRIVATE_KEY=${ETHEREUM_HOT_WALLET_PRIVATE_KEY}
-      - ETHEREUM_DELEGATE_AMOUNT=${ETHEREUM_DELEGATE_AMOUNT}
-      - ETHEREUM_BANK_WALLET_PRIVATE_KEY=${ETHEREUM_BANK_WALLET_PRIVATE_KEY}
-      - ETHEREUM_BANK_WALLET_ADDRESS=${ETHEREUM_BANK_WALLET_ADDRESS}
-      - ETHEREUM_BLOCKCHAIN_URL=http://eth-api:9090
+      - HOT_WALLET_ADDRESS=${ETHEREUM_HOT_WALLET_ADDRESS}
+      - HOT_WALLET_PRIVATE_KEY=${ETHEREUM_HOT_WALLET_PRIVATE_KEY}
+      - DELEGATE_AMOUNT=${ETHEREUM_DELEGATE_AMOUNT}
+      - BANK_WALLET_PRIVATE_KEY=${ETHEREUM_BANK_WALLET_PRIVATE_KEY}
+      - BANK_WALLET_ADDRESS=${ETHEREUM_BANK_WALLET_ADDRESS}
+      - BLOCKCHAIN_URL=http://eth-api:9090
       - NATIVE_COIN=ETH
     profiles: [ "full", "eth" ]
   eth-temporal-scheduler:
     <<: *common
-    image: ${REGISTRY_URL}/ethereum-temporal-scheduler:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/evm-temporal-scheduler:${DEV_IMAGE_TAG}
     restart: "no"
     depends_on:
       - temporal
@@ -1340,7 +916,7 @@ services:
     profiles: [ "full", "eth" ]
   eth-api:
     <<: *common
-    image: ${REGISTRY_URL}/eth-api:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/evm-api:${DEV_IMAGE_TAG}
     environment:
       ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
       ETHEREUM_RPC_URL: ${ETHEREUM_RPC_URL}
@@ -1355,7 +931,7 @@ services:
       - eth-db
       - temporal
   eth-migrate:
-    image: ${REGISTRY_URL}/eth-api-migration:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/evm-api-migration:${DEV_IMAGE_TAG}
     restart: "no"
     <<: *common
     environment:
@@ -1431,10 +1007,10 @@ services:
 
   bnb-api:
     <<: *common
-    image: ${REGISTRY_URL}/eth-api:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/evm-api:${DEV_IMAGE_TAG}
     environment:
       ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
-      ETHEREUM_RPC_URL: ${BNB_RPC_URL}
+      RPC_URL: ${BNB_RPC_URL}
       TEMPORAL_ADDRESS: temporal:7233
       DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@eth-db:5432/postgres
       DEBUG: true
@@ -1447,7 +1023,7 @@ services:
       - temporal
   bnb-temporal-worker:
     <<: *common
-    image: ${REGISTRY_URL}/ethereum-temporal-worker:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/evm-temporal-worker:${DEV_IMAGE_TAG}
     depends_on:
       - temporal
       - gateway-private
@@ -1455,17 +1031,17 @@ services:
     environment:
       - TEMPORAL_ADDRESS=temporal:7233
       - GATEWAY_URL=http://gateway-private
-      - ETHEREUM_HOT_WALLET_ADDRESS=${ETHEREUM_HOT_WALLET_ADDRESS}
-      - ETHEREUM_HOT_WALLET_PRIVATE_KEY=${ETHEREUM_HOT_WALLET_PRIVATE_KEY}
-      - ETHEREUM_DELEGATE_AMOUNT=${ETHEREUM_DELEGATE_AMOUNT}
-      - ETHEREUM_BANK_WALLET_PRIVATE_KEY=${ETHEREUM_BANK_WALLET_PRIVATE_KEY}
-      - ETHEREUM_BANK_WALLET_ADDRESS=${ETHEREUM_BANK_WALLET_ADDRESS}
-      - ETHEREUM_BLOCKCHAIN_URL=http://bnb-api:9090
+      - HOT_WALLET_ADDRESS=${BNB_HOT_WALLET_ADDRESS}
+      - HOT_WALLET_PRIVATE_KEY=${BNB_HOT_WALLET_PRIVATE_KEY}
+      - DELEGATE_AMOUNT=${BNB_DELEGATE_AMOUNT}
+      - BANK_WALLET_PRIVATE_KEY=${BNB_BANK_WALLET_PRIVATE_KEY}
+      - BANK_WALLET_ADDRESS=${BNB_BANK_WALLET_ADDRESS}
+      - BLOCKCHAIN_URL=http://bnb-api:9090
       - NATIVE_COIN=BNB
     profiles: [ "full", "bnb" ]
   bnb-temporal-scheduler:
     <<: *common
-    image: ${REGISTRY_URL}/ethereum-temporal-scheduler:${DEV_IMAGE_TAG}
+    image: ${REGISTRY_URL}/evm-temporal-scheduler:${DEV_IMAGE_TAG}
     restart: "no"
     depends_on:
       - temporal
@@ -1474,6 +1050,97 @@ services:
       - SCHEDULE_INTERVAL=30
       - NATIVE_COIN=BNB
     profiles: [ "full", "bnb" ]
+
+
+  trx-db:
+    <<: *common
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DATABASES_USER?}
+      POSTGRES_PASSWORD: ${DATABASES_PASSWORD?}
+      POSTGRES_DB: postgres
+    ports:
+      - '127.0.0.1:5437:5432'
+    volumes:
+      - /data/trx-db:/var/lib/postgresql/data
+    profiles: [ "full", "trx" ]
+  trx-migrate:
+    image: ${REGISTRY_URL}/evm-api-migration:${DEV_IMAGE_TAG}
+    restart: "no"
+    <<: *common
+    environment:
+      DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@trx-db:5432/postgres?sslmode=disable
+    depends_on:
+      - trx-db
+    profiles: [ "full", "trx" ]
+  trx-api:
+    <<: *common
+    image: ${REGISTRY_URL}/evm-api:${DEV_IMAGE_TAG}
+    environment:
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
+      RPC_URL: ${TRON_RPC_URL}
+      TEMPORAL_ADDRESS: temporal:7233
+      DATABASE_URL: postgres://${DATABASES_USER?}:${DATABASES_PASSWORD?}@trx-db:5432/postgres
+      DEBUG: true
+      NATIVE_COIN: TRX
+    ports:
+      - "127.0.0.1:9093:9090"
+    profiles: [ "full", "trx" ]
+    depends_on:
+      - trx-db
+      - temporal
+  trx-temporal-worker:
+    <<: *common
+    image: ${REGISTRY_URL}/evm-temporal-worker:${DEV_IMAGE_TAG}
+    depends_on:
+      - temporal
+      - gateway-private
+      - trx-api
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - GATEWAY_URL=http://gateway-private
+      - HOT_WALLET_ADDRESS=${TRON_HOT_WALLET_ADDRESS}
+      - HOT_WALLET_PRIVATE_KEY=${TRON_HOT_WALLET_PRIVATE_KEY}
+      - DELEGATE_AMOUNT=${TRON_DELEGATE_AMOUNT}
+      - BANK_WALLET_PRIVATE_KEY=${TRON_BANK_WALLET_PRIVATE_KEY}
+      - BANK_WALLET_ADDRESS=${TRON_BANK_WALLET_ADDRESS}
+      - BLOCKCHAIN_URL=http://trx-api:9090
+      - NATIVE_COIN=TRX
+    profiles: [ "full", "trx" ]
+  trx-temporal-scheduler:
+    <<: *common
+    image: ${REGISTRY_URL}/evm-temporal-scheduler:${DEV_IMAGE_TAG}
+    restart: "no"
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - SCHEDULE_INTERVAL=30
+      - NATIVE_COIN=TRX
+    profiles: [ "full", "trx" ]
+
+
+  general-temporal-worker:
+    <<: *common
+    image: ${REGISTRY_URL}/general-temporal-worker:${DEV_IMAGE_TAG}
+    depends_on:
+      - temporal
+      - gateway-private
+    environment:
+      - GATEWAY_URL=http://gateway-private
+    profiles: [ "full"]
+
+  general-temporal-scheduler:
+    <<: *common
+    image: ${REGISTRY_URL}/general-temporal-scheduler:${DEV_IMAGE_TAG}
+    restart: "no"
+    depends_on:
+      - temporal
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - SCHEDULE_INTERVAL=30
+    profiles: [ "full"]
+
 
 networks:
   zion-overlay:

@@ -18,7 +18,6 @@ from rest_framework_nested import (
 )
 
 from backend.srvs.gateway.core.views import (
-    BlockViewSet,
     CoinViewSet,
     ConversionViewSet,
     CurrencyViewSet,
@@ -95,11 +94,6 @@ private_router.register(
     r"withdrawals",
     WithdrawalViewSet,
     basename="_withdrawals",
-)
-private_router.register(
-    r"blocks",
-    BlockViewSet,
-    basename="_blocks",
 )
 private_router.register(
     r"transactions",

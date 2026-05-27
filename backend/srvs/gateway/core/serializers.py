@@ -19,7 +19,6 @@ from typing_extensions import (
 )
 
 from backend.srvs.gateway.core.models import (
-    Block,
     Coin,
     Conversion,
     Currency,
@@ -323,16 +322,6 @@ class WithdrawalSerializer(BaseSerializer):
             "note",
         ]
 
-
-class BlockSerializer(BaseSerializer):
-    class Meta:
-        model = Block
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "date",
-            "height",
-            "network",
-        ]
 
 
 class UserUpdateKYCStateSerializer(Serializer):

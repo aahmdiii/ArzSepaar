@@ -1,6 +1,0 @@
-type: 'application'
-language: 'python'
-
-project:
-  name: blockchain-requestor
-  description: 'The blockchain requestor'

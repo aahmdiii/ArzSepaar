@@ -54,7 +54,6 @@ from backend.srvs.gateway.core.exceptions import (
     MultipleDeposit,
 )
 from backend.srvs.gateway.core.models import (
-    Block,
     Coin,
     Conversion,
     Currency,
@@ -441,9 +440,6 @@ class PaymentAdmin(admin.ModelAdmin):
     actions = (
         "extract_transactions",
         "extract_internal_transactions",
-        "collect_transactions",
-        "delegate_transactions",
-        "reclaim_transactions",
         "manual_collect",
         "update_status",
         "trigger_hook",
@@ -593,8 +589,7 @@ class PaymentAdmin(admin.ModelAdmin):
     @admin.action(description="troubleshoot workflow")
     def troubleshoot_payment_workflow(self: Self, request, queryset: QuerySet):
         for payment in queryset:
-            if payment.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
-                payment.start_troubleshoot_workflow()
+            payment.start_troubleshoot_workflow()
 
     @admin.action(description="extract transactions")
     def extract_transactions(self: Self, request, queryset: QuerySet):
@@ -614,38 +609,6 @@ class PaymentAdmin(admin.ModelAdmin):
             except IntegrityError as e:
                 messages.warning(request, str(e))
 
-    @admin.action(description="collect transactions")
-    def collect_transactions(self: Self, request, queryset: QuerySet):
-        _ = request
-        del request
-        payment: Payment
-        for payment in queryset:
-            try:
-                payment.collect()
-            except InsufficientNativeCurrency:
-                pass
-
-    @admin.action(description="delegate transactions")
-    def delegate_transactions(self: Self, request, queryset: QuerySet):
-        _ = request
-        del request
-        payment: Payment
-        for payment in queryset:
-            try:
-                payment.delegate()
-            except InvalidCurrency:
-                pass
-
-    @admin.action(description="reclaim transactions")
-    def reclaim_transactions(self: Self, request, queryset: QuerySet):
-        _ = request
-        del request
-        payment: Payment
-        for payment in queryset:
-            try:
-                payment.reclaim()
-            except InvalidCurrency:
-                pass
 
     @admin.action(description="manual collect")
     def manual_collect(self: Self, request, queryset):
@@ -1301,18 +1264,6 @@ class CurrencyAdmin(admin.ModelAdmin):
             messages.error(request, "HTX connection error")
         except Exception as e:
             messages.error(request, str(e))
-
-
-@admin.register(Block)
-class BlockAdmin(admin.ModelAdmin):
-    list_display = (
-        "height",
-        "date",
-        "network",
-    )
-    list_filter = ("network",)
-    search_fields = ("height",)
-    ordering = ("-date",)
 
 
 @admin.register(InternalTransaction)

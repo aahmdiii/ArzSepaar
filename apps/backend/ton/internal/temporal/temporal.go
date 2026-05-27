@@ -7,10 +7,11 @@ import (
 	"github.com/jinzhu/copier"
 	"github.com/pborman/uuid"
 	oapi "github.com/xeptan/zion/apps/backend/ton/internal/gen/tonoapi"
-	"github.com/xeptan/zion/apps/temporal/ethereum/workflows"
+	"github.com/xeptan/zion/apps/temporal/evm/workflows"
+	ethclient "github.com/xeptan/zion/backend/libs/pkg/gen/evm-api"
 	"go.temporal.io/sdk/client"
 
-	ethclient "github.com/xeptan/zion/backend/libs/pkg/gen/eth-api"
+	tonclient "github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
 )
 
 type Temporal struct {
@@ -38,7 +39,7 @@ func (t *Temporal) HandlePayment(
 	ctx context.Context,
 	payment oapi.Payment,
 ) error {
-	var pmt ethclient.Payment
+	var pmt tonclient.Payment
 
 	err := copier.Copy(&pmt, &payment)
 	if err != nil {
@@ -57,7 +58,7 @@ func (t *Temporal) HandleWithdrawWorkflow(
 	ctx context.Context,
 	withdrawal oapi.Withdrawal,
 ) error {
-	var wdr ethclient.Withdrawal
+	var wdr tonclient.Withdrawal
 
 	err := copier.Copy(&wdr, &withdrawal)
 	if err != nil {

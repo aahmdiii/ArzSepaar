@@ -1,6 +1,0 @@
-type: 'application'
-language: 'python'
-
-project:
-  name: ethereum-api
-  description: 'The ethereum api'

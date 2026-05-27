@@ -1441,26 +1441,6 @@ class Network(BaseAbstractModel):
             }
             self.async_blockchain_client.send_withdraw_transaction(transaction)
 
-    def generate_wallet(self: Self, number: int):
-        for _ in range(number):
-            if self.native_coin.code not in ("ETH", "TON", "BNB"):
-                try:
-                    raw_wallet = self.blockchain_client.get_wallet()
-                except requests.exceptions.ConnectionError:
-                    raise ServiceUnavailable(
-                        detail=f"{self.name} API is unavailable",
-                    )
-            else:
-                raise ServiceUnavailable(
-                    detail=f"{self.name} API is unavailable",
-                )
-            wallet = Wallet(
-                private_key=raw_wallet["private_key"],
-                address=raw_wallet["address"],
-                network=self,
-            )
-            wallet.save()
-
     def generate_one_wallet(self: Self) -> Wallet:
         try:
             raw_wallet = self.blockchain_client.post_wallet()
@@ -1477,32 +1457,11 @@ class Network(BaseAbstractModel):
         return wallet
 
     def get_wallet(self: Self) -> Wallet:
-        if self.native_coin.code in ("ETH", "TON", "BNB"):
-            wallet = self.generate_one_wallet()
-            wallet.read_at = timezone.now()
-            wallet.save()
-            return wallet
-        else:
-            with db_transaction.atomic():
-                wallet: Wallet = Wallet.objects.filter(
-                    network=self,
-                    read_at__isnull=True,
-                ).first()
-                if not wallet:
-                    wallet = (
-                        Wallet.objects.filter(
-                            network=self,
-                            read_at__isnull=False,
-                        )
-                        .order_by("read_at")
-                        .first()
-                    )
-                    if not wallet:
-                        raise UnavailableNetwork
+        wallet = self.generate_one_wallet()
+        wallet.read_at = timezone.now()
+        wallet.save()
+        return wallet
 
-                wallet.read_at = timezone.now()
-                wallet.save()
-                return wallet
 
     @property
     def wallet_count(self: Self):
@@ -3569,195 +3528,11 @@ class Payment(TransactionRequest):
 
                 self.save()
 
-                if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
-                    self.extract_internal_transactions()
+                self.extract_internal_transactions()
 
                 return transaction
             else:
                 return None
-
-    def collect(self: Self):
-        if not self.currency.native:
-            native_currency = Currency.objects.get(
-                coin=self.currency.network.native_coin,
-            )
-            native_coin_balance = self.blockchain_client.get_balance(
-                address=self.wallet.address,
-                currency=native_currency.name,
-            )
-            use_energy = False
-            if self.currency.network.native_coin.code == "TRX":
-                available_energy = self.blockchain_client.get_energy(
-                    address=self.wallet.address,
-                )["available_energy"]
-                if available_energy > 0:
-                    use_energy = True
-            if self.currency.fee > native_coin_balance and not use_energy:
-                raise InsufficientNativeCurrency(
-                    detail="not enough native currency",
-                )
-
-        if self.balance <= 0:
-            raise InsufficientBalance("insufficient balance to collect")
-
-        shop_currency: ShopCurrency = ShopCurrency.objects.filter_enabled().get(
-            shop=self.preliminary_transaction.shop,
-            currency=self.currency,
-        )
-        denominator = 10 ** (
-                self.currency.coin.decimals - self.currency.coin.conversion_allowed_decimals
-        )
-        denominator = Decimal(denominator)
-        conversion_amount = (self.balance // denominator) * denominator
-
-        min_amount = (
-                             (MIN_CONVERTABLE_AMOUNT * 10 ** PRICE_DECIMALS) / self.currency.coin.price
-                     ) * 10 ** self.currency.coin.decimals
-
-        auto_convert = (
-                self.preliminary_transaction.shop.auto_convert
-                and shop_currency.auto_convert
-                and min_amount < conversion_amount
-        )
-
-        external_conversion_status = self.ConversionStatus.INACTIVE
-        if auto_convert:
-            destination_currency = (
-                self.preliminary_transaction.shop.auto_convert_currency
-            )
-
-            currency_conversion_status = self.currency.external_conversion_status
-            destination_currency_conversion_status = (
-                destination_currency.external_conversion_status
-            )
-
-            if currency_conversion_status and destination_currency_conversion_status:
-                external_conversion_status = self.ConversionStatus.ACTIVE
-
-            Payment.objects.filter(id=self.pk).update(
-                external_conversion_status=external_conversion_status,
-            )
-
-        if external_conversion_status == self.ConversionStatus.ACTIVE:
-            receiver: str = htx.get_deposit_address(
-                coin_code=self.currency.coin.code,
-                network_token=self.currency.network.token_standard,
-            )
-
-            conversion: Conversion = Conversion()
-            conversion.currency = self.currency
-            conversion.destination_currency = (
-                self.preliminary_transaction.shop.auto_convert_currency
-            )
-            conversion.amount = conversion_amount
-            conversion.status = self.Status.PENDING
-            conversion.type = Conversion.Type.CONVERT
-            conversion.commission = self.commission
-            conversion.fee = self.fee
-            conversion.preliminary_transaction = self.preliminary_transaction
-            conversion.save()
-
-            transaction = {
-                "sender": self.wallet.address,
-                "receiver": receiver,
-                "amount": float(self.balance),
-                "currency": self.currency.name,
-                "private_key": self.wallet.private_key,
-                "conversion_id": str(conversion.pk),
-            }
-            self.async_blockchain_client.send_htx_transaction(
-                transaction,
-            )
-
-        else:
-            transaction = {
-                "sender": self.wallet.address,
-                "receiver": self.currency.network.hot_wallet,
-                "amount": int(self.balance),
-                "currency": self.currency.name,
-                "private_key": self.wallet.private_key,
-                "payment": str(self.id),
-            }
-            self.async_blockchain_client.send_transaction(transaction)
-
-    def delegate(self: Self):
-        if self.currency.native:
-            raise InvalidCurrency(
-                detail="native currencies cannot have delegate",
-            )
-
-        native_currency = Currency.objects.get(
-            coin=self.currency.network.native_coin,
-        )
-
-        if self.balance <= 0:
-            raise InsufficientBalance
-
-        if self.currency.network.native_coin.code == "TRX":
-            available_energy = self.blockchain_client.get_energy(
-                address=self.currency.network.bank_wallet,
-            )["available_energy"]
-            if available_energy > self.currency.network.delegate_energy_amount * 3:
-                delegate_transaction = {
-                    "receiver": self.wallet.address,
-                    "amount": int(self.currency.network.delegate_energy_amount),
-                    "payment": str(self.id),
-                }
-                self.async_blockchain_client.delegate(delegate_transaction)
-                return
-
-        transaction = {
-            "receiver": self.wallet.address,
-            "amount": int(self.currency.network.delegate_amount),
-            "currency": native_currency.name,
-            "payment": str(self.id),
-        }
-
-        self.async_blockchain_client.send_bank_transaction(transaction)
-
-    def collect_or_delegate(self: Self):
-        if self.currency.native:
-            self.collect()
-        else:  # We delegate some money to the wallet
-            self.delegate()
-
-    def reclaim(self: Self):
-        if self.currency.native:
-            raise InvalidCurrency(detail="native currency cant have reclaim")
-
-        sleep(9)  # TODO: remove this after implementation of block confirmation
-
-        native_currency = Currency.objects.get(
-            coin=self.currency.network.native_coin,
-        )
-        if self.currency.network.native_coin.code == "TRX":
-            energy_limit = self.blockchain_client.get_energy(
-                address=self.wallet.address,
-            )["energy_limit"]
-            if energy_limit > 0:
-                undelegate_transaction = {
-                    "receiver": self.wallet.address,
-                    "amount": int(self.currency.network.delegate_energy_amount),
-                    "payment": str(self.id),
-                }
-                self.async_blockchain_client.undelegate(undelegate_transaction)
-                return
-
-        balance = self.blockchain_client.get_balance(
-            address=self.wallet.address,
-            currency=native_currency.name,
-        )
-
-        if balance > 0:
-            transaction = {
-                "sender": self.wallet.address,
-                "receiver": self.currency.network.bank_wallet,
-                "amount": int(balance),
-                "currency": native_currency.name,
-                "private_key": self.wallet.private_key,
-                "payment": str(self.id),
-            }
-            self.async_blockchain_client.send_transaction(transaction)
 
     def change_currency(self: Self, currency_name: str):
         if self.deposit_transaction:
@@ -3767,14 +3542,6 @@ class Payment(TransactionRequest):
         if not to_currency:
             raise InvalidCurrency
 
-        if (
-                from_currency.network.native_coin.code == "ETH" or
-                to_currency.network.native_coin.code == "ETH"
-        ):
-            _ = self.currency.network.blockchain_client.post_change_native_coin(
-                address=self.wallet.address,
-                native_coin=to_currency.network.native_coin.code,
-            )
 
         if to_currency.disable:
             raise DisabledCoin(
@@ -3786,6 +3553,15 @@ class Payment(TransactionRequest):
                 or to_currency.network.native_coin.code not in ("BNB", "ETH")
         ):
             raise InvalidChangeCurrencyError
+
+        if (
+                from_currency.network.native_coin.code == "ETH" or
+                to_currency.network.native_coin.code == "ETH"
+        ):
+            _ = self.currency.network.blockchain_client.post_change_native_coin(
+                address=self.wallet.address,
+                native_coin=to_currency.network.native_coin.code,
+            )
 
         price_rate = Decimal(from_currency.coin.price / to_currency.coin.price)
         decimal_rate = Decimal(
@@ -4005,13 +3781,15 @@ class Payment(TransactionRequest):
 
             self.wallet = currency.network.get_wallet()
 
-            if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
-                start_workflow_request = {
-                    "id": str(self.id),
-                    "currency": self.currency.coin.code,
-                    "receiver_address": self.wallet.address,
-                }
-                _ = self.currency.network.blockchain_client.start_workflow(start_workflow_request)
+
+            start_workflow_request = {
+                "id": str(self.id),
+                "currency": self.currency.coin.code,
+                "receiver_address": self.wallet.address,
+                "currency_price": int(self.currency.coin.price),
+                "native_coin_price": int(self.currency.network.native_coin.price),
+            }
+            _ = self.currency.network.blockchain_client.start_workflow(start_workflow_request)
 
         self.update_status()
         super().save()
@@ -4269,6 +4047,8 @@ class Payment(TransactionRequest):
             "id": str(self.id),
             "currency": self.currency.coin.code,
             "receiver_address": self.wallet.address,
+            "currency_price": int(self.currency.coin.price),
+            "native_coin_price": int(self.currency.network.native_coin.price),
         }
         _ = self.currency.network.blockchain_client.troubleshoot_payment(start_workflow_request)
 
@@ -4280,37 +4060,9 @@ class Payment(TransactionRequest):
 
         self.check_troubleshoot_time_limit()
 
-        if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
-            self.start_troubleshoot_workflow()
-        else:
-            deposit_count = 0
-            delegate_count = 0
-            collect_count = 0
-            reclaim_count = 0
-            for tx in self.transactions.all():
-                if tx.type == Transaction.Type.DEPOSIT:
-                    deposit_count += 1
-                elif tx.type == Transaction.Type.DELEGATE:
-                    delegate_count += 1
-                elif tx.type == Transaction.Type.COLLECT:
-                    collect_count += 1
-                elif tx.type == Transaction.Type.RECLAIM:
-                    reclaim_count += 1
+        self.extract_internal_transactions()
 
-            if not self.currency.native and delegate_count < deposit_count:
-                self.delegate()
-                return
-
-            if collect_count < deposit_count:
-                self.collect()
-                return
-
-            if not self.currency.native and reclaim_count < deposit_count:
-                self.reclaim()
-                return
-
-            self.extract_internal_transactions()
-
+        self.start_troubleshoot_workflow()
 
 class FiatPayment(TransactionRequest):
     class Status(TextChoices):
@@ -4988,25 +4740,14 @@ class Withdrawal(TransactionRequest):
             instance_to_approve.failed_at = None
             instance_to_approve.save()
 
-            if instance_to_approve.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
-                start_withdrawal_workflow_payload = {
-                    "id": str(instance_to_approve.id),
-                    "receiver": instance_to_approve.address,
-                    "currency": instance_to_approve.currency.coin.code,
-                    "amount": int(instance_to_approve.amount - instance_to_approve.fee)
-                }
-                network_client.start_withdrawal_workflow(start_withdrawal_workflow_payload)
-            else:
-                transaction_payload: WithdrawTransaction = {
-                    "withdrawal_id": str(instance_to_approve.id),
-                    "sender": instance_to_approve.currency.network.hot_wallet,
-                    "receiver": instance_to_approve.address,
-                    "amount": int(instance_to_approve.amount - instance_to_approve.fee),
-                    "currency": instance_to_approve.currency.name,
-                    "private_key": "",
-                    "payment": None,
-                }
-                async_network_client.send_withdraw_transaction(transaction_payload)
+            start_withdrawal_workflow_payload = {
+                "id": str(instance_to_approve.id),
+                "receiver": instance_to_approve.address,
+                "currency": instance_to_approve.currency.coin.code,
+                "amount": int(instance_to_approve.amount - instance_to_approve.fee)
+            }
+            network_client.start_withdrawal_workflow(start_withdrawal_workflow_payload)
+
 
     def disapprove(self: Self):
         if (self.approved_at is not None) and (self.failed_at is None):
@@ -5123,10 +4864,7 @@ class Withdrawal(TransactionRequest):
         self.save()
 
         time.sleep(60)
-        if self.currency.network.native_coin.code in ("ETH", "TON", "BNB"):
-            self.extract_internal_transaction()
-        else:
-            self.extract_transaction()
+        self.extract_internal_transaction()
 
     def sync_approve(self):
         if self.disapproved_at is not None:
@@ -5602,16 +5340,7 @@ class Transaction(BaseAbstractModel):
         return float(crypto_amount / (10 ** decimals))
 
     def confirmations(self: Self):
-        current_block: Block = (
-            Block.objects.filter(
-                network=self.currency.network,
-            )
-            .order_by("-height")
-            .first()
-        )
-        if self.height:
-            return current_block.height - self.height
-        return 0
+        return 1
 
     def send_deposit_for_kyt(self: Self):
         if (
@@ -5668,26 +5397,18 @@ class Transaction(BaseAbstractModel):
                     payment: Payment = Payment.objects.filter(
                         pk=self.transaction_request_id,
                     ).first()
-                    if self.currency.network.native_coin.code not in ("ETH", "TON", "BNB"):
-                        payment.collect_or_delegate()
                 else:
                     # send deposit transaction for kyt
                     self.send_deposit_for_kyt()
-
-            elif self.type == self.Type.DELEGATE:
-                super().save(*args, **kwargs)
 
             elif self.type == self.Type.COLLECT:
                 super().save(*args, **kwargs)
 
                 payment = self.transaction_request.payment
-                if (
-                        payment.status == Payment.Status.MULTIPLE or
-                        payment.currency.network.native_coin.code in ("ETH", "TON", "BNB")
-                ):
-                    payment.expired_at = None
-                    payment.save()
-                    payment.extract_internal_transactions()
+
+                payment.expired_at = None
+                payment.save()
+                payment.extract_internal_transactions()
             else:
                 super().save(*args, **kwargs)
         else:
@@ -5704,7 +5425,7 @@ class Transaction(BaseAbstractModel):
                     if self.kyt_risk_score > 0:
                         if self.kyt_risk_score < KYT_MAX_ACCEPTABLE_RISK_SCORE:
                             self.kyt_verified_at = timezone.now()
-                            payment.collect_or_delegate()
+                            # TODO: payment.collect_or_delegate()
                         else:
                             self.kyt_rejected_at = timezone.now()
                             payment.rejected_at = self.kyt_rejected_at
@@ -5746,117 +5467,6 @@ class Transaction(BaseAbstractModel):
         time = int(self.block_date.timestamp() * 1000)
         self.price = self.currency.coin.get_price_history(time)
         self.save()
-
-
-class Block(BaseAbstractModel):
-    height: DecimalField[int] = DecimalField(
-        max_digits=64,
-        decimal_places=0,
-    )
-    date: DateTimeField[datetime] = DateTimeField()
-    network: ForeignKey[Network] = ForeignKey(
-        to=Network,
-        on_delete=RESTRICT,
-    )
-
-    def publish_active_payments(self: Self):
-        payments = Payment.objects.filter(
-            currency__network=self.network,
-            due_date__gt=self.date,
-            expired_at__isnull=True,
-            confirmed_at__isnull=True,
-            rejected_at__isnull=True,
-            transactions__isnull=True,
-        )
-        active_wallets = []
-        for payment in payments:
-            active_wallets.append(
-                {
-                    "address": payment.wallet.address,
-                    "payment": str(payment.id),
-                    "currency_name": payment.currency.name,
-                },
-            )
-
-        if len(active_wallets) == 0:
-            return
-
-        network: Network = self.network
-        network.async_extractor_client.public_active_wallet(
-            {
-                "height": int(self.height),
-                "time": int(self.date.timestamp()),
-                "network": network.native_coin.code,
-            },
-            active_wallets,
-        )
-
-    def save(self: Self, *args, **kwargs) -> None:
-        super().save(*args, **kwargs)
-        self.publish_active_payments()
-        self.confirm_payments()
-
-    def confirm_payments(self: Self):
-        network: Network = self.network
-        payments = Payment.objects.filter(
-            currency__network=network,
-            expired_at__isnull=True,
-            rejected_at__isnull=True,
-            confirmed_at__isnull=True,
-            transactions__type__in=(
-                Transaction.Type.COLLECT,
-                Transaction.Type.MANUAL_COLLECT,
-            ),
-        )
-        for payment in payments:
-            payment: Payment = payment
-
-            for transaction_ in payment.transactions.filter(
-                    type__in=(
-                            Transaction.Type.DEPOSIT,
-                            Transaction.Type.MANUAL_COLLECT,
-                    ),
-            ):
-                condition = (
-                        transaction_.type == Transaction.Type.DEPOSIT
-                        and not payment.currency.native
-                        and not payment.transactions.filter(
-                    type=Transaction.Type.RECLAIM,
-                ).exists()
-                )
-                if condition:
-                    continue
-
-                txs: list[
-                    HeightTransaction
-                ] = payment.blockchain_client.get_transaction(
-                    transaction_.transaction_hash,
-                )
-                for tx in txs:
-                    if (
-                            transaction_.type == Transaction.Type.DEPOSIT
-                            and tx["receiver"].lower() == payment.wallet.address.lower()
-                    ) or (
-                            transaction_.type == Transaction.Type.MANUAL_COLLECT
-                            and tx["receiver"].lower() == payment.hot_wallet.lower()
-                    ):
-                        completed = False
-                        if payment.currency.native:
-                            if payment.transaction_collect:
-                                completed = True
-                        elif (
-                                payment.transaction_collect and payment.transaction_reclaim
-                        ) or transaction_.type == Transaction.Type.MANUAL_COLLECT:
-                            completed = True
-                        if completed:
-                            if tx["height"] == transaction_.height:
-                                if not payment.fixed_rate:
-                                    payment.fee = payment.real_fee
-
-                                payment.extract_internal_transactions()
-                            else:
-                                payment.rejected_at = timezone.now()
-                                payment.save()
 
 
 class InternalTransaction(BaseAbstractModel):

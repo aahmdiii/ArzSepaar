@@ -1,0 +1,112 @@
+type: 'application'
+language: 'go'
+
+project:
+  name: 'evm-api'
+  description: 'Connect us to the EVM blockchain'
+
+workspace:
+  inheritedTasks:
+    include:
+      - clean
+tasks:
+  generate-open-api-server:
+    command: |
+      go 
+      tool 
+      oapi-codegen
+      -package evmoapi
+      -generate models,strict-server,fiber-server
+      -include-tags evm
+      -o $projectRoot/internal/gen/evmoapi/evm.go
+      api/evm.yml
+    options:
+      runFromWorkspaceRoot: true
+    inputs:
+      - '/api/evm.yml'
+    outputs:
+      - './internal/gen/evmoapi'
+  generate-open-api-client:
+    command: |
+      go 
+      tool 
+      oapi-codegen
+      -package client
+      -generate models,client
+      -include-tags evm
+      -o backend/libs/pkg/gen/$project/client.go
+      ./api/evm.yml
+    options:
+      runFromWorkspaceRoot: true
+    inputs:
+      - '/api/evm.yml'
+    outputs:
+      - './internal/gen/evmoapi'
+  generate-sqlc:
+    command: 'sqlc generate -f ./configs/sqlc.yml'
+    inputs:
+      - 'db'
+      - './configs/sqlc.yml'
+    outputs:
+      - './internal/gen/db'
+  generate:
+    deps:
+      - '~:generate-open-api-server'
+      - '~:generate-open-api-client'
+      - '~:generate-sqlc'
+  build:
+    env:
+      CGO_ENABLED: '0'
+      GOOS: 'linux'
+      GOARCH: 'amd64'
+    command: 'go build -ldflags="-s" -ldflags="-w" -gcflags="-N" -gcflags="-l" -o bin/app cmd/main.go'
+    inputs:
+      - 'cmd/main.go'
+    outputs:
+      - 'bin/app'
+    deps:
+      - '~:generate'
+  docker-migration:
+    command: |
+      docker 
+      build 
+      -f Dockerfile.migration 
+      --no-cache 
+      -t registry.digitalocean.com/zion-registry/$project-migration:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/$project-migration:${CI_IMAGE_TAG} 
+      .
+    inputs:
+      - 'Dockerfile.migration'
+      - 'db/migrations'
+  docker:
+    command: |
+      docker 
+      build 
+      --no-cache 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG} 
+      .
+    inputs:
+      - 'Dockerfile'
+      - 'bin/app'
+    deps:
+      - '~:build'
+      - '~:docker-migration'
+  publish-migration:
+    command: 'docker push registry.digitalocean.com/zion-registry/$project-migration:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/$project-migration:${CI_IMAGE_TAG}'
+    inputs:
+      - 'Dockerfile'
+      - 'bin/app'
+    deps:
+      - '~:docker'
+  publish:
+    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG}'
+    inputs:
+      - 'Dockerfile'
+      - 'bin/app'
+    deps:
+      - '~:publish-migration'
+
+
+
+

@@ -5,16 +5,11 @@ projects:
   gateway: backend/srvs/gateway
   binance-api: backend/srvs/binance_api
   binance-requestor: backend/srvs/binance_requestor
-  blockchain-api: backend/srvs/blockchain_api
-  blockchain-requestor: backend/srvs/blockchain_requestor
   callback-api: backend/srvs/callback_api
   changelly-api: backend/srvs/changelly_api
   crystal-api: backend/srvs/crystal_api
   crystal-requestor: backend/srvs/crystal_requestor
-  detector: backend/srvs/detector
-  ethereum-api: backend/srvs/ethereum_api
   address-api: backend/srvs/address_api
-  extractor: backend/srvs/extractor
   gateway-requestor: backend/srvs/gateway_requestor
   hooker: backend/srvs/hooker
   htx-api: backend/srvs/htx_api
@@ -23,12 +18,14 @@ projects:
   telegram-bot: backend/srvs/telegram_bot
   static-api: backend/srvs/static_api
   frontend: frontend
-  eth-api: apps/backend/ethereum
-  ethereum-temporal-worker: apps/temporal/ethereum/worker
-  ethereum-temporal-scheduler: apps/temporal/ethereum/scheduler
+  evm-api: apps/backend/evm
+  evm-temporal-worker: apps/temporal/evm/worker
+  evm-temporal-scheduler: apps/temporal/evm/scheduler
   ton-api: apps/backend/ton
   ton-temporal-worker: apps/temporal/ton/worker
   ton-temporal-scheduler: apps/temporal/ton/scheduler
+  general-temporal-scheduler: apps/temporal/general/scheduler
+  general-temporal-worker: apps/temporal/general/worker
 
 
 
