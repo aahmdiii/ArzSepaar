@@ -5,7 +5,6 @@ import (
 	"crypto/ecdsa"
 	"encoding/hex"
 	"fmt"
-	"log"
 	"math/big"
 	"regexp"
 	"time"
@@ -563,7 +562,7 @@ func (b EthBackend) GetFee(ctx context.Context, currency *string) (*big.Int, err
 
 	gasLimit, err := client.EstimateGas(ctx, msg)
 	if err != nil {
-		log.Fatalf("Failed to estimate gas: %v", err)
+		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
 	fmt.Printf("Estimated Gas Limit: %d\n", gasLimit)
