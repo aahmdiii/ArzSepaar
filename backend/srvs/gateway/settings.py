@@ -264,7 +264,7 @@ with open(
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
     "DESCRIPTION": description,
-    "VERSION": "2.0.10",
+    "VERSION": "2.0.11",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
     "POSTPROCESSING_HOOKS": [
