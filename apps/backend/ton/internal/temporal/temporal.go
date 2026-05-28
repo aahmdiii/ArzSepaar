@@ -7,11 +7,9 @@ import (
 	"github.com/jinzhu/copier"
 	"github.com/pborman/uuid"
 	oapi "github.com/xeptan/zion/apps/backend/ton/internal/gen/tonoapi"
-	"github.com/xeptan/zion/apps/temporal/evm/workflows"
-	ethclient "github.com/xeptan/zion/backend/libs/pkg/gen/evm-api"
-	"go.temporal.io/sdk/client"
-
+	"github.com/xeptan/zion/apps/temporal/ton/workflows"
 	tonclient "github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
+	"go.temporal.io/sdk/client"
 )
 
 type Temporal struct {
@@ -77,7 +75,7 @@ func (t *Temporal) TroubleshootPayment(
 	ctx context.Context,
 	payment *oapi.Payment,
 ) error {
-	var pmt ethclient.Payment
+	var pmt tonclient.Payment
 
 	err := copier.Copy(&pmt, &payment)
 	if err != nil {

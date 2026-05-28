@@ -289,6 +289,9 @@ func (b TrxBackend) GetBalance(_ context.Context, addr string, contractAddress *
 	if contractAddress == nil {
 		account, err := b.clnt.GetAccount(addr)
 		if err != nil {
+			if err.Error() == "account not found" {
+				return big.NewInt(0), nil
+			}
 			return nil, err
 		}
 
