@@ -757,10 +757,6 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 			return fmt.Errorf("eth workflow: %w", err)
 		}
 
-		if w.dust(payment, &depositBalance.Int, contractAddress.Address) {
-			return nil
-		}
-
 		zero := big.NewInt(0)
 
 		err = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBalance, payment.ReceiverAddress, w.nativeCoin).Get(ctx, &delegateBalance)
@@ -768,7 +764,7 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 			return fmt.Errorf("eth workflow: %w", err)
 		}
 
-		if depositBalance.Cmp(zero) > 0 {
+		if !w.dust(payment, &depositBalance.Int, contractAddress.Address) {
 			if delegateBalance.Uint64() < w.delegateAmount {
 				delegateAmount := big.NewInt(int64(w.delegateAmount))
 

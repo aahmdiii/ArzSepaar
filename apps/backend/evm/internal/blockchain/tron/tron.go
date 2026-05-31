@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"math/big"
 	"regexp"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/fbsobreira/gotron-sdk/pkg/address"
@@ -357,14 +359,11 @@ func (b TrxBackend) GetFee(_ context.Context, currency *string) (*big.Int, error
 
 	jsonParams := fmt.Sprintf(`[{"address": "%s"},{"uint256": "%s"}]`, recipient, amount)
 
-	result, err := b.clnt.EstimateEnergy(
+	result, err := b.clnt.TriggerConstantContract(
 		fromAddress,
 		contractAddress,
 		"transfer(address,uint256)",
 		jsonParams,
-		0,
-		"",
-		0,
 	)
 
 	if err != nil {
@@ -375,8 +374,28 @@ func (b TrxBackend) GetFee(_ context.Context, currency *string) (*big.Int, error
 		return nil, fmt.Errorf("result is not true")
 	}
 
-	energyUsed := result.EnergyRequired
-	costInSun := energyUsed * 420
+	energyUsed := result.EnergyUsed
+
+	energyPrices, err := b.clnt.GetEnergyPrices()
+	if err != nil {
+		return nil, err
+	}
+
+	pricesString := energyPrices.GetPrices()
+	if pricesString == "" {
+		return nil, errors.New("no prices found")
+	}
+
+	prices := strings.Split(pricesString, ",")
+
+	latestPrice := strings.Split(prices[len(prices)-1], ":")[1]
+
+	latestEntry, err := strconv.Atoi(latestPrice)
+	if err != nil {
+		return nil, err
+	}
+
+	costInSun := energyUsed * int64(latestEntry)
 
 	return big.NewInt(costInSun), nil
 }
