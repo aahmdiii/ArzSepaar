@@ -3554,14 +3554,6 @@ class Payment(TransactionRequest):
         ):
             raise InvalidChangeCurrencyError
 
-        if (
-                from_currency.network.native_coin.code == "ETH" or
-                to_currency.network.native_coin.code == "ETH"
-        ):
-            _ = self.currency.network.blockchain_client.post_change_native_coin(
-                address=self.wallet.address,
-                native_coin=to_currency.network.native_coin.code,
-            )
 
         price_rate = Decimal(from_currency.coin.price / to_currency.coin.price)
         decimal_rate = Decimal(
@@ -3587,6 +3579,11 @@ class Payment(TransactionRequest):
             if from_currency.network.native_coin.code in ("BNB", "ETH") and (
                     from_currency.network != to_currency.network
             ):
+                _ = self.currency.network.blockchain_client.post_change_native_coin(
+                    address=self.wallet.address,
+                    native_coin=to_currency.network.native_coin.code,
+                )
+
                 to_wallet: Wallet = Wallet.objects.filter(
                     address=self.wallet.address,
                     network=to_currency.network,
@@ -3956,6 +3953,9 @@ class Payment(TransactionRequest):
                         transaction_request=payment_to_update,
                     )
 
+                    payment_to_update.save()
+
+                if payment_to_update.confirmed_at is None:
                     payment_to_update.confirmed_at = timezone.now()
                     payment_to_update.save()
 
@@ -4060,7 +4060,14 @@ class Payment(TransactionRequest):
 
         self.check_troubleshoot_time_limit()
 
-        self.extract_internal_transactions()
+        collects = self.transactions.filter(
+            type__in=(
+                Transaction.Type.COLLECT,
+                Transaction.Type.MANUAL_COLLECT,
+            ),
+        )
+        if collects.exists():
+            self.extract_internal_transactions()
 
         self.start_troubleshoot_workflow()
 

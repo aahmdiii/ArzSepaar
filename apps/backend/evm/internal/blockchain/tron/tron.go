@@ -200,6 +200,8 @@ func (b TrxBackend) GetBlock(
 
 	var txs []oapi.Transaction
 
+	height := uint32(blockNumber)
+
 	for _, tx := range block.GetTransactions() {
 		txHash := hex.EncodeToString(tx.Txid)
 		contracts := tx.Transaction.GetRawData().GetContract()
@@ -218,6 +220,21 @@ func (b TrxBackend) GetBlock(
 
 				amount := big.NewInt(transfer.Amount)
 
+				var fee *uint64
+				var result core.TransactionInfoCode
+				for _, txInfo := range txInfos.GetTransactionInfo() {
+					txInfoHash := hex.EncodeToString(txInfo.Id)
+					if txInfoHash == txHash {
+						txFee := uint64(txInfo.Fee)
+						fee = &txFee
+						result = txInfo.Result
+					}
+
+				}
+				if result != core.TransactionInfo_SUCESS {
+					continue
+				}
+
 				trx := oapi.Transaction{
 					Hash:   &txHash,
 					TxHash: txHash,
@@ -228,6 +245,8 @@ func (b TrxBackend) GetBlock(
 					Receiver:  receiver,
 					Currency:  "TRX",
 					BlockTime: uint32(timestamp),
+					Height:    &height,
+					Fee:       fee,
 				}
 				txs = append(txs, trx)
 			}
@@ -236,6 +255,10 @@ func (b TrxBackend) GetBlock(
 	}
 
 	for _, txInfo := range txInfos.GetTransactionInfo() {
+		if txInfo.Result != core.TransactionInfo_SUCESS {
+			continue
+		}
+
 		for _, log := range txInfo.Log {
 			contractAddr := toTronAddress(log.Address)
 
@@ -264,6 +287,8 @@ func (b TrxBackend) GetBlock(
 
 			txHash := hex.EncodeToString(txInfo.Id)
 
+			fee := uint64(txInfo.Fee)
+
 			trx := oapi.Transaction{
 				Hash:   &txHash,
 				TxHash: txHash,
@@ -274,6 +299,8 @@ func (b TrxBackend) GetBlock(
 				Receiver:  receiver,
 				Currency:  contractAddr,
 				BlockTime: uint32(timestamp),
+				Fee:       &fee,
+				Height:    &height,
 			}
 			txs = append(txs, trx)
 		}

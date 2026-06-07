@@ -21,7 +21,7 @@ func main() {
 	var err error
 
 	if cfg.NativeCoin == "ETH" || cfg.NativeCoin == "BNB" {
-		bk, err = ethereum.New(cfg.RPCURL, cfg.NativeCoin)
+		bk, err = ethereum.New(cfg.RPCURL, cfg.NativeCoin, cfg.FeeWalletAddress)
 		if err != nil {
 			log.Fatal(err)
 		}

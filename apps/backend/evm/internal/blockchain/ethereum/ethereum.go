@@ -26,12 +26,17 @@ import (
 )
 
 type EthBackend struct {
-	url        string
-	nativeCoin string
-	chainID    *big.Int
+	url              string
+	nativeCoin       string
+	chainID          *big.Int
+	feeWalletAddress string
 }
 
-func New(url string, nativeCoin string) (*EthBackend, error) {
+func New(
+	url string,
+	nativeCoin string,
+	feeWalletAddress string,
+) (*EthBackend, error) {
 	client, err := ethclient.Dial(url)
 	if err != nil {
 		return nil, fmt.Errorf("ethereum: %w", err)
@@ -42,13 +47,14 @@ func New(url string, nativeCoin string) (*EthBackend, error) {
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
-	blockchain := EthBackend{
-		url:        url,
-		nativeCoin: nativeCoin,
-		chainID:    chainId,
+	bln := EthBackend{
+		url:              url,
+		nativeCoin:       nativeCoin,
+		chainID:          chainId,
+		feeWalletAddress: feeWalletAddress,
 	}
 
-	return &blockchain, nil
+	return &bln, nil
 }
 
 func (b EthBackend) CreateWallet(_ context.Context) (*oapi.Wallet, error) {
@@ -450,6 +456,10 @@ func (b EthBackend) parseReceipt(
 	backend bind.ContractBackend,
 ) ([]oapi.Transaction, error) {
 	var txs []oapi.Transaction
+	if receipt.Status != types.ReceiptStatusSuccessful {
+		return txs, nil
+	}
+
 	for _, log := range receipt.Logs {
 		valid := false
 		for _, v := range config.ValidTokens {
@@ -528,7 +538,7 @@ func (b EthBackend) GetFee(ctx context.Context, currency *string) (*big.Int, err
 	}
 
 	tokenAddress := common.HexToAddress(*currency)
-	fromAddress := common.HexToAddress("0xe61E5a84b8BD05740A635eB069597880E6533868")
+	fromAddress := common.HexToAddress(b.feeWalletAddress)
 	toAddress := common.HexToAddress("0xbf316aea7C18F308aAE9839A7b29CFfDA19ddF97")
 	amount := big.NewInt(1000000000000000000)
 

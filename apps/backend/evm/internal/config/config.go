@@ -22,6 +22,7 @@ type Config struct {
 	TemporalAddress  string        `envconfig:"TEMPORAL_ADDRESS" required:"true"`
 	NativeCoin       string        `default:"ETH"              envconfig:"NATIVE_COIN"`
 	ApiKey           string        `envconfig:"API_KEY"`
+	FeeWalletAddress string        `envconfig:"FEE_WALLET_ADDRESS"`
 }
 
 var ValidTokens map[string]string
