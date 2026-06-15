@@ -31,11 +31,10 @@ type Transaction struct {
 	TxHash    string         `json:"tx_hash"`
 }
 type Payment struct {
-	Currency        string `json:"currency"`
-	CurrencyPrice   uint64 `json:"currency_price"`
-	Id              string `json:"id"`
-	NativeCoinPrice uint64 `json:"native_coin_price"`
-	ReceiverAddress string `json:"receiver_address"`
+	Currency        string         `json:"currency"`
+	DustAmount      openapi.BigInt `json:"dust_amount"`
+	Id              string         `json:"id"`
+	ReceiverAddress string         `json:"receiver_address"`
 }
 type Withdrawal struct {
 	Amount   openapi.BigInt `json:"amount"`

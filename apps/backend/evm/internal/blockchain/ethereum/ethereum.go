@@ -284,6 +284,11 @@ func (b EthBackend) gases(ctx context.Context) (*big.Int, *big.Int, error) {
 		return nil, nil, fmt.Errorf("ethereum: %w", err)
 	}
 
+	minTip := big.NewInt(1000000000)
+	if priorityFee.Cmp(minTip) < 0 {
+		priorityFee = minTip
+	}
+
 	increment := new(big.Int).Mul(big.NewInt(2), big.NewInt(params.GWei))
 	gasFeeCap := new(big.Int).Add(baseFee, increment)
 	gasFeeCap.Add(gasFeeCap, priorityFee)

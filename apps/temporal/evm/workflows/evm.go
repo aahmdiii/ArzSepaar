@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/common/math"
 	"github.com/fbsobreira/gotron-sdk/pkg/address"
 	"github.com/jinzhu/copier"
 	"github.com/xeptan/zion/backend/libs/httpclient"
@@ -224,29 +223,11 @@ func (w *Workflow) Register(worker worker.Worker) {
 	)
 }
 
-func (w *Workflow) dust(payment *client.Payment, amount *big.Int, contractAddress string) bool {
-	var contractDecimals int
-	for _, contract := range validTokens {
-		if strings.ToLower(contract.Address) == strings.ToLower(contractAddress) {
-			contractDecimals = contract.Decimals
-			break
-		}
-	}
-
-	nativeCoinDiv := math.BigPow(10, int64(nativeCoinDecimals))
-
-	delegateAmount := big.NewInt(int64(w.delegateAmount))
-	nativeCoinPrice := big.NewInt(int64(payment.NativeCoinPrice))
-	delegateWorth := big.NewInt(0).Mul(nativeCoinPrice, delegateAmount)
-	delegateWorth = delegateWorth.Div(delegateWorth, nativeCoinDiv)
-
-	contractDiv := math.BigPow(10, int64(contractDecimals))
-
-	currencyPrice := big.NewInt(int64(payment.CurrencyPrice))
-	currencyWorth := big.NewInt(0).Mul(currencyPrice, amount)
-	currencyWorth = currencyWorth.Div(currencyWorth, contractDiv)
-
-	if delegateWorth.Cmp(currencyWorth) > 0 {
+func (w *Workflow) dust(
+	payment *client.Payment,
+	amount *big.Int,
+) bool {
+	if amount.Cmp(&payment.DustAmount.Int) < 0 {
 		return true
 	}
 
@@ -387,7 +368,7 @@ func (w *Workflow) ProcessPayment(
 	} else {
 		delegateAmount := big.NewInt(int64(w.delegateAmount))
 
-		if w.dust(payment, &tx.Amount.Int, tx.Currency) {
+		if w.dust(payment, &tx.Amount.Int) {
 			return nil
 		}
 
@@ -764,7 +745,7 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 			return fmt.Errorf("eth workflow: %w", err)
 		}
 
-		if !w.dust(payment, &depositBalance.Int, contractAddress.Address) {
+		if !w.dust(payment, &depositBalance.Int) {
 			if delegateBalance.Uint64() < w.delegateAmount {
 				delegateAmount := big.NewInt(int64(w.delegateAmount))
 

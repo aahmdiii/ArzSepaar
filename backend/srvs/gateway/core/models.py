@@ -1462,7 +1462,6 @@ class Network(BaseAbstractModel):
         wallet.save()
         return wallet
 
-
     @property
     def wallet_count(self: Self):
         count = (
@@ -3542,7 +3541,6 @@ class Payment(TransactionRequest):
         if not to_currency:
             raise InvalidCurrency
 
-
         if to_currency.disable:
             raise DisabledCoin(
                 "selected currency is disable please select another coin",
@@ -3553,7 +3551,6 @@ class Payment(TransactionRequest):
                 or to_currency.network.native_coin.code not in ("BNB", "ETH")
         ):
             raise InvalidChangeCurrencyError
-
 
         price_rate = Decimal(from_currency.coin.price / to_currency.coin.price)
         decimal_rate = Decimal(
@@ -3778,13 +3775,12 @@ class Payment(TransactionRequest):
 
             self.wallet = currency.network.get_wallet()
 
-
+            dust_amount = int(self.fee + self.commission)
             start_workflow_request = {
                 "id": str(self.id),
                 "currency": self.currency.coin.code,
                 "receiver_address": self.wallet.address,
-                "currency_price": int(self.currency.coin.price),
-                "native_coin_price": int(self.currency.network.native_coin.price),
+                "dust_amount": dust_amount,
             }
             _ = self.currency.network.blockchain_client.start_workflow(start_workflow_request)
 
@@ -4043,12 +4039,12 @@ class Payment(TransactionRequest):
             )
 
     def start_troubleshoot_workflow(self):
+        dust_amount = int(self.fee + self.commission)
         start_workflow_request = {
             "id": str(self.id),
             "currency": self.currency.coin.code,
             "receiver_address": self.wallet.address,
-            "currency_price": int(self.currency.coin.price),
-            "native_coin_price": int(self.currency.network.native_coin.price),
+            "dust_amount": dust_amount,
         }
         _ = self.currency.network.blockchain_client.troubleshoot_payment(start_workflow_request)
 
@@ -4070,6 +4066,7 @@ class Payment(TransactionRequest):
             self.extract_internal_transactions()
 
         self.start_troubleshoot_workflow()
+
 
 class FiatPayment(TransactionRequest):
     class Status(TextChoices):
@@ -4754,7 +4751,6 @@ class Withdrawal(TransactionRequest):
                 "amount": int(instance_to_approve.amount - instance_to_approve.fee)
             }
             network_client.start_withdrawal_workflow(start_withdrawal_workflow_payload)
-
 
     def disapprove(self: Self):
         if (self.approved_at is not None) and (self.failed_at is None):
