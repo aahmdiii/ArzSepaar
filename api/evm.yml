@@ -424,6 +424,20 @@ paths:
       responses:
         '201':
           description: successful response
+  /index-block:
+    post:
+      summary: manual index block
+      operationId: indexBlock
+      tags:
+        - evm
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IndexBlock'
+      responses:
+        '201':
+          description: successful response
 
 
 
@@ -675,6 +689,17 @@ components:
           type: string
         currency:
           type: string
+    IndexBlock:
+      required:
+        - start
+        - end
+      properties:
+        start:
+          type: integer
+          format: uint64
+        end:
+          type: integer
+          format: uint64
 
   responses:
     BadRequest:

@@ -3,6 +3,7 @@ package workflows
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"math/big"
 	"strings"
@@ -249,13 +250,15 @@ func (w *Workflow) addressToName(currency string) string {
 }
 
 func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end uint64) error {
+	maximumAttempts := int32(6)
+
 	const maxBlocksPerRun = 10
 	blocksProcessed := 0
 
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 5 * time.Minute,
 		RetryPolicy: &temporal.RetryPolicy{
-			MaximumAttempts: 6,
+			MaximumAttempts: maximumAttempts,
 		},
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
@@ -286,9 +289,16 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 
 		height := int64(start)
 
-		err := workflow.ExecuteActivity(ctx, w.blockchainClient.GetBlock, &height).Get(ctx, &blockResponse)
-		if err != nil {
-			return fmt.Errorf("eth workflow: %w", err)
+		_ = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBlock, &height).Get(ctx, &blockResponse)
+		if blockResponse.Block == nil && blockResponse.NotFound == nil && *blockResponse.CurrentAttempt < maximumAttempts {
+			return errors.New("eth workflow: failed to retrieve block")
+		}
+
+		if blockResponse.CurrentAttempt != nil && *blockResponse.CurrentAttempt == maximumAttempts {
+			start++
+			blocksProcessed++
+
+			continue
 		}
 
 		if blockResponse.NotFound != nil || blockResponse.Block == nil {

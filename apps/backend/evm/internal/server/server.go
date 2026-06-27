@@ -467,3 +467,14 @@ func (s *Server) GetFee(
 	}
 	return response, nil
 }
+
+func (s *Server) IndexBlock(ctx context.Context, request oapi.IndexBlockRequestObject) (oapi.IndexBlockResponseObject, error) {
+	err := s.temporalClient.IndexBlock(ctx, request.Body)
+	if err != nil {
+		return nil, fmt.Errorf("eth blockchain: %w", err)
+	}
+
+	var res oapi.IndexBlock201Response
+
+	return res, nil
+}

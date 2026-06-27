@@ -545,7 +545,11 @@ func (b EthBackend) GetFee(ctx context.Context, currency *string) (*big.Int, err
 	tokenAddress := common.HexToAddress(*currency)
 	fromAddress := common.HexToAddress(b.feeWalletAddress)
 	toAddress := common.HexToAddress("0xbf316aea7C18F308aAE9839A7b29CFfDA19ddF97")
-	amount := big.NewInt(1000000000000000000)
+
+	amount := big.NewInt(1000000)
+	if b.nativeCoin == "BNB" {
+		amount = big.NewInt(1000000000000000000)
+	}
 
 	transferFnSignature := []byte("transfer(address,uint256)")
 	hash := sha3.NewLegacyKeccak256()

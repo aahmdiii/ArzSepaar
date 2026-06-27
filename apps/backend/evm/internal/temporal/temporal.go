@@ -5,9 +5,9 @@ import (
 	"fmt"
 
 	"github.com/jinzhu/copier"
-	"github.com/pborman/uuid"
 	oapi "github.com/xeptan/zion/apps/backend/evm/internal/gen/evmoapi"
 	"github.com/xeptan/zion/apps/temporal/evm/workflows"
+	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 
 	ethclient "github.com/xeptan/zion/backend/libs/pkg/gen/evm-api"
@@ -47,7 +47,8 @@ func (t *Temporal) HandlePayment(
 		return fmt.Errorf("temporal: %w", err)
 	}
 
-	err = t.executeWorkflow(ctx, t.aw.HandlePayment, &pmt, payment.ReceiverAddress)
+	postFix := payment.ReceiverAddress + "-" + "Payment"
+	err = t.executeWorkflow(ctx, t.aw.HandlePayment, &pmt, postFix)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}
@@ -66,7 +67,8 @@ func (t *Temporal) HandleWithdrawWorkflow(
 		return fmt.Errorf("temporal: %w", err)
 	}
 
-	err = t.executeWorkflow(ctx, t.aw.HandleWithdrawal, &wdr, withdrawal.Receiver)
+	postFix := withdrawal.Receiver + "-" + "Withdrawal-" + withdrawal.Id
+	err = t.executeWorkflow(ctx, t.aw.HandleWithdrawal, &wdr, postFix)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}
@@ -85,22 +87,42 @@ func (t *Temporal) TroubleshootPayment(
 		return fmt.Errorf("temporal: %w", err)
 	}
 
-	err = t.executeWorkflow(ctx, t.aw.PaymentTroubleshootWorkflow, &pmt, payment.ReceiverAddress)
+	postFix := payment.ReceiverAddress + "-" + "Troubleshoot"
+	err = t.executeWorkflow(ctx, t.aw.PaymentTroubleshootWorkflow, &pmt, postFix)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}
 	return nil
 }
+
+func (t *Temporal) IndexBlock(
+	ctx context.Context,
+	indexBlock *oapi.IndexBlock,
+) error {
+	postFix := fmt.Sprintf("%d-%d", indexBlock.Start, indexBlock.End)
+	workflowOptions := client.StartWorkflowOptions{
+		ID:                       t.nativeCoin + "-index-blcok-" + postFix,
+		TaskQueue:                t.nativeCoin + "_queue",
+		WorkflowIDConflictPolicy: enums.WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING,
+	}
+	_, err := t.cln.ExecuteWorkflow(ctx, workflowOptions, t.aw.IndexBlockWorkflow, indexBlock.Start, indexBlock.End)
+	if err != nil {
+		return fmt.Errorf("temporal: %w", err)
+	}
+
+	return nil
+}
+
 func (t *Temporal) executeWorkflow(
 	ctx context.Context,
 	workflowFunc interface{},
 	input interface{},
 	idPostfix string,
 ) error {
-	id := uuid.New()
 	workflowOptions := client.StartWorkflowOptions{
-		ID:        t.nativeCoin + id + "-" + idPostfix,
-		TaskQueue: t.nativeCoin + "_queue",
+		ID:                       t.nativeCoin + "-" + idPostfix,
+		TaskQueue:                t.nativeCoin + "_queue",
+		WorkflowIDConflictPolicy: enums.WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING,
 	}
 	_, err := t.cln.ExecuteWorkflow(ctx, workflowOptions, workflowFunc, input)
 	if err != nil {

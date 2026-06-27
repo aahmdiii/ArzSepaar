@@ -6,6 +6,7 @@ import (
 
 	"github.com/xeptan/zion/backend/libs/pkg/gen/evm-api"
 	"github.com/xeptan/zion/libs/openapi"
+	"go.temporal.io/sdk/activity"
 )
 
 type Client struct {
@@ -33,14 +34,26 @@ func (c *Client) GetLatestHeight(ctx context.Context) (*uint64, error) {
 }
 
 type BlockResponse struct {
-	Block    *client.Block
-	NotFound *client.NotFound
+	Block          *client.Block
+	NotFound       *client.NotFound
+	CurrentAttempt *int32
 }
 
 func (c *Client) GetBlock(ctx context.Context, height int64) (*BlockResponse, error) {
 	res, err := c.ethClient.GetBlockWithResponse(ctx, height)
 	if err != nil {
-		return nil, err
+		logger := activity.GetLogger(ctx)
+		activityInfo := activity.GetInfo(ctx)
+		currentAttempt := activityInfo.Attempt
+
+		blockResponse := BlockResponse{
+			Block:          nil,
+			NotFound:       nil,
+			CurrentAttempt: &currentAttempt,
+		}
+
+		logger.Error("GetBlock failed", "height", height, "err", err)
+		return &blockResponse, nil
 	}
 
 	if res.HTTPResponse.StatusCode >= 300 {
