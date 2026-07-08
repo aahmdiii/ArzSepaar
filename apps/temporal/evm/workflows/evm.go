@@ -349,6 +349,9 @@ func (w *Workflow) ProcessPayment(
 ) error {
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 25 * time.Minute,
+		RetryPolicy: &temporal.RetryPolicy{
+			MaximumAttempts: 2,
+		},
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
 
@@ -471,7 +474,7 @@ func (w *Workflow) HandlePayment(ctx workflow.Context, payment *client.Payment) 
 			}
 			if *tx.Synced == false {
 				coinName := w.addressToName(tx.Currency)
-				err = workflow.ExecuteActivity(ctx, w.gateway.SavePaymentTransaction, &tx, payment, coinName).Get(ctx, nil)
+				err = workflow.ExecuteActivity(ctx, w.gateway.SavePaymentTransaction, &tx, payment, coinName, w.bankWalletAddress).Get(ctx, nil)
 				if err != nil {
 					return fmt.Errorf("eth workflow: %w", err)
 				}
@@ -563,7 +566,7 @@ func (w *Workflow) HandleWithdrawal(ctx workflow.Context, withdrawal *client.Wit
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 12 * time.Minute,
 		RetryPolicy: &temporal.RetryPolicy{
-			MaximumAttempts: 0,
+			MaximumAttempts: 1,
 		},
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
@@ -842,7 +845,7 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 			if *tx.Synced == false {
 				coinName := w.addressToName(tx.Currency)
 
-				err = workflow.ExecuteActivity(ctx, w.gateway.SavePaymentTransaction, &tx, &payment, coinName).Get(ctx, nil)
+				err = workflow.ExecuteActivity(ctx, w.gateway.SavePaymentTransaction, &tx, &payment, coinName, w.bankWalletAddress).Get(ctx, nil)
 				if err != nil {
 					return fmt.Errorf("eth workflow: %w", err)
 				}

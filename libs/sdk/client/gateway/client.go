@@ -29,6 +29,7 @@ func (c *Client) SavePaymentTransaction(
 	transaction *Transaction,
 	payment *Payment,
 	symbol string,
+	bankAddress string,
 ) error {
 	url := fmt.Sprintf("%s/transactions/", c.gatewayUrl)
 
@@ -39,12 +40,16 @@ func (c *Client) SavePaymentTransaction(
 
 	if transaction.Receiver == payment.ReceiverAddress && payment.Currency == symbol {
 		txType = "DEPOSIT"
-	} else if transaction.Receiver == payment.ReceiverAddress && symbol == c.nativeCoin {
+	} else if transaction.Sender == bankAddress && transaction.Receiver == payment.ReceiverAddress && symbol == c.nativeCoin {
 		txType = "DELEGATE"
 	} else if transaction.Sender == payment.ReceiverAddress && payment.Currency == symbol {
 		txType = "COLLECT"
 	} else if transaction.Sender == payment.ReceiverAddress && symbol == c.nativeCoin {
 		txType = "RECLAIM"
+	}
+
+	if txType == "" {
+		return fmt.Errorf("transaction type: %v", transaction)
 	}
 
 	gatewayTx := GatewayTx{

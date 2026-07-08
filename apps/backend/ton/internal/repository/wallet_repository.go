@@ -79,23 +79,34 @@ func (d *WalletRepository) GetOne(ctx context.Context, address string) (*oapi.Wa
 
 	return &res, nil
 }
-func (d *WalletRepository) List(ctx context.Context) ([]oapi.Wallet, error) {
+func (d *WalletRepository) List(
+	ctx context.Context,
+	limit int,
+	offset int,
+) ([]oapi.Wallet, *bool, error) {
+	total, err := d.qr.CountWallet(ctx)
+	if err != nil {
+		return nil, nil, fmt.Errorf("database: %w", err)
+	}
+
 	var params db2.ListWalletsParams
 
-	params.Limit = 1000
-	params.Offset = 0
+	params.Limit = int32(limit)
+	params.Offset = int32(offset)
 
 	rows, err := d.qr.ListWallets(ctx, params)
 	if err != nil {
-		return nil, fmt.Errorf("database: %w", err)
+		return nil, nil, fmt.Errorf("database: %w", err)
 	}
 
 	var wallets []oapi.Wallet
 
 	err = copier.Copy(&wallets, rows)
 	if err != nil {
-		return nil, fmt.Errorf("database: %w", err)
+		return nil, nil, fmt.Errorf("database: %w", err)
 	}
 
-	return wallets, nil
+	more := (limit + offset) < int(total)
+
+	return wallets, &more, nil
 }

@@ -44,3 +44,7 @@ RETURNING *;
 DELETE
 FROM wallets
 WHERE id = sqlc.arg('id');
+
+
+-- name: CountWallet :one
+SELECT count(*) FROM wallets;

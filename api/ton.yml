@@ -59,20 +59,27 @@ paths:
     get:
       summary: List wallet
       operationId: listWallet
+
+      parameters:
+        - name: limit
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: offest
+          in: query
+          required: true
+          schema:
+            type: integer
       tags:
         - ton
-
       responses:
         '200':
           description: A wallet
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Wallet'
-
-
+                $ref: '#/components/schemas/ListWallet'
         '500':
           $ref: '#/components/responses/Error'
     post:
@@ -487,6 +494,18 @@ components:
           type: string
         private_key:
           type: string
+    ListWallet:
+      type: object
+      required:
+        - items
+        - more
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Wallet'
+        more:
+          type: boolean
     SendTransaction:
       type: object
       required:

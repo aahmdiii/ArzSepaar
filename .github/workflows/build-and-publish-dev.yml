@@ -25,6 +25,7 @@ jobs:
           echo "EMBEDS_URL=https://dev-zion-embeds.devastation.ru/" >> $GITHUB_ENV
           echo "SUPPORT_URL=https://dev-zion-support-api.devastation.ru/" >> $GITHUB_ENV
           echo "PUBLIC_URL=https://dev-zion-public-api.devastation.ru/" >> $GITHUB_ENV
+          echo "TEMPORAL_DEPLOYMENT_VERSION=${GITHUB_REF##*/}" >> $GITHUB_ENV
       - name: Checkout the repo
         uses: actions/checkout@v3
         with:

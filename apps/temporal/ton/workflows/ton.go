@@ -197,11 +197,21 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
 
-	var wallets []client.Wallet
+	var allWallets []client.Wallet
+	more := true
+	offset := int(0)
+	for more {
+		var wallets client.ListWallet
 
-	err := workflow.ExecuteActivity(ctx, w.blockchainClient.GetAllWallets).Get(ctx, &wallets)
-	if err != nil {
-		return fmt.Errorf("ton workflow: %w", err)
+		err := workflow.ExecuteActivity(ctx, w.blockchainClient.GetAllWallets, offset).Get(ctx, &wallets)
+		if err != nil {
+			return fmt.Errorf("eth workflow: %w", err)
+		}
+
+		allWallets = append(allWallets, wallets.Items...)
+
+		more = wallets.More
+		offset += len(wallets.Items)
 	}
 
 	for start <= end {
@@ -229,7 +239,7 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 		block := blockResponse.Block
 
 		for _, tx := range block.Transactions {
-			for _, wallet := range wallets {
+			for _, wallet := range allWallets {
 				if wallet.Address == tx.Receiver ||
 					wallet.Address == tx.Sender ||
 					w.hotWalletAddress == tx.Receiver ||
@@ -265,6 +275,9 @@ func (w *Workflow) ProcessPayment(
 ) error {
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 25 * time.Minute,
+		RetryPolicy: &temporal.RetryPolicy{
+			MaximumAttempts: 2,
+		},
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
 
@@ -440,12 +453,16 @@ func (w *Workflow) SaveTransactionToGateway(
 
 	if transaction.Receiver == payment.ReceiverAddress && payment.Currency == symbol {
 		txType = "DEPOSIT"
-	} else if transaction.Receiver == payment.ReceiverAddress && symbol == "TON" {
+	} else if transaction.Sender == w.bankWalletAddress && transaction.Receiver == payment.ReceiverAddress && symbol == "TON" {
 		txType = "DELEGATE"
 	} else if transaction.Sender == payment.ReceiverAddress && payment.Currency == symbol {
 		txType = "COLLECT"
 	} else if transaction.Sender == payment.ReceiverAddress && symbol == "TON" {
 		txType = "RECLAIM"
+	}
+
+	if txType == "" {
+		return fmt.Errorf("transaction type: %v", transaction)
 	}
 
 	gatewayTx := GatewayTx{
@@ -533,7 +550,7 @@ func (w *Workflow) HandleWithdrawal(ctx workflow.Context, withdrawal *client.Wit
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 12 * time.Minute,
 		RetryPolicy: &temporal.RetryPolicy{
-			MaximumAttempts: 0,
+			MaximumAttempts: 1,
 		},
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)

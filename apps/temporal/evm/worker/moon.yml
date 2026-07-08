@@ -33,9 +33,10 @@ tasks:
       CGO_ENABLED: '0'
       GOOS: 'linux'
       GOARCH: 'amd64'
-    command: 'go build -ldflags="-s" -ldflags="-w" -gcflags="-N" -gcflags="-l" -o bin/app cmd/main.go'
+      BUILD_VERSION: ${TEMPORAL_DEPLOYMENT_VERSION}
+    script: 'go build -ldflags="-X main.BuildVersion=${BUILD_VERSION}" -gcflags="-N -l" -o bin/app cmd/main.go'
     inputs:
-      - 'cmd/main.go'
+      - 'cmd/**/*'
     outputs:
       - 'bin/app'
     deps:

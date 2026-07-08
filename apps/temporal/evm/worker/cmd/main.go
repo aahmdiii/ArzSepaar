@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 
 	"github.com/xeptan/zion/apps/temporal/evm/worker/config"
@@ -9,7 +10,11 @@ import (
 	"go.temporal.io/sdk/worker"
 )
 
+var BuildVersion = "development2"
+
 func main() {
+	fmt.Println(BuildVersion)
+
 	cfg := config.LoadConfig()
 
 	c, err := client.Dial(client.Options{
@@ -19,7 +24,16 @@ func main() {
 		log.Fatalln("unable to create client", err)
 	}
 
-	w := worker.New(c, cfg.NativeCoin+"_queue", worker.Options{})
+	w := worker.New(c, cfg.NativeCoin+"_queue", worker.Options{
+		//DeploymentOptions: worker.DeploymentOptions{
+		//	Version: worker.WorkerDeploymentVersion{
+		//		BuildID:        BuildVersion,
+		//		DeploymentName: "deployment",
+		//	},
+		//	UseVersioning:             true,
+		//	DefaultVersioningBehavior: workflow.VersioningBehaviorPinned,
+		//},
+	})
 
 	awEth, err := workflows.New(
 		&workflows.Options{
