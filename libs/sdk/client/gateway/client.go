@@ -49,7 +49,7 @@ func (c *Client) SavePaymentTransaction(
 	}
 
 	if txType == "" {
-		return fmt.Errorf("transaction type: %v", transaction)
+		return nil
 	}
 
 	gatewayTx := GatewayTx{

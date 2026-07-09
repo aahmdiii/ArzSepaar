@@ -462,7 +462,7 @@ func (w *Workflow) SaveTransactionToGateway(
 	}
 
 	if txType == "" {
-		return fmt.Errorf("transaction type: %v", transaction)
+		return nil
 	}
 
 	gatewayTx := GatewayTx{
