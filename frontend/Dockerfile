@@ -22,6 +22,9 @@ ARG VITE_LANDING
 ARG APP_NAME
 ARG VITE_SWAGGER
 ARG VITE_EMBEDS
+# checkout payment page redesign — optional support wiring (safe defaults in code)
+ARG VITE_SUPPORT_ENDPOINT
+ARG VITE_SUPPORT_TELEGRAM
 
 # build the project
 RUN yarn run build-$APP_NAME

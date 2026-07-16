@@ -1,122 +1,79 @@
-import React from 'react';
-import {
-  PAYMENT_STATUS,
-  PaymentInfoType,
-} from '@checkout/app/modules/payment/core/model';
-import {useParams} from 'react-router-dom';
-import {useQuery} from '@tanstack/react-query';
-import {paymentApi} from '@checkout/app/modules/payment/core/service';
-import SectionOne from '@checkout/app/modules/payment/core/components/SectionOne';
-import SectionTwo from '@checkout/app/modules/payment/core/components/SectionTwo';
-import WarningAlert from '@checkout/app/modules/payment/core/components/WarningAlert';
-import Stack from '@mui/material/Stack';
-import SvgIcon from '@mui/material/SvgIcon';
-import {colors} from '@new-zion/theme-ui';
-import InfoIcon from '@new-zion/assets/svg/exclamation-circle.svg';
-import Typography from '@mui/material/Typography';
-import SuccessIcon from '@new-zion/assets/svg/check-round-outline.svg'
-import { getFormattedCurrencyLabel } from 'libs/utils';
+import { useParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import type { AxiosResponse } from 'axios';
+import { PAYMENT_STATUS, PaymentInfoType } from '@checkout/app/modules/payment/core/model';
+import { paymentApi } from '@checkout/app/modules/payment/core/service';
 
-type Props = {
-  pause: boolean;
+const POLL_MS = 5000;
+
+// Statuses after which the payment can no longer change → stop polling.
+const TERMINAL_STATUSES: PAYMENT_STATUS[] = [
+  PAYMENT_STATUS.COMPLETED,
+  PAYMENT_STATUS.OVERPAID,
+  PAYMENT_STATUS.UNDERPAID,
+  PAYMENT_STATUS.MULTIPLE,
+  PAYMENT_STATUS.EXPIRED,
+  PAYMENT_STATUS.CANCELED,
+  PAYMENT_STATUS.REJECTED,
+];
+
+export const isTerminalStatus = (status?: PAYMENT_STATUS | null): boolean =>
+  !!status && TERMINAL_STATUSES.includes(status);
+
+export interface PaymentQueryResult {
   paymentInfo: PaymentInfoType | null;
-  setPaymentInfo: React.Dispatch<React.SetStateAction<PaymentInfoType | null>>;
-};
-const useApiHook = ({paymentInfo, setPaymentInfo, pause}: Props) => {
-  // ---------------------- variables ----------------------------
+  status: PAYMENT_STATUS | null;
+  isLoading: boolean;
+  isNotFound: boolean;
+}
 
-  const {id} = useParams();
+type Resp = AxiosResponse<PaymentInfoType> | null;
 
-  // ---------------------- methods ----------------------------
-  const {} = useQuery(['paymentStatus'], () => paymentApi.getPaymentStatus({id: id as any}), { refetchInterval: 5000, onSuccess: ({data}) => setPaymentInfo(data) });
+/**
+ * Polls GET payments/:id/ every 5s. Fixes several polling bugs of the old page:
+ *  - queryKey now includes the payment id (avoids cross-payment cache bleed);
+ *  - refetchIntervalInBackground keeps it alive while the tab is backgrounded
+ *    (the customer is usually in their wallet app when they pay);
+ *  - polling stops on terminal statuses and on not-found responses.
+ *
+ * Note: the shared axios response interceptor swallows 4xx/5xx (it resolves with
+ * `undefined` instead of rejecting), so a missing/invalid payment surfaces here as
+ * a settled-but-empty response rather than a react-query error.
+ */
+const usePaymentStatus = (): PaymentQueryResult => {
+  const { id } = useParams();
 
-  const checkStatusPayment = (status:PAYMENT_STATUS) => {
-    if (status === PAYMENT_STATUS.COMPLETED || status === PAYMENT_STATUS.MULTIPLE || status === PAYMENT_STATUS.OVERPAID || status === PAYMENT_STATUS.UNDERPAID) {
-      if(paymentInfo?.success_url) {
-        location.href = paymentInfo?.success_url as string;
-        return true;
-      }
-      return true
-    } else if (status === PAYMENT_STATUS.CANCELED || status === PAYMENT_STATUS.EXPIRED || status === PAYMENT_STATUS.REJECTED && paymentInfo?.cancel_url) {
-      if (paymentInfo?.cancel_url) {
-        location.href = paymentInfo?.cancel_url as string;
-      }
-      return false;
+  const query = useQuery(
+    ['paymentStatus', id],
+    // The shared axios interceptor resolves `undefined` on 4xx/5xx instead of
+    // rejecting; coerce to `null` so react-query treats it as a valid (empty)
+    // result rather than throwing "data cannot be undefined".
+    () =>
+      paymentApi
+        .getPaymentStatus({ id: id as string })
+        .then((r) => (r ?? null) as Resp),
+    {
+      enabled: Boolean(id),
+      retry: false,
+      refetchOnWindowFocus: false,
+      refetchIntervalInBackground: true,
+      refetchInterval: (data: Resp | undefined) => {
+        const info = data?.data;
+        if (!info) return false; // empty / not-found → stop
+        return isTerminalStatus(info.status) ? false : POLL_MS;
+      },
     }
-    return false;
-  }
-  const checkTime = () => {
-    if (checkStatusPayment(paymentInfo?.status as PAYMENT_STATUS)) {
-      return (
-        <Stack mt={'20px'} gap={'20px'}>
-          <SvgIcon
-            sx={{
-              width: '55px',
-              height: '55px',
-              ml: 0.5,
-              color: colors.error.main,
-            }}
-          >
-            <SuccessIcon/>
-          </SvgIcon>
-          <Typography variant={'xLarge'} color={'success.main'}>
-            Success! Your transaction was successful and has been sent to seller
-          </Typography>
-          <Typography variant={'medium'} color={'primary.contrastText'}>
-            If you already sent the money please contact the shop
-          </Typography>
-          <Typography variant={'regularBold'} color={'tertiary.600'}>
-            Do not try to send money to the same address again!
-          </Typography>
-        </Stack>
-      )
-    } else if (
-      (paymentInfo?.status !== 'Expired' && paymentInfo?.status !== 'Rejected') &&
-      paymentInfo &&
-      !pause
-    ) {
-      return (
-        <>
-          <SectionOne
-            qrCode={paymentInfo.address}
-            expiryDate={new Date(paymentInfo.due_date)}
-          />
-          <SectionTwo
-          coin_label ={getFormattedCurrencyLabel(paymentInfo)}
-            amount={paymentInfo.amount}
-            amount_value={paymentInfo.amount_value}
-            address={paymentInfo.address}
-          />
-          <WarningAlert amount={paymentInfo.amount} coin_label={getFormattedCurrencyLabel(paymentInfo)} />
-        </>
-      );
-    } else {
-      return (
-        <Stack mt={'20px'} gap={'20px'}>
-          <SvgIcon
-            sx={{
-              width: '55px',
-              height: '55px',
-              ml: 0.5,
-              color: colors.error.main,
-            }}
-          >
-            <InfoIcon/>
-          </SvgIcon>
-          <Typography variant={'xLarge'} color={'error.main'}>
-            Time limit for this address has expired. Please, create a new one{' '}
-          </Typography>
-          <Typography variant={'medium'} color={'primary.contrastText'}>
-            If you already sent the money please contact the shop
-          </Typography>
-          <Typography variant={'regularBold'} color={'tertiary.600'}>
-            Do not try to send money to the same address again!
-          </Typography>
-        </Stack>
-      );
-    }
+  );
+
+  const paymentInfo = (query.data as Resp)?.data ?? null;
+  const isNotFound = !id || (!query.isLoading && query.isFetched && !paymentInfo);
+
+  return {
+    paymentInfo,
+    status: paymentInfo?.status ?? null,
+    isLoading: Boolean(id) && query.isLoading,
+    isNotFound,
   };
-  return {checkTime};
 };
 
-export default useApiHook;
+export default usePaymentStatus;

@@ -500,6 +500,29 @@ class PaymentSerializer(BaseSerializer):
     default_referral_slug: CharField = CharField(allow_null=True)
     success_url: CharField = CharField(allow_null=True, read_only=True)
     cancel_url: CharField = CharField(allow_null=True, read_only=True)
+    # Checkout payment page: optional "amount breakdown" (base cost vs. service
+    # fee, or "shop covers all fees"). Additive, read-only — existing
+    # consumers of this endpoint are unaffected. deposit_count-multiplication
+    # on standard_fee/standard_commission (MULTIPLE status, several partial
+    # deposits) means this breakdown is only meaningful while amount is still
+    # the single-deposit total — the checkout frontend only renders it for
+    # PENDING/CONFIRMING statuses.
+    fee: DecimalField = DecimalField(
+        source="standard_fee",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        normalize_output=True,
+        read_only=True,
+    )
+    commission: DecimalField = DecimalField(
+        source="standard_commission",
+        decimal_places=ROUND_DECIMAL,
+        max_digits=CRYPTO_MAX_DIGITS,
+        normalize_output=True,
+        read_only=True,
+    )
+    fee_paid_by_user: BooleanField = BooleanField(read_only=True)
+    commission_paid_by_user: BooleanField = BooleanField(read_only=True)
 
     class Meta:
         model = Payment
@@ -525,6 +548,10 @@ class PaymentSerializer(BaseSerializer):
             "default_referral_slug",
             "success_url",
             "cancel_url",
+            "fee",
+            "commission",
+            "fee_paid_by_user",
+            "commission_paid_by_user",
         ]
 
 

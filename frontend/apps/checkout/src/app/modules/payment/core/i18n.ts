@@ -1,0 +1,673 @@
+// 7-language dictionaries for the checkout payment page redesign.
+// Strings copied verbatim from the approved demo (en/ru) and the es/pl/hi/vi/id
+// translation exports; payment-specific literals were replaced with
+// {amount} {coin} {shop} {std} {netfull} tokens that are interpolated at render
+// time (see interpolate() below). This file is the source of truth — edit the
+// dictionary strings here directly.
+
+export type Lang = 'en' | 'ru' | 'es' | 'pl' | 'hi' | 'vi' | 'id';
+
+export const SUPPORTED: Lang[] = ['en', 'ru', 'es', 'pl', 'hi', 'vi', 'id'];
+
+export const LANGS: { code: Lang; native: string }[] = [
+  { code: 'en', native: 'English' },
+  { code: 'ru', native: 'Русский' },
+  { code: 'es', native: 'Español' },
+  { code: 'pl', native: 'Polski' },
+  { code: 'hi', native: 'हिन्दी' },
+  { code: 'vi', native: 'Tiếng Việt' },
+  { code: 'id', native: 'Bahasa Indonesia' },
+];
+
+export interface Dict {
+  to_pay: string; usd: string; addr_label: string;
+  copy_addr: string; copy_amt: string; copied: string;
+  warn: string[];
+  timer_label: string; live: string;
+  steps: string[][];
+  ord_shop: string; ord_num: string; ord_desc: string; ord_id: string;
+  faq1_q: string; faq1_a: string; faq2_q: string; faq2_a: string;
+  bd_q: string; bd_base: string; bd_extra: string; bd_total: string; bd_covered: string;
+  nav: string[];
+  s_confirm_t: string; s_confirm_b: string;
+  s_done_t: string; s_done_b: string; s_done_btn: string; s_done_auto: string;
+  s_exp_t: string; s_exp_b: string; s_exp_btn: string;
+  s_nf_t: string; s_nf_b: string; s_nf_btn: string;
+  r_amount: string; r_addr: string; r_net: string;
+  step_exp: string;
+  sup_btn: string; sup_short: string; sup_title: string; sup_sub: string; sup_or: string;
+  sup_email_l: string; sup_email_ph: string; sup_msg_l: string; sup_msg_ph: string; sup_send: string;
+  sup_sent_t: string; sup_sent_b: string; sup_ref: string; sup_sent_tg: string;
+  sup_close: string;
+}
+
+/** Runtime payment values substituted into tokenized dictionary strings. */
+export interface PayView {
+  amount: string;
+  coin: string;
+  shop: string;
+  network: string;
+  std: string;
+  netfull: string;
+}
+
+export function interpolate(s: string, v: PayView): string {
+  return s
+    .replace(/\{amount\}/g, v.amount)
+    .replace(/\{coin\}/g, v.coin)
+    .replace(/\{shop\}/g, v.shop)
+    .replace(/\{netfull\}/g, v.netfull)
+    .replace(/\{network\}/g, v.network)
+    .replace(/\{std\}/g, v.std);
+}
+
+export function detectLang(): Lang {
+  const l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  return (SUPPORTED as string[]).includes(l) ? (l as Lang) : 'en';
+}
+
+export function getInitialLang(): Lang {
+  try {
+    const saved = localStorage.getItem('i18n');
+    if (saved && (SUPPORTED as string[]).includes(saved)) return saved as Lang;
+  } catch {
+    /* localStorage unavailable */
+  }
+  return detectLang();
+}
+
+export function persistLang(code: Lang): void {
+  try {
+    localStorage.setItem('i18n', code);
+  } catch {
+    /* localStorage unavailable */
+  }
+}
+
+export const DICTS: Record<Lang, Dict> = {
+  "en": {
+    "to_pay": "Amount due",
+    "usd": "≈ $",
+    "addr_label": "Wallet address · {std} network only",
+    "copy_addr": "Copy address",
+    "copy_amt": "Copy amount",
+    "copied": "Copied",
+    "timer_label": "Address is valid for",
+    "live": "Status updates automatically",
+    "ord_shop": "Shop",
+    "ord_num": "Order",
+    "ord_desc": "Description",
+    "ord_id": "Payment ID",
+    "faq1_q": "How do I pay from a wallet?",
+    "faq1_a": "Open your wallet → “Send” → paste the address (or scan the QR) → enter the exact amount → pick the {std} network → confirm.",
+    "faq2_q": "How long until it settles?",
+    "faq2_a": "On {std} — usually 1–3 minutes after sending. This page refreshes itself, feel free to keep it open. In some cases crediting can take up to 2 hours.",
+    "bd_q": "What does this amount include?",
+    "bd_base": "Subtotal",
+    "bd_extra": "Service fee",
+    "bd_total": "Total",
+    "bd_covered": "All fees — network and service — are covered by the shop. No extra charges.",
+    "s_confirm_t": "Payment detected",
+    "s_confirm_b": "Your transaction was found on-chain. Waiting for confirmations — on <b>{std}</b> this usually takes 1–3 minutes. The page updates automatically.",
+    "s_done_t": "Paid!",
+    "s_done_b": "<b>{amount} {coin}</b> received. {shop} has been notified.",
+    "s_done_btn": "Back to the shop",
+    "s_done_auto": "Returning automatically in 5 seconds",
+    "s_exp_t": "Time expired",
+    "s_exp_b": "This address is no longer valid. If you <b>already sent</b> the funds — they are not lost: the payment will be processed; contact the shop with any questions.",
+    "s_exp_btn": "Create a new invoice",
+    "s_nf_t": "Payment not found",
+    "s_nf_b": "The link is outdated or mistyped. Check the address from your email or go back to the shop and start over.",
+    "s_nf_btn": "Back to shop",
+    "r_amount": "Amount",
+    "r_addr": "Address",
+    "r_net": "Network",
+    "step_exp": "Payment did not arrive",
+    "sup_btn": "Contact support",
+    "sup_short": "Support",
+    "sup_title": "Zion Support",
+    "sup_sub": "Your payment details are attached automatically — nothing to look up.",
+    "sup_or": "or write to us here",
+    "sup_email_l": "Email for the reply",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "Describe the issue",
+    "sup_msg_ph": "E.g.: I sent the transfer 20 minutes ago and the status has not changed…",
+    "sup_send": "Send request",
+    "sup_sent_t": "Request sent",
+    "sup_sent_b": "We will reply to your email. In Telegram the dialog continues under the same request number.",
+    "sup_ref": "Request #",
+    "sup_sent_tg": "Continue in Telegram",
+    "sup_close": "Close",
+    "warn": [
+      "Send exactly <b>{amount} {coin}</b> in a single transfer — otherwise the payment arrives incomplete.",
+      "<b>{netfull}</b> only. Funds sent on another network will be lost.",
+      "This address accepts <b>{coin}</b> only — any other coin, even the network's own, cannot be recovered.",
+      "This address is single-use — do not send to it again after paying."
+    ],
+    "steps": [
+      [
+        "Awaiting payment",
+        "Send the transfer from your wallet"
+      ],
+      [
+        "Payment detected",
+        "Transaction found on-chain"
+      ],
+      [
+        "Network confirmation",
+        "{std} — usually 1–3 minutes"
+      ],
+      [
+        "Settled",
+        "The shop has received your payment"
+      ]
+    ],
+    "nav": [
+      "Privacy",
+      "Terms",
+      "Help"
+    ]
+  },
+  "ru": {
+    "to_pay": "К оплате",
+    "usd": "≈ $",
+    "addr_label": "Адрес кошелька · только сеть {std}",
+    "copy_addr": "Копировать адрес",
+    "copy_amt": "Копировать сумму",
+    "copied": "Скопировано",
+    "timer_label": "Адрес действителен ещё",
+    "live": "Статус обновляется автоматически",
+    "ord_shop": "Магазин",
+    "ord_num": "Заказ",
+    "ord_desc": "Описание",
+    "ord_id": "ID платежа",
+    "faq1_q": "Как оплатить из кошелька?",
+    "faq1_a": "Откройте свой кошелёк → «Отправить» → вставьте адрес (или отсканируйте QR) → укажите точную сумму → выберите сеть {std} → подтвердите.",
+    "faq2_q": "Сколько ждать зачисления?",
+    "faq2_a": "Для сети {std} — обычно 1–3 минуты после отправки. Страница обновится сама, её можно оставить открытой. В некоторых случаях зачисление может занять до 2 часов.",
+    "bd_q": "Из чего складывается сумма?",
+    "bd_base": "Стоимость",
+    "bd_extra": "Комиссия сервиса",
+    "bd_total": "Всего",
+    "bd_covered": "Все комиссии — сети и сервиса — берёт на себя магазин. Доплачивать ничего не нужно.",
+    "s_confirm_t": "Платёж обнаружен",
+    "s_confirm_b": "Транзакция найдена в сети. Ждём подтверждения — для <b>{std}</b> это обычно 1–3 минуты. Страница обновится автоматически.",
+    "s_done_t": "Оплачено!",
+    "s_done_b": "<b>{amount} {coin}</b> получены. Магазин {shop} уведомлён о платеже.",
+    "s_done_btn": "Вернуться в магазин",
+    "s_done_auto": "Автовозврат через 5 секунд",
+    "s_exp_t": "Время истекло",
+    "s_exp_b": "Срок действия адреса закончился. Если вы <b>уже отправили</b> средства — они не потеряны: платёж будет обработан, свяжитесь с магазином при вопросах.",
+    "s_exp_btn": "Создать новый счёт",
+    "s_nf_t": "Платёж не найден",
+    "s_nf_b": "Ссылка устарела или указана с ошибкой. Проверьте адрес из письма или вернитесь в магазин и создайте оплату заново.",
+    "s_nf_btn": "В магазин",
+    "r_amount": "Сумма",
+    "r_addr": "Адрес",
+    "r_net": "Сеть",
+    "step_exp": "Платёж не поступил",
+    "sup_btn": "Связаться с поддержкой",
+    "sup_short": "Поддержка",
+    "sup_title": "Поддержка Zion",
+    "sup_sub": "Данные платежа приложатся к обращению автоматически — ничего искать не нужно.",
+    "sup_or": "или напишите здесь",
+    "sup_email_l": "Email для ответа",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "Опишите проблему",
+    "sup_msg_ph": "Например: отправил перевод 20 минут назад, статус не меняется…",
+    "sup_send": "Отправить обращение",
+    "sup_sent_t": "Обращение отправлено",
+    "sup_sent_b": "Ответим на указанный email. В Telegram диалог продолжится с этим же номером обращения.",
+    "sup_ref": "Обращение №",
+    "sup_sent_tg": "Продолжить в Telegram",
+    "sup_close": "Закрыть",
+    "warn": [
+      "Отправьте ровно <b>{amount} {coin}</b> одним переводом — иначе платёж придёт как неполный.",
+      "Только сеть <b>{netfull}</b>. Перевод в другой сети будет утерян.",
+      "Этот адрес принимает только <b>{coin}</b> — любая другая монета, включая нативную монету сети, не будет зачислена и не восстанавливается.",
+      "Адрес одноразовый — не отправляйте на него повторно после оплаты."
+    ],
+    "steps": [
+      [
+        "Ожидание оплаты",
+        "Отправьте перевод из своего кошелька"
+      ],
+      [
+        "Платёж обнаружен",
+        "Транзакция найдена в сети"
+      ],
+      [
+        "Подтверждение сети",
+        "{std} — обычно 1–3 минуты"
+      ],
+      [
+        "Зачислено",
+        "Магазин получил оплату"
+      ]
+    ],
+    "nav": [
+      "Политика",
+      "Условия",
+      "Помощь"
+    ]
+  },
+  "es": {
+    "to_pay": "Importe a pagar",
+    "usd": "≈ $",
+    "addr_label": "Dirección de la wallet · solo red {std}",
+    "copy_addr": "Copiar dirección",
+    "copy_amt": "Copiar importe",
+    "copied": "Copiado",
+    "timer_label": "La dirección es válida durante",
+    "live": "El estado se actualiza automáticamente",
+    "ord_shop": "Tienda",
+    "ord_num": "Pedido",
+    "ord_desc": "Descripción",
+    "ord_id": "ID de pago",
+    "faq1_q": "¿Cómo pago desde una wallet?",
+    "faq1_a": "Abre tu wallet → «Enviar» → pega la dirección (o escanea el QR) → introduce el importe exacto → elige la red {std} → confirma.",
+    "faq2_q": "¿Cuánto tarda en liquidarse?",
+    "faq2_a": "En {std}, normalmente 1–3 minutos tras el envío. Esta página se actualiza sola, puedes dejarla abierta. En algunos casos, el abono puede tardar hasta 2 horas.",
+    "bd_q": "¿Qué incluye este importe?",
+    "bd_base": "Subtotal",
+    "bd_extra": "Comisión del servicio",
+    "bd_total": "Total",
+    "bd_covered": "Todas las comisiones —de red y de servicio— las asume la tienda. No hay cargos adicionales.",
+    "s_confirm_t": "Pago detectado",
+    "s_confirm_b": "Tu transacción se ha encontrado en la cadena. Esperando confirmaciones; en <b>{std}</b> esto suele tardar 1–3 minutos. La página se actualiza automáticamente.",
+    "s_done_t": "¡Pagado!",
+    "s_done_b": "<b>{amount} {coin}</b> recibidos. Se ha notificado a {shop}.",
+    "s_done_btn": "Volver a la tienda",
+    "s_done_auto": "Volviendo automáticamente en 5 segundos",
+    "s_exp_t": "Tiempo agotado",
+    "s_exp_b": "Esta dirección ya no es válida. Si <b>ya has enviado</b> los fondos, no se pierden: el pago se procesará; contacta con la tienda si tienes dudas.",
+    "s_exp_btn": "Crear una factura nueva",
+    "s_nf_t": "Pago no encontrado",
+    "s_nf_b": "El enlace está caducado o mal escrito. Revisa la dirección de tu email o vuelve a la tienda y empieza de nuevo.",
+    "s_nf_btn": "Volver a la tienda",
+    "r_amount": "Importe",
+    "r_addr": "Dirección",
+    "r_net": "Red",
+    "step_exp": "El pago no ha llegado",
+    "sup_btn": "Contactar con soporte",
+    "sup_short": "Soporte",
+    "sup_title": "Soporte de Zion",
+    "sup_sub": "Los datos de tu pago se adjuntan automáticamente: no tienes que buscar nada.",
+    "sup_or": "o escríbenos aquí",
+    "sup_email_l": "Email para la respuesta",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "Describe el problema",
+    "sup_msg_ph": "Ej.: Envié la transferencia hace 20 minutos y el estado no ha cambiado…",
+    "sup_send": "Enviar solicitud",
+    "sup_sent_t": "Solicitud enviada",
+    "sup_sent_b": "Te responderemos a tu email. En Telegram la conversación continúa con el mismo número de solicitud.",
+    "sup_ref": "Solicitud n.º",
+    "sup_sent_tg": "Continuar en Telegram",
+    "sup_close": "Cerrar",
+    "warn": [
+      "Envía exactamente <b>{amount} {coin}</b> en una sola transferencia; de lo contrario, el pago llegará incompleto.",
+      "Solo <b>{netfull}</b>. Los fondos enviados por otra red se perderán.",
+      "Esta dirección solo acepta <b>{coin}</b>: cualquier otra moneda, incluida la moneda nativa de la red, no se puede recuperar.",
+      "Esta dirección es de un solo uso: no vuelvas a enviar aquí después de pagar."
+    ],
+    "steps": [
+      [
+        "Esperando el pago",
+        "Envía la transferencia desde tu wallet"
+      ],
+      [
+        "Pago detectado",
+        "Transacción encontrada en la cadena"
+      ],
+      [
+        "Confirmación de red",
+        "{std} — normalmente 1–3 minutos"
+      ],
+      [
+        "Liquidado",
+        "La tienda ha recibido tu pago"
+      ]
+    ],
+    "nav": [
+      "Privacidad",
+      "Términos",
+      "Ayuda"
+    ]
+  },
+  "pl": {
+    "to_pay": "Kwota do zapłaty",
+    "usd": "≈ $",
+    "addr_label": "Adres portfela · tylko sieć {std}",
+    "copy_addr": "Kopiuj adres",
+    "copy_amt": "Kopiuj kwotę",
+    "copied": "Skopiowano",
+    "timer_label": "Adres jest ważny przez",
+    "live": "Status aktualizuje się automatycznie",
+    "ord_shop": "Sklep",
+    "ord_num": "Zamówienie",
+    "ord_desc": "Opis",
+    "ord_id": "ID płatności",
+    "faq1_q": "Jak zapłacić z portfela?",
+    "faq1_a": "Otwórz portfel → „Wyślij” → wklej adres (lub zeskanuj kod QR) → wpisz dokładną kwotę → wybierz sieć {std} → potwierdź.",
+    "faq2_q": "Jak długo trwa rozliczenie?",
+    "faq2_a": "W sieci {std} — zwykle 1–3 minuty po wysłaniu. Ta strona odświeża się sama, możesz ją spokojnie zostawić otwartą. W niektórych przypadkach zaksięgowanie środków może potrwać do 2 godzin.",
+    "bd_q": "Co obejmuje ta kwota?",
+    "bd_base": "Kwota zamówienia",
+    "bd_extra": "Opłata serwisowa",
+    "bd_total": "Razem",
+    "bd_covered": "Wszystkie opłaty — sieciowe i serwisowe — pokrywa sklep. Nie musisz nic dopłacać.",
+    "s_confirm_t": "Wykryto płatność",
+    "s_confirm_b": "Twoja transakcja została znaleziona w sieci blockchain. Oczekiwanie na potwierdzenia — w sieci <b>{std}</b> zwykle trwa to 1–3 minuty. Strona aktualizuje się automatycznie.",
+    "s_done_t": "Opłacono!",
+    "s_done_b": "Otrzymano <b>{amount} {coin}</b>. {shop} został powiadomiony.",
+    "s_done_btn": "Powrót do sklepu",
+    "s_done_auto": "Automatyczny powrót za 5 sekund",
+    "s_exp_t": "Czas upłynął",
+    "s_exp_b": "Ten adres nie jest już ważny. Jeśli <b>już wysłano</b> środki — nie przepadły: płatność zostanie przetworzona; w razie pytań skontaktuj się ze sklepem.",
+    "s_exp_btn": "Utwórz nową płatność",
+    "s_nf_t": "Nie znaleziono płatności",
+    "s_nf_b": "Link jest nieaktualny lub błędnie wpisany. Sprawdź adres w wiadomości e-mail lub wróć do sklepu i zacznij od nowa.",
+    "s_nf_btn": "Powrót do sklepu",
+    "r_amount": "Kwota",
+    "r_addr": "Adres",
+    "r_net": "Sieć",
+    "step_exp": "Płatność nie dotarła",
+    "sup_btn": "Kontakt ze wsparciem",
+    "sup_short": "Wsparcie",
+    "sup_title": "Wsparcie Zion",
+    "sup_sub": "Dane Twojej płatności zostaną dołączone automatycznie — nie musisz niczego wyszukiwać.",
+    "sup_or": "lub napisz do nas tutaj",
+    "sup_email_l": "E-mail do odpowiedzi",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "Opisz problem",
+    "sup_msg_ph": "Np.: Przelew wysłany 20 minut temu, a status się nie zmienił…",
+    "sup_send": "Wyślij zgłoszenie",
+    "sup_sent_t": "Zgłoszenie wysłane",
+    "sup_sent_b": "Odpowiemy na Twój e-mail. W Telegramie rozmowa jest kontynuowana pod tym samym numerem zgłoszenia.",
+    "sup_ref": "Zgłoszenie nr",
+    "sup_sent_tg": "Kontynuuj w Telegramie",
+    "sup_close": "Zamknij",
+    "warn": [
+      "Wyślij dokładnie <b>{amount} {coin}</b> w jednym przelewie — w przeciwnym razie płatność dotrze niekompletna.",
+      "Wyłącznie <b>{netfull}</b>. Środki wysłane w innej sieci przepadną.",
+      "Ten adres akceptuje wyłącznie <b>{coin}</b> — każda inna waluta, także natywna waluta sieci, nie zostanie odzyskana.",
+      "Ten adres jest jednorazowy — nie wysyłaj na niego ponownie po opłaceniu."
+    ],
+    "steps": [
+      [
+        "Oczekiwanie na płatność",
+        "Wyślij przelew ze swojego portfela"
+      ],
+      [
+        "Wykryto płatność",
+        "Transakcja znaleziona w sieci blockchain"
+      ],
+      [
+        "Potwierdzenie sieci",
+        "{std} — zwykle 1–3 minuty"
+      ],
+      [
+        "Rozliczono",
+        "Sklep otrzymał Twoją płatność"
+      ]
+    ],
+    "nav": [
+      "Prywatność",
+      "Regulamin",
+      "Pomoc"
+    ]
+  },
+  "hi": {
+    "to_pay": "देय राशि",
+    "usd": "≈ $",
+    "addr_label": "वॉलेट पता · केवल {std} नेटवर्क",
+    "copy_addr": "पता कॉपी करें",
+    "copy_amt": "राशि कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "timer_label": "पता इतने समय तक मान्य है",
+    "live": "स्थिति अपने आप अपडेट होती है",
+    "ord_shop": "दुकान",
+    "ord_num": "ऑर्डर",
+    "ord_desc": "विवरण",
+    "ord_id": "भुगतान ID",
+    "faq1_q": "वॉलेट से भुगतान कैसे करें?",
+    "faq1_a": "अपना वॉलेट खोलें → “भेजें” → पता पेस्ट करें (या QR स्कैन करें) → सटीक राशि दर्ज करें → {std} नेटवर्क चुनें → पुष्टि करें।",
+    "faq2_q": "पूरा होने में कितना समय लगता है?",
+    "faq2_a": "{std} पर — भेजने के बाद आमतौर पर 1–3 मिनट। यह पेज खुद रिफ्रेश होता है, इसे खुला रख सकते हैं। कुछ मामलों में राशि जमा होने में 2 घंटे तक का समय लग सकता है।",
+    "bd_q": "इस राशि में क्या शामिल है?",
+    "bd_base": "मूल राशि",
+    "bd_extra": "सेवा शुल्क",
+    "bd_total": "कुल",
+    "bd_covered": "सभी शुल्क — नेटवर्क और सेवा — दुकान वहन करती है। कोई अतिरिक्त शुल्क नहीं है।",
+    "s_confirm_t": "भुगतान का पता चला",
+    "s_confirm_b": "आपका ट्रांज़ैक्शन ऑन-चेन मिल गया। पुष्टियों की प्रतीक्षा — <b>{std}</b> पर इसमें आमतौर पर 1–3 मिनट लगते हैं। पेज अपने आप अपडेट होता है।",
+    "s_done_t": "भुगतान हो गया!",
+    "s_done_b": "<b>{amount} {coin}</b> प्राप्त हुए। {shop} को सूचित कर दिया गया है।",
+    "s_done_btn": "दुकान पर वापस जाएँ",
+    "s_done_auto": "5 सेकंड में अपने आप वापस जा रहे हैं",
+    "s_exp_t": "समय समाप्त",
+    "s_exp_b": "यह पता अब मान्य नहीं है। यदि आपने राशि <b>already sent</b> कर दी है — तो वह खोई नहीं है: भुगतान संसाधित हो जाएगा; किसी भी प्रश्न के लिए दुकान से संपर्क करें।",
+    "s_exp_btn": "नया इनवॉइस बनाएँ",
+    "s_nf_t": "भुगतान नहीं मिला",
+    "s_nf_b": "लिंक पुराना है या गलत टाइप किया गया है। अपने ईमेल से पता जाँचें या दुकान पर वापस जाकर फिर से शुरू करें।",
+    "s_nf_btn": "दुकान पर वापस जाएँ",
+    "r_amount": "राशि",
+    "r_addr": "पता",
+    "r_net": "नेटवर्क",
+    "step_exp": "भुगतान नहीं पहुँचा",
+    "sup_btn": "सहायता से संपर्क करें",
+    "sup_short": "सहायता",
+    "sup_title": "Zion सहायता",
+    "sup_sub": "आपके भुगतान का विवरण अपने आप संलग्न हो जाता है — कुछ ढूँढने की ज़रूरत नहीं।",
+    "sup_or": "या यहाँ हमें लिखें",
+    "sup_email_l": "जवाब के लिए Email",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "समस्या बताएँ",
+    "sup_msg_ph": "उदा.: मैंने 20 मिनट पहले ट्रांसफर भेजा और स्थिति नहीं बदली…",
+    "sup_send": "अनुरोध भेजें",
+    "sup_sent_t": "अनुरोध भेज दिया गया",
+    "sup_sent_b": "हम आपके ईमेल पर जवाब देंगे। Telegram में बातचीत उसी अनुरोध संख्या के तहत जारी रहती है।",
+    "sup_ref": "अनुरोध सं.",
+    "sup_sent_tg": "Telegram में जारी रखें",
+    "sup_close": "बंद करें",
+    "warn": [
+      "एक ही ट्रांसफर में ठीक <b>{amount} {coin}</b> भेजें — वरना भुगतान अधूरा पहुँचेगा।",
+      "केवल <b>{netfull}</b>। किसी अन्य नेटवर्क पर भेजी गई राशि खो जाएगी।",
+      "यह पता केवल <b>{coin}</b> स्वीकार करता है — नेटवर्क की मूल मुद्रा सहित कोई भी अन्य मुद्रा वापस नहीं मिल सकती।",
+      "यह पता एक बार के उपयोग के लिए है — भुगतान के बाद इस पर दोबारा न भेजें।"
+    ],
+    "steps": [
+      [
+        "भुगतान की प्रतीक्षा",
+        "अपने वॉलेट से ट्रांसफर भेजें"
+      ],
+      [
+        "भुगतान का पता चला",
+        "ट्रांज़ैक्शन ऑन-चेन मिल गया"
+      ],
+      [
+        "नेटवर्क पुष्टि",
+        "{std} — आमतौर पर 1–3 मिनट"
+      ],
+      [
+        "पूरा हुआ",
+        "दुकान को आपका भुगतान मिल गया है"
+      ]
+    ],
+    "nav": [
+      "गोपनीयता",
+      "शर्तें",
+      "मदद"
+    ]
+  },
+  "vi": {
+    "to_pay": "Số tiền cần thanh toán",
+    "usd": "≈ $",
+    "addr_label": "Địa chỉ ví · chỉ dùng mạng {std}",
+    "copy_addr": "Sao chép địa chỉ",
+    "copy_amt": "Sao chép số tiền",
+    "copied": "Đã sao chép",
+    "timer_label": "Địa chỉ còn hiệu lực trong",
+    "live": "Trạng thái tự động cập nhật",
+    "ord_shop": "Cửa hàng",
+    "ord_num": "Đơn hàng",
+    "ord_desc": "Mô tả",
+    "ord_id": "Mã thanh toán",
+    "faq1_q": "Thanh toán từ ví như thế nào?",
+    "faq1_a": "Mở ví của bạn → “Gửi” → dán địa chỉ (hoặc quét mã QR) → nhập đúng số tiền → chọn mạng {std} → xác nhận.",
+    "faq2_q": "Bao lâu thì hoàn tất?",
+    "faq2_a": "Với {std} — thường 1–3 phút sau khi gửi. Trang này tự làm mới, bạn cứ để mở nhé. Trong một số trường hợp, việc cộng tiền có thể mất đến 2 giờ.",
+    "bd_q": "Số tiền này bao gồm những gì?",
+    "bd_base": "Tạm tính",
+    "bd_extra": "Phí dịch vụ",
+    "bd_total": "Tổng cộng",
+    "bd_covered": "Cửa hàng chi trả mọi khoản phí — cả phí mạng và phí dịch vụ. Bạn không cần trả thêm gì cả.",
+    "s_confirm_t": "Đã phát hiện thanh toán",
+    "s_confirm_b": "Đã tìm thấy giao dịch của bạn trên blockchain. Đang chờ xác nhận — với <b>{std}</b> thường mất 1–3 phút. Trang tự động cập nhật.",
+    "s_done_t": "Đã thanh toán!",
+    "s_done_b": "Đã nhận <b>{amount} {coin}</b>. {shop} đã được thông báo.",
+    "s_done_btn": "Quay lại cửa hàng",
+    "s_done_auto": "Tự động quay lại sau 5 giây",
+    "s_exp_t": "Đã hết thời gian",
+    "s_exp_b": "Địa chỉ này không còn hiệu lực. Nếu bạn <b>đã gửi</b> tiền — đừng lo, tiền không bị mất: khoản thanh toán vẫn được xử lý; hãy liên hệ cửa hàng nếu có thắc mắc.",
+    "s_exp_btn": "Tạo hóa đơn mới",
+    "s_nf_t": "Không tìm thấy thanh toán",
+    "s_nf_b": "Liên kết đã cũ hoặc nhập sai. Hãy kiểm tra lại địa chỉ trong email hoặc quay lại cửa hàng và bắt đầu lại.",
+    "s_nf_btn": "Quay lại cửa hàng",
+    "r_amount": "Số tiền",
+    "r_addr": "Địa chỉ",
+    "r_net": "Mạng",
+    "step_exp": "Thanh toán chưa đến",
+    "sup_btn": "Liên hệ hỗ trợ",
+    "sup_short": "Hỗ trợ",
+    "sup_title": "Zion Support",
+    "sup_sub": "Thông tin thanh toán của bạn được đính kèm tự động — không cần tra cứu gì cả.",
+    "sup_or": "hoặc nhắn cho chúng tôi tại đây",
+    "sup_email_l": "Email để nhận phản hồi",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "Mô tả vấn đề",
+    "sup_msg_ph": "Ví dụ: Tôi đã chuyển tiền 20 phút trước mà trạng thái vẫn chưa thay đổi…",
+    "sup_send": "Gửi yêu cầu",
+    "sup_sent_t": "Đã gửi yêu cầu",
+    "sup_sent_b": "Chúng tôi sẽ phản hồi qua email của bạn. Trên Telegram, cuộc trò chuyện tiếp tục theo cùng số yêu cầu.",
+    "sup_ref": "Yêu cầu số",
+    "sup_sent_tg": "Tiếp tục trên Telegram",
+    "sup_close": "Đóng",
+    "warn": [
+      "Hãy gửi đúng <b>{amount} {coin}</b> trong một lần chuyển duy nhất — nếu không, khoản thanh toán sẽ bị thiếu.",
+      "Chỉ dùng <b>{netfull}</b>. Tiền gửi qua mạng khác sẽ bị mất.",
+      "Địa chỉ này chỉ chấp nhận <b>{coin}</b> — bất kỳ đồng coin nào khác, kể cả đồng coin gốc của mạng, đều không thể khôi phục được.",
+      "Địa chỉ này chỉ dùng một lần — đừng gửi lại sau khi đã thanh toán."
+    ],
+    "steps": [
+      [
+        "Đang chờ thanh toán",
+        "Gửi khoản chuyển từ ví của bạn"
+      ],
+      [
+        "Đã phát hiện thanh toán",
+        "Đã tìm thấy giao dịch trên blockchain"
+      ],
+      [
+        "Xác nhận trên mạng",
+        "{std} — thường mất 1–3 phút"
+      ],
+      [
+        "Hoàn tất",
+        "Cửa hàng đã nhận được thanh toán của bạn"
+      ]
+    ],
+    "nav": [
+      "Quyền riêng tư",
+      "Điều khoản",
+      "Trợ giúp"
+    ]
+  },
+  "id": {
+    "to_pay": "Jumlah yang harus dibayar",
+    "usd": "≈ $",
+    "addr_label": "Alamat dompet · hanya jaringan {std}",
+    "copy_addr": "Salin alamat",
+    "copy_amt": "Salin jumlah",
+    "copied": "Tersalin",
+    "timer_label": "Alamat berlaku selama",
+    "live": "Status diperbarui otomatis",
+    "ord_shop": "Toko",
+    "ord_num": "Pesanan",
+    "ord_desc": "Deskripsi",
+    "ord_id": "ID Pembayaran",
+    "faq1_q": "Bagaimana cara membayar dari dompet?",
+    "faq1_a": "Buka dompet Anda → “Kirim” → tempel alamat (atau pindai QR) → masukkan jumlah yang tepat → pilih jaringan {std} → konfirmasi.",
+    "faq2_q": "Berapa lama sampai selesai?",
+    "faq2_a": "Di {std} — biasanya 1–3 menit setelah pengiriman. Halaman ini menyegarkan sendiri, silakan biarkan tetap terbuka. Dalam beberapa kasus, proses pengkreditan bisa memakan waktu hingga 2 jam.",
+    "bd_q": "Apa saja yang termasuk dalam jumlah ini?",
+    "bd_base": "Subtotal",
+    "bd_extra": "Biaya layanan",
+    "bd_total": "Total",
+    "bd_covered": "Semua biaya — jaringan dan layanan — ditanggung oleh toko. Tidak ada biaya tambahan.",
+    "s_confirm_t": "Pembayaran terdeteksi",
+    "s_confirm_b": "Transaksi Anda ditemukan on-chain. Menunggu konfirmasi — di <b>{std}</b> biasanya memakan waktu 1–3 menit. Halaman diperbarui otomatis.",
+    "s_done_t": "Terbayar!",
+    "s_done_b": "<b>{amount} {coin}</b> telah diterima. {shop} telah diberi tahu.",
+    "s_done_btn": "Kembali ke toko",
+    "s_done_auto": "Kembali otomatis dalam 5 detik",
+    "s_exp_t": "Waktu habis",
+    "s_exp_b": "Alamat ini tidak lagi berlaku. Jika Anda <b>sudah mengirim</b> dana — dana tidak hilang: pembayaran akan tetap diproses; hubungi toko jika ada pertanyaan.",
+    "s_exp_btn": "Buat faktur baru",
+    "s_nf_t": "Pembayaran tidak ditemukan",
+    "s_nf_b": "Tautan sudah kedaluwarsa atau salah ketik. Periksa alamat dari email Anda atau kembali ke toko dan mulai lagi.",
+    "s_nf_btn": "Kembali ke toko",
+    "r_amount": "Jumlah",
+    "r_addr": "Alamat",
+    "r_net": "Jaringan",
+    "step_exp": "Pembayaran tidak diterima",
+    "sup_btn": "Hubungi dukungan",
+    "sup_short": "Dukungan",
+    "sup_title": "Dukungan Zion",
+    "sup_sub": "Detail pembayaran Anda dilampirkan otomatis — tidak perlu mencari apa pun.",
+    "sup_or": "atau tulis pesan kepada kami di sini",
+    "sup_email_l": "Email untuk balasan",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "Jelaskan masalahnya",
+    "sup_msg_ph": "Mis.: Saya mengirim transfer 20 menit lalu dan statusnya belum berubah…",
+    "sup_send": "Kirim permintaan",
+    "sup_sent_t": "Permintaan terkirim",
+    "sup_sent_b": "Kami akan membalas ke email Anda. Di Telegram, percakapan berlanjut dengan nomor permintaan yang sama.",
+    "sup_ref": "Permintaan No. ",
+    "sup_sent_tg": "Lanjutkan di Telegram",
+    "sup_close": "Tutup",
+    "warn": [
+      "Kirim tepat <b>{amount} {coin}</b> dalam satu kali transfer — jika tidak, pembayaran akan diterima tidak lengkap.",
+      "Hanya <b>{netfull}</b>. Dana yang dikirim melalui jaringan lain akan hilang.",
+      "Alamat ini hanya menerima <b>{coin}</b> — koin lain apa pun, termasuk koin native jaringan, tidak dapat dipulihkan.",
+      "Alamat ini hanya untuk sekali pakai — jangan kirim lagi ke alamat ini setelah membayar."
+    ],
+    "steps": [
+      [
+        "Menunggu pembayaran",
+        "Kirim transfer dari dompet Anda"
+      ],
+      [
+        "Pembayaran terdeteksi",
+        "Transaksi ditemukan on-chain"
+      ],
+      [
+        "Konfirmasi jaringan",
+        "{std} — biasanya 1–3 menit"
+      ],
+      [
+        "Selesai",
+        "Toko telah menerima pembayaran Anda"
+      ]
+    ],
+    "nav": [
+      "Privasi",
+      "Ketentuan",
+      "Bantuan"
+    ]
+  }
+};
+
+export function dictFor(lang: Lang): Dict {
+  return DICTS[lang] || DICTS.en;
+}

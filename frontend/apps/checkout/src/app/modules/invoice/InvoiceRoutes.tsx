@@ -1,66 +1,78 @@
-import React, { Suspense, useEffect, useState } from 'react';
-import { Route, Routes, Navigate, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
+import type { AxiosResponse } from 'axios';
 import Invoice from './pages';
-import LoadingPage from '@checkout/core/components/LoadingPage';
 import { invoiceApi } from '@checkout/app/modules/invoice/core/service';
-import { useMutation } from '@tanstack/react-query';
+import { InvoiceInfo } from '@checkout/app/modules/invoice/core/model';
 
-const InvoiceRoutes = () => {
+type InvoiceResp = AxiosResponse<InvoiceInfo> | undefined;
+
+/**
+ * Single GET invoices/:id/ for both the pre-check redirects and the page data
+ * (the old flow fetched the same endpoint twice: once here, once in the page).
+ * While loading, the page renders its skeleton state (invoice={null}).
+ *
+ * Redirect contract (unchanged):
+ *  - payment already created  → /payment/:payment_id (replace)
+ *  - shop inactive            → /error/503 with { messageError, statusError }
+ *  - fetch error / empty body → /error/404
+ * The shared axios interceptor swallows 4xx/5xx and resolves `undefined`, so an
+ * empty response is treated as an error here.
+ */
+const InvoiceGate = () => {
   const { id } = useParams();
-  const [loading, setLoading] = useState(true);
-  const [redirectPath, setRedirectPath] = useState<string | null>(null);
-  const [isInvoice, setIsInvoice] = useState(false);
-
-  const { mutate: fetchInvoice } = useMutation(invoiceApi.getInvoicesById, {
-    onSuccess: ({ data }) => {
-      const { payment_created_at, payment_id, shop_active } = data;
-
-      if (shop_active) {
-        if (payment_created_at) {
-          setRedirectPath(`/payment/${payment_id}`);
-        } else {
-          setIsInvoice(true);
-        }
-      } else {
-        setRedirectPath('/error/503');
-      }
-      setLoading(false);
-    },
-    onError: () => {
-      setRedirectPath('/error/404');
-      setLoading(false);
-    },
-  });
+  const [invoice, setInvoice] = useState<InvoiceInfo | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (id) {
-      fetchInvoice({ id });
+    let alive = true;
+    setInvoice(null);
+    setFailed(false);
+    if (!id) {
+      setFailed(true);
+      return undefined;
     }
+    invoiceApi
+      .getInvoicesById({ id })
+      .then((resp: InvoiceResp) => {
+        if (!alive) return;
+        if (resp?.data?.id) setInvoice(resp.data);
+        else setFailed(true);
+      })
+      .catch(() => {
+        if (alive) setFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
   }, [id]);
 
-  if (loading) {
-    return <LoadingPage open={loading} />;
+  if (failed) return <Navigate to="/error/404" replace />;
+
+  if (invoice) {
+    if (!invoice.shop_active) {
+      return (
+        <Navigate
+          to="/error/503"
+          replace
+          state={{ messageError: 'Shop does not Exist', statusError: 503 }}
+        />
+      );
+    }
+    if (invoice.payment_created_at && invoice.payment_id) {
+      return <Navigate to={`/payment/${invoice.payment_id}`} replace />;
+    }
   }
 
-  if (redirectPath) {
-    return <Navigate to={redirectPath} replace />;
-  }
-
-  if (isInvoice) {
-    return <Invoice />;
-  }
-
-  return null;
+  return <Invoice invoice={invoice} />;
 };
 
-const ConditionalInvoiceRoutes = () => {
+const InvoiceRoutes = () => {
   return (
-    <Suspense fallback={<LoadingPage open />}>
-      <Routes>
-        <Route path="/:id" element={<InvoiceRoutes />} />
-      </Routes>
-    </Suspense>
+    <Routes>
+      <Route path="/:id" element={<InvoiceGate />} />
+    </Routes>
   );
 };
 
-export default ConditionalInvoiceRoutes;
+export default InvoiceRoutes;
