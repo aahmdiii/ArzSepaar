@@ -97,17 +97,21 @@ const PaymentInfoPanel: FC<Props> = ({
           <dt>{t.ord_shop}</dt>
           <dd>{vm.shop}</dd>
         </div>
-        <div>
-          <dt>{t.ord_num}</dt>
-          <dd>
-            {langCode === 'ru' ? '№' : '#'}
-            {vm.order}
-          </dd>
-        </div>
-        <div>
-          <dt>{t.ord_desc}</dt>
-          <dd>{vm.desc}</dd>
-        </div>
+        {vm.order && (
+          <div>
+            <dt>{t.ord_num}</dt>
+            <dd>
+              {langCode === 'ru' ? '№' : '#'}
+              {vm.order}
+            </dd>
+          </div>
+        )}
+        {vm.desc && (
+          <div>
+            <dt>{t.ord_desc}</dt>
+            <dd>{vm.desc}</dd>
+          </div>
+        )}
         <div>
           <dt>{t.ord_id}</dt>
           <dd className="mono">{vm.idShort}</dd>

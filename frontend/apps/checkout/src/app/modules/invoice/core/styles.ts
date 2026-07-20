@@ -85,6 +85,9 @@ export const INVOICE_CSS = `
 .zi-coins{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}
 .zi-coin{appearance:none;font:inherit;text-align:left;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-height:60px;transition:border-color .15s,transform .12s;min-width:0}
 .zi-coin-txt{min-width:0;overflow:hidden}
+/* Buttons do NOT inherit text color (UA default is ButtonText = black regardless
+   of theme); indistinguishable from --ink in light mode, invisible in dark mode. */
+.zinv button{color:inherit}
 .zi-coin-name,.zi-coin-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zi-coin:hover{border-color:var(--accent)}
 .zi-coin:active{transform:scale(.98)}
