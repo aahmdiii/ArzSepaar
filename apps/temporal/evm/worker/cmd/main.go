@@ -25,6 +25,7 @@ func main() {
 	}
 
 	w := worker.New(c, cfg.NativeCoin+"_queue", worker.Options{
+		MaxConcurrentWorkflowTaskPollers: 10,
 		//DeploymentOptions: worker.DeploymentOptions{
 		//	Version: worker.WorkerDeploymentVersion{
 		//		BuildID:        BuildVersion,
