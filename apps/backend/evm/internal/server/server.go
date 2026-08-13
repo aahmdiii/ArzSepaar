@@ -8,10 +8,13 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/idempotency"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
+	"github.com/gofiber/storage/redis/v3"
 	"github.com/jinzhu/copier"
 	"github.com/xeptan/zion/apps/backend/evm/internal/blockchain"
 	"github.com/xeptan/zion/apps/backend/evm/internal/config"
@@ -23,14 +26,12 @@ import (
 )
 
 type Server struct {
-	blockchain            blockchain.Backend
-	encryption            *encryption.Encryption
-	transactionRepository *repository2.TransactionRepository
-	walletRepository      *repository2.WalletRepository
-	blockRepository       *repository2.BlockRepository
-	temporalClient        *temporal.Temporal
-	app                   *fiber.App
-	cfg                   *config.Config
+	blockchain     blockchain.Backend
+	encryption     *encryption.Encryption
+	repository     *repository2.Repository
+	temporalClient *temporal.Temporal
+	app            *fiber.App
+	cfg            *config.Config
 }
 
 // Ensure that Server implements the StrictServerInterface interface at compile time.
@@ -39,10 +40,8 @@ var _ oapi.StrictServerInterface = (*Server)(nil)
 func New(
 	cfg config.Config,
 	blockchain blockchain.Backend,
-	transactionRepository *repository2.TransactionRepository,
+	repository *repository2.Repository,
 	encryption *encryption.Encryption,
-	walletRepository *repository2.WalletRepository,
-	blockRepository *repository2.BlockRepository,
 	temporalClient *temporal.Temporal,
 ) (*Server, error) {
 	app := fiber.New(fiber.Config{
@@ -50,18 +49,28 @@ func New(
 		WriteTimeout: cfg.WriteTimeout,
 		IdleTimeout:  cfg.IdleTimeout,
 	})
+
+	store := redis.New(redis.Config{
+		URL: cfg.RedisURL,
+	})
+
+	idemConfig := idempotency.Config{
+		Lifetime:  time.Hour * 7,
+		KeyHeader: "x-idempotency-key",
+		Storage:   store,
+	}
+	app.Use(idempotency.New(idemConfig))
+
 	app.Use(logger.New())
 	app.Use(recover.New())
 
 	srv := &Server{
-		app:                   app,
-		cfg:                   &cfg,
-		blockchain:            blockchain,
-		encryption:            encryption,
-		transactionRepository: transactionRepository,
-		walletRepository:      walletRepository,
-		blockRepository:       blockRepository,
-		temporalClient:        temporalClient,
+		app:            app,
+		cfg:            &cfg,
+		blockchain:     blockchain,
+		encryption:     encryption,
+		repository:     repository,
+		temporalClient: temporalClient,
 	}
 
 	strict := oapi.NewStrictHandler(srv, nil)
@@ -108,19 +117,19 @@ func (s *Server) CreateWallet(
 ) (oapi.CreateWalletResponseObject, error) {
 	wallet, err := s.blockchain.CreateWallet(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	privateKey, err := s.encryption.Encrypt(wallet.PrivateKey)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	wallet.PrivateKey = privateKey
 
-	_, err = s.walletRepository.Create(ctx, *wallet)
+	_, err = s.repository.Wallet.Create(ctx, *wallet)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	var res oapi.CreateWallet200JSONResponse
@@ -133,9 +142,9 @@ func (s *Server) GetWallet(
 	ctx context.Context,
 	req oapi.GetWalletRequestObject,
 ) (oapi.GetWalletResponseObject, error) {
-	wallet, err := s.walletRepository.GetOne(ctx, req.Address)
+	wallet, err := s.repository.Wallet.GetOne(ctx, req.Address)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	var res oapi.GetWallet200JSONResponse
@@ -150,12 +159,12 @@ func (s *Server) SendNative(
 ) (oapi.SendNativeResponseObject, error) {
 	privateKey, err := s.encryption.Decrypt(req.Body.PrivateKey)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	txHash, err := s.blockchain.SendTransaction(ctx, req.Body.Sender, privateKey, req.Body.Receiver, req.Body.Amount.Int)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.SendNative201JSONResponse{
@@ -170,12 +179,12 @@ func (s *Server) SendToken(
 ) (oapi.SendTokenResponseObject, error) {
 	privateKey, err := s.encryption.Decrypt(req.Body.PrivateKey)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	txHash, err := s.blockchain.SendTokenTransaction(ctx, req.Body.Sender, privateKey, req.Body.Receiver, req.Body.Amount.Int, req.Body.ContractAddress)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.SendToken201JSONResponse{
@@ -201,7 +210,7 @@ func (s *Server) GetBlock(
 			}
 			return err404, nil
 		}
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.GetBlock200JSONResponse{
@@ -214,7 +223,7 @@ func (s *Server) GetBlock(
 func (s *Server) GetHeight(ctx context.Context, _ oapi.GetHeightRequestObject) (oapi.GetHeightResponseObject, error) {
 	height, err := s.blockchain.GetHeight(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.GetHeight200JSONResponse{
@@ -227,16 +236,16 @@ func (s *Server) CreateTransaction(
 	ctx context.Context,
 	req oapi.CreateTransactionRequestObject,
 ) (oapi.CreateTransactionResponseObject, error) {
-	tx, err := s.transactionRepository.Create(ctx, req.Body)
+	tx, err := s.repository.Transaction.Create(ctx, req.Body)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	var res oapi.CreateTransaction201JSONResponse
 
 	err = copier.Copy(&res, tx)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	return res, nil
@@ -259,7 +268,7 @@ func (s *Server) GetBalance(
 
 	balance, err := s.blockchain.GetBalance(ctx, req.Params.Address, contractAddress)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.GetBalance200JSONResponse{
@@ -277,7 +286,7 @@ func (s *Server) StartWorkflow(
 	err := s.temporalClient.HandlePayment(ctx, *req.Body)
 	if err != nil {
 		res := oapi.StartWorkflow400JSONResponse{}
-		return res, fmt.Errorf("eth blockchain: %w", err)
+		return res, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.StartWorkflow204Response{}
@@ -290,7 +299,7 @@ func (s *Server) GetSymbol(
 ) (oapi.GetSymbolResponseObject, error) {
 	symbol, err := s.blockchain.GetSymbol(ctx, *request.Body)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.GetSymbol200JSONResponse(*symbol)
@@ -301,7 +310,7 @@ func (s *Server) GetLatestBlock(
 	ctx context.Context,
 	_ oapi.GetLatestBlockRequestObject,
 ) (oapi.GetLatestBlockResponseObject, error) {
-	latestBlock, err := s.blockRepository.GetOne(ctx)
+	latestBlock, err := s.repository.Block.GetOne(ctx)
 	if err != nil {
 		unWraped := errors.Unwrap(err)
 		if unWraped != nil && unWraped.Error() == "no rows in result set" {
@@ -313,7 +322,7 @@ func (s *Server) GetLatestBlock(
 			}
 			return res404, nil
 		}
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.GetLatestBlock200JSONResponse{
@@ -327,9 +336,9 @@ func (s *Server) CreateOrUpdateLatestBlock(
 	ctx context.Context,
 	request oapi.CreateOrUpdateLatestBlockRequestObject,
 ) (oapi.CreateOrUpdateLatestBlockResponseObject, error) {
-	latestBlock, err := s.blockRepository.CreateOrUpdate(ctx, request.Body)
+	latestBlock, err := s.repository.Block.CreateOrUpdate(ctx, request.Body)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.CreateOrUpdateLatestBlock200JSONResponse{
@@ -343,9 +352,9 @@ func (s *Server) ListWallet(
 	ctx context.Context,
 	req oapi.ListWalletRequestObject,
 ) (oapi.ListWalletResponseObject, error) {
-	wallets, more, err := s.walletRepository.List(ctx, req.Params.Limit, req.Params.Offest)
+	wallets, more, err := s.repository.Wallet.List(ctx, req.Params.Limit, req.Params.Offest)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.ListWallet200JSONResponse{
@@ -370,9 +379,9 @@ func (s *Server) ListTransactions(
 		request.Params.Offest = &defaultOffset
 	}
 
-	txs, err := s.transactionRepository.List(ctx, &request.Params)
+	txs, err := s.repository.Transaction.List(ctx, &request.Params)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	var res oapi.ListTransactions200JSONResponse
@@ -386,16 +395,16 @@ func (s *Server) UpdateTransaction(
 	ctx context.Context,
 	request oapi.UpdateTransactionRequestObject,
 ) (oapi.UpdateTransactionResponseObject, error) {
-	tx, err := s.transactionRepository.Update(ctx, request.Body)
+	tx, err := s.repository.Transaction.Update(ctx, request.Body)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	var res oapi.UpdateTransaction200JSONResponse
 
 	err = copier.Copy(&res, tx)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	return res, nil
@@ -406,7 +415,7 @@ func (s *Server) StartWithdrawWorkflow(
 ) (oapi.StartWithdrawWorkflowResponseObject, error) {
 	err := s.temporalClient.HandleWithdrawWorkflow(ctx, *request.Body)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 	res := oapi.StartWithdrawWorkflow204Response{}
 
@@ -418,7 +427,7 @@ func (s *Server) TroubleshootPayment(
 ) (oapi.TroubleshootPaymentResponseObject, error) {
 	err := s.temporalClient.TroubleshootPayment(ctx, request.Body)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	res := oapi.TroubleshootPayment201Response{}
@@ -429,9 +438,9 @@ func (s *Server) UpdateWallet(
 	ctx context.Context,
 	request oapi.UpdateWalletRequestObject,
 ) (oapi.UpdateWalletResponseObject, error) {
-	wallet, err := s.walletRepository.Update(ctx, request.Address, request.Body.NativeCoin)
+	wallet, err := s.repository.Wallet.Update(ctx, request.Address, request.Body.NativeCoin)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	var res oapi.UpdateWallet200JSONResponse
@@ -457,7 +466,7 @@ func (s *Server) GetFee(
 
 	fee, err := s.blockchain.GetFee(ctx, contractAddress)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	response := oapi.GetFee200JSONResponse{
@@ -471,7 +480,7 @@ func (s *Server) GetFee(
 func (s *Server) IndexBlock(ctx context.Context, request oapi.IndexBlockRequestObject) (oapi.IndexBlockResponseObject, error) {
 	err := s.temporalClient.IndexBlock(ctx, request.Body)
 	if err != nil {
-		return nil, fmt.Errorf("eth blockchain: %w", err)
+		return nil, fmt.Errorf("evm blockchain: %w", err)
 	}
 
 	var res oapi.IndexBlock201Response

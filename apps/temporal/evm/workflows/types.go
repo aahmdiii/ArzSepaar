@@ -50,6 +50,7 @@ type Options struct {
 	HotWalletPrivateKey  string
 	GatewayURL           string
 	NativeCoin           string
+	RedisURL             string
 }
 
 type GatewayUpdateWithdrawalTxHash struct {

@@ -32,7 +32,10 @@ func New(opts *Options) (*Workflow, error) {
 		return nil, fmt.Errorf("eth workflow: %w", err)
 	}
 
-	gateway := gatewayclient.New(opts.GatewayURL, opts.NativeCoin)
+	gateway, err := gatewayclient.New(opts.GatewayURL, opts.NativeCoin, &opts.RedisURL)
+	if err != nil {
+		return nil, fmt.Errorf("eth workflow: %w", err)
+	}
 
 	bankAddress := common.HexToAddress(opts.BankWalletAddress).Hex()
 	hotWalletAddress := common.HexToAddress(opts.HotWalletAddress).Hex()
@@ -205,9 +208,9 @@ func (w *Workflow) Register(worker worker.Worker) {
 		},
 	)
 	worker.RegisterWorkflowWithOptions(
-		w.HandlePayment,
+		w.HandleBatchPayment,
 		workflow.RegisterOptions{
-			Name: "ETHHandlePayment",
+			Name: "ETHHandleBatchPayment",
 		},
 	)
 	worker.RegisterWorkflowWithOptions(
@@ -222,13 +225,27 @@ func (w *Workflow) Register(worker worker.Worker) {
 			Name: "ETHSaveTransactionToGateway",
 		},
 	)
+	worker.RegisterActivityWithOptions(
+		w.gateway.GetPendingPayments,
+		activity.RegisterOptions{
+			Name: "ETHGetPendingPayments",
+		},
+	)
 }
 
 func (w *Workflow) dust(
 	payment *client.Payment,
 	amount *big.Int,
 ) bool {
-	if amount.Cmp(&payment.DustAmount.Int) < 0 {
+	bigFloatAmount := new(big.Float).SetInt(amount)
+	bigFloatCommissionRate := new(big.Float).SetFloat64(float64(payment.CommissionRate))
+	bigFloatCommission := new(big.Float).Mul(bigFloatAmount, bigFloatCommissionRate)
+
+	bigFloatFee := new(big.Float).SetInt(&payment.Fee.Int)
+
+	dustAmount := new(big.Float).Add(bigFloatCommission, bigFloatFee)
+
+	if bigFloatAmount.Cmp(dustAmount) < 0 {
 		return true
 	}
 
@@ -414,7 +431,7 @@ func (w *Workflow) ProcessPayment(
 			ContractAddress: tx.Currency,
 		}
 
-		err = workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, collect).Get(ctx, &response)
+		err = workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, collect, nil).Get(ctx, &response)
 		if err != nil {
 			return fmt.Errorf("eth workflow: %w", err)
 		}
@@ -444,18 +461,22 @@ func (w *Workflow) ProcessPayment(
 	return nil
 }
 
-func (w *Workflow) HandlePayment(ctx workflow.Context, payment *client.Payment) error {
+func (w *Workflow) HandleBatchPayment(ctx workflow.Context) error {
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 1 * time.Minute,
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
 	ctx = workflow.WithChildOptions(ctx, workflow.ChildWorkflowOptions{})
 
-	var txs []client.Transaction
+	var payments []client.Payment
 
-	dueTime := time.Now().Unix() + 10800
+	err := workflow.ExecuteActivity(ctx, w.gateway.GetPendingPayments).Get(ctx, &payments)
+	if err != nil {
+		return fmt.Errorf("eth workflow: %w", err)
+	}
 
-	for {
+	for _, payment := range payments {
+		var txs []client.Transaction
 		err := workflow.ExecuteActivity(ctx, w.blockchainClient.ListTransactions, payment.ReceiverAddress, nil).Get(ctx, &txs)
 		if err != nil {
 			return fmt.Errorf("eth workflow: %w", err)
@@ -493,16 +514,6 @@ func (w *Workflow) HandlePayment(ctx workflow.Context, payment *client.Payment) 
 			}
 
 		}
-
-		if dueTime < time.Now().Unix() {
-			break
-		}
-
-		err = workflow.Sleep(ctx, 30*time.Second)
-		if err != nil {
-			return err // Handle cancellation or other errors
-		}
-
 	}
 	return nil
 }
@@ -594,7 +605,7 @@ func (w *Workflow) HandleWithdrawal(ctx workflow.Context, withdrawal *client.Wit
 			PrivateKey:      w.hotWalletPrivateKey,
 			ContractAddress: contractAddress.Address,
 		}
-		err := workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, &withdrawTransaction).Get(ctx, &response)
+		err := workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, &withdrawTransaction, &withdrawal.Id).Get(ctx, &response)
 		if err != nil {
 			return fmt.Errorf("eth workflow: %w", err)
 		}
@@ -790,7 +801,7 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 				ContractAddress: contractAddress.Address,
 			}
 
-			err = workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, collect).Get(ctx, &response)
+			err = workflow.ExecuteActivity(ctx, w.blockchainClient.SendToken, collect, nil).Get(ctx, &response)
 			if err != nil {
 				return fmt.Errorf("eth workflow: %w", err)
 			}

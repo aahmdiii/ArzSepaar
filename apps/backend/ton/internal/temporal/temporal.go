@@ -9,6 +9,7 @@ import (
 	oapi "github.com/xeptan/zion/apps/backend/ton/internal/gen/tonoapi"
 	"github.com/xeptan/zion/apps/temporal/ton/workflows"
 	tonclient "github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
+	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 )
 
@@ -37,18 +38,6 @@ func (t *Temporal) HandlePayment(
 	ctx context.Context,
 	payment oapi.Payment,
 ) error {
-	var pmt tonclient.Payment
-
-	err := copier.Copy(&pmt, &payment)
-	if err != nil {
-		return fmt.Errorf("temporal: %w", err)
-	}
-
-	err = t.executeWorkflow(ctx, t.aw.HandlePayment, &pmt, payment.ReceiverAddress)
-	if err != nil {
-		return fmt.Errorf("temporal: %w", err)
-	}
-
 	return nil
 }
 
@@ -63,7 +52,16 @@ func (t *Temporal) HandleWithdrawWorkflow(
 		return fmt.Errorf("temporal: %w", err)
 	}
 
-	err = t.executeWorkflow(ctx, t.aw.HandleWithdrawal, &wdr, withdrawal.Receiver)
+	postFix := withdrawal.Receiver + "-" + "Withdrawal-" + withdrawal.Id
+
+	workflowOptions := client.StartWorkflowOptions{
+		ID:                       "ton-" + postFix,
+		TaskQueue:                "process_ton",
+		WorkflowIDConflictPolicy: enums.WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING,
+		WorkflowIDReusePolicy:    enums.WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE_FAILED_ONLY,
+	}
+
+	_, err = t.cln.ExecuteWorkflow(ctx, workflowOptions, t.aw.HandleWithdrawal, &wdr)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}

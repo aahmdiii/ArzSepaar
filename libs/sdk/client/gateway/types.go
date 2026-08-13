@@ -32,7 +32,8 @@ type Transaction struct {
 }
 type Payment struct {
 	Currency        string         `json:"currency"`
-	DustAmount      openapi.BigInt `json:"dust_amount"`
+	Fee             openapi.BigInt `json:"fee"`
+	CommissionRate  float32        `json:"commission_rate"`
 	Id              string         `json:"id"`
 	ReceiverAddress string         `json:"receiver_address"`
 }

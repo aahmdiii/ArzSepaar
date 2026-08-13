@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"math/big"
 	"strings"
-	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -22,32 +21,6 @@ type TransactionRepository struct {
 	nativeCoin string
 }
 
-func NewTransactionRepository(cfg *config.Config) (*TransactionRepository, error) {
-	poolConfig, err := pgxpool.ParseConfig(cfg.DatabaseURL)
-	if err != nil {
-		return nil, fmt.Errorf("postgres: %w", err)
-	}
-
-	poolConfig.MaxConnLifetime = time.Hour
-	poolConfig.MaxConns = cfg.PoolSize
-	poolConfig.MinConns = cfg.PoolSize / 2
-	poolConfig.MaxConnIdleTime = time.Minute * 30
-	poolConfig.HealthCheckPeriod = time.Minute
-	poolConfig.ConnConfig.ConnectTimeout = time.Second * 10
-
-	pool, err := pgxpool.NewWithConfig(context.Background(), poolConfig)
-	if err != nil {
-		return nil, fmt.Errorf("postgres: %w", err)
-	}
-
-	postgres := TransactionRepository{
-		pool:       pool,
-		qr:         db2.New(pool),
-		nativeCoin: cfg.NativeCoin,
-	}
-
-	return &postgres, nil
-}
 func (d *TransactionRepository) Create(ctx context.Context, transaction *oapi.Transaction) (*oapi.Transaction, error) {
 	var params db2.CreateTransactionParams
 

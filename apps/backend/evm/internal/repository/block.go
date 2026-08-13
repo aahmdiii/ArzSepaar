@@ -3,11 +3,9 @@ package repository
 import (
 	"context"
 	"fmt"
-	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jinzhu/copier"
-	"github.com/xeptan/zion/apps/backend/evm/internal/config"
 	db2 "github.com/xeptan/zion/apps/backend/evm/internal/gen/db"
 	oapi "github.com/xeptan/zion/apps/backend/evm/internal/gen/evmoapi"
 )
@@ -18,32 +16,6 @@ type BlockRepository struct {
 	nativeCoin string
 }
 
-func NewBlockRepository(cfg *config.Config) (*BlockRepository, error) {
-	poolConfig, err := pgxpool.ParseConfig(cfg.DatabaseURL)
-	if err != nil {
-		return nil, fmt.Errorf("postgres: %w", err)
-	}
-
-	poolConfig.MaxConnLifetime = time.Hour
-	poolConfig.MaxConns = cfg.PoolSize
-	poolConfig.MinConns = cfg.PoolSize / 2
-	poolConfig.MaxConnIdleTime = time.Minute * 30
-	poolConfig.HealthCheckPeriod = time.Minute
-	poolConfig.ConnConfig.ConnectTimeout = time.Second * 10
-
-	pool, err := pgxpool.NewWithConfig(context.Background(), poolConfig)
-	if err != nil {
-		return nil, fmt.Errorf("postgres: %w", err)
-	}
-
-	postgres := BlockRepository{
-		pool:       pool,
-		qr:         db2.New(pool),
-		nativeCoin: cfg.NativeCoin,
-	}
-
-	return &postgres, nil
-}
 func (d *BlockRepository) CreateOrUpdate(ctx context.Context, latestBlock *oapi.LatestBlock) (*oapi.LatestBlock, error) {
 	var params db2.CreateOrUpdateBlockParams
 

@@ -175,6 +175,14 @@ paths:
       operationId: sendToken
       tags:
         - evm
+      parameters:
+        - name: x-idempotency-key
+          in: header
+          required: false
+          description: A unique identifier for idempotent requests.
+          schema:
+            type: string
+            format: uuid
       requestBody:
         required: true
         content:
@@ -645,7 +653,8 @@ components:
         - id
         - receiver_address
         - currency
-        - dust_amount
+        - commission_rate
+        - fee
       properties:
         id:
           type: string
@@ -653,7 +662,10 @@ components:
           type: string
         currency:
           type: string
-        dust_amount:
+        commission_rate:
+          type: number
+          format: float32
+        fee:
           type: integer
           format: big.Int
           x-go-type: openapi.BigInt

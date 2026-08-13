@@ -20,10 +20,12 @@ projects:
   frontend: frontend
   evm-api: apps/backend/evm
   evm-temporal-worker: apps/temporal/evm/worker
-  evm-temporal-scheduler: apps/temporal/evm/scheduler
+  evm-temporal-payment-scheduler: apps/temporal/evm/scheduler/payment
+  evm-temporal-scheduler: apps/temporal/evm/scheduler/block
   ton-api: apps/backend/ton
   ton-temporal-worker: apps/temporal/ton/worker
-  ton-temporal-scheduler: apps/temporal/ton/scheduler
+  ton-temporal-scheduler: apps/temporal/ton/scheduler/block
+  ton-temporal-payment-scheduler: apps/temporal/ton/scheduler/payment
   general-temporal-scheduler: apps/temporal/general/scheduler
   general-temporal-worker: apps/temporal/general/worker
 

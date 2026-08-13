@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 
+	"github.com/google/uuid"
 	"github.com/xeptan/zion/backend/libs/pkg/gen/evm-api"
 	"github.com/xeptan/zion/libs/openapi"
 	"go.temporal.io/sdk/activity"
@@ -40,11 +41,12 @@ type BlockResponse struct {
 }
 
 func (c *Client) GetBlock(ctx context.Context, height int64) (*BlockResponse, error) {
+	activityInfo := activity.GetInfo(ctx)
+	currentAttempt := activityInfo.Attempt
+
 	res, err := c.ethClient.GetBlockWithResponse(ctx, height)
 	if err != nil {
 		logger := activity.GetLogger(ctx)
-		activityInfo := activity.GetInfo(ctx)
-		currentAttempt := activityInfo.Attempt
 
 		blockResponse := BlockResponse{
 			Block:          nil,
@@ -61,8 +63,9 @@ func (c *Client) GetBlock(ctx context.Context, height int64) (*BlockResponse, er
 	}
 
 	blockResponse := BlockResponse{
-		Block:    res.JSON200,
-		NotFound: res.JSON404,
+		Block:          res.JSON200,
+		NotFound:       res.JSON404,
+		CurrentAttempt: &currentAttempt,
 	}
 
 	return &blockResponse, nil
@@ -86,8 +89,18 @@ func (c *Client) SendNativeCoin(ctx context.Context, body client.SendTransaction
 	return res.JSON201, nil
 }
 
-func (c *Client) SendToken(ctx context.Context, body client.SendTokenTransaction) (*client.SendTransactionResponse, error) {
-	res, err := c.ethClient.SendTokenWithResponse(ctx, body)
+func (c *Client) SendToken(
+	ctx context.Context,
+	body client.SendTokenTransaction,
+	idempotencyKey *string,
+) (*client.SendTransactionResponse, error) {
+	params := client.SendTokenParams{}
+	if idempotencyKey != nil {
+		idempotencyUuid := uuid.MustParse(*idempotencyKey)
+		params.XIdempotencyKey = &idempotencyUuid
+	}
+
+	res, err := c.ethClient.SendTokenWithResponse(ctx, &params, body)
 	if err != nil {
 		return nil, err
 	}

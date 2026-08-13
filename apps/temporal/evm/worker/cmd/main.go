@@ -46,6 +46,7 @@ func main() {
 			DelegateAmount:       cfg.DelegateAmount,
 			GatewayURL:           cfg.GatewayURL,
 			NativeCoin:           cfg.NativeCoin,
+			RedisURL:             cfg.RedisURL,
 		},
 	)
 	if err != nil {

@@ -16,6 +16,7 @@ type Config struct {
 	TONHotWalletPrivateKey  string `envconfig:"TON_HOT_WALLET_PRIVATE_KEY"     required:"true"`
 	TemporalAddress         string `envconfig:"TEMPORAL_ADDRESS"        required:"true"`
 	GatewayURL              string `envconfig:"GATEWAY_URL"       required:"true"`
+	RedisURL                string `envconfig:"REDIS_URL" required:"true"`
 }
 
 func LoadConfig() *Config {

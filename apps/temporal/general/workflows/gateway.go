@@ -11,7 +11,10 @@ import (
 )
 
 func New(opts *Options) (*Workflow, error) {
-	gateway := gatewayclient.New(opts.GatewayURL, "")
+	gateway, err := gatewayclient.New(opts.GatewayURL, "", nil)
+	if err != nil {
+		return nil, err
+	}
 
 	svc := &Workflow{
 		gateway: gateway,

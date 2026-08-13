@@ -17,6 +17,7 @@ type Config struct {
 	TemporalAddress      string `envconfig:"TEMPORAL_ADDRESS"        required:"true"`
 	GatewayURL           string `envconfig:"GATEWAY_URL"       required:"true"`
 	NativeCoin           string `default:"ETH"              envconfig:"NATIVE_COIN"`
+	RedisURL             string `envconfig:"REDIS_URL" required:"true"`
 }
 
 func LoadConfig() *Config {

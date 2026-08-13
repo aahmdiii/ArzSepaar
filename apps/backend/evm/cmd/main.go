@@ -36,17 +36,7 @@ func main() {
 
 	enc := encryption.New(cfg.EncryptionSecret)
 
-	tr, err := repository2.NewTransactionRepository(cfg)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	wr, err := repository2.NewWalletRepository(cfg)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	br, err := repository2.NewBlockRepository(cfg)
+	repo, err := repository2.NewRepository(cfg)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -56,7 +46,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	srv, err := server.New(*cfg, bk, tr, enc, wr, br, tml)
+	srv, err := server.New(*cfg, bk, repo, enc, tml)
 	if err != nil {
 		log.Fatal(err)
 	}

@@ -40,19 +40,6 @@ func (t *Temporal) HandlePayment(
 	ctx context.Context,
 	payment oapi.Payment,
 ) error {
-	var pmt ethclient.Payment
-
-	err := copier.Copy(&pmt, &payment)
-	if err != nil {
-		return fmt.Errorf("temporal: %w", err)
-	}
-
-	postFix := payment.ReceiverAddress + "-" + "Payment"
-	err = t.executeWorkflow(ctx, t.aw.HandlePayment, &pmt, postFix)
-	if err != nil {
-		return fmt.Errorf("temporal: %w", err)
-	}
-
 	return nil
 }
 
@@ -68,7 +55,15 @@ func (t *Temporal) HandleWithdrawWorkflow(
 	}
 
 	postFix := withdrawal.Receiver + "-" + "Withdrawal-" + withdrawal.Id
-	err = t.executeWorkflow(ctx, t.aw.HandleWithdrawal, &wdr, postFix)
+
+	workflowOptions := client.StartWorkflowOptions{
+		ID:                       t.nativeCoin + "-" + postFix,
+		TaskQueue:                t.nativeCoin + "_queue",
+		WorkflowIDConflictPolicy: enums.WORKFLOW_ID_CONFLICT_POLICY_USE_EXISTING,
+		WorkflowIDReusePolicy:    enums.WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE_FAILED_ONLY,
+	}
+
+	_, err = t.cln.ExecuteWorkflow(ctx, workflowOptions, t.aw.HandleWithdrawal, &wdr)
 	if err != nil {
 		return fmt.Errorf("temporal: %w", err)
 	}

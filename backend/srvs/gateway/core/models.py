@@ -3383,6 +3383,50 @@ class Payment(TransactionRequest):
 
             return fee
 
+    def real_fee_lower_than_block_date(self: Self, block_date) -> int:
+        currency: Currency = self.currency
+        if currency.native:
+            fee = (
+                    Transaction.objects.filter(
+                        transaction_request=self,
+                        type=Transaction.Type.COLLECT,
+                    ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                    or 0
+            )
+
+            return fee
+        else:
+
+            oldest_tx_subquery = self.transactions.filter(
+                type=OuterRef("type"),
+                block_date__gt=block_date,
+            ).order_by("block_date", "id").values("id")[:1]
+
+            if oldest_tx_subquery.count() < 3:
+                return 0
+
+            total_fee = (
+                    self.transactions.filter(
+                        type__in=(
+                            Transaction.Type.DELEGATE,
+                            Transaction.Type.COLLECT,
+                            Transaction.Type.RECLAIM,
+                        ),
+                        id=Subquery(oldest_tx_subquery)
+                    ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                    or 0
+            )
+
+            native_coin_price = currency.network.native_coin.price
+            coin_price = currency.coin.price
+
+            fee = total_fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+            native_rate = native_coin_price / coin_price
+            fee = int(decimal.Decimal(fee) * native_rate)
+
+            return fee
+
     @property
     def standard_fee_difference(self: Self) -> float:
         if not self.confirmed_at:
@@ -3775,14 +3819,20 @@ class Payment(TransactionRequest):
 
             self.wallet = currency.network.get_wallet()
 
-            dust_amount = int(self.fee + self.commission)
-            start_workflow_request = {
+            temporal_payment = {
                 "id": str(self.id),
                 "currency": self.currency.coin.code,
                 "receiver_address": self.wallet.address,
-                "dust_amount": dust_amount,
+                "fee": int(self.fee),
+                "commission_rate": float(self.preliminary_transaction.shop.commission_rate),
             }
-            _ = self.currency.network.blockchain_client.start_workflow(start_workflow_request)
+
+            native_coin_code = currency.network.native_coin.code
+            redis.set(
+                f"payment-{native_coin_code}:{str(self.id)}",
+                temporal_payment,
+                expire=10800,
+            )
 
         self.update_status()
         super().save()
@@ -3879,7 +3929,7 @@ class Payment(TransactionRequest):
     def extract_internal_transactions(self: Self):
         with db_transaction.atomic():
             try:
-                payment_to_update = Payment.objects.select_for_update().get(
+                payment_to_update: Payment = Payment.objects.select_for_update().get(
                     pk=self.id,
                 )
             except Payment.DoesNotExist:
@@ -3889,11 +3939,9 @@ class Payment(TransactionRequest):
                     Transaction.Type.DEPOSIT,
                     Transaction.Type.MANUAL_COLLECT,
                 ),
+                currency=payment_to_update.currency,
             )
             if transactions.exists():
-                deposits_total_amount = transactions.aggregate(
-                    total_amount=Sum("amount"),
-                )["total_amount"]
                 internal_transaction_total_amount = (
                         InternalTransaction.objects.filter(
                             transaction_request=self,
@@ -3901,59 +3949,53 @@ class Payment(TransactionRequest):
                         ).aggregate(total_amount=Sum("amount"))["total_amount"]
                         or 0
                 )
-                if (
-                        internal_transaction_total_amount == 0
-                        or (
-                        deposits_total_amount
-                        - (
-                                payment_to_update.fee
-                                + payment_to_update.extra_fee
-                                + payment_to_update.commission
-                        )
+
+                total_calculated_amount = 0
+                remain_amount = 0
+                pure_payment_amount = (
+                        payment_to_update.amount -
+                        (payment_to_update.fee + payment_to_update.commission)
                 )
-                        > internal_transaction_total_amount
-                ):
-                    # update commission base on received amount for non-fixed-rate payments
-                    commission = payment_to_update.commission
-                    if not payment_to_update.fixed_rate:
-                        commission = (
-                                deposits_total_amount
-                                * payment_to_update.commission
-                                / payment_to_update.amount
-                        )
-                        payment_to_update.commission = commission
+                deduction_rate =  pure_payment_amount / payment_to_update.amount
 
+                for tx in transactions:
+                    tx: Transaction = tx
+                    commission = (
+                        (tx.amount*deduction_rate) * self.preliminary_transaction.shop.commission_rate
+                    )
                     fee = payment_to_update.fee
-                    transaction_count = transactions.count()
-                    if transaction_count > 1:
-                        fee += payment_to_update.real_fee * (transaction_count - 1)
-                        commission += payment_to_update.commission * (
-                                transaction_count - 1
-                        )
-                    amount = (
-                                     deposits_total_amount
-                                     - (fee + commission + payment_to_update.extra_fee)
-                             ) - internal_transaction_total_amount
-                    if amount == 0:
-                        return
-                    InternalTransaction.add_deposit(
-                        amount=amount,
-                        shop=payment_to_update.preliminary_transaction.shop,
-                        currency=payment_to_update.currency,
-                        transaction_request=payment_to_update,
-                    )
+                    if fee == 0:
+                        fee = payment_to_update.real_fee_lower_than_block_date(tx.block_date)
+                        if fee == 0:
+                            continue
 
-                    InternalTransaction.add_affiliate(
-                        amount=payment_to_update.commission,
-                        shop=payment_to_update.preliminary_transaction.shop,
-                        transaction_request=payment_to_update,
-                    )
+                    amount = (tx.amount - (
+                            commission
+                            + fee
+                            + payment_to_update.extra_fee
+                    ))
+                    total_calculated_amount += amount
+                    if internal_transaction_total_amount < total_calculated_amount:
+                        remain_amount += amount
 
-                    payment_to_update.save()
+                if remain_amount == 0:
+                    return
 
+                InternalTransaction.add_deposit(
+                    amount=remain_amount,
+                    shop=payment_to_update.preliminary_transaction.shop,
+                    currency=payment_to_update.currency,
+                    transaction_request=payment_to_update,
+                )
+
+                InternalTransaction.add_affiliate(
+                    amount=commission,
+                    shop=payment_to_update.preliminary_transaction.shop,
+                    transaction_request=payment_to_update,
+                )
                 if payment_to_update.confirmed_at is None:
                     payment_to_update.confirmed_at = timezone.now()
-                    payment_to_update.save()
+                payment_to_update.save()
 
     def update_status(self: Self):
         deposits = None
@@ -4044,7 +4086,8 @@ class Payment(TransactionRequest):
             "id": str(self.id),
             "currency": self.currency.coin.code,
             "receiver_address": self.wallet.address,
-            "dust_amount": dust_amount,
+            "fee": int(self.fee),
+            "commission_rate": float(self.preliminary_transaction.shop.commission_rate),
         }
         _ = self.currency.network.blockchain_client.troubleshoot_payment(start_workflow_request)
 
@@ -5311,8 +5354,11 @@ class Transaction(BaseAbstractModel):
 
     @property
     def dust(self: Self) -> bool:
+        commission = (
+                self.amount * self.transaction_request.preliminary_transaction.shop.commission_rate
+        )
         return (
-                self.transaction_request.fee + self.transaction_request.commission
+                self.transaction_request.fee + commission
         ) > self.amount
 
     @property
@@ -5396,10 +5442,6 @@ class Transaction(BaseAbstractModel):
                 if DISABLE_KYT:
                     self.kyt_risk_score = 0
                     self.kyt_verified_at = timezone.now()
-
-                    payment: Payment = Payment.objects.filter(
-                        pk=self.transaction_request_id,
-                    ).first()
                 else:
                     # send deposit transaction for kyt
                     self.send_deposit_for_kyt()
@@ -5407,6 +5449,13 @@ class Transaction(BaseAbstractModel):
             elif self.type == self.Type.COLLECT:
                 super().save(*args, **kwargs)
 
+                payment = self.transaction_request.payment
+                if payment.currency.coin == payment.currency.network.native_coin:
+                    payment.expired_at = None
+                    payment.save()
+                    payment.extract_internal_transactions()
+            elif self.type == self.Type.RECLAIM:
+                super().save(*args, **kwargs)
                 payment = self.transaction_request.payment
 
                 payment.expired_at = None

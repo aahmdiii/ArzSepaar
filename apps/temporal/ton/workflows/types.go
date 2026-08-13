@@ -3,11 +3,13 @@ package workflows
 import (
 	client "github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
 	"github.com/xeptan/zion/libs/openapi"
+	gatewayclient "github.com/xeptan/zion/libs/sdk/client/gateway"
 	blockchainclient "github.com/xeptan/zion/libs/sdk/client/ton"
 )
 
 type Workflow struct {
 	blockchainClient     *blockchainclient.Client
+	gateway              *gatewayclient.Client
 	lastHeight           uint64
 	bankWalletAddress    string
 	bankWalletPrivateKey string
@@ -46,6 +48,7 @@ type Options struct {
 	HotWalletAddress     string
 	HotWalletPrivateKey  string
 	GatewayURL           string
+	RedisURL             string
 }
 
 type GatewayUpdateWithdrawalTxHash struct {

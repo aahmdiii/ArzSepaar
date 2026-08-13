@@ -30,6 +30,7 @@ func main() {
 			HotWalletPrivateKey:  cfg.TONHotWalletPrivateKey,
 			DelegateAmount:       cfg.TONDelegateAmount,
 			GatewayURL:           cfg.GatewayURL,
+			RedisURL:             cfg.RedisURL,
 		},
 	)
 	if err != nil {

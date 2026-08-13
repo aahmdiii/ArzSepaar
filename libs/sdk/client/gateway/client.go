@@ -2,26 +2,41 @@ package gateway
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"time"
 
+	"github.com/redis/go-redis/v9"
 	"github.com/xeptan/zion/backend/libs/httpclient"
+	"go.temporal.io/sdk/activity"
 )
 
 type Client struct {
 	cln        httpclient.HTTPClient
 	gatewayUrl string
 	nativeCoin string
+	redisDB    *redis.Client
 }
 
-func New(gatewayUrl string, nativeCoin string) *Client {
+func New(gatewayUrl string, nativeCoin string, redisURL *string) (*Client, error) {
 	cln := httpclient.New()
+
+	var redisDB *redis.Client
+	if redisURL != nil {
+		redisOpts, err := redis.ParseURL(*redisURL)
+		if err != nil {
+			return nil, err
+		}
+
+		redisDB = redis.NewClient(redisOpts)
+	}
 
 	return &Client{
 		cln:        *cln,
 		gatewayUrl: gatewayUrl,
 		nativeCoin: nativeCoin,
-	}
+		redisDB:    redisDB,
+	}, nil
 }
 
 func (c *Client) SavePaymentTransaction(
@@ -176,4 +191,56 @@ func (c *Client) UpdateFiatAvailability(ctx context.Context) error {
 	}
 
 	return nil
+}
+func (c *Client) GetPendingPayments(ctx context.Context) ([]Payment, error) {
+	logger := activity.GetLogger(ctx)
+	logger.Info("Starting to fetch all payment data from Redis")
+
+	var payments []Payment
+	var cursor uint64
+
+	for {
+		var keys []string
+		var err error
+
+		matchKey := fmt.Sprintf("payment-%s:*", c.nativeCoin)
+
+		keys, cursor, err = c.redisDB.Scan(ctx, cursor, matchKey, 100).Result()
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan redis keys: %w", err)
+		}
+
+		if len(keys) > 0 {
+			values, err := c.redisDB.MGet(ctx, keys...).Result()
+			if err != nil {
+				return nil, fmt.Errorf("failed to mget keys from redis: %w", err)
+			}
+
+			for _, val := range values {
+				if val == nil {
+					continue
+				}
+
+				strVal, ok := val.(string)
+				if !ok {
+					continue
+				}
+
+				var payment Payment
+				if err := json.Unmarshal([]byte(strVal), &payment); err != nil {
+					logger.Error("Failed to unmarshal payment JSON", "error", err, "value", strVal)
+					continue
+				}
+
+				payments = append(payments, payment)
+			}
+		}
+
+		if cursor == 0 {
+			break
+		}
+	}
+
+	logger.Info(fmt.Sprintf("Successfully retrieved %d payment records", len(payments)))
+	return payments, nil
 }

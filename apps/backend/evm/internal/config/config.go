@@ -23,6 +23,7 @@ type Config struct {
 	NativeCoin       string        `default:"ETH"              envconfig:"NATIVE_COIN"`
 	ApiKey           string        `envconfig:"API_KEY"`
 	FeeWalletAddress string        `envconfig:"FEE_WALLET_ADDRESS"`
+	RedisURL         string        `envconfig:"REDIS_URL" required:"true"`
 }
 
 var ValidTokens map[string]string

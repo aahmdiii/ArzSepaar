@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/xeptan/zion/apps/temporal/ton/scheduler/config"
-	"github.com/xeptan/zion/apps/temporal/ton/workflows"
+	"github.com/xeptan/zion/apps/temporal/evm/scheduler/block/config"
+	"github.com/xeptan/zion/apps/temporal/evm/workflows"
 	"go.temporal.io/api/enums/v1"
 	temporalsdk "go.temporal.io/sdk/client"
 )
@@ -28,7 +28,7 @@ func main() {
 	aw := workflows.Workflow{}
 
 	opts := temporalsdk.ScheduleOptions{
-		ID: "index_ton_block_workflow_schedule",
+		ID: "index_" + cfg.NativeCoin + "_block_workflow_schedule",
 		Spec: temporalsdk.ScheduleSpec{
 			Intervals: []temporalsdk.ScheduleIntervalSpec{
 				{
@@ -38,8 +38,8 @@ func main() {
 		},
 		Overlap: enums.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL,
 		Action: &temporalsdk.ScheduleWorkflowAction{
-			ID:        "index_ton_block_workflow",
-			TaskQueue: "process_ton",
+			ID:        "index_" + cfg.NativeCoin + "_block_workflow",
+			TaskQueue: cfg.NativeCoin + "_queue",
 			Workflow:  aw.IndexWalletTransactionsWorkflow,
 		},
 	}

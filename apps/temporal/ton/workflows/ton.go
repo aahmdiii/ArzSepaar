@@ -12,6 +12,7 @@ import (
 	"github.com/xeptan/zion/backend/libs/httpclient"
 	client "github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
 	"github.com/xeptan/zion/libs/openapi"
+	gatewayclient "github.com/xeptan/zion/libs/sdk/client/gateway"
 	blockchainclient "github.com/xeptan/zion/libs/sdk/client/ton"
 	"go.temporal.io/sdk/activity"
 	"go.temporal.io/sdk/temporal"
@@ -27,6 +28,11 @@ func New(opts *Options) (*Workflow, error) {
 		return nil, fmt.Errorf("ton workflow: %w", err)
 	}
 
+	gateway, err := gatewayclient.New(opts.GatewayURL, "TON", &opts.RedisURL)
+	if err != nil {
+		return nil, fmt.Errorf("ton workflow: %w", err)
+	}
+
 	svc := &Workflow{
 		blockchainClient:     blockchain,
 		delegateAmount:       opts.DelegateAmount,
@@ -34,6 +40,7 @@ func New(opts *Options) (*Workflow, error) {
 		hotWalletPrivateKey:  opts.HotWalletPrivateKey,
 		bankWalletAddress:    opts.BankWalletAddress,
 		bankWalletPrivateKey: opts.BankWalletPrivateKey,
+		gateway:              gateway,
 		gatewayURL:           opts.GatewayURL,
 	}
 	validTokens = map[string]string{
@@ -70,7 +77,7 @@ func (w *Workflow) Register(worker worker.Worker) {
 		},
 	)
 	worker.RegisterActivityWithOptions(
-		w.SaveWithdrawalTransactionToGateway,
+		w.gateway.SaveWithdrawalTransaction,
 		activity.RegisterOptions{
 			Name: "TONSaveWithdrawalTransactionToGateway",
 		},
@@ -166,9 +173,9 @@ func (w *Workflow) Register(worker worker.Worker) {
 		},
 	)
 	worker.RegisterWorkflowWithOptions(
-		w.HandlePayment,
+		w.HandleBatchPayment,
 		workflow.RegisterOptions{
-			Name: "TONHandlePayment",
+			Name: "TONHandleBatchPayment",
 		},
 	)
 	worker.RegisterWorkflowWithOptions(
@@ -178,9 +185,15 @@ func (w *Workflow) Register(worker worker.Worker) {
 		},
 	)
 	worker.RegisterActivityWithOptions(
-		w.SaveTransactionToGateway,
+		w.gateway.SavePaymentTransaction,
 		activity.RegisterOptions{
 			Name: "TONSaveTransactionToGateway",
+		},
+	)
+	worker.RegisterActivityWithOptions(
+		w.gateway.GetPendingPayments,
+		activity.RegisterOptions{
+			Name: "TONGetPendingPayments",
 		},
 	)
 }
@@ -366,18 +379,23 @@ func (w *Workflow) ProcessPayment(
 	return nil
 }
 
-func (w *Workflow) HandlePayment(ctx workflow.Context, payment *client.Payment) error {
+func (w *Workflow) HandleBatchPayment(ctx workflow.Context) error {
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 1 * time.Minute,
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
 	ctx = workflow.WithChildOptions(ctx, workflow.ChildWorkflowOptions{})
 
-	var txs []client.Transaction
+	var payments []client.Payment
 
-	dueTime := time.Now().Unix() + 10800
+	err := workflow.ExecuteActivity(ctx, w.gateway.GetPendingPayments).Get(ctx, &payments)
+	if err != nil {
+		return fmt.Errorf("eth workflow: %w", err)
+	}
 
-	for {
+	for _, payment := range payments {
+		var txs []client.Transaction
+
 		err := workflow.ExecuteActivity(ctx, w.blockchainClient.ListTransactions, payment.ReceiverAddress, nil).Get(ctx, &txs)
 		if err != nil {
 			return fmt.Errorf("ton workflow: %w", err)
@@ -395,7 +413,9 @@ func (w *Workflow) HandlePayment(ctx workflow.Context, payment *client.Payment) 
 				}
 			}
 			if *tx.Synced == false {
-				err = workflow.ExecuteActivity(ctx, w.SaveTransactionToGateway, &tx, payment).Get(ctx, nil)
+				coinName := w.addressToName(tx.Currency)
+
+				err = workflow.ExecuteActivity(ctx, w.gateway.SavePaymentTransaction, &tx, payment, coinName, w.bankWalletAddress).Get(ctx, nil)
 				if err != nil {
 					return fmt.Errorf("ton workflow: %w", err)
 				}
@@ -415,79 +435,7 @@ func (w *Workflow) HandlePayment(ctx workflow.Context, payment *client.Payment) 
 
 		}
 
-		if dueTime < time.Now().Unix() {
-			break
-		}
-
-		err = workflow.Sleep(ctx, 30*time.Second)
-		if err != nil {
-			return err // Handle cancellation or other errors
-		}
-
 	}
-	return nil
-}
-
-func (w *Workflow) SaveTransactionToGateway(
-	ctx context.Context,
-	transaction *client.Transaction,
-	payment *client.Payment,
-) error {
-	hc := httpclient.New()
-	url := fmt.Sprintf("%s/transactions/", w.gatewayURL)
-
-	symbol := "TON"
-
-	if transaction.Currency != "TON" {
-		for tokenSymbol, contractAddress := range validTokens {
-			if strings.ToLower(contractAddress) == strings.ToLower(transaction.Currency) {
-				symbol = tokenSymbol
-				break
-			}
-		}
-	}
-	const dateTimeFormat = "2006-01-02 15:04:05.000000"
-	blockTIme := time.Unix(int64(transaction.BlockTime), 0)
-
-	var txType string
-
-	if transaction.Receiver == payment.ReceiverAddress && payment.Currency == symbol {
-		txType = "DEPOSIT"
-	} else if transaction.Sender == w.bankWalletAddress && transaction.Receiver == payment.ReceiverAddress && symbol == "TON" {
-		txType = "DELEGATE"
-	} else if transaction.Sender == payment.ReceiverAddress && payment.Currency == symbol {
-		txType = "COLLECT"
-	} else if transaction.Sender == payment.ReceiverAddress && symbol == "TON" {
-		txType = "RECLAIM"
-	}
-
-	if txType == "" {
-		return nil
-	}
-
-	gatewayTx := GatewayTx{
-		Payment:         &payment.Id,
-		Amount:          transaction.Amount,
-		Sender:          transaction.Sender,
-		Receiver:        transaction.Receiver,
-		BlockDate:       blockTIme.Format(dateTimeFormat),
-		TransactionHash: transaction.TxHash,
-		Height:          *transaction.Height,
-		CurrencySymbol:  symbol,
-		NetworkName:     "TON",
-		Type:            txType,
-		Fee:             *transaction.Fee,
-	}
-
-	var response interface{}
-
-	err := hc.SendRestRequest(ctx, url, "POST", &gatewayTx, &response)
-	if err != nil {
-		fmt.Println(err)
-		//return fmt.Errorf("save tx to gateway: %w", err)
-	}
-	fmt.Println(response)
-
 	return nil
 }
 
@@ -624,9 +572,11 @@ func (w *Workflow) HandleWithdrawal(ctx workflow.Context, withdrawal *client.Wit
 			}
 
 			if tx.Currency != "" && *tx.Synced == false {
-				err = workflow.ExecuteActivity(ctx, w.SaveWithdrawalTransactionToGateway, &tx, withdrawal).Get(ctx, nil)
+				coinName := w.addressToName(tx.Currency)
+
+				err = workflow.ExecuteActivity(ctx, w.gateway.SaveWithdrawalTransaction, &tx, withdrawal, coinName).Get(ctx, nil)
 				if err != nil {
-					return fmt.Errorf("ton workflow: %w", err)
+					return fmt.Errorf("eth workflow: %w", err)
 				}
 
 				err := workflow.ExecuteActivity(ctx, w.UpdateWithdrawalTxHash, tx.TxHash, withdrawal).Get(ctx, nil)
@@ -680,55 +630,6 @@ func (w *Workflow) UpdateWithdrawalTxHash(
 	return nil
 }
 
-func (w *Workflow) SaveWithdrawalTransactionToGateway(
-	ctx context.Context,
-	transaction *client.Transaction,
-	withdrawal *client.Withdrawal,
-) error {
-	hc := httpclient.New()
-	url := fmt.Sprintf("%s/transactions/", w.gatewayURL)
-
-	symbol := "TON"
-
-	if transaction.Currency != "TON" {
-		for tokenSymbol, contractAddress := range validTokens {
-			if strings.ToLower(contractAddress) == strings.ToLower(transaction.Currency) {
-				symbol = tokenSymbol
-				break
-			}
-		}
-	}
-	const dateTimeFormat = "2006-01-02 15:04:05.000000"
-	blockTIme := time.Unix(int64(transaction.BlockTime), 0)
-
-	txType := "WITHDRAW"
-
-	gatewayTx := GatewayTx{
-		Withdrawal:      &withdrawal.Id,
-		Amount:          transaction.Amount,
-		Sender:          transaction.Sender,
-		Receiver:        transaction.Receiver,
-		BlockDate:       blockTIme.Format(dateTimeFormat),
-		TransactionHash: transaction.TxHash,
-		Height:          *transaction.Height,
-		CurrencySymbol:  symbol,
-		NetworkName:     "TON",
-		Type:            txType,
-		Fee:             *transaction.Fee,
-	}
-
-	var response interface{}
-
-	err := hc.SendRestRequest(ctx, url, "POST", &gatewayTx, &response)
-	if err != nil {
-		fmt.Println(err)
-		//return fmt.Errorf("save tx to gateway: %w", err)
-	}
-
-	fmt.Println(response)
-
-	return nil
-}
 func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *client.Payment) error {
 	activityOptions := workflow.ActivityOptions{
 		StartToCloseTimeout: 10 * time.Minute,
@@ -888,7 +789,8 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 
 		for _, tx := range txs {
 			if *tx.Synced == false {
-				err = workflow.ExecuteActivity(ctx, w.SaveTransactionToGateway, &tx, &payment).Get(ctx, nil)
+				coinName := w.addressToName(tx.Currency)
+				err = workflow.ExecuteActivity(ctx, w.gateway.SavePaymentTransaction, &tx, &payment, coinName, w.bankWalletAddress).Get(ctx, nil)
 				if err != nil {
 					return fmt.Errorf("ton workflow: %w", err)
 				}
@@ -913,4 +815,17 @@ func (w *Workflow) PaymentTroubleshootWorkflow(ctx workflow.Context, payment *cl
 	}
 
 	return nil
+}
+func (w *Workflow) addressToName(currency string) string {
+	symbol := "TON"
+
+	if currency != "TON" {
+		for tokenSymbol, contractAddress := range validTokens {
+			if strings.ToLower(contractAddress) == strings.ToLower(currency) {
+				symbol = tokenSymbol
+				break
+			}
+		}
+	}
+	return symbol
 }
