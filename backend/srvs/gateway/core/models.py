@@ -3950,19 +3950,22 @@ class Payment(TransactionRequest):
                         or 0
                 )
 
-                total_calculated_amount = 0
+                total_net_amount = 0
                 remain_amount = 0
                 pure_payment_amount = (
                         payment_to_update.amount -
                         (payment_to_update.fee + payment_to_update.commission)
                 )
-                deduction_rate =  pure_payment_amount / payment_to_update.amount
+                deduction_rate = pure_payment_amount / payment_to_update.amount
+                total_commission = 0
 
                 for tx in transactions:
                     tx: Transaction = tx
                     commission = (
-                        (tx.amount*deduction_rate) * self.preliminary_transaction.shop.commission_rate
+                            (tx.amount * deduction_rate) * self.preliminary_transaction.shop.commission_rate
                     )
+                    total_commission += commission
+
                     fee = payment_to_update.fee
                     if fee == 0:
                         fee = payment_to_update.real_fee_lower_than_block_date(tx.block_date)
@@ -3974,9 +3977,10 @@ class Payment(TransactionRequest):
                             + fee
                             + payment_to_update.extra_fee
                     ))
-                    total_calculated_amount += amount
-                    if internal_transaction_total_amount < total_calculated_amount:
-                        remain_amount += amount
+                    total_net_amount += amount
+
+                if internal_transaction_total_amount < total_net_amount:
+                    remain_amount = total_net_amount - internal_transaction_total_amount
 
                 if remain_amount == 0:
                     return
@@ -3988,8 +3992,12 @@ class Payment(TransactionRequest):
                     transaction_request=payment_to_update,
                 )
 
+                total_commission = total_commission * (
+                        remain_amount / total_net_amount
+                )
+
                 InternalTransaction.add_affiliate(
-                    amount=commission,
+                    amount=total_commission,
                     shop=payment_to_update.preliminary_transaction.shop,
                     transaction_request=payment_to_update,
                 )

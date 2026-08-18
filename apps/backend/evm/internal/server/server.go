@@ -210,7 +210,12 @@ func (s *Server) GetBlock(
 			}
 			return err404, nil
 		}
-		return nil, fmt.Errorf("evm blockchain: %w", err)
+
+		internalServerError := oapi.GetBlock500JSONResponse{}
+		internalServerError.Code = 500
+		internalServerError.Message = err.Error()
+
+		return internalServerError, nil
 	}
 
 	res := oapi.GetBlock200JSONResponse{
