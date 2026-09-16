@@ -292,7 +292,8 @@ from backend.srvs.gateway.core.utils import (
     random_reference,
 )
 from backend.srvs.gateway.settings import (
-    EMAIL_HOST_USER,
+    DEFAULT_FROM_EMAIL,
+    SUPPORT_INBOX,
 )
 from backend.types import (
     CrystalTransaction,
@@ -846,7 +847,7 @@ class SubscriptionCustomerManager(Manager):
             )
             send_mail(
                 subject=subscription_customer.subscription.shop.name,
-                from_email=EMAIL_HOST_USER,
+                from_email=DEFAULT_FROM_EMAIL,
                 message="",
                 html_message=msg_html,
                 recipient_list=[subscription_customer.email],
@@ -1210,10 +1211,10 @@ class User(AbstractUser):
         )
         send_mail(
             subject="User requests support",
-            from_email=EMAIL_HOST_USER,
+            from_email=DEFAULT_FROM_EMAIL,
             message="",
             html_message=msg_html,
-            recipient_list=(EMAIL_HOST_USER,),
+            recipient_list=(SUPPORT_INBOX,),
             fail_silently=False,
         )
 

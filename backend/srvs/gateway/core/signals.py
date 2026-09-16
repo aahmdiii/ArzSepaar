@@ -39,6 +39,7 @@ from backend.srvs.gateway.merchant.serializers import (
     PaymentHookSerializer,
 )
 from backend.srvs.gateway.settings import (
+    DEFAULT_FROM_EMAIL,
     EMAIL_HOST_USER,
     OTP_TOTP_DEFAULT_TOLERANCE,
 )
@@ -93,7 +94,7 @@ def send_payment_email(sender: Payment, instance, **kwargs):
         with contextlib.suppress(Exception):
             send_mail(
                 subject=f"Payment {instance.reference} Completed!",
-                from_email=EMAIL_HOST_USER,
+                from_email=DEFAULT_FROM_EMAIL,
                 message="",
                 html_message=msg_html,
                 recipient_list=[shop.owner.email],

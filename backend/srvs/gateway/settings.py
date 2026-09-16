@@ -370,7 +370,14 @@ SESSION_COOKIE_DOMAIN = env.str("SESSION_COOKIE_DOMAIN", "localhost")
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_USE_TLS = True
 EMAIL_HOST = env.str("EMAIL_HOST")
-EMAIL_HOST_USER = DEFAULT_FROM_EMAIL = env.str("EMAIL_HOST_USER")
+EMAIL_HOST_USER = env.str("EMAIL_HOST_USER")
+# The visible sender may differ from the SMTP login. The Google Workspace SMTP
+# relay authenticates with one service mailbox but allows sending from any
+# address of the domain, so the From address is configured on its own.
+DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
+# Mailbox that receives "Contact us" requests. They used to go to the sending
+# mailbox itself, which is not monitored by anyone.
+SUPPORT_INBOX = env.str("SUPPORT_INBOX", default=DEFAULT_FROM_EMAIL)
 EMAIL_HOST_PASSWORD = env.str("EMAIL_HOST_PASSWORD")
 EMAIL_PORT = env.int("EMAIL_PORT")
 EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", 2)
