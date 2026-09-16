@@ -1,7 +1,17 @@
+from datetime import (
+    datetime,
+)
+from math import (
+    ceil,
+)
+
 from allauth.account.forms import (
     LoginForm,
     ResetPasswordForm,
     SignupForm,
+)
+from allauth_2fa.forms import (
+    TOTPAuthenticateForm,
 )
 from django import (
     forms,
@@ -21,6 +31,12 @@ from django.forms import (
     IntegerField,
     ModelForm,
 )
+from django.utils import (
+    timezone,
+)
+from django_otp import (
+    devices_for_user,
+)
 from phonenumber_field.formfields import (
     PhoneNumberField,
 )
@@ -37,6 +53,9 @@ from backend.srvs.gateway.core.models import (
 )
 from backend.srvs.gateway.core.settings import (
     REGEX_VALIDATOR_STRING,
+)
+from backend.srvs.gateway.settings import (
+    OTP_MAX_THROTTLING_FAILURE_COUNT,
 )
 
 REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
@@ -160,3 +179,44 @@ class UserLoginForm(LoginForm):
 
 class UserResetPasswordForm(ResetPasswordForm):
     turnstile = TurnstileField()
+
+
+class ZionTOTPAuthenticateForm(TOTPAuthenticateForm):
+    """
+    Login token form that tells a throttled user to wait.
+
+    django-otp answers both a wrong code and a throttled device with the same
+    "Invalid token" message, so someone who is merely locked out keeps
+    retrying — and every attempt doubles the delay. Cap the accumulated
+    failure count and state the remaining wait explicitly instead.
+    """
+
+    def clean(self: Self) -> dict:
+        self._cap_throttling()
+
+        locked_until = self._locked_until()
+        if locked_until is not None:
+            seconds = max(1, ceil((locked_until - timezone.now()).total_seconds()))
+            message = f"Too many attempts. Please wait {seconds} seconds and try again."
+            raise ValidationError(message, code="otp_throttled")
+
+        return super().clean()
+
+    def _cap_throttling(self: Self) -> None:
+        """Keep the back-off within OTP_MAX_THROTTLING_FAILURE_COUNT."""
+        for device in devices_for_user(self.user):
+            if device.throttling_failure_count > OTP_MAX_THROTTLING_FAILURE_COUNT:
+                device.throttling_failure_count = OTP_MAX_THROTTLING_FAILURE_COUNT
+                device.save(update_fields=["throttling_failure_count"])
+
+    def _locked_until(self: Self) -> datetime | None:
+        """When the earliest device unlocks, or None if any of them is ready."""
+        locked_until = []
+        for device in devices_for_user(self.user):
+            allowed, data = device.verify_is_allowed()
+            if allowed:
+                return None
+            if data and data.get("locked_until"):
+                locked_until.append(data["locked_until"])
+
+        return min(locked_until, default=None)

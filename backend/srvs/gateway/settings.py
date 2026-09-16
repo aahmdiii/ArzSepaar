@@ -300,6 +300,29 @@ ACCOUNT_FORMS = {
     "reset_password": "backend.srvs.gateway.auth.forms.UserResetPasswordForm",
 }
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
+
+# Two-factor authentication (django-otp).
+#
+# Do not persist the client's time offset into TOTPDevice.drift. With the
+# default (True) a single late submission is stored as a permanent offset:
+# the accepted window becomes [drift - tolerance, drift + tolerance], which
+# never covers 0 again, so the device rejects fresh codes indefinitely.
+OTP_TOTP_SYNC = False
+
+# Accepted window for a TOTP code, in 30-second steps. django-otp keeps this
+# per device with a default of 1; two steps absorb both clock skew on the
+# phone and the time a person needs to type the code in.
+OTP_TOTP_DEFAULT_TOLERANCE = env.int("OTP_TOTP_DEFAULT_TOLERANCE", 2)
+
+# django-otp delays every retry by `2 ** (failures - 1)` seconds with no upper
+# bound, so a device that accumulated failures stays locked for hours. Cap the
+# exponent: 5 failures means at most 16 seconds between attempts.
+OTP_MAX_THROTTLING_FAILURE_COUNT = env.int("OTP_MAX_THROTTLING_FAILURE_COUNT", 5)
+
+ALLAUTH_2FA_FORMS = {
+    "authenticate": "backend.srvs.gateway.auth.forms.ZionTOTPAuthenticateForm",
+}
+
 SOCIALACCOUNT_LOGIN_ON_GET = True
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
