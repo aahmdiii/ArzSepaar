@@ -2,7 +2,7 @@ import {CSSProperties} from 'react';
 
 
 declare module '@mui/material/styles/createPalette' {
-  export interface ZionColor {
+  export interface ArzSepaarColor {
     main: string;
     50?: string;
     100?: string;
@@ -19,10 +19,10 @@ declare module '@mui/material/styles/createPalette' {
   }
 
   interface CustomPalette {
-    secondary: Partial<ZionColor>;
-    tertiary: Partial<ZionColor>;
-    success: Partial<ZionColor>;
-    error: Partial<ZionColor>;
+    secondary: Partial<ArzSepaarColor>;
+    tertiary: Partial<ArzSepaarColor>;
+    success: Partial<ArzSepaarColor>;
+    error: Partial<ArzSepaarColor>;
   }
 
   interface Palette extends CustomPalette {}

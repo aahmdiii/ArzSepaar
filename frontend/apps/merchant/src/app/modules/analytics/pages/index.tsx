@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useState} from 'react';
 import HeaderSection from '@merchant/app/modules/analytics/core/component/HeaderSection';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
-import {ZionBaseCard, ZionTab} from '@new-zion/theme-ui';
+import {ArzSepaarBaseCard, ArzSepaarTab} from '@new-arzsepaar/theme-ui';
 import Divider from '@mui/material/Divider';
 import {tabList} from '../core/constant';
 import {useTranslation} from 'react-i18next';
@@ -56,12 +56,12 @@ const Analytics: FC = () => {
         isLoading={isLoading}
       />
       <Box mb={3}>
-        <ZionBaseCard isLine={false} title="analytics.title" description="analytics.descriptionCard"
+        <ArzSepaarBaseCard isLine={false} title="analytics.title" description="analytics.descriptionCard"
           moreDescription={t('analytics.moreDescribe')}>
-          <ZionTab listTabsItem={tabList} value={url} callback={(newValue) => changeTab(newValue)}/>
+          <ArzSepaarTab listTabsItem={tabList} value={url} callback={(newValue) => changeTab(newValue)}/>
           <Divider/>
           <Outlet/>
-        </ZionBaseCard>
+        </ArzSepaarBaseCard>
       </Box>
     </>
   );

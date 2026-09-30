@@ -1,0 +1,36 @@
+$schema: 'https://moonrepo.dev/schemas/workspace.json'
+
+projects:
+  arzsepaar: .
+  gateway: backend/srvs/gateway
+  binance-api: backend/srvs/binance_api
+  binance-requestor: backend/srvs/binance_requestor
+  callback-api: backend/srvs/callback_api
+  changelly-api: backend/srvs/changelly_api
+  crystal-api: backend/srvs/crystal_api
+  crystal-requestor: backend/srvs/crystal_requestor
+  address-api: backend/srvs/address_api
+  gateway-requestor: backend/srvs/gateway_requestor
+  hooker: backend/srvs/hooker
+  htx-api: backend/srvs/htx_api
+  htx-requestor: backend/srvs/htx_requestor
+  scheduler: backend/srvs/scheduler
+  telegram-bot: backend/srvs/telegram_bot
+  static-api: backend/srvs/static_api
+  frontend: frontend
+  evm-api: apps/backend/evm
+  evm-temporal-worker: apps/temporal/evm/worker
+  evm-temporal-payment-scheduler: apps/temporal/evm/scheduler/payment
+  evm-temporal-scheduler: apps/temporal/evm/scheduler/block
+  ton-api: apps/backend/ton
+  ton-temporal-worker: apps/temporal/ton/worker
+  ton-temporal-scheduler: apps/temporal/ton/scheduler/block
+  ton-temporal-payment-scheduler: apps/temporal/ton/scheduler/payment
+  general-temporal-scheduler: apps/temporal/general/scheduler
+  general-temporal-worker: apps/temporal/general/worker
+
+
+
+vcs:
+  manager: 'git'
+  defaultBranch: 'main'

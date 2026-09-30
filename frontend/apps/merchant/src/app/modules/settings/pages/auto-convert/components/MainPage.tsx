@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { MainContainer, ZionSwitch } from '@new-zion/theme-ui';
+import { MainContainer, ArzSepaarSwitch } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import currencyInfo from '@merchant/core/constant/curency-info';
@@ -10,7 +10,7 @@ import {
   IMainPage,
 } from '@merchant/app/modules/settings/core/model';
 import { CurrencyBox } from '@merchant/app/modules/settings/core/style';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { getFormattedCurrencyLabel } from 'libs/utils';
 
 const CurrencyItemBox: FC<ICurrencyItemBox> = ({ currencyTitle, currencyLabel }) => {
@@ -44,7 +44,7 @@ const MainPage: FC<IMainPage> = ({
       return (
         <Typography
           variant="xLarge"
-          color={(theme) => (theme.palette.primary as ZionColor)['main']}
+          color={(theme) => (theme.palette.primary as ArzSepaarColor)['main']}
         >
           {formattedLabel}
         </Typography>
@@ -54,7 +54,7 @@ const MainPage: FC<IMainPage> = ({
         <Box sx={{ marginTop: '15px' }}>
           <Typography
             variant="xMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
           >
             {t('global.NoDataYet')}
           </Typography>
@@ -91,7 +91,7 @@ const MainPage: FC<IMainPage> = ({
         return (
           <Typography
             variant="xMedium"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
           >
             {t('global.NoDataYet')}
           </Typography>
@@ -123,20 +123,20 @@ const MainPage: FC<IMainPage> = ({
             <Typography
               variant="smallMedium"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
             >
               {t('settings.autoConvert.description')}
               <Typography
                 variant="smallSemiBold"
-                color={(theme) => (theme.palette.success as ZionColor)['400']}
+                color={(theme) => (theme.palette.success as ArzSepaarColor)['400']}
               >
                 &nbsp;{t('settings.autoConvert.moreDescribe')}
               </Typography>
             </Typography>
           </Box>
           <Box display="flex" justifyContent="flex-start" mt={2}>
-            <ZionSwitch
+            <ArzSepaarSwitch
               label={autoConvertSwitchValue ? 'On' : 'Off'}
               callback={(event) => setAutoConvertSwitchValue(event)}
               isChecked={autoConvertSwitchValue}

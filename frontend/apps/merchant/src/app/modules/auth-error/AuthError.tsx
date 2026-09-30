@@ -1,6 +1,6 @@
 import {Route, Routes} from 'react-router-dom';
 import {FC} from 'react';
-import { Error500, ErrorsLayout, Error401, Error404 } from '@new-zion/theme-ui';
+import { Error500, ErrorsLayout, Error401, Error404 } from '@new-arzsepaar/theme-ui';
 import Error403 from '@merchant/app/modules/auth-error/components/Error403';
 
 

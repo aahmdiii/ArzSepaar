@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import { useProfileContext } from '@support/core/context/ProfileProvider';
 import { useEffect, useState } from 'react';
 import Card from '@support/app/modules/account/core/Card';
@@ -48,7 +48,7 @@ const Account = () => {
   };
   console.log(profile);
   return (
-    <ZionBaseCard title="Profile" description="Here you can see your personal information" opacity="0.6">
+    <ArzSepaarBaseCard title="Profile" description="Here you can see your personal information" opacity="0.6">
       <Box padding="20px">
         {Object.keys(title).map((key) => {
             return (
@@ -70,7 +70,7 @@ const Account = () => {
           }
         )}
       </Box>
-    </ZionBaseCard>
+    </ArzSepaarBaseCard>
   );
 };
 

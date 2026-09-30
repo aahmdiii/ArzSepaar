@@ -1,4 +1,4 @@
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import FilterSection from '../../pages/shops/components/FilterSection';
 import TableSection from '../../pages/shops/components/TableSection';
 import { shopsApi } from '../../core/service';
@@ -9,7 +9,7 @@ import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
 import { useMutation } from '@tanstack/react-query';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 const Shops = () => {
   const urlParams = new URLSearchParams(window.location.search);
   const owner = urlParams.get('owner');
@@ -107,7 +107,7 @@ const Shops = () => {
   };
   return (
     <Box>
-      <ZionBaseCard title="Shops">
+      <ArzSepaarBaseCard title="Shops">
         <FilterSection
           setInputValues={setInputValues}
           inputValues={inputValues}
@@ -136,13 +136,13 @@ const Shops = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               No data here yet
             </Typography>
           </Box>
         )}
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination

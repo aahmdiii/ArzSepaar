@@ -23,9 +23,24 @@ from backend.srvs.gateway.core.models import (
     ReferralLink,
     User,
 )
+from backend.srvs.gateway.core.utils import (
+    CLIENT_IP_MODE_ENFORCE,
+    client_ip_mode,
+    soft_client_ip,
+)
 
 
 class AccountAdapter(OTPAdapter):
+    def get_client_ip(self, request):
+        # allauth keys its anonymous rate limits (signup, password reset, ...)
+        # by this value; its default takes the left-most X-Forwarded-For element
+        # and stays the fallback, so an unexpected topology never merges buckets.
+        if client_ip_mode() == CLIENT_IP_MODE_ENFORCE:
+            address = soft_client_ip(request)
+            if address:
+                return address
+        return super().get_client_ip(request)
+
     def get_login_redirect_url(self, request):
         user = User.objects.get(id=request.user.id)
 

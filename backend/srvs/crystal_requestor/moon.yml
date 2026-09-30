@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: crystal-api
+  description: 'The crystal api'

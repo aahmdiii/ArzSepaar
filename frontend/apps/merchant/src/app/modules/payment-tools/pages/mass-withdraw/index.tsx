@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import { DateSelect, FilterContainer, ZionBaseCard, } from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ArzSepaarBaseCard, } from '@new-arzsepaar/theme-ui';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import TableSection from './components/TableSection';
@@ -17,7 +17,7 @@ import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import moment from 'moment-timezone';
@@ -235,7 +235,7 @@ const MassPayouts: FC = () => {
 
   return (
     <Box>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         isLine={true}
         title="massWithdrawal.title"
         description="massWithdrawal.describe"
@@ -304,7 +304,7 @@ const MassPayouts: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>
@@ -316,7 +316,7 @@ const MassPayouts: FC = () => {
           isOpen={isOpen}
           setIsOpen={setIsOpen}
         />
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       {data?.data.count > 0 && !isLoading && (
         <Stack padding="10px">
           <Pagination

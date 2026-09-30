@@ -6,7 +6,7 @@ import FilledInput from '@mui/material/FilledInput';
 import InputAdornment from '@mui/material/InputAdornment';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import React, {FC} from 'react';
 import {IPosCreate} from '@merchant/app/modules/payment-tools/core/model';
 import {useTranslation} from 'react-i18next';
@@ -15,7 +15,7 @@ import {useTranslation} from 'react-i18next';
 const CreateModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, isLoading }) => {
   const {t} = useTranslation();
   return (
-    <ZionModal title={t('posPage.createPOS')} description={t('posPage.ThisLinkAllowsYou')} setIsOpen={setOpen} isOpen={open} minWidth="50%" >
+    <ArzSepaarModal title={t('posPage.createPOS')} description={t('posPage.ThisLinkAllowsYou')} setIsOpen={setOpen} isOpen={open} minWidth="50%" >
       <Box display="flex" flexDirection="column">
         <Box display="flex" flexDirection="column" mt={2}>
           <Box mt={2}>
@@ -52,7 +52,7 @@ const CreateModalPos:FC<IPosCreate> = ({ setOpen, open, addPos, slug, setSlug, i
           </Box>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   )
 }
 

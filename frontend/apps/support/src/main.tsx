@@ -4,8 +4,8 @@ import {AppRoutes} from './app/routing/AppRoutes';
 import {Provider} from 'react-redux';
 import {store} from './core/store';
 import './i18n/Config';
-import {MuiTheme} from '@new-zion/theme-ui';
-import '@new-zion/assets/font';
+import {MuiTheme} from '@new-arzsepaar/theme-ui';
+import '@new-arzsepaar/assets/font';
 import {ToastContainer} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 

@@ -1,5 +1,5 @@
 import React, { FC, useCallback, useState } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { fieldOrderReferral } from '@merchant/app/modules/affiliate/core/constant';
@@ -24,7 +24,7 @@ const ActionModal: FC<IActionModal> = ({
   const {t} = useTranslation();
   return (
     <Box>
-      <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
+      <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
         <Typography variant="xLarge">{t('affiliate.referralLink.registrationPage')}</Typography>
         <Box display="flex" justifyContent="center" my={2}>
           <Box>
@@ -80,8 +80,8 @@ const ActionModal: FC<IActionModal> = ({
         >
           <span>{t('affiliate.referralLink.deleteThisLink')}</span>
         </Button>
-      </ZionModal>
-      <ZionModal
+      </ArzSepaarModal>
+      <ArzSepaarModal
         setIsOpen={setOpen}
         isOpen={open}
         minWidth="400px"
@@ -104,7 +104,7 @@ const ActionModal: FC<IActionModal> = ({
             {t('affiliate.referralLink.removeTheLink')}
           </Button>
         </Box>
-      </ZionModal>
+      </ArzSepaarModal>
     </Box>
   );
 };

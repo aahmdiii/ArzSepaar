@@ -1,7 +1,7 @@
 import {styled} from '@mui/material/styles';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem/MenuItem';
 import {IBoxSidebarLogo, StyledPropsSidebarContent, StyledPropsWidgetShop, StylePropsUserShop} from '../model/model';
@@ -22,13 +22,13 @@ export const UserShopContainer = styled(Box, {
   display: isMoreOne ? 'flex' : 'none',
   alignItems: 'center',
   border: '1px solid',
-  borderColor: (theme.palette.secondary as ZionColor)['600'],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)['600'],
   width: isMiniSidebar ? '0' : '250px',
   transition: '0.3s all ease-out',
   opacity: isMiniSidebar ? '0' : 1,
   cursor: 'pointer',
   ':hover': {
-    boxShadow: `0 0 1px 1px ${(theme.palette.secondary as ZionColor)['600']}`,
+    boxShadow: `0 0 1px 1px ${(theme.palette.secondary as ArzSepaarColor)['600']}`,
   },
 }));
 
@@ -42,13 +42,13 @@ export const SidebarContent = styled(Box, {
   borderRight: '1px solid',
   left: 0,
   top: 0,
-  borderColor: (theme.palette.secondary as ZionColor)[600],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)[600],
   position: 'fixed',
   height: '100vh',
   width: '100%',
   overflowY: 'auto',
   overflowX: 'hidden',
-  backgroundColor: (theme.palette.secondary as ZionColor)['300'],
+  backgroundColor: (theme.palette.secondary as ArzSepaarColor)['300'],
   transition: '0.5s all ease-in-out',
   zIndex: 99,
   '&::-webkit-scrollbar': {
@@ -72,7 +72,7 @@ export const WidgetIconContent = styled(Box, {
 })<StyledPropsWidgetShop>(({ theme, isShopWidget }) => ({
   display: 'flex',
   border: '1px solid',
-  borderColor: (theme.palette.secondary as ZionColor)[600],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)[600],
   borderRadius: '8px',
   backgroundColor: isShopWidget ? 'white' : '#454748',
 }));
@@ -82,8 +82,8 @@ export const ButtonLanguage = styled(Button)(({ theme }) => ({
   padding: 0,
   marginLeft: 18,
   border: '1px solid',
-  borderColor: (theme.palette.success as ZionColor)[600],
-  color: (theme.palette.success as ZionColor)[400],
+  borderColor: (theme.palette.success as ArzSepaarColor)[600],
+  color: (theme.palette.success as ArzSepaarColor)[400],
 }));
 
 export const LanguageItem = styled(MenuItem)(({ theme }) => ({
@@ -106,8 +106,10 @@ export const LogoSidebar = styled(Box, {
   shouldForwardProp: (prop) =>
     prop !== 'isTopScroll'
 })<IBoxSidebarLogo>(({theme, isTopScroll}) => ({
-  backgroundColor: (theme.palette.secondary as ZionColor)['300'],
+  backgroundColor: (theme.palette.secondary as ArzSepaarColor)['300'],
   zIndex: 99,
-  paddingTop: 0,
-  left: 18
+  display: 'flex',
+  justifyContent: 'flex-start',
+  paddingTop: 16,
+  paddingBottom: 8,
 }));

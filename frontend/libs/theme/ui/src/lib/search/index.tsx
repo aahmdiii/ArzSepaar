@@ -1,6 +1,6 @@
 import React, { useState, FC } from 'react';
 import InputAdornment from '@mui/material/InputAdornment';
-import SearchIcon from '@new-zion/assets/svg/search.svg';
+import SearchIcon from '@new-arzsepaar/assets/svg/search.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import { StyledContainer, StyledTextField } from './styled';
 import { ISearchProp } from './model';

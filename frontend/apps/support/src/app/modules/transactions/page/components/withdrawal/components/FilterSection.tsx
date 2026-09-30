@@ -2,8 +2,8 @@ import React, { FC } from 'react';
 import {
   DateSelect,
   FilterContainer,
-  ZionSelect,
-} from '@new-zion/theme-ui';
+  ArzSepaarSelect,
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { IFilterWithdrawal } from '../../../../core/model';
@@ -70,21 +70,21 @@ const FilterSection: FC<IFilterWithdrawal> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={statusWithdrawal}
             value={inputValues.status}
             callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={typeWithdrawal}
             value={inputValues.type}
             callback={(e) => HandleInputChange({ field: 'type', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={mock}
             value={inputValues.preliminary_transaction__shop__mock}
             callback={(e) => HandleInputChange({ field: 'preliminary_transaction__shop__mock', value: e, setInputValues, inputValues })}

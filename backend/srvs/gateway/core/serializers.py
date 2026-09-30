@@ -12,13 +12,13 @@ from rest_framework.fields import (
 from rest_framework.serializers import (
     ModelSerializer,
     Serializer,
+    RelatedField,
 )
 from typing_extensions import (
     Self,
 )
 
 from backend.srvs.gateway.core.models import (
-    Block,
     Coin,
     Conversion,
     Currency,
@@ -28,13 +28,14 @@ from backend.srvs.gateway.core.models import (
     Payment,
     Session,
     Transaction,
-    Withdrawal,
+    Withdrawal, TransactionRequest,
 )
 from backend.srvs.gateway.core.settings import (
     CRYPTO_MAX_DIGITS,
     CRYSTAL_RISK_DECIMAL,
     ROUND_DECIMAL,
 )
+
 
 # region basic serializers
 
@@ -243,18 +244,36 @@ class ConversionSerializer(BaseSerializer):
 
 
 class TransactionSerializer(BaseSerializer):
-    payment: UUIDField = UUIDField(source="transaction_request.payment.pk")
+    payment: UUIDField = UUIDField(
+        source="transaction_request.payment.pk",
+        allow_null=True,
+        required=False,
+    )
+    withdrawal: UUIDField = UUIDField(
+        source="transaction_request.withdrawal.pk",
+        allow_null=True,
+        required=False,
+    )
+    currency_symbol: CharField = CharField(write_only=True, allow_null=True, required=False)
+    network_name: CharField = CharField(write_only=True, allow_null=True, required=False)
+    currency: UUIDField = UUIDField(
+        allow_null=True,
+        required=False
+    )
 
     class Meta:
         model = Transaction
         fields = [
             *BaseSerializer.Meta.fields,
             "payment",
+            "withdrawal",
             "transaction_hash",
             "sender",
             "receiver",
             "amount",
             "currency",
+            "currency_symbol",
+            "network_name",
             "block_date",
             "type",
             "height",
@@ -262,9 +281,29 @@ class TransactionSerializer(BaseSerializer):
         ]
 
     def create(self: Self, validated_data):
-        validated_data["transaction_request"] = Payment.objects.get(
-            pk=validated_data["transaction_request"]["payment"]["pk"],
-        )
+        if "payment" in validated_data["transaction_request"] and validated_data["transaction_request"]["payment"] is not None and validated_data["transaction_request"]["payment"]["pk"] is not None:
+            validated_data["transaction_request"] = Payment.objects.get(
+                pk=validated_data["transaction_request"]["payment"]["pk"],
+            )
+        elif "withdrawal" in validated_data["transaction_request"] and validated_data["transaction_request"]["withdrawal"] is not None and validated_data["transaction_request"]["withdrawal"]["pk"] is not None:
+            validated_data["transaction_request"] = Withdrawal.objects.get(
+                pk=validated_data["transaction_request"]["withdrawal"]["pk"],
+            )
+
+        if "currency" not in validated_data or validated_data["currency"] is None:
+            currency_symbol = validated_data.pop("currency_symbol")
+            network_name = validated_data.pop("network_name")
+            validated_data["currency"] = Currency.objects.get(
+                coin__code=currency_symbol,
+                network__native_coin__code=network_name
+            )
+        else:
+            validated_data["currency"] = Currency.objects.get(
+                pk=validated_data["currency"],
+            )
+
+        if "currency_symbol" in validated_data:
+            _ = validated_data.pop("currency_symbol")
         return super().create(validated_data)
 
 
@@ -283,16 +322,6 @@ class WithdrawalSerializer(BaseSerializer):
             "note",
         ]
 
-
-class BlockSerializer(BaseSerializer):
-    class Meta:
-        model = Block
-        fields = [
-            *BaseSerializer.Meta.fields,
-            "date",
-            "height",
-            "network",
-        ]
 
 
 class UserUpdateKYCStateSerializer(Serializer):
@@ -402,6 +431,5 @@ class HookSerializer(BaseSerializer):
             "status",
             "payload",
         ]
-
 
 # endregion

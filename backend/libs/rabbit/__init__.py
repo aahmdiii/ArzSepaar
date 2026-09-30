@@ -40,39 +40,7 @@ class RabbitAdapter:
         self._queue = queue
 
     def declare(self: Self) -> None:
-        self._channel.exchange_declare(
-            exchange="dlx",
-            exchange_type="direct",
-            durable=True,
-        )
-
-        delay_queue = self._queue + "-delay"
-        delay_queue_args = {
-            "x-message-ttl": 5000,
-            "x-dead-letter-exchange": "amq.direct",
-            "x-dead-letter-routing-key": self._queue,
-        }
-        self._channel.queue_declare(
-            queue=delay_queue,
-            durable=True,
-            arguments=delay_queue_args,
-        )
-        self._channel.queue_bind(exchange="dlx", queue=delay_queue)
-
-        self._dl_queue = self._queue + "-dl"
-        self._channel.queue_declare(queue=self._dl_queue, durable=True)
-        self._channel.queue_bind(exchange="dlx", queue=self._dl_queue)
-
-        queue_args = {
-            "x-dead-letter-exchange": "dlx",
-            "x-dead-letter-routing-key": delay_queue,
-        }
-        self._channel.queue_declare(
-            queue=self._queue,
-            durable=True,
-            arguments=queue_args,
-        )
-        self._channel.queue_bind(exchange="amq.direct", queue=self._queue)
+        self.channel.queue_declare(queue=self._queue, durable=True)
 
     def connect(self: Self) -> None:
         while True:
@@ -134,23 +102,50 @@ class RabbitAdapter:
                 log.error(
                     f"queue={method.routing_key} message={body_str} error={e}",
                 )
-                if not properties.headers or (
-                    properties.headers.get("x-death") is None
-                    or properties.headers.get("x-death")[0].get("count") < 5
-                ):
-                    log.info("Message sent to delay queue")
-                    channel.basic_reject(method.delivery_tag, requeue=False)
-                else:
-                    log.info("Message sent to dead queue")
+                retry_count = 0
+                if properties.headers:
+                    retry_count = properties.headers.get("retry_count", 0)
+                max_retries = 3
+                retry_delays = [5, 15, 30]
+
+                if retry_count < max_retries:
+                    retry_count += 1
+                    delay = retry_delays[
+                        min(
+                            retry_count - 1,
+                            len(retry_delays) - 1,
+                        )
+                    ]
+
+                    log.info(
+                        f"Retrying message in {delay} seconds (retry count: {retry_count})...",
+                    )
+
+                    updated_headers = (
+                        properties.headers.copy() if properties.headers else {}
+                    )
+                    updated_headers["retry_count"] = retry_count
+
+                    channel.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
+
+                    sleep(delay)
+
                     channel.basic_publish(
-                        exchange="dlx",
-                        routing_key=self._dl_queue,
-                        body=body,
+                        exchange="",
+                        routing_key=method.routing_key,
                         properties=pika.BasicProperties(
                             delivery_mode=pika.spec.PERSISTENT_DELIVERY_MODE,
+                            headers=updated_headers,
                         ),
+                        body=body,
                     )
-                    channel.basic_ack(delivery_tag=method.delivery_tag)
+
+                else:
+                    log.info("Max retries reached. Message discarded.")
+                    channel.basic_nack(
+                        delivery_tag=method.delivery_tag,
+                        requeue=False,
+                    )
 
         while True:
             try:

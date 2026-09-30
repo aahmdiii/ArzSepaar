@@ -1,7 +1,20 @@
-FROM python:3.11-slim-bullseye
+FROM python:3.13.3-alpine
 
-COPY backend.srvs.binance_api/run.pex /bin
+RUN apk add uv build-base gmp-dev python3-dev musl-dev linux-headers
 
-EXPOSE 80
 
-ENTRYPOINT ["/bin/run.pex"]
+COPY pyproject.toml /
+COPY uv.lock /
+ENV UV_PROJECT_ENVIRONMENT="/usr/local"
+RUN uv sync --locked --all-extras
+
+
+
+COPY backend/srvs/binance_api /backend/srvs/binance_api
+COPY backend/libs /backend/libs
+COPY backend/types /backend/types
+
+
+ENV PYTHONPATH="/"
+
+CMD [ "python","/backend/srvs/binance_api/__main__.py"]

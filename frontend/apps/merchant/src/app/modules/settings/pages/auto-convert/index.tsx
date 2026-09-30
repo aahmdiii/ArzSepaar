@@ -161,7 +161,7 @@ const AutoConvert: FC = () => {
       <ModalConvert
         isOpen={openModal}
         setIsOpen={setOpenModal}
-        zionSelectOptions={autoConvertCurrency}
+        arzsepaarSelectOptions={autoConvertCurrency}
         listCurrency={currenciesListOriginal}
         callbackSelectBox={(event) => updateAutoConvertCurrency(event)}
         changeAutoConvertStatus={(event, currencyTargetItem) =>

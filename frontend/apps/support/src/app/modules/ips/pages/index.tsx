@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import FilterSection from '../core/component/FilterSection';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import TableSection from '../core/component/TableSection';
 import { IListIPs } from '../core/model';
 import { useMutation } from '@tanstack/react-query';
@@ -9,7 +9,7 @@ import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import { ipsApi } from '../core/service';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 const Ips = () => {
   const [ipsData, setIpsData] = useState<IListIPs[] | undefined>();
   const [pageCount, setPageCount] = useState<number>();
@@ -88,7 +88,7 @@ const Ips = () => {
 
   return (
     <Box>
-      <ZionBaseCard title="IPs">
+      <ArzSepaarBaseCard title="IPs">
         <FilterSection
           setInputValues={setInputValues}
           inputValues={inputValues}
@@ -110,13 +110,13 @@ const Ips = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               No data here yet
             </Typography>
           </Box>
         )}
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination

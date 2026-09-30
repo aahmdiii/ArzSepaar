@@ -4,7 +4,7 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
-import { currencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-arzsepaar/theme-ui';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import React, { FC } from 'react';

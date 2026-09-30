@@ -40,7 +40,6 @@ class PaymentFilter(TypedDict, total=False):
     expired_at__isnull: str
     received_amount: int
 
-
 class GatewayClient:
     _currencies = {}
     _networks = {}
@@ -121,22 +120,6 @@ class GatewayClient:
             data=data,
         )
 
-    def _create_block(
-        self: Self,
-        block: Block,
-    ) -> dict:
-        network_name = block["network"]
-        network_id = self.networks[network_name]
-        block_date = str(datetime.fromtimestamp(block["time"], pytz.UTC))
-        data = {
-            "height": block["height"],
-            "date": block_date,
-            "network": network_id,
-        }
-        return self.rest.post(
-            url="blocks/",
-            data=data,
-        )
 
     def create_deposit(self: Self, transaction: HeightTransaction) -> dict:
         return self._create_transaction(
@@ -331,7 +314,6 @@ class GatewayClient:
     def update_transaction_kyt(self: Self, *, tx_id: str, details: dict) -> None:
         self.rest.post(url=f"transactions/{tx_id}/update-kyt/", data=details)
 
-
 class AsyncGatewayClient:
     def __init__(self: Self, rabbit_url: str, queue: str) -> None:
         self.rabbit = RabbitAdapter(
@@ -339,57 +321,6 @@ class AsyncGatewayClient:
             queue=queue,
         )
 
-    def create_deposit(
-        self: Self,
-        transaction: HeightTransaction,
-    ) -> None:
-        self.rabbit.publish(
-            {
-                "function": "create_deposit",
-                "payload": transaction,
-            },
-        )
-
-    def create_collect_and_reclaim(
-        self: Self,
-        transaction: TimedTransaction,
-    ) -> None:
-        self.rabbit.publish(
-            {
-                "function": "create_collect_and_reclaim",
-                "payload": transaction,
-            },
-        )
-
-    def create_delegate_and_collect(
-        self: Self,
-        transaction: TimedTransaction,
-    ) -> None:
-        self.rabbit.publish(
-            {
-                "function": "create_delegate_and_collect",
-                "payload": transaction,
-            },
-        )
-
-    def create_reclaim(self: Self, transaction: TimedTransaction) -> None:
-        self.rabbit.publish(
-            {
-                "function": "create_reclaim",
-                "payload": transaction,
-            },
-        )
-
-    def create_collect_and_convert_and_reclaim(
-        self: Self,
-        transaction: dict,
-    ) -> None:
-        self.rabbit.publish(
-            {
-                "function": "create_collect_and_convert_and_reclaim",
-                "payload": transaction,
-            },
-        )
 
     def create_conversion_transfer_and_convert(
         self: Self,
@@ -399,14 +330,6 @@ class AsyncGatewayClient:
             {
                 "function": "create_conversion_transfer_and_convert",
                 "payload": transaction,
-            },
-        )
-
-    def create_block(self: Self, block: [Block]) -> None:
-        self.rabbit.publish(
-            {
-                "function": "create_block",
-                "payload": block,
             },
         )
 
@@ -425,33 +348,6 @@ class AsyncGatewayClient:
         self.rabbit.publish(
             {
                 "function": "bank_deposit_verify_withdraw",
-                "payload": details,
-            },
-        )
-
-    def update_withdrawal_tx_hash(
-        self: Self,
-        details: WithdrawalTxHash,
-    ) -> None:
-        self.rabbit.publish(
-            {
-                "function": "update_withdrawal_tx_hash",
-                "payload": details,
-            },
-        )
-
-    def mark_withdrawal_failed(self: Self, details: dict) -> None:
-        self.rabbit.publish(
-            {
-                "function": "mark_withdrawal_failed",
-                "payload": details,
-            },
-        )
-
-    def mark_withdrawal_pending(self: Self, details: dict) -> None:
-        self.rabbit.publish(
-            {
-                "function": "mark_withdrawal_pending",
                 "payload": details,
             },
         )

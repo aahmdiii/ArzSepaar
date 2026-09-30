@@ -1,4 +1,4 @@
-import { TableList } from '@new-zion/theme-ui';
+import { TableList } from '@new-arzsepaar/theme-ui';
 import {
   headerPayoutWallet,
   ITablePayoutWallets,
@@ -10,7 +10,7 @@ import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security
 import React, { FC } from 'react';
 import TrashCan from '/assets/trashcan.svg';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 import { getFormattedCurrencyLabel } from 'libs/utils';
@@ -32,7 +32,7 @@ const TablePayoutWallets: FC<ITablePayoutWallets> = ({
             <Box textAlign="left" padding="0 0 20px 20px">
               <Typography
                 variant="xMedium"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+                color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
               >
                 {t('global.NoDataYet')}
               </Typography>

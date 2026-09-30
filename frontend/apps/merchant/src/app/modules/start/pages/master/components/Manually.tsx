@@ -1,13 +1,13 @@
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 
 const Manually = () => {
   return (
-    <ZionBaseCard
-      title="Or integrate Zion manually"
-      description="Use our documentation to integrate Zion into your website"
+    <ArzSepaarBaseCard
+      title="Or integrate ArzSepaar manually"
+      description="Use our documentation to integrate ArzSepaar into your website"
     >
       <Box
         display={'flex'}
@@ -27,7 +27,7 @@ const Manually = () => {
           </a>
         </Box>
       </Box>
-    </ZionBaseCard>
+    </ArzSepaarBaseCard>
   );
 };
 

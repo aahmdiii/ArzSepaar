@@ -1,12 +1,12 @@
 import type { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import ZionModal from './index';
+import ArzSepaarModal from './index';
 import Box from '@mui/material/Box';
-import ZionSwitch from '../switch';
+import ArzSepaarSwitch from '../switch';
 
 let isOpen = true;
-const meta: Meta<typeof ZionModal> = {
-  component: ZionModal,
+const meta: Meta<typeof ArzSepaarModal> = {
+  component: ArzSepaarModal,
   parameters: {
     layout: 'centered',
   },
@@ -27,8 +27,8 @@ const meta: Meta<typeof ZionModal> = {
 };
 
 export default meta;
-const Template: StoryFn<typeof ZionModal> = (args) => (
-  <ZionModal {...args}>{args.children}</ZionModal>
+const Template: StoryFn<typeof ArzSepaarModal> = (args) => (
+  <ArzSepaarModal {...args}>{args.children}</ArzSepaarModal>
 );
 
 export const Playground = Template.bind({});
@@ -42,7 +42,7 @@ Playground.args = {
   maxWidth: '390px',
   children: (
     <Box>
-      <ZionSwitch
+      <ArzSepaarSwitch
         label="label"
         callback={(e) => console.log(e)}
         isChecked

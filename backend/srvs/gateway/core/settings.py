@@ -42,7 +42,7 @@ LIVE_COIN_WATCH_API_KEY = settings.API.get("LIVE_COIN_WATCH_API_KEY")
 ADDRESS_API_URL = settings.API.get("ADDRESS_API_URL")
 CHECKOUT_SUBSCRIPTION_URL = settings.API.get(
     "CHECKOUT_SUBSCRIPTION_URL",
-    "https://checkout.zion.ae/subscriptions/",
+    "https://checkout.arzsepaar.ae/subscriptions/",
 )
 REGEX_VALIDATOR_STRING = settings.API.get("REGEX_VALIDATOR_STRING")
 SHOP_NAME_REGEX_VALIDATOR_STRING = settings.API.get("SHOP_NAME_REGEX_VALIDATOR_STRING")

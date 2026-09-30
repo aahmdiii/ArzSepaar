@@ -1,8 +1,8 @@
-import { Back, ZionBaseCard, Separator } from '@new-zion/theme-ui';
+import { Back, ArzSepaarBaseCard, Separator } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useMutation } from '@tanstack/react-query';
 import { transactionApi } from '@support/app/modules/blockchain-transactions/core/service';
 import { useEffect, useState, FC } from 'react';
@@ -82,7 +82,7 @@ const Details: FC = () => {
     <Box>
       <Back link={-1} />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard title="Details">
+      <ArzSepaarBaseCard title="Details">
         <Box padding="20px">
           {listDetails.map((key) => {
             return (
@@ -92,7 +92,7 @@ const Details: FC = () => {
             );
           })}
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

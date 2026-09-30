@@ -1,6 +1,6 @@
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { TableList } from '@new-zion/theme-ui';
+import { TableList } from '@new-arzsepaar/theme-ui';
 import React, { FC, useCallback } from 'react';
 import { headerTableToken } from '@merchant/app/modules/settings/pages/general/core/constant';
 import SkeletonTokenTable from '@merchant/app/modules/settings/pages/general/core/components/SkeletonTokenTable';

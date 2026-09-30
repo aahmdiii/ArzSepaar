@@ -1,0 +1,276 @@
+<mxfile host="app.diagrams.net" agent="arzsepaar" version="22.1.0">
+  <diagram id="arzsepaar-architecture" name="معماری ارزسپار">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="معماری ارزسپار — بلوک سرویس‌ها و ارتباط بین آن‌ها" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Tahoma;fontSize=18;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="700" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="یک کدبیس Django با چند نقش API. سرویس بلاکچین با Go. اسکن و برداشت با Temporal." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Tahoma;fontSize=12;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="760" y="16" width="720" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="h1" value="کاربران" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="52" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="رابط کاربری" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="52" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" value="درگاه Django" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="52" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="h4" value="داده و صف" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="52" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="h5" value="سرویس جانبی" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="52" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="h6" value="بلاکچین" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="52" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="h7" value="بیرون سامانه" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="52" width="230" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="u_payer" value="پرداخت‌کننده" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="u_shop" value="صاحب فروشگاه&#xa;و کارکنان" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="u_support" value="پشتیبان پلتفرم" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="210" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_checkout" value="صفحه پرداخت&#xa;checkout" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="290" y="86" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_embeds" value="ویجت کمک مالی&#xa;embeds" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="290" y="160" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_merchant" value="پنل مرچنت&#xa;merchant" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="290" y="252" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_support" value="پنل پشتیبان&#xa;support" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="290" y="398" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gw_public" value="API عمومی&#xa;gateway-public" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="540" y="90" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_merchant" value="API مرچنت&#xa;gateway-merchant" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="540" y="252" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_support" value="API پشتیبان&#xa;gateway-support" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="540" y="398" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_auth" value="احراز هویت&#xa;gateway-auth" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="540" y="478" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_private" value="API خصوصی&#xa;gateway-private" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="540" y="544" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_note" value="ادمین و Swagger هم از همین کد هستند" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontFamily=Tahoma;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="540" y="596" width="210" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db" value="PostgreSQL درگاه&#xa;پرداخت، دفترکل، فروشگاه" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="86" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="Redis&#xa;نشست و کش" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="168" width="210" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="rabbit" value="RabbitMQ&#xa;صف اثرهای جانبی" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=13;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="790" y="248" width="210" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hooker" value="Hooker&#xa;وب‌هوک با امضای HMAC" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="80" width="220" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="crystal" value="Crystal&#xa;api و requestor" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="150" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="htx" value="HTX&#xa;api و requestor" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="216" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="changelly" value="Changelly API&#xa;خرید با پول رایج" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="282" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="callback" value="Callback API&#xa;وب‌هوک ورودی" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="348" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="address" value="اعتبارسنجی آدرس&#xa;و ربات تلگرام" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="414" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="gwreq" value="Gateway requestor&#xa;مصرف صف درگاه" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="480" width="220" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="temporal" value="Temporal&#xa;زمان‌بند اسکن و برداشت" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="80" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="eth" value="اتریوم و BSC&#xa;eth-api ، bnb-api ، eth-db" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="164" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="trx" value="ترون&#xa;trx-api و trx-db" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="248" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ton" value="TON&#xa;ton-api و ton-db" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="322" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="workers" value="Worker هر شبکه&#xa;به‌علاوه worker عمومی" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="396" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rpc" value="نود RPC&#xa;ETH ، BNB ، TRON ، TON" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="90" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="price" value="CoinMarketCap&#xa;و LiveCoinWatch" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="180" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="exchanges" value="صرافی HTX&#xa;و Changelly" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="258" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="risk" value="Crystal Intelligence&#xa;و Sumsub" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="336" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="shop_hook" value="آدرس وب‌هوک&#xa;فروشگاه" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="414" width="230" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="notify" value="تلگرام و پیامک" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fontFamily=Tahoma;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="488" width="230" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="u_payer" target="fe_checkout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontFamily=Tahoma;fontSize=11;" edge="1" parent="1" source="u_payer" target="fe_embeds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="u_shop" target="fe_merchant">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="u_support" target="fe_support">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#82b366;" edge="1" parent="1" source="fe_checkout" target="gw_public">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#82b366;" edge="1" parent="1" source="fe_embeds" target="gw_public">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#82b366;" edge="1" parent="1" source="fe_merchant" target="gw_merchant">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#82b366;" edge="1" parent="1" source="fe_support" target="gw_support">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e9" value="دفترکل" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gw_public" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="نشست" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gw_auth" target="redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="صف" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gw_merchant" target="rabbit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;" edge="1" parent="1" source="rabbit" target="hooker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;" edge="1" parent="1" source="rabbit" target="crystal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;" edge="1" parent="1" source="rabbit" target="htx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;" edge="1" parent="1" source="rabbit" target="gwreq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gw_merchant" target="changelly">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="360" />
+              <mxPoint x="1010" y="360" />
+              <mxPoint x="1010" y="308" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;" edge="1" parent="1" source="gw_merchant" target="address">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e18" value="کیف‌پول و تراکنش" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gw_public" target="eth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="70" />
+              <mxPoint x="1415" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="اسکن و ارسال" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="temporal" target="workers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="workers" target="eth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="workers" target="trx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="workers" target="ton">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="نتیجه پرداخت" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="workers" target="gw_private">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="569" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="خواندن بلاک و ارسال" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="eth" target="rpc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;" edge="1" parent="1" source="trx" target="rpc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;" edge="1" parent="1" source="ton" target="rpc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e27" value="قیمت" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gw_support" target="price">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="640" />
+              <mxPoint x="1685" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;" edge="1" parent="1" source="htx" target="exchanges">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;" edge="1" parent="1" source="changelly" target="exchanges">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="امتیاز ریسک" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="crystal" target="risk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="وب‌هوک ورودی" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=block;startFill=1;endArrow=none;strokeColor=#666666;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="callback" target="risk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="HMAC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;fontFamily=Tahoma;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="hooker" target="shop_hook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#666666;" edge="1" parent="1" source="gwreq" target="notify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend" value="زرد: کاربر    آبی: رابط React پشت nginx    سبز: درگاه    بنفش: داده    نارنجی: سرویس جانبی    قرمز: بلاکچین و Temporal    خاکستری: سامانه بیرونی. فلش خط‌چین یعنی worker همان API زنجیره را صدا می‌زند. BSC پایگاه جدا ندارد و از eth-db استفاده می‌کند." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#cccccc;align=right;fontFamily=Tahoma;fontSize=11;fontColor=#333333;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="1760" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

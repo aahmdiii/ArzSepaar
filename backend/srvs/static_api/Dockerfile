@@ -1,7 +1,5 @@
-FROM python:3.11-slim-bullseye as BUILD
-
-# copy codes
-COPY backend.srvs.gateway/manage.pex /bin
+ARG CI_IMAGE_TAG_LATEST=latest
+FROM registry.digitalocean.com/arzsepaar-registry/gateway:$CI_IMAGE_TAG_LATEST as BUILD
 
 ENV DEBUG=false
 ENV DISABLE_CSRF=true
@@ -25,17 +23,15 @@ ENV EMAIL_PORT=123
 ENV LIVE_COIN_WATCH_API_KEY=xxx
 ENV LIVE_COIN_WATCH_API_URL=xxx
 ENV CHECKOUT_SUBSCRIPTION_URL=xxx
-ENV FACEBOOK_PIXEL_ID=xxx
-ENV GOOGLE_ANALYTICS_GTAG_PROPERTY_ID=xxx
-ENV TELEGRAM_BOT_URL=xxx
+ENV TELEGRAM_BOT_URL=xxxed006006ae78755c9dfbbda2b655b1c359ebead9148982170e47ce03fbba91c70c
 
 # extract static files
-RUN /bin/manage.pex collectstatic --noinput
+RUN /backend/srvs/gateway/manage.py collectstatic --noinput
 
-FROM nginx:1.25-bookworm
+FROM nginx:1.30.6-trixie@sha256:a7675fcee220f59b4a99f7098c06a0d5d999c2c0ee37c0211efb780536e5cb20 AS runtime
 
 # remove default nginx index page
-RUN rm -rf /usr/share/nginx/html/*
+RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
 # compy config file
 COPY backend/srvs/static_api/nginx.conf /etc/nginx/nginx.conf
@@ -45,4 +41,5 @@ COPY backend/srvs/static_api/404.html /usr/share/nginx/html/
 COPY backend/srvs/static_api/50x.html /usr/share/nginx/html/
 
 # copy Django static files
+FROM runtime AS production
 COPY --from=BUILD /build /usr/share/nginx/html

@@ -1,4 +1,4 @@
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import {ArzSepaarBaseCard} from '@new-arzsepaar/theme-ui';
 import TableCommission from './TableCommission';
 import {FC} from 'react';
 import {ICurrenciesData} from '../../../core/model';
@@ -8,9 +8,9 @@ type CurrenciesList = {
 }
 const Currencies: FC<CurrenciesList> = ({dataCurrencies}) => {
   return (
-    <ZionBaseCard title="Currencies" titleSize="largeBold">
+    <ArzSepaarBaseCard title="Currencies" titleSize="largeBold">
       <TableCommission list={dataCurrencies}/>
-    </ZionBaseCard>
+    </ArzSepaarBaseCard>
   );
 }
 

@@ -5,9 +5,9 @@ import Button from '@mui/material/Button';
 import {
   colors,
   MainContainer,
-  ZionCheckbox,
-  ZionSwitch,
-} from '@new-zion/theme-ui';
+  ArzSepaarCheckbox,
+  ArzSepaarSwitch,
+} from '@new-arzsepaar/theme-ui';
 import { useTranslation } from 'react-i18next';
 
 export interface ICardShops {
@@ -68,13 +68,13 @@ const CardShops: FC<ICardShops> = ({
           </Button>
         </Box>
         <Box display="flex" gap={2} alignItems="center">
-          <ZionCheckbox
+          <ArzSepaarCheckbox
             variant="filled"
             callback={defaultCallback}
             label={t('account.shops.default')}
             isChecked={isCheckedDefault}
           />
-          <ZionSwitch
+          <ArzSepaarSwitch
             label={t('global.active')}
             callback={activeCallback}
             isChecked={isCheckedActive}

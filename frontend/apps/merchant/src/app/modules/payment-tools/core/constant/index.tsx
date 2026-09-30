@@ -1,6 +1,6 @@
 import { IHeaderCell } from '@merchant/core/models/TableModel';
-import BtcIcon from '@new-zion/assets/svg/btc.svg';
-import EthIcon from '@new-zion/assets/svg/eth.svg';
+import BtcIcon from '@new-arzsepaar/assets/svg/btc.svg';
+import EthIcon from '@new-arzsepaar/assets/svg/eth.svg';
 import React, { ReactNode } from 'react';
 import { ITitles } from '@merchant/app/modules/payment-tools/core/model';
 import { IColorStatus } from '@merchant/app/modules/transactions/core/model';

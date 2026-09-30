@@ -1,0 +1,6 @@
+tasks:
+  clean:
+    command: 'rm -rf dist || true'
+    options:
+      cache: false
+

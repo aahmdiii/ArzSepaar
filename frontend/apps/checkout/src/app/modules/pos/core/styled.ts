@@ -1,8 +1,8 @@
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import { colors } from '@new-zion/theme-ui';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
+import { colors } from '@new-arzsepaar/theme-ui';
 import SvgIcon from '@mui/material/SvgIcon';
 
 export const KeyboardBtnGroup = styled(Box)(({ theme }) => ({
@@ -57,6 +57,6 @@ export const PoseHeader = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  border: `1px solid ${(theme.palette.secondary as ZionColor)['800']}`,
-  backgroundColor: (theme.palette.secondary as ZionColor)['300'],
+  border: `1px solid ${(theme.palette.secondary as ArzSepaarColor)['800']}`,
+  backgroundColor: (theme.palette.secondary as ArzSepaarColor)['300'],
 }));

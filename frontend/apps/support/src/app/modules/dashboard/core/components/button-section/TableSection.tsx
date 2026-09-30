@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { TableRowsLoader, TableList } from '@new-arzsepaar/theme-ui';
 import moment from 'moment';
 import Box from '@mui/material/Box';
 import { IListShop } from '@support/app/modules/dashboard/core/model';

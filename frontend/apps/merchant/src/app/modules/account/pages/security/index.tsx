@@ -9,7 +9,7 @@ import PayoutWallets from '@merchant/app/modules/account/pages/security/core/com
 import ModalNewWallet from '@merchant/app/modules/account/pages/security/core/components/ModalNewWallet';
 import TwoFactorAuthentication from '@merchant/app/modules/account/pages/security/core/components/TwoFactorAuthentication';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { OTP } from '@new-zion/theme-ui';
+import { OTP } from '@new-arzsepaar/theme-ui';
 import { toast } from 'react-toastify';
 import { IOptionSelect } from '@merchant/app/modules/settings/core/model';
 import { ICurrenciesItem } from '@merchant/core/models';

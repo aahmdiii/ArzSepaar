@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { requestApi } from '../../../../core/service';
 import moment from 'moment/moment';
 import Box from '@mui/material/Box';
-import {Back, Separator, ZionBaseCard, ZionModal} from '@new-zion/theme-ui';
+import {Back, Separator, ArzSepaarBaseCard, ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
@@ -103,7 +103,7 @@ const DetailsWithdrawal = () => {
     shop: 'Shop id',
     address: 'Address',
     transaction_hash: 'Transaction hash',
-    commission: 'Zion commission',
+    commission: 'ArzSepaar commission',
     type: 'Type',
     status: 'Status',
     created_at: 'Created at',
@@ -162,7 +162,7 @@ const DetailsWithdrawal = () => {
   return (
     <Box>
       <Back link={-1} />
-      <ZionBaseCard title="Withdrawals" titleSize="largeBold">
+      <ArzSepaarBaseCard title="Withdrawals" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (
@@ -199,8 +199,8 @@ const DetailsWithdrawal = () => {
             </Button>
           </Box>
         </Box>
-      </ZionBaseCard>
-      <ZionModal
+      </ArzSepaarBaseCard>
+      <ArzSepaarModal
         setIsOpen={setIsOpen}
         isOpen={isOpen}
         title="Approve withdrawal"
@@ -226,7 +226,7 @@ const DetailsWithdrawal = () => {
             Submit
           </Button>
         </Box>
-      </ZionModal>
+      </ArzSepaarModal>
     </Box>
   );
 };

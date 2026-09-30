@@ -2,8 +2,8 @@ import React, { FC, useEffect, useState } from 'react';
 import {
   DateSelect,
   FilterContainer,
-  ZionSelect
-} from '@new-zion/theme-ui';
+  ArzSepaarSelect
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { type } from '../../core/constant';
@@ -68,7 +68,7 @@ const FilterSection: FC<IFilter> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={type}
             value={inputValues.type}
             callback={(e) => HandleInputChange({ field: 'type', value: e, setInputValues, inputValues })}
@@ -111,7 +111,7 @@ const FilterSection: FC<IFilter> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={mock}
             value={inputValues.transaction_request__preliminary_transaction__shop__mock}
             callback={(e) => HandleInputChange({
@@ -123,7 +123,7 @@ const FilterSection: FC<IFilter> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={currencyList}
             value={inputValues.currency__name}
             callback={(e) => HandleInputChange({

@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { ZionBaseCard, ZionSelect } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TableCommission from '@merchant/app/modules/settings/pages/payments/core/components/TableCommission';
@@ -12,9 +12,9 @@ import { toast } from 'react-toastify';
 import Skeleton from '@mui/material/Skeleton';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import SvgIcon from '@mui/material/SvgIcon';
-import Question from '@new-zion/assets/svg/question.svg';
+import Question from '@new-arzsepaar/assets/svg/question.svg';
 import Tooltip from '@mui/material/Tooltip';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { IProfile } from '@merchant/core/models/dto';
 
 export const SelectBoxCard: FC<ISelectBoxCard> = ({
@@ -36,7 +36,7 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
         {/*  title={ */}
         {/*    <Typography */}
         {/*      variant="xxSmallMedium" */}
-        {/*      color={(theme) => (theme.palette.tertiary as ZionColor)['main']} */}
+        {/*      color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['main']} */}
         {/*    > */}
         {/*      {tooltipText} */}
         {/*    </Typography> */}
@@ -52,7 +52,7 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
         {isLoading ? (
           <Skeleton height="45px" />
         ) : (
-          <ZionSelect
+          <ArzSepaarSelect
             options={optionsSelect}
             value={value}
             callback={callback}
@@ -62,7 +62,7 @@ export const SelectBoxCard: FC<ISelectBoxCard> = ({
       </Box>
       <Typography
         variant="xxSmallMedium"
-        color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+        color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
       >
         {description}
       </Typography>
@@ -206,7 +206,7 @@ const Payments: FC = () => {
 
   return (
     <>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title={t('settings.payments.title')}
         description={t('settings.payments.description')}
         moreDescription={t('settings.payments.moreDescription')}
@@ -235,7 +235,7 @@ const Payments: FC = () => {
             />
           </Box>
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       <Box mb={3} mt={2}>
         <TableCommission
           currenciesList={currenciesList}

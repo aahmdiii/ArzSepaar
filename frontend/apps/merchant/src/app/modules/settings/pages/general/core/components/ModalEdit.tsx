@@ -1,5 +1,5 @@
 import React, {FC} from 'react';
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
@@ -29,7 +29,7 @@ const ModalEdit:FC<IModalEditName> = ({
 }) => {
   const {t} = useTranslation();
   return (
-    <ZionModal
+    <ArzSepaarModal
       setIsOpen={setIsOpenModalEdit}
       isOpen={isOpenModalEdit}
       title={title}
@@ -49,7 +49,7 @@ const ModalEdit:FC<IModalEditName> = ({
           </Button>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   )
 }
 

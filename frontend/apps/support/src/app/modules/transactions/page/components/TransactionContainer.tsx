@@ -6,7 +6,7 @@ import TabHeader from '../../core/component/TabHeader';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import StyledContainer from '../../core/styled/top-main-container';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const TransactionContainer = () => {
   const location = useLocation();
@@ -29,7 +29,7 @@ const TransactionContainer = () => {
           <Typography
             variant="xLarge"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
           >
             Transactions

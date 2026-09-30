@@ -2,16 +2,16 @@ import { IListTabsItem } from '@merchant/core/models';
 import { IHeaderCell } from '@merchant/core/models/TableModel';
 import Box from '@mui/material/Box';
 import Ball from '../../../../../../public/assets/ball.svg';
-import Coin from '@new-zion/assets/png/coin.png';
-import BlackRightTop from '@new-zion/assets/svg/black_top_right.svg?url';
-import WalletB from '@new-zion/assets/png/walletB.png';
-import leftMask from '@new-zion/assets/png/left_mask.png';
-import middleMask from '@new-zion/assets/png/middle_mask.png';
-import RightMask from '@new-zion/assets/svg/right-mask.svg';
+import Coin from '@new-arzsepaar/assets/png/coin.png';
+import BlackRightTop from '@new-arzsepaar/assets/svg/black_top_right.svg?url';
+import WalletB from '@new-arzsepaar/assets/png/walletB.png';
+import leftMask from '@new-arzsepaar/assets/png/left_mask.png';
+import middleMask from '@new-arzsepaar/assets/png/middle_mask.png';
+import RightMask from '@new-arzsepaar/assets/svg/right-mask.svg';
 
 export const maskCard = [
   {
-    title: 'affiliate.start.zionHero',
+    title: 'affiliate.start.arzsepaarHero',
     description: 'affiliate.start.earnWithEveryTransaction',
     big: (
       <Box

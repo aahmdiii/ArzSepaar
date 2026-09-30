@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: binance-api
+  description: 'The binance api'

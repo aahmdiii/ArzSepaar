@@ -29,7 +29,7 @@ class ProstorAdapter:
         params = {
             "phone": to,
             "text": body,
-            "sender": "ZionPayment",
+            "sender": "ArzSepaar",
         }
         try:
             self.rest.get(url="messages/v2/send/", params=params)

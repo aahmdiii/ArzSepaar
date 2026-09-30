@@ -1,13 +1,13 @@
 import React, { FC, useState } from 'react';
 import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
-import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
+import ArrowLeft from '@new-arzsepaar/assets/svg/arrow-left.svg';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import { WarningContainer, ZionBaseCard } from '@new-zion/theme-ui';
+import { WarningContainer, ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import readXlsxFile from 'read-excel-file';
 import TextField from '@mui/material/TextField';
@@ -98,7 +98,7 @@ const NewMassPayouts: FC = () => {
       </Box>
       <Divider />
       <Box mt={2}>
-        <ZionBaseCard
+        <ArzSepaarBaseCard
           title="massWithdrawal.newMass"
           description="massWithdrawal.newMassDescribe"
           moreDescription={t('massWithdrawal.newMassMoreDescription')}
@@ -160,7 +160,7 @@ const NewMassPayouts: FC = () => {
               </Button>
             </Box>
           </Box>
-        </ZionBaseCard>
+        </ArzSepaarBaseCard>
       </Box>
       <OTP
         sendOtp={(event) => createMassPayouts(event)}

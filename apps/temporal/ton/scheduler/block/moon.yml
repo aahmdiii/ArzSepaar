@@ -1,0 +1,42 @@
+type: 'application'
+language: 'go'
+
+project:
+  name: 'ton-temporal-scheduler'
+  description: 'The app that register our TON Temporal schedules'
+
+workspace:
+  inheritedTasks:
+    include:
+      - clean
+      - docker
+      - publish
+tasks:
+  generate:
+    command: |
+      go 
+      tool 
+      oapi-codegen
+      -package client
+      -generate models,client
+      -include-tags ton
+      -o backend/libs/pkg/gen/ton-api/client.go
+      ./api/ton.yml
+    options:
+      runFromWorkspaceRoot: true
+    inputs:
+      - '/api/ton.yml'
+    outputs:
+      - '/backend/libs/pkg/gen/ton-api'
+  build:
+    env:
+      CGO_ENABLED: '0'
+      GOOS: 'linux'
+      GOARCH: 'amd64'
+    command: 'go build -ldflags="-s" -ldflags="-w" -gcflags="-N" -gcflags="-l" -o bin/app cmd/main.go'
+    inputs:
+      - 'cmd/main.go'
+    outputs:
+      - 'bin/app'
+    deps:
+      - '~:generate'

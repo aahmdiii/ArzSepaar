@@ -1,4 +1,4 @@
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import TablePayoutWallets from '@merchant/app/modules/account/pages/security/core/components/TablePayoutWallets';
 import { FC } from 'react';
@@ -23,7 +23,7 @@ const PayoutWallets: FC<IPayoutWallets> = ({
   const {t} = useTranslation();
   return (
     <Box mb={2}>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title={t('account.security.withdrawWallets')}
         description={t('account.security.youCanAddWallets')}
         labelButton={t('account.security.addNewWallet')}
@@ -37,7 +37,7 @@ const PayoutWallets: FC<IPayoutWallets> = ({
           isLoading={isLoading}
           deleteAction={(id) => deleteAction(id)}
         />
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

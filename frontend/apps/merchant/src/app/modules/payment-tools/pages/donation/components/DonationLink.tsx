@@ -9,7 +9,7 @@ import RadioGroup from '@mui/material/RadioGroup';
 import { FormControlLabelPaymentTab } from '@merchant/app/modules/settings/pages/payments/core/style';
 import Radio from '@mui/material/Radio';
 import Button from '@mui/material/Button';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 
 export interface IDonationLink {
@@ -43,7 +43,7 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
         <Typography variant="largeBold">{t('donation.buttonName')}</Typography>
         <Typography
           variant="smallMedium"
-          color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+          color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
           sx={{ marginTop: '10px' }}
         >
           {t('donation.placeThisCode')}
@@ -99,7 +99,7 @@ const DonationLink: FC<IDonationLink> = ({ slug }) => {
         <Typography variant="largeBold">{t('donation.embedCode')}</Typography>
         <Typography
           variant="smallMedium"
-          color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+          color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
           sx={{ marginTop: '10px' }}
         >
           {t('donation.placeThisCode')}

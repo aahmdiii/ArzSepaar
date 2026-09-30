@@ -9,7 +9,7 @@ import StyledContainer from '../../../core/styled/bottom-components';
 import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const Conversion = () => {
   const [conversionsData, setConversionsData] = useState<
@@ -133,7 +133,7 @@ const Conversion = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               No data here yet
             </Typography>

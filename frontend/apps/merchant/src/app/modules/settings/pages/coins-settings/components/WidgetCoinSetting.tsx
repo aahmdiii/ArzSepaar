@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { MainContainer, ZionSwitch } from '@new-zion/theme-ui';
+import { MainContainer, ArzSepaarSwitch } from '@new-arzsepaar/theme-ui';
 import Divider from '@mui/material/Divider';
 import Skeleton from '@mui/material/Skeleton';
 import { ICurrencyCard, IWidgetCoinSetting } from '@merchant/app/modules/settings/core/model';
@@ -32,7 +32,7 @@ const WidgetCoinSetting:FC<IWidgetCoinSetting> = ({ title, currencyList, activeC
           <Typography variant="xLarge">
             { title }
           </Typography>
-          <ZionSwitch
+          <ArzSepaarSwitch
             label={activeCoinCategory ? 'On' : 'Off'}
             callback={(event) => setActiveCoinCategory(event)}
             isChecked={activeCoinCategory}

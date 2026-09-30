@@ -1,4 +1,4 @@
-import { ZionModal, ZionSelect } from '@new-zion/theme-ui';
+import { ArzSepaarModal, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -31,11 +31,11 @@ const ModalNewWallet: FC<IModalNewWallet> = ({
 }) => {
   const {t} = useTranslation();
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
       <Box>
         <Typography variant="xLarge">{t('account.security.addNewWallet')}</Typography>
         <Box my={2}>
-          <ZionSelect
+          <ArzSepaarSelect
             options={currencyList}
             value={currencyValue}
             callback={(event) => selectCallBack(event as string)}
@@ -55,7 +55,7 @@ const ModalNewWallet: FC<IModalNewWallet> = ({
           )
         }
       </Button>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

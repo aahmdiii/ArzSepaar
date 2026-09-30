@@ -1,6 +1,6 @@
 import {styled} from '@mui/material/styles';
 import Button from '@mui/material/Button';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 
 export const StyledModal = styled('div')(({ theme }) => ({
   position: 'absolute',

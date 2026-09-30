@@ -1,9 +1,9 @@
 import type { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import ZionCheckbox from './index';
+import ArzSepaarCheckbox from './index';
 
-const meta: Meta<typeof ZionCheckbox> = {
-  component: ZionCheckbox,
+const meta: Meta<typeof ArzSepaarCheckbox> = {
+  component: ArzSepaarCheckbox,
   parameters: {
     layout: 'centered',
   },
@@ -11,8 +11,8 @@ const meta: Meta<typeof ZionCheckbox> = {
 };
 
 export default meta;
-const Template: StoryFn<typeof ZionCheckbox> = (args) => (
-  <ZionCheckbox {...args} />
+const Template: StoryFn<typeof ArzSepaarCheckbox> = (args) => (
+  <ArzSepaarCheckbox {...args} />
 );
 
 export const Playground = Template.bind({});

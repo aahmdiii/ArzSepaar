@@ -1,9 +1,0 @@
-python_sources(
-    dependencies=[
-        "//:poetry#pytoniq-core",
-        "//:poetry#tonsdk",
-        "//:poetry#typing-extensions",
-        "backend/libs/networks/rest",
-        "backend/libs/networks/jsonrpc",
-    ],
-)

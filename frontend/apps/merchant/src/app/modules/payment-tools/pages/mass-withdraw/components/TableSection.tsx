@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { headerMassWithdrawalTableTable } from '../../../core/constant';
@@ -7,7 +7,7 @@ import { IMassWithdrawal } from '../../../core/model';
 import EyeIcon from '/assets/eye.svg';
 import Typography from '@mui/material/Typography';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
-import {Separator} from '@new-zion/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 type ListMassWithdrawal = {

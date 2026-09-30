@@ -9,7 +9,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
-import ArrowBottom from '@new-zion/assets/svg/arrow-bottom.svg';
+import ArrowBottom from '@new-arzsepaar/assets/svg/arrow-bottom.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 
 type optionType = {

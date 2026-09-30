@@ -1,150 +1,48 @@
-import { IInvoice, IShopCurrency } from '@checkout/core/models';
-import React, { useContext, useEffect, useState } from 'react';
-import { LoadingContext } from '@checkout/core/context/Loading';
-import { useMutation } from '@tanstack/react-query';
-import { useNavigate, useParams } from 'react-router-dom';
-import { initialInvoice, TYPE_CURRENCIES } from '@checkout/core/constant';
+import { useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import type { AxiosResponse } from 'axios';
 import { invoiceApi } from '@checkout/app/modules/invoice/core/service';
-import _ from 'lodash';
 
-type Props = {
-  setUrl: React.Dispatch<React.SetStateAction<string>>;
-  setCurrencies: React.Dispatch<React.SetStateAction<IShopCurrency[]>>;
-  invoice: IInvoice;
-  setInvoice: React.Dispatch<React.SetStateAction<IInvoice>>;
-  setLoadingGenerate: React.Dispatch<React.SetStateAction<boolean>>;
-};
-const useApiHook = ({
-  setUrl,
-  setCurrencies,
-  invoice,
-  setInvoice,
-  setLoadingGenerate,
-}: Props) => {
-  const { id } = useParams();
+type CreatePaymentResp = AxiosResponse<{ id?: string }> | undefined;
+
+/**
+ * POST invoices/:id/payments/ → navigate(/payment/:paymentId).
+ *
+ * The backend is NOT idempotent — a double click used to create two payments.
+ * Guarded twice: a synchronous ref check (immune to double clicks within one
+ * render) plus the `creating` state that disables the CTA and shows a spinner.
+ *
+ * The shared axios response interceptor swallows 4xx/5xx (it resolves with
+ * `undefined` instead of rejecting), so a failed POST surfaces here as an
+ * empty response — treated as an error: the button is re-enabled for a retry
+ * (the interceptor has already toasted the reason).
+ */
+export function useCreatePayment(invoiceId: string | undefined) {
   const navigate = useNavigate();
-  const [filteredCurrencies, setFilteredCurrencies] = useState<IShopCurrency[]>(
-    initialInvoice.shop_currencies
-  );
-  const { setLoading } = useContext(LoadingContext);
-  // ------------------------- methods --------------------------------
-  const { mutate: getInvoice } = useMutation(invoiceApi.getInvoicesById);
-  const { mutate: payment } = useMutation(invoiceApi.generatePayment);
+  const [creating, setCreating] = useState(false);
+  const inFlight = useRef(false);
 
-  const changeTab = (newValue: string) => {
-    let filterCurrencies = [];
-    setUrl(newValue);
-    switch (newValue) {
-      case TYPE_CURRENCIES.POPULAR:
-        filterCurrencies = invoice.shop_currencies.filter(
-          (item) => item.currency_popular === 'True'
-        );
-        break;
-      case TYPE_CURRENCIES.STABLE:
-        filterCurrencies = invoice.shop_currencies.filter(
-          (item) => item.currency_stable === 'True'
-        );
-        break;
-      default:
-        filterCurrencies = invoice.shop_currencies;
-        break;
+  const create = async (currency: string): Promise<void> => {
+    if (inFlight.current || !invoiceId || !currency) return;
+    inFlight.current = true;
+    setCreating(true);
+    try {
+      const resp = (await invoiceApi.generatePayment({
+        id: invoiceId,
+        data: { currency },
+      })) as CreatePaymentResp;
+      const paymentId = resp?.data?.id;
+      if (paymentId) {
+        // Keep the button locked while the router navigates away.
+        navigate(`/payment/${paymentId}`);
+        return;
+      }
+    } catch {
+      /* network / offline — interceptor already toasted */
     }
-    setCurrencies(filterCurrencies);
-    setFilteredCurrencies(filterCurrencies);
+    inFlight.current = false;
+    setCreating(false);
   };
 
-  const onChangeSearch = (value: string) => {
-    setCurrencies(() =>
-      filteredCurrencies.filter((item) =>
-        item.name.includes(value.toUpperCase())
-      )
-    );
-  };
-
-  const getInvoiceApi = () => {
-    if (id)
-      getInvoice(
-        { id },
-        {
-          onSuccess: ({ data }) => {
-            const invoiceData = _.pick(data, [
-              'id',
-              'amount',
-              'amount_value',
-              'currency',
-              'shop_name',
-              'shop_active',
-              'shop_currencies',
-              'network_name',
-              'network_token_standard',
-              'coin_code',
-              'coin_is_native',
-              'coin_name',
-              'payment_created_at',
-              'payment_id',
-            ]);
-            setLoading(false);
-            if (invoiceData.shop_active) {
-              invoiceData.shop_currencies = invoiceData.shop_currencies.filter(
-                (item: IShopCurrency) => item.active
-              );
-              setInvoice(invoiceData);
-              setCurrencies(invoiceData.shop_currencies);
-              setFilteredCurrencies(invoiceData.shop_currencies);
-
-              if (invoiceData.payment_created_at) {
-                navigate(`/payment/${invoiceData.payment_id}`);
-              }
-            } else {
-              navigate(
-                { pathname: '/error/503' },
-                {
-                  state: {
-                    messageError: 'Shop does not Exist',
-                    statusError: 503,
-                  },
-                }
-              );
-            }
-          },
-          onError: () => {
-            setLoading(false);
-            navigate({ pathname: '/error/404' });
-          },
-        }
-      );
-  };
-
-  const generatePayment = (currency: string) => {
-    const data = { currency: currency };
-    setLoadingGenerate(true);
-    if (id) {
-      payment(
-        { id, data },
-        {
-          onSuccess: ({ data }) => {
-            setLoadingGenerate(false);
-            navigate(`/payment/${data.id}`);
-          },
-          onError: () => {
-            setLoadingGenerate(false);
-          },
-        }
-      );
-    }
-  };
-
-  // ------------------------- useEffect --------------------------------
-  useEffect(() => {
-    setLoading(true);
-    getInvoiceApi();
-  }, [id]);
-
-  useEffect(() => {
-    changeTab(TYPE_CURRENCIES.POPULAR);
-  }, [invoice]);
-
-  return { changeTab, onChangeSearch, generatePayment };
-};
-
-export default useApiHook;
+  return { creating, create };
+}

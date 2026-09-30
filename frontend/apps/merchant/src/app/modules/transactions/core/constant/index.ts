@@ -4,9 +4,9 @@ import {
   IColorStatus,
   ITitlesOrderTransactionModal,
 } from '@merchant/app/modules/transactions/core/model';
-import successIcon from '@new-zion/assets/png/check-mark.png';
-import pendingIcon from '@new-zion/assets/png/pending-mark.png';
-import expiredIcon from '@new-zion/assets/png/uncheck-mark.png';
+import successIcon from '@new-arzsepaar/assets/png/check-mark.png';
+import pendingIcon from '@new-arzsepaar/assets/png/pending-mark.png';
+import expiredIcon from '@new-arzsepaar/assets/png/uncheck-mark.png';
 
 export const listTabsItemTransactions: IListTabsItem[] = [
   {

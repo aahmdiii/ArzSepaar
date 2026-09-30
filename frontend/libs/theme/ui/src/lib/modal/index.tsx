@@ -3,16 +3,16 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import {IModal} from './model';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import {StyledModal} from './styled';
-import CloseIcon from '@new-zion/assets/svg/close-menu.svg';
+import CloseIcon from '@new-arzsepaar/assets/svg/close-menu.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import IconButton from '@mui/material/IconButton';
 import Drawer from '@mui/material/Drawer';
 import {useTheme} from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
-const ZionModal: FC<IModal> = ({
+const ArzSepaarModal: FC<IModal> = ({
   setIsOpen,
   isOpen,
   title,
@@ -43,7 +43,7 @@ const ZionModal: FC<IModal> = ({
           width="100%"
         >
           <Typography
-            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             variant="xLarge"
           >
             {title}
@@ -61,7 +61,7 @@ const ZionModal: FC<IModal> = ({
         <Typography
           variant="smallMedium"
           color={(theme) =>
-            (theme.palette.primary as ZionColor)['contrastText']
+            (theme.palette.primary as ArzSepaarColor)['contrastText']
           }
           sx={{opacity: '0.6'}}
         >
@@ -103,5 +103,5 @@ const ZionModal: FC<IModal> = ({
   );
 };
 
-ZionModal.displayName = 'ZionModal';
-export default ZionModal;
+ArzSepaarModal.displayName = 'ArzSepaarModal';
+export default ArzSepaarModal;

@@ -4,7 +4,7 @@ import Link from '@mui/material/Link';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList, Separator } from '@new-zion/theme-ui';
+import { TableRowsLoader, TableList, Separator } from '@new-arzsepaar/theme-ui';
 import {
   headerTablePayment,
   headerTableMobilePayment,
@@ -15,7 +15,7 @@ import { colorStatus } from '@support/core/constant/color';
 import Typography from '@mui/material/Typography';
 import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
-import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import EyeIcon from '@new-arzsepaar/assets/svg/eye.svg';
 import { useNavigate } from 'react-router-dom';
 import { getFormattedCurrencyLabel } from 'libs/utils';
 

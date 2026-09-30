@@ -49,7 +49,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
 
     chat_id = update.effective_chat.id
-    text = f"This user id has been registered in Zion bot: [{user_id}]."
+    text = f"This user id has been registered in ArzSepaar bot: [{user_id}]."
     await update.message.reply_text(text)
 
     details = {

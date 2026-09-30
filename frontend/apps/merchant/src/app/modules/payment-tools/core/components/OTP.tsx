@@ -1,4 +1,4 @@
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import {FC, useState} from 'react';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
@@ -12,7 +12,7 @@ export interface ISendOtp {
 const OTP:FC<ISendOtp> = ({ sendOtp, isOpenModalOtp, setIsOpenModalOtp }) => {
   const [ otpCode, setOtpCode ] = useState('');
   return (
-    <ZionModal isOpen={isOpenModalOtp} setIsOpen={setIsOpenModalOtp} minWidth="400px">
+    <ArzSepaarModal isOpen={isOpenModalOtp} setIsOpen={setIsOpenModalOtp} minWidth="400px">
       <TextField
         placeholder="Enter one time password from authenticator app"
         sx={{ mt: 2 }}
@@ -24,7 +24,7 @@ const OTP:FC<ISendOtp> = ({ sendOtp, isOpenModalOtp, setIsOpenModalOtp }) => {
       <Button variant="outlined" color="error" onClick={() => setIsOpenModalOtp(false)} sx={{ ml:2 }}>
         Cancel
       </Button>
-    </ZionModal>
+    </ArzSepaarModal>
   )
 }
 

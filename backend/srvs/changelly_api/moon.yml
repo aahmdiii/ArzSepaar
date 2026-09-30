@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: changelly-api
+  description: 'The changelly api'

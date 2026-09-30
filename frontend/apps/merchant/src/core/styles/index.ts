@@ -1,6 +1,6 @@
 import {styled} from '@mui/material/styles';
 import Box, {BoxProps} from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import currencyInfo from '@merchant/core/constant/curency-info';
 
 export interface IUserShopContainer extends BoxProps{
@@ -12,8 +12,8 @@ export const UserShopContainer = styled(Box)<IUserShopContainer>(
     display: 'flex',
     alignItems: 'center',
     border: isDefault === 'true' ? 'none' : '1px solid' ,
-    borderColor: (theme.palette.secondary as ZionColor)['600'],
-    backgroundColor: isDefault === 'true' ? (theme.palette.secondary as ZionColor)['300'] : '#fff !important',
+    borderColor: (theme.palette.secondary as ArzSepaarColor)['600'],
+    backgroundColor: isDefault === 'true' ? (theme.palette.secondary as ArzSepaarColor)['300'] : '#fff !important',
     transition: '0.1s all ease-out',
     width: '100%',
     margin: '0 auto',
@@ -27,18 +27,18 @@ export interface IPercentBox extends BoxProps {
   currency: string;
 }
 
-export const ZionWrapper = styled(Box)(({theme}) => ({
+export const ArzSepaarWrapper = styled(Box)(({theme}) => ({
   overflow: 'hidden',
   height: '15px',
   borderRadius: '18px',
-  backgroundColor: (theme.palette.secondary as ZionColor)['500'],
+  backgroundColor: (theme.palette.secondary as ArzSepaarColor)['500'],
 }));
 
 export const PercentBox = styled(Box)<IPercentBox>(
   ({theme, percent, currency}) => ({
     width: `${percent}%`,
     height: '100%',
-    backgroundColor: currencyInfo[currency] ? currencyInfo[currency].color : (theme.palette.tertiary as ZionColor)[900],
+    backgroundColor: currencyInfo[currency] ? currencyInfo[currency].color : (theme.palette.tertiary as ArzSepaarColor)[900],
     cursor: 'pointer',
   })
 );

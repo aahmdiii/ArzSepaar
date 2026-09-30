@@ -1,14 +1,14 @@
 import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import {
   IInvoiceListDto,
   IModalWatchTableItem,
 } from '@merchant/app/modules/payment-tools/core/model';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
-import {Separator} from '@new-zion/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 import { getFormattedCurrencyLabelForFiat } from 'libs/utils';
 import {
@@ -38,7 +38,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
   };
 
   return (
-    <ZionModal
+    <ArzSepaarModal
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       minWidth="600px"
@@ -60,7 +60,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
                   typography="xxSmallSemiBold"
                   width={'30%'}
                   color={(theme) =>
-                    (theme.palette.tertiary as ZionColor)['100']
+                    (theme.palette.tertiary as ArzSepaarColor)['100']
                   }
                 >
                   {t(titlesOrderTransactionModal[item])}: &nbsp;
@@ -86,7 +86,7 @@ const ModalWatchTableItem: FC<IModalWatchTableItem> = ({
           })}
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

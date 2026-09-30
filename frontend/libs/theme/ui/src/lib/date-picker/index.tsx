@@ -5,7 +5,7 @@ import React, {FC, useEffect, useState} from 'react';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
-import ZionModal from '../modal';
+import ArzSepaarModal from '../modal';
 import {IDatePicker, StateType} from './model';
 import {InputsContainer} from './styled';
 import './style.css';
@@ -89,7 +89,7 @@ const DatePicker: FC<IDatePicker> = ({
     );
   };
   return (
-    <ZionModal
+    <ArzSepaarModal
       isOpen={isOpen}
       setIsOpen={setModalOpen}
       onClose={onCloseAction}
@@ -143,7 +143,7 @@ const DatePicker: FC<IDatePicker> = ({
           </Button>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

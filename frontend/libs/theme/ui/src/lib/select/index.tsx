@@ -5,7 +5,7 @@ import SvgIcon from '@mui/material/SvgIcon';
 import { CustomSelected, MenuItems, MenuProps } from './styled';
 import { IOptionItem, ISelectBox } from './model';
 // @ts-ignore
-import ArrowBottom from '@new-zion/assets/svg/arrow-bottom.svg';
+import ArrowBottom from '@new-arzsepaar/assets/svg/arrow-bottom.svg';
 
 const ArrowIcon = (props: object) => (
   <SvgIcon {...props}>
@@ -13,7 +13,7 @@ const ArrowIcon = (props: object) => (
   </SvgIcon>
 );
 
-const ZionSelect: FC<ISelectBox> = ({ options, value, callback, isDisable = false, multiSelect = false }) => {
+const ArzSepaarSelect: FC<ISelectBox> = ({ options, value, callback, isDisable = false, multiSelect = false }) => {
   return (
     <Box minWidth={'200px'}>
       <FormControl fullWidth>
@@ -39,4 +39,4 @@ const ZionSelect: FC<ISelectBox> = ({ options, value, callback, isDisable = fals
   );
 };
 
-export default ZionSelect;
+export default ArzSepaarSelect;

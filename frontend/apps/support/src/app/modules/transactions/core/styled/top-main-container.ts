@@ -1,5 +1,5 @@
 import styled from '@mui/material/styles/styled';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const StyledContainer = styled('div')(({ theme }) => ({
   backgroundColor: theme.palette.secondary.main,
@@ -7,7 +7,7 @@ const StyledContainer = styled('div')(({ theme }) => ({
   borderTop: '1px solid',
   borderRight: '1px solid',
   borderLeft: '1px solid',
-  borderColor: (theme.palette.secondary as ZionColor)['800'],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)['800'],
   paddingBottom: '15px',
 }));
 

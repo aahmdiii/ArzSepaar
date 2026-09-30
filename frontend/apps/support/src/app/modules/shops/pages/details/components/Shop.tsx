@@ -1,4 +1,4 @@
-import {ZionBaseCard, ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarBaseCard, ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import LabelValue from '../../../../../../core/components/label-value';
 import {FC, useState} from 'react';
@@ -58,7 +58,7 @@ const Shop: FC<ShopProps> = ({ dataShop, id, shopData, shopLoading }) => {
     setInputValue({ [field]: value });
   };
   return (
-    <ZionBaseCard title="Shop" titleSize="largeBold">
+    <ArzSepaarBaseCard title="Shop" titleSize="largeBold">
       <Box padding="20px">
         {Object.keys(title).map((key) => {
           let edit = false;
@@ -77,7 +77,7 @@ const Shop: FC<ShopProps> = ({ dataShop, id, shopData, shopLoading }) => {
           );
         })}
       </Box>
-      <ZionModal setIsOpen={setOpen} isOpen={open} title={`Edit ${title[editingField]}`} minWidth="400px">
+      <ArzSepaarModal setIsOpen={setOpen} isOpen={open} title={`Edit ${title[editingField]}`} minWidth="400px">
         <Box marginTop="10px">
           <TextField
             placeholder={title[editingField]}
@@ -88,8 +88,8 @@ const Shop: FC<ShopProps> = ({ dataShop, id, shopData, shopLoading }) => {
         <Button variant="contained" onClick={() => update()}>
           Send
         </Button>
-      </ZionModal>
-    </ZionBaseCard>
+      </ArzSepaarModal>
+    </ArzSepaarBaseCard>
   );
 };
 

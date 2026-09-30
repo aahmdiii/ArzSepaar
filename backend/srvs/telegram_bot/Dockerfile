@@ -1,7 +1,17 @@
-FROM python:3.11-slim-bullseye
+FROM python:3.13.3-alpine
 
-COPY backend.srvs.telegram_bot/run.pex /bin
+RUN apk add uv build-base gmp-dev python3-dev musl-dev linux-headers
 
-EXPOSE 80
+COPY pyproject.toml /
+COPY uv.lock /
+ENV UV_PROJECT_ENVIRONMENT="/usr/local"
+RUN uv sync --locked --all-extras
 
-ENTRYPOINT ["/bin/run.pex"]
+COPY backend/srvs/telegram_bot /backend/srvs/telegram_bot
+COPY backend/clients /backend/clients
+COPY backend/libs /backend/libs
+COPY backend/types /backend/types
+
+ENV PYTHONPATH="/"
+
+CMD [ "python","/backend/srvs/telegram_bot/__main__.py"]

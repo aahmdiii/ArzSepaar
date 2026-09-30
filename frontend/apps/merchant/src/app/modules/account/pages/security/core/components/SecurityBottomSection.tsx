@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { MainContainer } from '@new-zion/theme-ui';
+import { MainContainer } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';

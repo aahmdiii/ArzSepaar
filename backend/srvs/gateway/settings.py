@@ -1,7 +1,13 @@
+import ipaddress
+import logging
+import re
 from pathlib import (
     Path,
 )
 
+from django.core.exceptions import (
+    ImproperlyConfigured,
+)
 from environs import (
     Env,
 )
@@ -114,7 +120,6 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_spectacular",
-    "captcha",
     "view_table",
     "allauth",
     "allauth.account",
@@ -126,6 +131,7 @@ INSTALLED_APPS = [
     "django_otp.plugins.otp_static",
     "phonenumber_field",
     "backend.srvs.gateway.core",
+    "turnstile",
     # "easyaudit",
 ]
 
@@ -216,6 +222,64 @@ USE_I18N = True
 USE_L10N = True
 USE_TZ = True
 
+def _cidr_list(name: str) -> list:
+    """Comma-separated CIDRs from env; empty items dropped, invalid ones fail."""
+    cidrs = [item.strip() for item in env.list(name, default=[]) if item.strip()]
+    for cidr in cidrs:
+        try:
+            ipaddress.ip_network(cidr, strict=False)
+        except ValueError as exc:
+            message = f"{name}: {cidr!r} is not an IP network"
+            raise ImproperlyConfigured(message) from exc
+    return cidrs
+
+
+def _check_header_name(name: str, value: str) -> None:
+    # Letters, digits and dashes only: runserver drops headers containing "_".
+    if value and not re.fullmatch(r"[A-Za-z0-9-]+", value):
+        message = f"{name} may contain only letters, digits and dashes: {value!r}"
+        raise ImproperlyConfigured(message)
+
+
+# Client IP behind proxies (backend.srvs.gateway.core.utils.client_ip).
+# X-Forwarded-For is read right to left: hops in these ranges are our own proxies
+# (istio sidecar, ingress, nodes); a Cloudflare hop hands over to
+# CF-Connecting-IP; the first other hop is the client. Empty = built-in defaults:
+# RFC 1918 + ULA, and https://www.cloudflare.com/ips/. Loopback (127.0.0.0/8,
+# ::1, incl. the istio sidecar 127.0.0.6) is always trusted on top of these.
+TRUSTED_PROXY_CIDRS = _cidr_list("TRUSTED_PROXY_CIDRS")
+# Added on top of TRUSTED_PROXY_CIDRS: only a forwarder that overwrites
+# X-Forwarded-For with the real client address. Never an L4 load balancer.
+EXTRA_TRUSTED_PROXY_CIDRS = _cidr_list("EXTRA_TRUSTED_PROXY_CIDRS")
+CLOUDFLARE_IP_CIDRS = _cidr_list("CLOUDFLARE_IP_CIDRS")
+# Proof that a request went through our zone: a Transform Rule sets
+# CF_ORIGIN_SECRET_HEADER: CF_ORIGIN_SECRET (a trusted forwarder must send it
+# too). When set, IP gates accept CF-Connecting-IP only with a matching secret
+# and reject everything else. Unset = rely on Authenticated Origin Pulls on the
+# istio gateway (a Cloudflare source IP alone proves nothing). Change both
+# values together (one helm / Vault change).
+CF_ORIGIN_SECRET_HEADER = env.str("CF_ORIGIN_SECRET_HEADER", "").strip()
+CF_ORIGIN_SECRET = env.str("CF_ORIGIN_SECRET", "")
+if bool(CF_ORIGIN_SECRET_HEADER) != bool(CF_ORIGIN_SECRET):
+    raise ImproperlyConfigured(
+        "Set both CF_ORIGIN_SECRET_HEADER and CF_ORIGIN_SECRET, or neither.",
+    )
+_check_header_name("CF_ORIGIN_SECRET_HEADER", CF_ORIGIN_SECRET_HEADER)
+# legacy: django-ipware (left-most X-Forwarded-For) decides, as before;
+# shadow: legacy decides, differences with client_ip() are logged as
+#         client_ip_shadow_mismatch;
+# enforce: client_ip() decides.
+CLIENT_IP_MODE = env.str("CLIENT_IP_MODE", "shadow").strip().lower()
+if CLIENT_IP_MODE not in ("legacy", "shadow", "enforce"):
+    raise ImproperlyConfigured(
+        f"CLIENT_IP_MODE must be legacy, shadow or enforce, not {CLIENT_IP_MODE!r}.",
+    )
+if CLIENT_IP_MODE == "enforce" and not CF_ORIGIN_SECRET:
+    logging.getLogger(__name__).warning(
+        "CLIENT_IP_MODE=enforce without CF_ORIGIN_SECRET: CF-Connecting-IP is "
+        "trusted by source range only; Authenticated Origin Pulls must be on.",
+    )
+
 # Django Rest Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
@@ -225,7 +289,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": ("rest_framework.pagination.LimitOffsetPagination"),
     "PAGE_SIZE": 10,
     "DEFAULT_THROTTLE_CLASSES": [
-        "rest_framework.throttling.ScopedRateThrottle",
+        "backend.srvs.gateway.core.throttling.ScopedRateThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {
         "public": f"{env.int('PUBLIC_RATE_LIMIT', 1)}/min",
@@ -238,6 +302,10 @@ REST_FRAMEWORK = {
 if DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
         "rest_framework.authentication.BasicAuthentication",
+    ]
+else:
+    REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = [
+        "rest_framework.renderers.JSONRenderer",
     ]
 if DISABLE_CSRF and DEBUG:
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
@@ -252,17 +320,18 @@ REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] += [
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
 with open(
-    BASE_DIR / "core" / "templates" / "swagger" / "description.html",
+        BASE_DIR / "core" / "templates" / "swagger" / "description.html",
 ) as f:
     description = f.read()
 
 # OpenAPI/Swagger
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Zion API",
+    "TITLE": "ArzSepaar API",
     "DESCRIPTION": description,
-    "VERSION": "1.3.0",
+    "VERSION": "2.0.34",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
+    "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.5.4",
     "POSTPROCESSING_HOOKS": [
         "backend.srvs.gateway.core.utils.human_readable_operation_ids",
     ],
@@ -296,6 +365,29 @@ ACCOUNT_FORMS = {
     "reset_password": "backend.srvs.gateway.auth.forms.UserResetPasswordForm",
 }
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
+
+# Two-factor authentication (django-otp).
+#
+# Do not persist the client's time offset into TOTPDevice.drift. With the
+# default (True) a single late submission is stored as a permanent offset:
+# the accepted window becomes [drift - tolerance, drift + tolerance], which
+# never covers 0 again, so the device rejects fresh codes indefinitely.
+OTP_TOTP_SYNC = False
+
+# Accepted window for a TOTP code, in 30-second steps. django-otp keeps this
+# per device with a default of 1; two steps absorb both clock skew on the
+# phone and the time a person needs to type the code in.
+OTP_TOTP_DEFAULT_TOLERANCE = env.int("OTP_TOTP_DEFAULT_TOLERANCE", 2)
+
+# django-otp delays every retry by `2 ** (failures - 1)` seconds with no upper
+# bound, so a device that accumulated failures stays locked for hours. Cap the
+# exponent: 5 failures means at most 16 seconds between attempts.
+OTP_MAX_THROTTLING_FAILURE_COUNT = env.int("OTP_MAX_THROTTLING_FAILURE_COUNT", 5)
+
+ALLAUTH_2FA_FORMS = {
+    "authenticate": "backend.srvs.gateway.auth.forms.ArzSepaarTOTPAuthenticateForm",
+}
+
 SOCIALACCOUNT_LOGIN_ON_GET = True
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
@@ -337,25 +429,23 @@ if not DEBUG:
             ),
         },
     ]
-if DEBUG:
-    SILENCED_SYSTEM_CHECKS = ["captcha.recaptcha_test_key_error"]
-else:
-    RECAPTCHA_PUBLIC_KEY = env.str("RECAPTCHA_PUBLIC_KEY")
-    RECAPTCHA_PRIVATE_KEY = env.str("RECAPTCHA_PRIVATE_KEY")
 SESSION_COOKIE_DOMAIN = env.str("SESSION_COOKIE_DOMAIN", "localhost")
 
 # Email
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_USE_TLS = True
 EMAIL_HOST = env.str("EMAIL_HOST")
-EMAIL_HOST_USER = DEFAULT_FROM_EMAIL = env.str("EMAIL_HOST_USER")
+EMAIL_HOST_USER = env.str("EMAIL_HOST_USER")
+# The visible sender may differ from the SMTP login. The Google Workspace SMTP
+# relay authenticates with one service mailbox but allows sending from any
+# address of the domain, so the From address is configured on its own.
+DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
+# Mailbox that receives "Contact us" requests. They used to go to the sending
+# mailbox itself, which is not monitored by anyone.
+SUPPORT_INBOX = env.str("SUPPORT_INBOX", default=DEFAULT_FROM_EMAIL)
 EMAIL_HOST_PASSWORD = env.str("EMAIL_HOST_PASSWORD")
 EMAIL_PORT = env.int("EMAIL_PORT")
 EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", 2)
-
-# Analytics
-FACEBOOK_PIXEL_ID = env.str("FACEBOOK_PIXEL_ID", "")
-GOOGLE_ANALYTICS_GTAG_PROPERTY_ID = env.str("GOOGLE_ANALYTICS_GTAG_PROPERTY_ID", "")
 
 CACHES = {
     "default": {
@@ -431,8 +521,6 @@ AUTH = {
     "SUPPORT_GROUPS": env.list("SUPPORT_GROUPS", default=[]),
     "MERCHANT_LOGIN_REDIRECT_URL": env.str("MERCHANT_LOGIN_REDIRECT_URL", "/"),
     "SUPPORT_LOGIN_REDIRECT_URL": env.str("SUPPORT_LOGIN_REDIRECT_URL", "/"),
-    "GOOGLE_ANALYTICS_GTAG_PROPERTY_ID": GOOGLE_ANALYTICS_GTAG_PROPERTY_ID,
-    "FACEBOOK_PIXEL_ID": FACEBOOK_PIXEL_ID,
 }
 
 SHARED = {
@@ -450,3 +538,10 @@ SHARED = {
     "PROSTOR_API_PASSWORD": env.str("PROSTOR_API_PASSWORD", "prostor"),
     "TRON_API_URL": env.str("TRON_API_URL", "http:trx-api"),
 }
+
+TURNSTILE_SITEKEY = env.str("TURNSTILE_SITEKEY", "")
+TURNSTILE_SECRET = env.str("TURNSTILE_SECRET", "")
+
+SEND_OTP_RATELIMIT_PER_MINUTE = env.str("SEND_OTP_RATELIMIT_PER_MINUTE", "1/2m")
+SEND_OTP_RATELIMIT_PER_DAY = env.str("SEND_OTP_RATELIMIT_PER_DAY", "5/d")
+VERIFY_OTP_RATELIMIT_PER_MINUTE = env.str("VERIFY_OTP_RATELIMIT_PER_MINUTE", "10/1m")

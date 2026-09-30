@@ -2,7 +2,7 @@ import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
-import { MainContainer } from '@new-zion/theme-ui';
+import { MainContainer } from '@new-arzsepaar/theme-ui';
 import Skeleton from '@mui/material/Skeleton';
 
 const SkeletonCard: FC = () => {

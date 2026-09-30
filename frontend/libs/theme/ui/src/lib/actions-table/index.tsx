@@ -5,7 +5,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import {IList, IOption} from './model';
 import {useNavigate} from 'react-router-dom';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import Box from '@mui/material/Box';
 
 
@@ -57,7 +57,7 @@ const ActionsTable: FC<IList> = ({list}) => {
               <Typography
                 variant="smallSemiBold"
                 // @ts-ignore
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               >
                 {option.label}
               </Typography>

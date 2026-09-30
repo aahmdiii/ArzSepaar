@@ -1,9 +1,9 @@
 import * as ReactDOM from 'react-dom/client';
 import AppRoutes from './app/routing/AppRoutes';
-import {MuiTheme} from '@new-zion/theme-ui';
-import '@new-zion/assets/font';
+import {MuiTheme} from '@new-arzsepaar/theme-ui';
+import '@new-arzsepaar/assets/font';
 import './i18n/Config';
-import {ReactQuery} from '@new-zion/react-query';
+import {ReactQuery} from '@new-arzsepaar/react-query';
 import {ToastContainer} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 

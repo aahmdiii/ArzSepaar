@@ -14,9 +14,6 @@ from django.contrib import (
 from django.contrib.admin import (
     DateFieldListFilter,
 )
-from django.contrib.auth.admin import (
-    UserAdmin as BaseUserAdmin,
-)
 from django.contrib.auth.models import (
     Group,
 )
@@ -57,7 +54,6 @@ from backend.srvs.gateway.core.exceptions import (
     MultipleDeposit,
 )
 from backend.srvs.gateway.core.models import (
-    Block,
     Coin,
     Conversion,
     Currency,
@@ -93,22 +89,16 @@ admin.site.unregister(Group)
 
 
 @admin.register(User)
-class UserAdmin(BaseUserAdmin):
-    _fieldsets = BaseUserAdmin.fieldsets
-    _fieldsets[1][1]["fields"] += ("phone",)
-    _fieldsets[1][1]["fields"] += ("allowed_ip",)
-    _fieldsets[1][1]["fields"] += ("company",)
-    _fieldsets[1][1]["fields"] += ("default_shop",)
-    _fieldsets[1][1]["fields"] += ("kyc_approved_at",)
-    _fieldsets[1][1]["fields"] += ("kyc_disapproved_at",)
-    _fieldsets[1][1]["fields"] += ("status",)
-    _fieldsets[1][1]["fields"] += ("greetings_at",)
-
-    fieldsets = _fieldsets
-
-    _list_display = BaseUserAdmin.list_display
-    _list_display += ("kyc_approved_at", "kyc_disapproved_at", "status")
-    list_display = _list_display
+class UserAdmin(admin.ModelAdmin):
+    list_display = (
+        "email",
+        "first_name",
+        "last_name",
+        "date_joined",
+        "kyc_approved_at",
+        "kyc_disapproved_at",
+        "status",
+    )
 
     actions = [
         "get_otp_secret",
@@ -450,13 +440,11 @@ class PaymentAdmin(admin.ModelAdmin):
     actions = (
         "extract_transactions",
         "extract_internal_transactions",
-        "collect_transactions",
-        "delegate_transactions",
-        "reclaim_transactions",
         "manual_collect",
         "update_status",
         "trigger_hook",
         "change_currency",
+        "troubleshoot_payment_workflow",
     )
 
     def get_queryset(self: Self, request: HttpRequest) -> QuerySet:
@@ -598,6 +586,11 @@ class PaymentAdmin(admin.ModelAdmin):
 
     explorer_link.short_description = "Address"
 
+    @admin.action(description="troubleshoot workflow")
+    def troubleshoot_payment_workflow(self: Self, request, queryset: QuerySet):
+        for payment in queryset:
+            payment.start_troubleshoot_workflow()
+
     @admin.action(description="extract transactions")
     def extract_transactions(self: Self, request, queryset: QuerySet):
         for payment in queryset:
@@ -616,38 +609,6 @@ class PaymentAdmin(admin.ModelAdmin):
             except IntegrityError as e:
                 messages.warning(request, str(e))
 
-    @admin.action(description="collect transactions")
-    def collect_transactions(self: Self, request, queryset: QuerySet):
-        _ = request
-        del request
-        payment: Payment
-        for payment in queryset:
-            try:
-                payment.collect()
-            except InsufficientNativeCurrency:
-                pass
-
-    @admin.action(description="delegate transactions")
-    def delegate_transactions(self: Self, request, queryset: QuerySet):
-        _ = request
-        del request
-        payment: Payment
-        for payment in queryset:
-            try:
-                payment.delegate()
-            except InvalidCurrency:
-                pass
-
-    @admin.action(description="reclaim transactions")
-    def reclaim_transactions(self: Self, request, queryset: QuerySet):
-        _ = request
-        del request
-        payment: Payment
-        for payment in queryset:
-            try:
-                payment.reclaim()
-            except InvalidCurrency:
-                pass
 
     @admin.action(description="manual collect")
     def manual_collect(self: Self, request, queryset):
@@ -989,6 +950,7 @@ class WithdrawalAdmin(admin.ModelAdmin):
     actions = [
         "manual_withdraw",
         "approve_withdraw",
+        "sync_approve_withdraw",
         "disapprove_withdraw",
         "refund_withdraw",
         "extract_transaction",
@@ -1052,6 +1014,30 @@ class WithdrawalAdmin(admin.ModelAdmin):
         try:
             for withdraw in queryset:
                 withdraw.approve()
+            self.message_user(
+                request,
+                "Withdrawal Successfully Approved",
+            )
+            return HttpResponseRedirect(request.get_full_path())
+        except AlreadyApproved as e:
+            messages.warning(request, str(e))
+        except Exception as e:
+            messages.error(request, str(e))
+
+    @admin.action(description="sync approve withdraw")
+    def sync_approve_withdraw(self: Self, request, queryset):
+        for withdraw in queryset:
+            if withdraw.type not in (
+                Withdrawal.Type.WITHDRAW,
+                Withdrawal.Type.AFFILIATE_WITHDRAW,
+                Withdrawal.Type.MASS_WITHDRAWAL,
+            ):
+                messages.error(request, "Invalid type")
+                return None
+
+        try:
+            for withdraw in queryset:
+                withdraw.sync_approve()
             self.message_user(
                 request,
                 "Withdrawal Successfully Approved",
@@ -1278,18 +1264,6 @@ class CurrencyAdmin(admin.ModelAdmin):
             messages.error(request, "HTX connection error")
         except Exception as e:
             messages.error(request, str(e))
-
-
-@admin.register(Block)
-class BlockAdmin(admin.ModelAdmin):
-    list_display = (
-        "height",
-        "date",
-        "network",
-    )
-    list_filter = ("network",)
-    search_fields = ("height",)
-    ordering = ("-date",)
 
 
 @admin.register(InternalTransaction)

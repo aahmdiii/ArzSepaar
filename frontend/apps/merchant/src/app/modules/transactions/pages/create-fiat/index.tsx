@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
 import { ContentPage } from './core/styled';
-import { Back, ZionCheckbox, ZionSelect } from '@new-zion/theme-ui';
+import { Back, ArzSepaarCheckbox, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { useMutation } from '@tanstack/react-query';
@@ -128,7 +128,7 @@ const CreateFiat: FC = () => {
             {t('global.chooseCryptocurrency')}
           </Typography>
           <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-            <ZionSelect
+            <ArzSepaarSelect
               value={fiatField.currency}
               options={currencyList}
               callback={(event) =>
@@ -140,7 +140,7 @@ const CreateFiat: FC = () => {
             {t('Choose country')}
           </Typography>
           <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-            <ZionSelect
+            <ArzSepaarSelect
               value={fiatField.country}
               options={countryList}
               callback={(event) =>
@@ -154,7 +154,7 @@ const CreateFiat: FC = () => {
                 {t('Choose your state')}
               </Typography>
               <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-                <ZionSelect
+                <ArzSepaarSelect
                   value={fiatField.state as any}
                   options={stateCountry}
                   callback={(event) =>
@@ -214,7 +214,7 @@ const CreateFiat: FC = () => {
           </Box>
           <Box display="flex" flexDirection="column" mt="10px">
             <Box display="flex" alignItems="center">
-              <ZionCheckbox
+              <ArzSepaarCheckbox
                 variant="filled"
                 callback={(isCheck) =>
                   updateCreateFiatField('fixed_rate', isCheck)
@@ -223,7 +223,7 @@ const CreateFiat: FC = () => {
                 label={t('global.fixRate')}
               />
             </Box>
-            <ZionCheckbox
+            <ArzSepaarCheckbox
               variant="filled"
               callback={(isCheck) =>
                 updateCreateFiatField('fee_paid_by_user', isCheck)
@@ -231,7 +231,7 @@ const CreateFiat: FC = () => {
               isChecked={fiatField.fee_paid_by_user}
               label={t('global.feePaidUser')}
             />
-            <ZionCheckbox
+            <ArzSepaarCheckbox
               variant="filled"
               callback={(isCheck) =>
                 updateCreateFiatField('commission_paid_by_user', isCheck)

@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {ZionTab} from '@new-zion/theme-ui';
+import {ArzSepaarTab} from '@new-arzsepaar/theme-ui';
 import {Outlet, useLocation, useNavigate} from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
@@ -25,7 +25,7 @@ const SettingPage:FC = () => {
     <>
       <Box paddingTop={3}>
         <Box paddingLeft={2}>
-          <ZionTab listTabsItem={listTabsItem} callback={changeTab} value={url} />
+          <ArzSepaarTab listTabsItem={listTabsItem} callback={changeTab} value={url} />
         </Box>
         <Divider/>
       </Box>

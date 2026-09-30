@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: gateway-requestor
+  description: 'The gateway requestor'

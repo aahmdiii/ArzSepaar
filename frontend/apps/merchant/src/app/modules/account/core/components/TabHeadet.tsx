@@ -1,4 +1,4 @@
-import {ZionTab} from '@new-zion/theme-ui';
+import {ArzSepaarTab} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import React, {FC} from 'react';
 import {listTabsItem} from '@merchant/app/modules/account/core/constant';
@@ -15,7 +15,7 @@ export interface  ITab{
 const TabHeader:FC<ITab> = ({ listItemTab, val, callback }) => {
   return (
     <Box paddingX={2}>
-      <ZionTab listTabsItem={listTabsItem} value={val} callback={callback} />
+      <ArzSepaarTab listTabsItem={listTabsItem} value={val} callback={callback} />
     </Box>
   )
 }

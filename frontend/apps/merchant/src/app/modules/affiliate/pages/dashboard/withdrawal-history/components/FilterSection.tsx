@@ -1,8 +1,8 @@
 import React, {FC, ReactNode, useState} from 'react';
 import {
   DateSelect,
-  FilterContainer, ZionSelect,
-} from '@new-zion/theme-ui';
+  FilterContainer, ArzSepaarSelect,
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import moment from 'moment-timezone';
@@ -164,7 +164,7 @@ const FilterSection: FC<IFilterWithdrawalHistorySection> = ({
             />
           </GridContainer>
           <GridContainer>
-            <ZionSelect
+            <ArzSepaarSelect
               options={status}
               value={inputValues.status}
               callback={(e) => handleInputChange('status', e)}

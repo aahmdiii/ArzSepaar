@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import MassWithdrawalsTableModal from './MassWithdrawalsTableModal';
@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { IWithdrawalInfo } from '@merchant/app/modules/payment-tools/core/model';
 import moment from 'moment/moment';
 import Skeleton from '@mui/material/Skeleton';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IModalReadOnlyMathWithdrawal {
@@ -31,7 +31,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="800px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="800px">
       <Typography sx={{ paddingLeft: '2rem' }} variant="xLarge">
         {t('massPayouts.title')}
       </Typography>
@@ -47,7 +47,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
             {Object.keys(title).map((key, index: number) => (
               <Typography
                 variant="xxSmallSemiBold"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+                color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
                 key={index}
               >
                 {t(title[key])}
@@ -71,7 +71,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
               return (
                 <Typography
                   color={(theme) =>
-                    (theme.palette.primary as ZionColor)['contrastText']
+                    (theme.palette.primary as ArzSepaarColor)['contrastText']
                   }
                   variant="xxSmallSemiBold"
                   key={index}
@@ -92,7 +92,7 @@ const ModalReadOnlyMassWithdrawal: FC<IModalReadOnlyMathWithdrawal> = ({
           />
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

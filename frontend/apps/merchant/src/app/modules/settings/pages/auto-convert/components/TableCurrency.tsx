@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import TableCell from '@mui/material/TableCell';
 import Box from '@mui/material/Box';
-import { ZionCheckbox } from '@new-zion/theme-ui';
+import { ArzSepaarCheckbox } from '@new-arzsepaar/theme-ui';
 import { TableRowSettingsPage } from '@merchant/app/modules/settings/core/style';
 import { ITableCurrency } from '@merchant/app/modules/settings/core/model';
 import currencyInfo from '@merchant/core/constant/curency-info';
@@ -21,7 +21,7 @@ const TableCurrency: FC<ITableCurrency> = ({
             </Box>
           </TableCell>
           <TableCell align="right">
-            <ZionCheckbox
+            <ArzSepaarCheckbox
               isChecked={row.auto_convert}
               variant="outlined"
               callback={(event) => changeAutoConvertStatus(event, row)}

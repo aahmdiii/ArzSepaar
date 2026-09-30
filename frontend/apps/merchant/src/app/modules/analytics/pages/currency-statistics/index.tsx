@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {MultiPercentage} from '@new-zion/theme-ui';
+import {MultiPercentage} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import TableCurrency from './core/components/TableCurrency';
 import {useMutation} from '@tanstack/react-query';

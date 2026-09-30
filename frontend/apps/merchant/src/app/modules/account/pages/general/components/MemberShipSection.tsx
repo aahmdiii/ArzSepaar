@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import MemberTeamTable from './MemberTeamTable';
 import { IMemberShipSection } from '@merchant/app/modules/account/core/model';
 import {useTranslation} from 'react-i18next';
@@ -14,7 +14,7 @@ const MemberShipSection: FC<IMemberShipSection> = ({
 }) => {
   const {t} = useTranslation();
   return (
-    <ZionBaseCard
+    <ArzSepaarBaseCard
       title={t('account.general.myTeam')}
       labelButton={t('account.general.addNewMember')}
       description={t('account.general.addHereTeam')}
@@ -29,7 +29,7 @@ const MemberShipSection: FC<IMemberShipSection> = ({
         openEditModal={openEditModal}
         setId={setId}
       />
-    </ZionBaseCard>
+    </ArzSepaarBaseCard>
   );
 };
 

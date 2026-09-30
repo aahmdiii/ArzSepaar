@@ -1,0 +1,6 @@
+type: 'tool'
+language: 'go'
+
+project:
+  name: 'httpclient'
+  description: 'Sending HTTP requests'

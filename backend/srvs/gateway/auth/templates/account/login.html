@@ -69,13 +69,13 @@
                     </div>
                 {% endif %}
                 <div class="recaptcha_wrapper">
-                    {{ form.captcha }}
+                    {{ form.turnstile }}
                 </div>
                 {% if form.errors %}
                     <div class="validation-container">
                         <div class="validation"
                              style="margin-left: auto; margin-right: auto ">
-                            {{ form.errors.captcha }}
+                            {{ form.errors.turnstile }}
                             {{ form.non_field_errors }}
                         </div>
                     </div>

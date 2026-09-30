@@ -1,7 +1,7 @@
 import React, {FC, ReactNode, useState} from 'react';
 import {
-  FilterContainer, ZionSelect,
-} from '@new-zion/theme-ui';
+  FilterContainer, ArzSepaarSelect,
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import Box from '@mui/material/Box';
@@ -103,7 +103,7 @@ const FilterSection: FC<IFilterReferralsSection> = ({
       <Box display="flex" gap={2} flexWrap="wrap">
         <Grid container spacing={2}>
           <GridContainer>
-            <ZionSelect
+            <ArzSepaarSelect
               options={level}
               value={inputValues.level}
               callback={(e) => handleInputChange('level', e)}

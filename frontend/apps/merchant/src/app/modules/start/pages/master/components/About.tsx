@@ -1,7 +1,7 @@
-import { colors, ZionBaseCard } from '@new-zion/theme-ui';
+import { colors, ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Mining from '@new-zion/assets/png/mining.png';
+import Mining from '@new-arzsepaar/assets/png/mining.png';
 import Typography from '@mui/material/Typography';
 import { questions } from '@merchant/app/modules/start/core/constant/about';
 import {
@@ -14,7 +14,7 @@ import {useTranslation} from 'react-i18next';
 const About = () => {
   const {t} = useTranslation();
   return (
-    <ZionBaseCard title={t('start.learnMoreAboutZion')}>
+    <ArzSepaarBaseCard title={t('start.learnMoreAboutArzSepaar')}>
       <Box
         display={'flex'}
         flexDirection={{ lg: 'row', xs: 'column' }}
@@ -42,7 +42,7 @@ const About = () => {
           </Link>
         </Stack>
       </Box>
-    </ZionBaseCard>
+    </ArzSepaarBaseCard>
   );
 };
 

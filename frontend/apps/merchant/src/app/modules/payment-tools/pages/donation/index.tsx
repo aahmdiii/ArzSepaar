@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import TableSection from '@merchant/app/modules/payment-tools/pages/donation/components/TableSection';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import { useMutation } from '@tanstack/react-query';
@@ -7,7 +7,7 @@ import { donationLink } from '../../core/service';
 import { IListDonationLink } from '../../core/model';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import DonationModal from '@merchant/app/modules/payment-tools/pages/donation/components/DonationModal';
 import {
@@ -41,7 +41,7 @@ export const RadioDonation: FC<IRadioDonation> = ({
         <Typography
           variant="smallSemiBold"
           color={(theme) =>
-            (theme.palette.tertiary as ZionColor)['100']
+            (theme.palette.tertiary as ArzSepaarColor)['100']
           }
         >
           {title}
@@ -218,7 +218,7 @@ const DonationLink = () => {
 
   return (
     <>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title={t('donation.title')}
         labelButton={
           currentShop?.membership?.payments_tools !== 'CHANGE' &&
@@ -250,13 +250,13 @@ const DonationLink = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>
           </Box>
         )}
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       <DonationModal
         titleModal={editMode ? t('donation.editDonationLink') : t('donation.newDonationLink')}
         descriptionModal={t('donation.HereYouCanCreateYourDonation')}

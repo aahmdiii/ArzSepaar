@@ -1,6 +1,6 @@
 import React, {FC, useEffect, useState} from 'react';
 import TableWithdrawals from '@merchant/app/modules/transactions/pages/withdrawals/components/TableWithdrawals';
-import { DateSelect, FilterContainer, ZionSelect, } from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ArzSepaarSelect, } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import {conversionsTransactionStatus} from '@merchant/app/modules/transactions/core/constant';
@@ -11,7 +11,7 @@ import {IWithdrawals} from '@merchant/app/modules/transactions/core/model';
 import Pagination from '@mui/material/Pagination';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import moment from 'moment-timezone';
 import {IGridSection} from '@merchant/app/modules/payment-tools/core/model';
@@ -209,7 +209,7 @@ const Withdrawals: FC = () => {
         >
           <Grid container gap={1}>
             <GridSection>
-              <ZionSelect
+              <ArzSepaarSelect
                 options={conversionsTransactionStatus}
                 value={fieldInput.status}
                 callback={(e) => {
@@ -250,7 +250,7 @@ const Withdrawals: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>

@@ -1,0 +1,6 @@
+type: 'application'
+language: 'react'
+
+project:
+  name: frontend
+  description: 'The Frontend'

@@ -6,9 +6,9 @@ import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
 import {useLocation} from 'react-router-dom';
 import moment from 'moment/moment';
-import {ZionColor} from '@mui/material/styles/createPalette';
-import {DateSelect} from '@new-zion/theme-ui';
-import {Separator} from '@new-zion/theme-ui';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
+import {DateSelect} from '@new-arzsepaar/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 
 export type StateType = {
   color?: string;
@@ -130,7 +130,7 @@ const FilterTab: FC<IFilterTab> = ({
       <Typography
         variant="xxSmallMedium"
         sx={{ opacity: '0.6' }}
-        color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+        color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
       >
         {t('analytics.totalAmount')}
       </Typography>

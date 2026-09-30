@@ -1,6 +1,6 @@
 import {
   PercentBox,
-  ZionWrapper,
+  ArzSepaarWrapper,
 } from '@support/app/modules/dashboard/core/style';
 import { FC } from 'react';
 
@@ -9,9 +9,9 @@ type RangeChart = {
 };
 const RangeChart: FC<RangeChart> = ({ percent }) => {
   return (
-    <ZionWrapper width="100%">
+    <ArzSepaarWrapper width="100%">
       <PercentBox percent={percent} />
-    </ZionWrapper>
+    </ArzSepaarWrapper>
   );
 };
 

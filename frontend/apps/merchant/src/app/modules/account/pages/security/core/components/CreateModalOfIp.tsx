@@ -1,4 +1,4 @@
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import React, {FC} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -18,7 +18,7 @@ export interface IModalCreateIP {
 const ModalNewWallet:FC<IModalCreateIP> = ({ isOpen, setIsOpen, submitAction, setAddress, createIpLoading }) => {
   const {t} = useTranslation();
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="500px">
       <Box mb={1}>
         <Typography variant="xLarge">
           {t('account.security.addNewIP')}
@@ -34,7 +34,7 @@ const ModalNewWallet:FC<IModalCreateIP> = ({ isOpen, setIsOpen, submitAction, se
           )
         }
       </Button>
-    </ZionModal>
+    </ArzSepaarModal>
   )
 }
 

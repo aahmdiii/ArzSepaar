@@ -1,11 +1,11 @@
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
 import { FilledInputCallBack } from '@merchant/app/modules/settings/pages/general/core/style';
 import { InputLabelEmail } from '@merchant/app/modules/account/core/style';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import { IModalMember } from '@merchant/app/modules/account/core/model';
 import {useTranslation} from 'react-i18next';
@@ -27,7 +27,7 @@ const ModalMember: FC<IModalMember> = ({
 }) => {
   const {t} = useTranslation();
   return (
-    <ZionModal
+    <ArzSepaarModal
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       title={title}
@@ -49,7 +49,7 @@ const ModalMember: FC<IModalMember> = ({
         </FormControl>
         <Box mt={1}>
           <Typography
-            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             variant="xLarge"
           >
 
@@ -59,7 +59,7 @@ const ModalMember: FC<IModalMember> = ({
         <Typography
           variant="smallMedium"
           color={(theme) =>
-            (theme.palette.primary as ZionColor)['contrastText']
+            (theme.palette.primary as ArzSepaarColor)['contrastText']
           }
           sx={{ opacity: '0.6' }}
         >
@@ -86,7 +86,7 @@ const ModalMember: FC<IModalMember> = ({
           )}
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

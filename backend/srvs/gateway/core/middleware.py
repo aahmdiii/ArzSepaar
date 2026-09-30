@@ -24,6 +24,13 @@ class ExceptionLoggerMiddleware:
     def process_exception(self, request, exception):
         if GATEWAY_TYPE == "ADMIN":
             messages.warning(request, str(exception))
-            return HttpResponseRedirect(request.get_full_path())
+            # Redirecting to the URL that just failed loops forever (blank page).
+            referer = request.META.get("HTTP_REFERER", "")
+            current = request.build_absolute_uri()
+            referer_path = referer.split("?")[0].rstrip("/")
+            current_path = current.split("?")[0].rstrip("/")
+            if referer and referer_path != current_path:
+                return HttpResponseRedirect(referer)
+            return HttpResponseRedirect("/")
         self.logger.exception(str(exception))
         return None

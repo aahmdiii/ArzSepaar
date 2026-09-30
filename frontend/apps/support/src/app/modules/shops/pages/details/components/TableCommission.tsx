@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList, Separator } from '@new-zion/theme-ui';
+import { TableRowsLoader, TableList, Separator } from '@new-arzsepaar/theme-ui';
 import { headerTableCommission } from '../../../core/constant';
 import { ICurrenciesData } from '../../../core/model';
 import { colorStatus } from '@support/core/constant/color';

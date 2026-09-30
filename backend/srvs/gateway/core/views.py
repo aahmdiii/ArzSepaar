@@ -48,7 +48,6 @@ from backend.srvs.gateway.core.changelly import (
     changelly,
 )
 from backend.srvs.gateway.core.models import (
-    Block,
     Coin,
     Conversion,
     Currency,
@@ -63,7 +62,6 @@ from backend.srvs.gateway.core.models import (
     Withdrawal,
 )
 from backend.srvs.gateway.core.serializers import (
-    BlockSerializer,
     CoinSerializer,
     ConversionSerializer,
     ConversionUpdateConvertedSerializer,
@@ -288,47 +286,6 @@ class PaymentViewSet(ModelViewSet):
         Payment.objects.update_expired_date()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="collect-or-delegate",
-    )
-    def collect_or_delegate(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment: Payment = Payment.objects.get(pk=pk)
-        payment.collect_or_delegate()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="collect",
-    )
-    def collect(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment: Payment = Payment.objects.get(pk=pk)
-        payment.collect()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
-        url_path="reclaim",
-    )
-    def reclaim(self: Self, request: Request, pk=None) -> Response:
-        _ = request
-        del request
-
-        payment: Payment = Payment.objects.get(pk=pk)
-        payment.reclaim()
-        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class FiatPaymentViewSet(GenericViewSet):
@@ -612,11 +569,6 @@ class WithdrawalViewSet(ModelViewSet):
         withdrawal: Withdrawal = get_object_or_404(Withdrawal, pk=pk)
         withdrawal.pending()
         return Response(status=status.HTTP_204_NO_CONTENT)
-
-
-class BlockViewSet(ModelViewSet):
-    queryset = Block.objects.all()
-    serializer_class = BlockSerializer
 
 
 class UsersViewSet(GenericViewSet):

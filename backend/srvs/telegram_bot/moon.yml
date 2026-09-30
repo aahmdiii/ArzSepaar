@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: telegram-bot
+  description: 'The telegram bot'

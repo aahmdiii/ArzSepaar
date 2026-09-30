@@ -8,7 +8,7 @@ import {
 } from './styled';
 import moment from 'moment/moment';
 import { DateInputType } from './model';
-import ArrowBottom from '@new-zion/assets/svg/arrow-bottom.svg';
+import ArrowBottom from '@new-arzsepaar/assets/svg/arrow-bottom.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
 import { Calendar } from 'react-multi-date-picker';
@@ -16,10 +16,10 @@ import Button from '@mui/material/Button';
 import Popover from '@mui/material/Popover';
 import 'react-multi-date-picker/styles/colors/green.css';
 import Divider from '@mui/material/Divider';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
-import CalendarGreen from '@new-zion/assets/svg/calendar-green.svg';
+import CalendarGreen from '@new-arzsepaar/assets/svg/calendar-green.svg';
 import Typography from '@mui/material/Typography';
 
 const weekDays = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
@@ -111,7 +111,7 @@ const DateSelect: FC<DateInputType> = ({
           <DatePickerSelect>
             <Box
               borderColor={(theme) =>
-                (theme.palette.secondary as ZionColor)[800]
+                (theme.palette.secondary as ArzSepaarColor)[800]
               }
             >
               <Box paddingX={2} display={'flex'} justifyContent={'center'}>

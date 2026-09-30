@@ -3,13 +3,13 @@ import Checkbox from '@mui/material/Checkbox';
 import { CheckBoxSquare } from './styled';
 import FormControlLabel from '@mui/material/FormControlLabel';
 // @ts-ignore
-import CheckIcon from '@new-zion/assets/svg/circle-check-solid1.svg';
+import CheckIcon from '@new-arzsepaar/assets/svg/circle-check-solid1.svg';
 // @ts-ignore
-import CheckIconSquare from '@new-zion/assets/svg/check-icon.svg';
+import CheckIconSquare from '@new-arzsepaar/assets/svg/check-icon.svg';
 // @ts-ignore
-import IconCircle from '@new-zion/assets/svg/circle-check-outlined.svg';
+import IconCircle from '@new-arzsepaar/assets/svg/circle-check-outlined.svg';
 // @ts-ignore
-import SquareIcon from '@new-zion/assets/svg/square-icon.svg';
+import SquareIcon from '@new-arzsepaar/assets/svg/square-icon.svg';
 import { ICheckBox } from './model';
 import Box from '@mui/material/Box';
 
@@ -61,12 +61,12 @@ const OutlinedCheckbox = ({
     </Box>
   );
 };
-const ZionCheckbox: FC<ICheckBox> = (props) => {
+const ArzSepaarCheckbox: FC<ICheckBox> = (props) => {
   return props.variant === 'filled'
     ? FilledCheckbox(props)
     : OutlinedCheckbox(props);
 };
 
-ZionCheckbox.displayName = 'ZionCheckbox';
+ArzSepaarCheckbox.displayName = 'ArzSepaarCheckbox';
 
-export default ZionCheckbox;
+export default ArzSepaarCheckbox;

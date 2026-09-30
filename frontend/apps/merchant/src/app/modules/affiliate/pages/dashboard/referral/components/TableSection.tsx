@@ -3,7 +3,7 @@ import {
 } from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {Separator, TableList, TableRowsLoader} from '@new-zion/theme-ui';
+import {Separator, TableList, TableRowsLoader} from '@new-arzsepaar/theme-ui';
 import Typography from '@mui/material/Typography';
 import React, {FC} from 'react';
 import {IReferralTable} from '@merchant/app/modules/affiliate/pages/dashboard/core/model';

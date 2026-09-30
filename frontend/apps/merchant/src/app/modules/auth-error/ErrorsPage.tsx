@@ -2,7 +2,7 @@
 import { Route, Routes } from 'react-router-dom';
 import Error403 from './components/Error403';
 import Error404 from './components/Error403';
-import { ErrorsLayout } from '@new-zion/theme-ui';
+import { ErrorsLayout } from '@new-arzsepaar/theme-ui';
 
 const ErrorsPage = ()=> {
   return (

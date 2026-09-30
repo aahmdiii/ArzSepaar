@@ -1,9 +1,9 @@
 import Box from '@mui/material/Box';
 import SvgIcon from '@mui/material/SvgIcon';
-import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
+import ArrowLeft from '@new-arzsepaar/assets/svg/arrow-left.svg';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import { ZionBaseCard, ZionSelect } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import SubscriptionTitle from '@merchant/app/modules/payment-tools/pages/subscribtion/components/SubscriptionTitle';
 import { PeriodMonth } from '@merchant/app/modules/payment-tools/pages/subscribtion/core/constant';
 import Button from '@mui/material/Button';
@@ -215,7 +215,7 @@ const EditSubscription = () => {
       </Box>
       <Divider />
       <Box mt={2}>
-        <ZionBaseCard
+        <ArzSepaarBaseCard
           title="subscription.editSubscription"
           description="subscription.create.describe"
           moreDescription={t('subscription.moreDescribe')}
@@ -252,7 +252,7 @@ const EditSubscription = () => {
             />
             <Box>
               <SubscriptionTitle title={`${subscription.currency} ${t('global.amount')}`} />
-              <ZionSelect
+              <ArzSepaarSelect
                 options={listCurrency}
                 value={subscription?.currency}
                 callback={(event) =>
@@ -276,7 +276,7 @@ const EditSubscription = () => {
             />
             <Box>
               <SubscriptionTitle title={t('subscription.frequency')} />
-              <ZionSelect
+              <ArzSepaarSelect
                 options={PeriodMonth}
                 value={subscription?.interval_day}
                 callback={(event) =>
@@ -347,7 +347,7 @@ const EditSubscription = () => {
               </Button>
             </Box>
           </Box>
-        </ZionBaseCard>
+        </ArzSepaarBaseCard>
       </Box>
     </Box>
   );

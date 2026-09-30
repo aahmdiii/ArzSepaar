@@ -62,10 +62,6 @@ from backend.libs.changelly import (
     CurrencyType,
     SupportedFlow,
 )
-from backend.libs.kyc import (
-    KYC,
-    KYCError,
-)
 from backend.libs.livecoinwatch import (
     LiveCoinWatchAdapter,
 )
@@ -226,7 +222,6 @@ from backend.srvs.gateway.core.exceptions import (
     InvalidFiatPaymentCurrencyError,
     InvalidFiatPaymentDestinationCurrencyError,
     InvalidInvoice,
-    InvalidKYC,
     InvalidMethodOrProviderFiatPaymentError,
     InvalidPaymentCurrencyError,
     InvalidPaymentStatus,
@@ -289,10 +284,6 @@ from backend.srvs.gateway.core.settings import (
     REGEX_VALIDATOR_STRING,
     ROUND_DECIMAL,
     SHOP_NAME_REGEX_VALIDATOR_STRING,
-    SUMSUB_APP_TOKEN,
-    SUMSUB_BASE_URL,
-    SUMSUB_LEVEL_NAME,
-    SUMSUB_SECRET_KEY,
     TELEGRAM_BOT_TOKEN,
     TROUBLESHOOT_MINIMUM_TIMELIMIT,
 )
@@ -301,7 +292,8 @@ from backend.srvs.gateway.core.utils import (
     random_reference,
 )
 from backend.srvs.gateway.settings import (
-    EMAIL_HOST_USER,
+    DEFAULT_FROM_EMAIL,
+    SUPPORT_INBOX,
 )
 from backend.types import (
     CrystalTransaction,
@@ -341,12 +333,7 @@ live_coin_watch = LiveCoinWatchAdapter(
 )
 REGEX_VALIDATOR = RegexValidator(REGEX_VALIDATOR_STRING)
 SHOP_NAME_REGEX_VALIDATOR = RegexValidator(SHOP_NAME_REGEX_VALIDATOR_STRING)
-kyc = KYC(
-    secret_key=SUMSUB_SECRET_KEY,
-    app_token=SUMSUB_APP_TOKEN,
-    base_url=SUMSUB_BASE_URL,
-    level_name=SUMSUB_LEVEL_NAME,
-)
+
 bot = Bot(token=TELEGRAM_BOT_TOKEN)
 
 
@@ -358,11 +345,11 @@ bot = Bot(token=TELEGRAM_BOT_TOKEN)
 
 class UserManager(BaseUserManager):
     def create_user(
-        self: Self,
-        username=None,
-        email=None,
-        password=None,
-        **extra_fields,
+            self: Self,
+            username=None,
+            email=None,
+            password=None,
+            **extra_fields,
     ):
         if not email:
             raise ValueError("User must have email!")
@@ -373,11 +360,11 @@ class UserManager(BaseUserManager):
         return user
 
     def create_superuser(
-        self: Self,
-        username=None,
-        email=None,
-        password=None,
-        **extra_fields,
+            self: Self,
+            username=None,
+            email=None,
+            password=None,
+            **extra_fields,
     ):
         user = self.create_user(email=email, password=password)
         user.is_staff = True
@@ -386,15 +373,15 @@ class UserManager(BaseUserManager):
         return user
 
     def send_withdrawal_notification(
-        self: Self,
-        *,
-        reference: str,
-        user_email: str,
-        shop_name: str,
-        standard_amount: Decimal,
-        standard_currency: str,
-        address: str,
-        status: str,
+            self: Self,
+            *,
+            reference: str,
+            user_email: str,
+            shop_name: str,
+            standard_amount: Decimal,
+            standard_currency: str,
+            address: str,
+            status: str,
     ) -> None:
         users = self.filter(groups__name=NOTIFY_GROUP)
         user: User
@@ -549,24 +536,24 @@ class PaymentQuerySet(QuerySet):
     def annotate_standard_amount(self: Self) -> QuerySet:
         return super().annotate(
             standard_amount_=(
-                F("amount") / (Value(10) ** F("currency__coin__decimals"))
+                    F("amount") / (Value(10) ** F("currency__coin__decimals"))
             ),
         )
 
     def annotate_standard_value(self: Self) -> QuerySet:
         return super().annotate(
             standard_value=(
-                F("amount")
-                * F("currency__coin__price")
-                / (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS)))
+                    F("amount")
+                    * F("currency__coin__price")
+                    / (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS)))
             ),
         )
 
     def annotate_invoice_standard_amount(self: Self) -> QuerySet:
         return super().annotate(
             invoice_standard_amount_=(
-                F("preliminary_transaction__invoice__amount")
-                / (Value(10) ** F("currency__coin__decimals"))
+                    F("preliminary_transaction__invoice__amount")
+                    / (Value(10) ** F("currency__coin__decimals"))
             ),
             invoice_coin_code_=(
                 F("preliminary_transaction__invoice__currency__coin__code")
@@ -751,7 +738,7 @@ class FiatPaymentQuerySet(QuerySet):
     def annotate_standard_amount(self: Self) -> QuerySet:
         return super().annotate(
             standard_amount_=(
-                F("amount") / (Value(10) ** F("currency__coin__decimals"))
+                    F("amount") / (Value(10) ** F("currency__coin__decimals"))
             ),
         )
 
@@ -788,9 +775,9 @@ class FiatPaymentQuerySet(QuerySet):
     def annotate_standard_value(self: Self) -> QuerySet:
         return super().annotate(
             standard_value=(
-                F("amount")
-                * F("currency__coin__price")
-                / (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS)))
+                    F("amount")
+                    * F("currency__coin__price")
+                    / (Value(10) ** (F("currency__coin__decimals") + Value(PRICE_DECIMALS)))
             ),
         )
 
@@ -830,22 +817,22 @@ class SubscriptionCustomerManager(Manager):
             Q(subscription__active=True)
             & Q(is_deleted=False)
             & (
-                (Q(payments__isnull=True) & Q(sent_at__isnull=True))
-                | (
-                    Q(
-                        payments__confirmed_at__isnull=False,
-                        payments__confirmed_at__gt=(
-                            F("payments__confirmed_at")
-                            + timedelta(days=1) * F("subscription__interval_day")
-                        ),
-                    )
-                    & Q(
+                    (Q(payments__isnull=True) & Q(sent_at__isnull=True))
+                    | (
+                            Q(
+                                payments__confirmed_at__isnull=False,
+                                payments__confirmed_at__gt=(
+                                        F("payments__confirmed_at")
+                                        + timedelta(days=1) * F("subscription__interval_day")
+                                ),
+                            )
+                            & Q(
                         sent_at__gt=(
-                            F("sent_at")
-                            + timedelta(days=1) * F("subscription__interval_day")
+                                F("sent_at")
+                                + timedelta(days=1) * F("subscription__interval_day")
                         ),
                     )
-                )
+                    )
             ),
         )
 
@@ -855,12 +842,12 @@ class SubscriptionCustomerManager(Manager):
                 {
                     "shop": subscription_customer.subscription.shop.name,
                     "link": f"{CHECKOUT_SUBSCRIPTION_URL}"
-                    f"{subscription_customer.pk}/",
+                            f"{subscription_customer.pk}/",
                 },
             )
             send_mail(
                 subject=subscription_customer.subscription.shop.name,
-                from_email=EMAIL_HOST_USER,
+                from_email=DEFAULT_FROM_EMAIL,
                 message="",
                 html_message=msg_html,
                 recipient_list=[subscription_customer.email],
@@ -1001,14 +988,6 @@ class User(AbstractUser):
 
         if self.greetings_at is not None:
             self.status = User.Status.GREETINGS
-        if self.kyc_created_at is not None:
-            self.status = User.Status.CREATED
-        if self.kyc_pending_at is not None:
-            self.status = User.Status.PENDING
-        if self.kyc_approved_at is not None:
-            self.status = User.Status.APPROVED
-        if self.kyc_disapproved_at is not None:
-            self.status = User.Status.DISAPPROVED
 
         with db_transaction.atomic():
             if adding:
@@ -1067,44 +1046,20 @@ class User(AbstractUser):
     def approve_kyc(self):
         self.kyc_approved_at = timezone.now()
         self.kyc_disapproved_at = None
+        self.status = self.Status.APPROVED
 
         self.save()
 
     def disapprove_kyc(self):
         self.kyc_disapproved_at = timezone.now()
         self.kyc_approved_at = None
-
-        self.save()
-
-    def update_kyc(self):
-        try:
-            result = kyc.get_applicant_data(self.email)
-        except KYCError as ex:
-            raise InvalidKYC from ex
-
-        match result["review"]["reviewStatus"]:
-            case "completed":
-                if result["review"]["reviewResult"]["reviewAnswer"] == "GREEN":
-                    self.kyc_approved_at = timezone.now()
-                    self.kyc_disapproved_at = None
-
-                    self.first_name = result["info"]["firstNameEn"]
-                    self.last_name = result["info"]["lastNameEn"]
-                    self.country = result["info"]["country"]
-                    self.language = result["lang"]
-                    if "phone" in result:
-                        self.phone = result["phone"]
-                else:
-                    self.kyc_disapproved_at = timezone.now()
-                    self.kyc_approved_at = None
-            case "init" | "onHold" | "pending":
-                self.kyc_pending_at = timezone.now()
+        self.status = self.Status.DISAPPROVED
 
         self.save()
 
     def send_phone_otp(self: Self, phone: PhoneNumber):
         code = randint(100000, 999999)
-        message = f"Hi there! Welcome to Zion. Your verification code is {code}."
+        message = f"Hi there! Welcome to ArzSepaar. Your verification code is {code}."
 
         if phone.country_code and str(phone.country_code) == "7":  # Russia country code
             try:
@@ -1256,10 +1211,10 @@ class User(AbstractUser):
         )
         send_mail(
             subject="User requests support",
-            from_email=EMAIL_HOST_USER,
+            from_email=DEFAULT_FROM_EMAIL,
             message="",
             html_message=msg_html,
-            recipient_list=(EMAIL_HOST_USER,),
+            recipient_list=(SUPPORT_INBOX,),
             fail_silently=False,
         )
 
@@ -1337,7 +1292,7 @@ class ReferralLink(BaseAbstractModel):
             if referral_links_count + 1 > MAX_NUM_REFERRAL_LINKS:
                 raise TooManyReferralLinksException(
                     detail=f"You have created {referral_links_count} referral links."
-                    f" Can not create more.",
+                           f" Can not create more.",
                 )
         super().save(*args, **kwargs)
 
@@ -1363,6 +1318,7 @@ class Network(BaseAbstractModel):
         blank=True,
     )
     hot_wallet: TextField[str] = TextField()
+    hot_wallet_secret: TextField[str] = TextField()
     bank_wallet: TextField[str] = TextField(null=True, blank=True)
     bank_balance: DecimalField[Decimal] = DecimalField(
         max_digits=CRYPTO_MAX_DIGITS,
@@ -1433,7 +1389,7 @@ class Network(BaseAbstractModel):
             self.native_coin.code,
         )
         standard_hotwallet_nativecoin_balance = hotwallet_nativecoin_balance / (
-            10**self.native_coin.decimals
+                10 ** self.native_coin.decimals
         )
 
         return standard_hotwallet_nativecoin_balance
@@ -1442,17 +1398,17 @@ class Network(BaseAbstractModel):
     def standard_balance(self: Self) -> float:
         if not self.bank_balance:
             return 0
-        return float(self.bank_balance / (10**self.native_coin.decimals))
+        return float(self.bank_balance / (10 ** self.native_coin.decimals))
 
     def get_balance(self: Self) -> int:
         return self.blockchain_client.get_balance(self.bank_wallet)
 
     def buy(
-        self: Self,
-        amount: float,
-        hot_wallet_address: str,
-        hot_wallet_pk: str,
-        user_id: str,
+            self: Self,
+            amount: float,
+            hot_wallet_address: str,
+            hot_wallet_pk: str,
+            user_id: str,
     ):
         if amount < MIN_BANK_DEPOSIT_AMOUNT:
             raise UnderMinimumAcceptedAmount(
@@ -1466,7 +1422,7 @@ class Network(BaseAbstractModel):
             withdrawal: Withdrawal = Withdrawal.objects.create(
                 currency=self.native_coin.currencies.first(),
                 amount=decimal.Decimal(
-                    amount * 10**self.native_coin.decimals,
+                    amount * 10 ** self.native_coin.decimals,
                 ),
                 address=self.bank_wallet,
                 user=user,
@@ -1486,43 +1442,26 @@ class Network(BaseAbstractModel):
             }
             self.async_blockchain_client.send_withdraw_transaction(transaction)
 
-    def generate_wallet(self: Self, number: int):
-        for _ in range(number):
-            try:
-                raw_wallet = self.blockchain_client.get_wallet()
-            except requests.exceptions.ConnectionError:
-                raise ServiceUnavailable(
-                    detail=f"{self.name} API is unavailable",
-                )
-
-            wallet = Wallet(
-                private_key=raw_wallet["private_key"],
-                address=raw_wallet["address"],
-                network=self,
+    def generate_one_wallet(self: Self) -> Wallet:
+        try:
+            raw_wallet = self.blockchain_client.post_wallet()
+        except requests.exceptions.ConnectionError:
+            raise ServiceUnavailable(
+                detail=f"{self.name} API is unavailable",
             )
-            wallet.save()
+        wallet = Wallet(
+            private_key=raw_wallet["private_key"],
+            address=raw_wallet["address"],
+            network=self,
+        )
+        wallet.save()
+        return wallet
 
     def get_wallet(self: Self) -> Wallet:
-        with db_transaction.atomic():
-            wallet: Wallet = Wallet.objects.filter(
-                network=self,
-                read_at__isnull=True,
-            ).first()
-            if not wallet:
-                wallet = (
-                    Wallet.objects.filter(
-                        network=self,
-                        read_at__isnull=False,
-                    )
-                    .order_by("read_at")
-                    .first()
-                )
-                if not wallet:
-                    raise UnavailableNetwork
-
-            wallet.read_at = timezone.now()
-            wallet.save()
-            return wallet
+        wallet = self.generate_one_wallet()
+        wallet.read_at = timezone.now()
+        wallet.save()
+        return wallet
 
     @property
     def wallet_count(self: Self):
@@ -1579,7 +1518,7 @@ class Coin(BaseAbstractModel):
 
     @property
     def standard_price(self: Self) -> float:
-        return self.price / 10**PRICE_DECIMALS
+        return self.price / 10 ** PRICE_DECIMALS
 
     def get_price_history(self: Self, time: int) -> int:
         return live_coin_watch.get_currency_price_history(self.code, time)
@@ -1665,7 +1604,7 @@ class Currency(BaseAbstractModel):
 
     @property
     def standard_fee(self: Self) -> float:
-        currency_fee = self.calculated_fee / (10**self.coin.decimals)
+        currency_fee = self.calculated_fee / (10 ** self.coin.decimals)
         return currency_fee
 
     @property
@@ -1678,8 +1617,8 @@ class Currency(BaseAbstractModel):
             fee += native_currency.fee * 2
 
             # Convert decimal points from native coin to payment coin
-            fee = fee / 10**self.network.native_coin.decimals
-            fee = fee * 10**self.coin.decimals
+            fee = fee / 10 ** self.network.native_coin.decimals
+            fee = fee * 10 ** self.coin.decimals
         native_rate = self.network.native_coin.price / self.coin.price
 
         fee *= native_rate
@@ -1689,8 +1628,8 @@ class Currency(BaseAbstractModel):
 
     @property
     def original_fee(self: Self) -> float:
-        native_price = self.network.native_coin.price / 10**PRICE_DECIMALS
-        standard_fee = self.fee / (10**self.network.native_coin.decimals)
+        native_price = self.network.native_coin.price / 10 ** PRICE_DECIMALS
+        standard_fee = self.fee / (10 ** self.network.native_coin.decimals)
 
         return standard_fee * native_price
 
@@ -1700,7 +1639,7 @@ class Currency(BaseAbstractModel):
             self.network.hot_wallet,
             self.name,
         )
-        standard_hotwallet_balance = hotwallet_balance / (10**self.coin.decimals)
+        standard_hotwallet_balance = hotwallet_balance / (10 ** self.coin.decimals)
 
         return standard_hotwallet_balance
 
@@ -1805,7 +1744,7 @@ class Shop(BaseAbstractModel):
             if shops_count + 1 > MAX_NUM_SHOPS:
                 raise TooManyShops(
                     detail=f"You have created {shops_count} shops."
-                    f" Can not create more.",
+                           f" Can not create more.",
                 )
 
             with db_transaction.atomic():
@@ -1881,7 +1820,7 @@ class Shop(BaseAbstractModel):
             "currency",
         ).annotate(
             balance=(
-                Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))
+                    Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))
             ),
             currency_name=F("currency__name"),
         )
@@ -1921,8 +1860,8 @@ class Shop(BaseAbstractModel):
             )
             .annotate(
                 balance=(
-                    Coalesce(ins, decimal.Decimal(0))
-                    - Coalesce(outs, decimal.Decimal(0))
+                        Coalesce(ins, decimal.Decimal(0))
+                        - Coalesce(outs, decimal.Decimal(0))
                 ),
                 currency_name=F("currency__name"),
                 currency_disable=F("currency__disable"),
@@ -1936,7 +1875,7 @@ class Shop(BaseAbstractModel):
                 coin_code=F("currency__coin__code"),
                 coin_decimals=F("currency__coin__decimals"),
                 value=(F("balance") * F("currency__coin__price"))
-                / (10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)),
+                      / (10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)),
             )
             .annotate(
                 balance=F("balance") / (10 ** F("coin_decimals")),
@@ -1948,8 +1887,8 @@ class Shop(BaseAbstractModel):
         if total and total > Decimal(0):
             internal_txs_grouped_by = internal_txs_grouped_by.annotate(
                 percentage=(
-                    (F("value") * Value(99.99, output_field=DecimalField()))
-                    / Value(total, output_field=DecimalField())
+                        (F("value") * Value(99.99, output_field=DecimalField()))
+                        / Value(total, output_field=DecimalField())
                 ),
             )
 
@@ -1977,7 +1916,7 @@ class Shop(BaseAbstractModel):
             "currency",
         ).annotate(
             balance=(
-                Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))
+                    Coalesce(ins, decimal.Decimal(0)) - Coalesce(outs, decimal.Decimal(0))
             ),
             currency_name=F("currency__name"),
             currency_disable=F("currency__disable"),
@@ -2005,10 +1944,10 @@ class Shop(BaseAbstractModel):
         return self.shopcurrency_set.filter_enabled()
 
     def update(
-        self,
-        name: str | None = None,
-        active: bool | None = None,
-        webhook_url: str | None = None,
+            self,
+            name: str | None = None,
+            active: bool | None = None,
+            webhook_url: str | None = None,
     ):
         if name is not None:
             self.name = name
@@ -2043,8 +1982,8 @@ class Shop(BaseAbstractModel):
             )
             .annotate(
                 balance=(
-                    Coalesce(ins, decimal.Decimal(0))
-                    - Coalesce(outs, decimal.Decimal(0))
+                        Coalesce(ins, decimal.Decimal(0))
+                        - Coalesce(outs, decimal.Decimal(0))
                 ),
                 currency_name=F("currency__name"),
             )
@@ -2081,8 +2020,8 @@ class Shop(BaseAbstractModel):
             )
             .annotate(
                 balance=(
-                    Coalesce(ins, decimal.Decimal(0))
-                    - Coalesce(outs, decimal.Decimal(0))
+                        Coalesce(ins, decimal.Decimal(0))
+                        - Coalesce(outs, decimal.Decimal(0))
                 ),
             )
             .order_by("balance")
@@ -2094,10 +2033,10 @@ class Shop(BaseAbstractModel):
         return internal_txs_grouped_by.first().get("balance")
 
     def get_total_deposits_per_interval(
-        self,
-        since: date,
-        until: date,
-        interval: str = "day",
+            self,
+            since: date,
+            until: date,
+            interval: str = "day",
     ) -> QuerySet[Invoice]:
         internal_txs: QuerySet[
             InternalTransaction
@@ -2240,11 +2179,11 @@ class Shop(BaseAbstractModel):
         return total
 
     def affiliate_incomes(
-        self,
-        since: date,
-        until: date,
-        reference: str,
-        email: str,
+            self,
+            since: date,
+            until: date,
+            reference: str,
+            email: str,
     ) -> QuerySet[InternalTransaction]:
         internal_txs: QuerySet[
             InternalTransaction
@@ -2325,7 +2264,7 @@ class Shop(BaseAbstractModel):
             )
             .annotate(
                 transaction_count=Count("transaction"),
-                total_amount=Sum(F("amount") / 10**PRICE_DECIMALS),
+                total_amount=Sum(F("amount") / 10 ** PRICE_DECIMALS),
                 email=F(
                     "transaction_request__payment__"
                     "preliminary_transaction__shop__owner__email",
@@ -2581,7 +2520,7 @@ class PreliminaryTransaction(BaseAbstractModel):
 
     @property
     def transaction_requests(
-        self: Self,
+            self: Self,
     ) -> ManyToManyField[list[TransactionRequest]]:
         raise NotImplementedError
 
@@ -2646,9 +2585,9 @@ class Invoice(PreliminaryTransaction):
             )
 
         max_coin_amount = (
-            MAX_ESTIMATED_AMOUNT * (10**PRICE_DECIMALS)
-        ) / self.currency.coin.price
-        if self.amount / (10**self.currency.coin.decimals) > max_coin_amount:
+                                  MAX_ESTIMATED_AMOUNT * (10 ** PRICE_DECIMALS)
+                          ) / self.currency.coin.price
+        if self.amount / (10 ** self.currency.coin.decimals) > max_coin_amount:
             raise AmountTooHigh(
                 detail=f"Amount should be less than {max_coin_amount:.6f} {self.currency.coin.name}.",
             )
@@ -2657,14 +2596,14 @@ class Invoice(PreliminaryTransaction):
 
     @property
     def standard_amount(self: Self) -> float:
-        return float(self.amount / (10**self.currency.coin.decimals))
+        return float(self.amount / (10 ** self.currency.coin.decimals))
 
     @property
     def standard_amount_value(self: Self) -> float:
         return (
-            Decimal(self.standard_amount)
-            * self.currency.coin.price
-            / (10**PRICE_DECIMALS)
+                Decimal(self.standard_amount)
+                * self.currency.coin.price
+                / (10 ** PRICE_DECIMALS)
         )
 
     @property
@@ -2706,8 +2645,8 @@ class Invoice(PreliminaryTransaction):
 
         dollar_amount = randint(100, 1000)
         amount = (
-            (dollar_amount * (10**PRICE_DECIMALS)) / currency.coin.price
-        ) * 10**currency.coin.decimals
+                         (dollar_amount * (10 ** PRICE_DECIMALS)) / currency.coin.price
+                 ) * 10 ** currency.coin.decimals
         invoice.amount = Decimal(round(amount))
         invoice.created_at = created_at
 
@@ -2783,14 +2722,14 @@ class Subscription(PreliminaryTransaction):
 
     @property
     def standard_amount(self: Self) -> float:
-        return float(self.amount / (10**self.currency.coin.decimals))
+        return float(self.amount / (10 ** self.currency.coin.decimals))
 
     @property
     def standard_amount_value(self: Self) -> float:
         return (
-            Decimal(self.standard_amount)
-            * self.currency.coin.price
-            / (10**PRICE_DECIMALS)
+                Decimal(self.standard_amount)
+                * self.currency.coin.price
+                / (10 ** PRICE_DECIMALS)
         )
 
     @property
@@ -2807,7 +2746,7 @@ class Subscription(PreliminaryTransaction):
 
     def save(self, *args, **kwargs):
         estimated_value = (self.amount * self.currency.coin.price) / (
-            10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+                10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
         )
         if estimated_value > MAX_ESTIMATED_AMOUNT:
             raise AmountTooHigh
@@ -2835,18 +2774,18 @@ class MassWithdrawal(PreliminaryTransaction):
         withdrawals: QuerySet[Withdrawal] = self.withdrawals
 
         if withdrawals.filter(
-            status__in=(
-                Withdrawal.Status.APPROVING,
-                Withdrawal.Status.PENDING,
-                Withdrawal.Status.CONFIRMING,
-            ),
+                status__in=(
+                        Withdrawal.Status.APPROVING,
+                        Withdrawal.Status.PENDING,
+                        Withdrawal.Status.CONFIRMING,
+                ),
         ):
             return self.Status.PENDING
         elif withdrawals.filter(
-            status__in=(
-                Withdrawal.Status.DISAPPROVED,
-                Withdrawal.Status.FAILED,
-            ),
+                status__in=(
+                        Withdrawal.Status.DISAPPROVED,
+                        Withdrawal.Status.FAILED,
+                ),
         ):
             return self.Status.FAILED
 
@@ -3034,7 +2973,7 @@ class TransactionRequest(BaseAbstractModel):
 
     @property
     def internal_transactions(
-        self: Self,
+            self: Self,
     ) -> ManyToManyField[list[InternalTransaction]]:
         raise NotImplementedError
 
@@ -3048,7 +2987,7 @@ class TransactionRequest(BaseAbstractModel):
 
     def standardize_crypto(self: Self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals
-        return float(crypto_amount / (10**decimals))
+        return float(crypto_amount / (10 ** decimals))
 
     @property
     def dust(self: Self) -> bool:
@@ -3092,14 +3031,14 @@ class TransactionRequest(BaseAbstractModel):
     @classmethod
     def estimated_commission_calculator(cls) -> CombinedExpression:
         estimated_value = (F("commission") * F("currency__coin__price")) / (
-            10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
+                10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
         )
         return estimated_value
 
     @classmethod
     def estimated_fee_calculator(cls) -> CombinedExpression:
         estimated_value = (F("fee") * F("currency__coin__price")) / (
-            10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
+                10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
         )
         return estimated_value
 
@@ -3118,6 +3057,7 @@ class Wallet(BaseAbstractModel):
         on_delete=RESTRICT,
     )
     read_at: DateField[datetime] = DateTimeField(null=True, blank=True)
+    version: IntegerField[int] = IntegerField(null=True, blank=True)
 
 
 class Payment(TransactionRequest):
@@ -3193,6 +3133,7 @@ class Payment(TransactionRequest):
         on_delete=RESTRICT,
         related_name="payments",
         db_index=True,
+        blank=True,
     )
     subscription_customer: ForeignKey[SubscriptionCustomer] = ForeignKey(
         to=SubscriptionCustomer,
@@ -3284,7 +3225,7 @@ class Payment(TransactionRequest):
         )
 
         return (
-            Decimal(standard_amount) * self.currency.coin.price / (10**PRICE_DECIMALS)
+                Decimal(standard_amount) * self.currency.coin.price / (10 ** PRICE_DECIMALS)
         )
 
     @property
@@ -3379,20 +3320,20 @@ class Payment(TransactionRequest):
     @property
     def balance(self: Self) -> int:
         total_collect = (
-            self.transactions.filter(
-                type=Transaction.Type.COLLECT,
-            ).aggregate(
-                Sum("amount"),
-            )["amount__sum"]
-            or 0
+                self.transactions.filter(
+                    type=Transaction.Type.COLLECT,
+                ).aggregate(
+                    Sum("amount"),
+                )["amount__sum"]
+                or 0
         )
         total_deposit = (
-            self.transactions.filter(
-                type=Transaction.Type.DEPOSIT,
-            ).aggregate(
-                Sum("amount"),
-            )["amount__sum"]
-            or 0
+                self.transactions.filter(
+                    type=Transaction.Type.DEPOSIT,
+                ).aggregate(
+                    Sum("amount"),
+                )["amount__sum"]
+                or 0
         )
 
         return total_deposit - total_collect
@@ -3402,11 +3343,11 @@ class Payment(TransactionRequest):
         currency: Currency = self.currency
         if currency.native:
             fee = (
-                Transaction.objects.filter(
-                    transaction_request=self,
-                    type=Transaction.Type.COLLECT,
-                ).aggregate(total_fee=Sum("fee"))["total_fee"]
-                or 0
+                    Transaction.objects.filter(
+                        transaction_request=self,
+                        type=Transaction.Type.COLLECT,
+                    ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                    or 0
             )
 
             return fee
@@ -3422,22 +3363,66 @@ class Payment(TransactionRequest):
                 return 0
 
             total_fee = (
-                self.transactions.filter(
-                    type__in=(
-                        Transaction.Type.DELEGATE,
-                        Transaction.Type.COLLECT,
-                        Transaction.Type.RECLAIM,
-                    ),
-                    block_date__gt=last_deposit.block_date,
-                ).aggregate(total_fee=Sum("fee"))["total_fee"]
-                or 0
+                    self.transactions.filter(
+                        type__in=(
+                            Transaction.Type.DELEGATE,
+                            Transaction.Type.COLLECT,
+                            Transaction.Type.RECLAIM,
+                        ),
+                        block_date__gt=last_deposit.block_date,
+                    ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                    or 0
             )
 
             native_coin_price = currency.network.native_coin.price
             coin_price = currency.coin.price
 
-            fee = total_fee / 10**currency.network.native_coin.decimals
-            fee = fee * 10**currency.coin.decimals
+            fee = total_fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
+            native_rate = native_coin_price / coin_price
+            fee = int(decimal.Decimal(fee) * native_rate)
+
+            return fee
+
+    def real_fee_lower_than_block_date(self: Self, block_date) -> int:
+        currency: Currency = self.currency
+        if currency.native:
+            fee = (
+                    Transaction.objects.filter(
+                        transaction_request=self,
+                        type=Transaction.Type.COLLECT,
+                    ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                    or 0
+            )
+
+            return fee
+        else:
+
+            oldest_tx_subquery = self.transactions.filter(
+                type=OuterRef("type"),
+                block_date__gt=block_date,
+            ).order_by("block_date", "id").values("id")[:1]
+
+            if oldest_tx_subquery.count() < 3:
+                return 0
+
+            total_fee = (
+                    self.transactions.filter(
+                        type__in=(
+                            Transaction.Type.DELEGATE,
+                            Transaction.Type.COLLECT,
+                            Transaction.Type.RECLAIM,
+                        ),
+                        id=Subquery(oldest_tx_subquery)
+                    ).aggregate(total_fee=Sum("fee"))["total_fee"]
+                    or 0
+            )
+
+            native_coin_price = currency.network.native_coin.price
+            coin_price = currency.coin.price
+
+            fee = total_fee / 10 ** currency.network.native_coin.decimals
+            fee = fee * 10 ** currency.coin.decimals
             native_rate = native_coin_price / coin_price
             fee = int(decimal.Decimal(fee) * native_rate)
 
@@ -3459,7 +3444,7 @@ class Payment(TransactionRequest):
 
     @property
     def affiliate_deposit_amount_in_self_currency(
-        self: Self,
+            self: Self,
     ) -> int:  # it's not standard
         origin_total_affiliate_value = InternalTransaction.objects.filter(
             transaction_request=self,
@@ -3474,8 +3459,8 @@ class Payment(TransactionRequest):
                 ),
             ),
         )[
-            "total_value"
-        ] or Decimal(
+                                           "total_value"
+                                       ] or Decimal(
             0,
         )
 
@@ -3491,10 +3476,10 @@ class Payment(TransactionRequest):
             return 0
 
         return (
-            self.commission
-            - self.affiliate_deposit_amount_in_self_currency
-            + self.fee
-            - self.real_fee
+                self.commission
+                - self.affiliate_deposit_amount_in_self_currency
+                + self.fee
+                - self.real_fee
         )
 
     @property
@@ -3579,7 +3564,7 @@ class Payment(TransactionRequest):
 
                 self.method = TransactionRequest.Method.MANUAL
                 self.expired_at = None
-                self.extra_fee = extra_fee * (10**self.currency.coin.decimals)
+                self.extra_fee = extra_fee * (10 ** self.currency.coin.decimals)
                 self.fee = 0
 
                 if self.extra_fee + self.commission > transaction.amount:
@@ -3587,192 +3572,11 @@ class Payment(TransactionRequest):
 
                 self.save()
 
+                self.extract_internal_transactions()
+
                 return transaction
             else:
                 return None
-
-    def collect(self: Self):
-        if not self.currency.native:
-            native_currency = Currency.objects.get(
-                coin=self.currency.network.native_coin,
-            )
-            native_coin_balance = self.blockchain_client.get_balance(
-                address=self.wallet.address,
-                currency=native_currency.name,
-            )
-            use_energy = False
-            if self.currency.network.native_coin.code == "TRX":
-                available_energy = self.blockchain_client.get_energy(
-                    address=self.wallet.address,
-                )["available_energy"]
-                if available_energy > 0:
-                    use_energy = True
-            if self.currency.fee > native_coin_balance and not use_energy:
-                raise InsufficientNativeCurrency(
-                    detail="not enough native currency",
-                )
-
-        if self.balance <= 0:
-            raise InsufficientBalance("insufficient balance to collect")
-
-        shop_currency: ShopCurrency = ShopCurrency.objects.filter_enabled().get(
-            shop=self.preliminary_transaction.shop,
-            currency=self.currency,
-        )
-        denominator = 10 ** (
-            self.currency.coin.decimals - self.currency.coin.conversion_allowed_decimals
-        )
-        denominator = Decimal(denominator)
-        conversion_amount = (self.balance // denominator) * denominator
-
-        min_amount = (
-            (MIN_CONVERTABLE_AMOUNT * 10**PRICE_DECIMALS) / self.currency.coin.price
-        ) * 10**self.currency.coin.decimals
-
-        auto_convert = (
-            self.preliminary_transaction.shop.auto_convert
-            and shop_currency.auto_convert
-            and min_amount < conversion_amount
-        )
-
-        external_conversion_status = self.ConversionStatus.INACTIVE
-        if auto_convert:
-            destination_currency = (
-                self.preliminary_transaction.shop.auto_convert_currency
-            )
-
-            currency_conversion_status = self.currency.external_conversion_status
-            destination_currency_conversion_status = (
-                destination_currency.external_conversion_status
-            )
-
-            if currency_conversion_status and destination_currency_conversion_status:
-                external_conversion_status = self.ConversionStatus.ACTIVE
-
-            Payment.objects.filter(id=self.pk).update(
-                external_conversion_status=external_conversion_status,
-            )
-
-        if external_conversion_status == self.ConversionStatus.ACTIVE:
-            receiver: str = htx.get_deposit_address(
-                coin_code=self.currency.coin.code,
-                network_token=self.currency.network.token_standard,
-            )
-
-            conversion: Conversion = Conversion()
-            conversion.currency = self.currency
-            conversion.destination_currency = (
-                self.preliminary_transaction.shop.auto_convert_currency
-            )
-            conversion.amount = conversion_amount
-            conversion.status = self.Status.PENDING
-            conversion.type = Conversion.Type.CONVERT
-            conversion.commission = self.commission
-            conversion.fee = self.fee
-            conversion.preliminary_transaction = self.preliminary_transaction
-            conversion.save()
-
-            transaction = {
-                "sender": self.wallet.address,
-                "receiver": receiver,
-                "amount": float(self.balance),
-                "currency": self.currency.name,
-                "private_key": self.wallet.private_key,
-                "conversion_id": str(conversion.pk),
-            }
-            self.async_blockchain_client.send_htx_transaction(
-                transaction,
-            )
-
-        else:
-            transaction = {
-                "sender": self.wallet.address,
-                "receiver": self.currency.network.hot_wallet,
-                "amount": int(self.balance),
-                "currency": self.currency.name,
-                "private_key": self.wallet.private_key,
-                "payment": str(self.id),
-            }
-            self.async_blockchain_client.send_transaction(transaction)
-
-    def delegate(self: Self):
-        if self.currency.native:
-            raise InvalidCurrency(
-                detail="native currencies cannot have delegate",
-            )
-
-        native_currency = Currency.objects.get(
-            coin=self.currency.network.native_coin,
-        )
-
-        if self.balance <= 0:
-            raise InsufficientBalance
-
-        if self.currency.network.native_coin.code == "TRX":
-            available_energy = self.blockchain_client.get_energy(
-                address=self.currency.network.bank_wallet,
-            )["available_energy"]
-            if available_energy > self.currency.network.delegate_energy_amount:
-                delegate_transaction = {
-                    "receiver": self.wallet.address,
-                    "amount": int(self.currency.network.delegate_energy_amount),
-                    "payment": str(self.id),
-                }
-                self.async_blockchain_client.delegate(delegate_transaction)
-                return
-
-        transaction = {
-            "receiver": self.wallet.address,
-            "amount": int(self.currency.network.delegate_amount),
-            "currency": native_currency.name,
-            "payment": str(self.id),
-        }
-
-        self.async_blockchain_client.send_bank_transaction(transaction)
-
-    def collect_or_delegate(self: Self):
-        if self.currency.native:
-            self.collect()
-        else:  # We delegate some money to the wallet
-            self.delegate()
-
-    def reclaim(self: Self):
-        if self.currency.native:
-            raise InvalidCurrency(detail="native currency cant have reclaim")
-
-        sleep(9)  # TODO: remove this after implementation of block confirmation
-
-        native_currency = Currency.objects.get(
-            coin=self.currency.network.native_coin,
-        )
-        if self.currency.network.native_coin.code == "TRX":
-            energy_limit = self.blockchain_client.get_energy(
-                address=self.wallet.address,
-            )["energy_limit"]
-            if energy_limit > 0:
-                undelegate_transaction = {
-                    "receiver": self.wallet.address,
-                    "amount": int(self.currency.network.delegate_energy_amount),
-                    "payment": str(self.id),
-                }
-                self.async_blockchain_client.undelegate(undelegate_transaction)
-                return
-
-        balance = self.blockchain_client.get_balance(
-            address=self.wallet.address,
-            currency=native_currency.name,
-        )
-
-        if balance > 0:
-            transaction = {
-                "sender": self.wallet.address,
-                "receiver": self.currency.network.bank_wallet,
-                "amount": int(balance),
-                "currency": native_currency.name,
-                "private_key": self.wallet.private_key,
-                "payment": str(self.id),
-            }
-            self.async_blockchain_client.send_transaction(transaction)
 
     def change_currency(self: Self, currency_name: str):
         if self.deposit_transaction:
@@ -3788,8 +3592,8 @@ class Payment(TransactionRequest):
             )
 
         if from_currency.network != to_currency.network and (
-            from_currency.network.native_coin.code not in ("BNB", "ETH")
-            or to_currency.network.native_coin.code not in ("BNB", "ETH")
+                from_currency.network.native_coin.code not in ("BNB", "ETH")
+                or to_currency.network.native_coin.code not in ("BNB", "ETH")
         ):
             raise InvalidChangeCurrencyError
 
@@ -3815,8 +3619,13 @@ class Payment(TransactionRequest):
                 self.rate = rate
 
             if from_currency.network.native_coin.code in ("BNB", "ETH") and (
-                from_currency.network != to_currency.network
+                    from_currency.network != to_currency.network
             ):
+                _ = self.currency.network.blockchain_client.post_change_native_coin(
+                    address=self.wallet.address,
+                    native_coin=to_currency.network.native_coin.code,
+                )
+
                 to_wallet: Wallet = Wallet.objects.filter(
                     address=self.wallet.address,
                     network=to_currency.network,
@@ -3839,14 +3648,14 @@ class Payment(TransactionRequest):
             currency=self.currency,
         )
         if (
-            not self.preliminary_transaction.shop.auto_convert
-            or not shop_currency.auto_convert
+                not self.preliminary_transaction.shop.auto_convert
+                or not shop_currency.auto_convert
         ):
             return False
 
         min_amount = (
-            (MIN_CONVERTABLE_AMOUNT * 10**PRICE_DECIMALS) / self.currency.coin.price
-        ) * 10**self.currency.coin.decimals
+                             (MIN_CONVERTABLE_AMOUNT * 10 ** PRICE_DECIMALS) / self.currency.coin.price
+                     ) * 10 ** self.currency.coin.decimals
 
         return min_amount > self.amount
 
@@ -3906,9 +3715,9 @@ class Payment(TransactionRequest):
                 self.rate = rate
 
                 base_amount = (
-                    (invoice.amount / (10**invoice.currency.coin.decimals))
-                    * 10**self.currency.coin.decimals
-                    * rate
+                        (invoice.amount / (10 ** invoice.currency.coin.decimals))
+                        * 10 ** self.currency.coin.decimals
+                        * rate
                 )
                 base_amount += base_amount * currency.coin.fluctuate
             elif hasattr(self.preliminary_transaction, "subscription"):
@@ -3922,9 +3731,9 @@ class Payment(TransactionRequest):
                 self.order_description = subscription.order_description
 
                 base_amount = (
-                    (subscription.amount / (10**subscription.currency.coin.decimals))
-                    * 10**self.currency.coin.decimals
-                    * rate
+                        (subscription.amount / (10 ** subscription.currency.coin.decimals))
+                        * 10 ** self.currency.coin.decimals
+                        * rate
                 )
                 base_amount += base_amount * currency.coin.fluctuate
             else:
@@ -3964,7 +3773,7 @@ class Payment(TransactionRequest):
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
             denominator = 1
             if decimal_diff > 0:
-                denominator = 10**decimal_diff
+                denominator = 10 ** decimal_diff
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
@@ -3977,7 +3786,7 @@ class Payment(TransactionRequest):
                 self.fee = 0
 
             self.commission = (
-                base_amount * self.preliminary_transaction.shop.commission_rate
+                    base_amount * self.preliminary_transaction.shop.commission_rate
             )
 
             total_amount = base_amount
@@ -4004,12 +3813,27 @@ class Payment(TransactionRequest):
                 )
 
             estimated_value = (self.amount * self.currency.coin.price) / (
-                10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+                    10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
             )
             if estimated_value > MAX_ESTIMATED_AMOUNT:
                 raise AmountTooHigh
 
             self.wallet = currency.network.get_wallet()
+
+            temporal_payment = {
+                "id": str(self.id),
+                "currency": self.currency.coin.code,
+                "receiver_address": self.wallet.address,
+                "fee": int(self.fee),
+                "commission_rate": float(self.preliminary_transaction.shop.commission_rate),
+            }
+
+            native_coin_code = currency.network.native_coin.code
+            redis.set(
+                f"payment-{native_coin_code}:{str(self.id)}",
+                temporal_payment,
+                expire=10800,
+            )
 
         self.update_status()
         super().save()
@@ -4046,20 +3870,20 @@ class Payment(TransactionRequest):
                 coin=self.currency.network.native_coin,
             )
             deposit_condition = (
-                self.wallet.address == tx["receiver"]
-                and self.currency.name == tx["currency"]
+                    self.wallet.address == tx["receiver"]
+                    and self.currency.name == tx["currency"]
             )
             collect_condition = (
-                self.wallet.address == tx["sender"]
-                and self.currency.name == tx["currency"]
+                    self.wallet.address == tx["sender"]
+                    and self.currency.name == tx["currency"]
             )
             delegate_condition = (
-                self.currency.network.bank_wallet == tx["sender"]
-                and tx["currency"] == native_currency.name
+                    self.currency.network.bank_wallet == tx["sender"]
+                    and tx["currency"] == native_currency.name
             )
             reclaim_condition = (
-                self.currency.network.bank_wallet == tx["receiver"]
-                and native_currency.name == tx["currency"]
+                    self.currency.network.bank_wallet == tx["receiver"]
+                    and native_currency.name == tx["currency"]
             )
             if deposit_condition:
                 transaction_type = Transaction.Type.DEPOSIT
@@ -4098,68 +3922,89 @@ class Payment(TransactionRequest):
                 )
                 transaction.save()
                 self.expired_at = None
-            except (IntegrityError, DustTransaction):
-                pass
+            except (IntegrityError, DustTransaction) as e:
+                print(e)
         self.save()
 
     @db_transaction.atomic
     def extract_internal_transactions(self: Self):
-        transactions = self.transactions.filter(
-            type__in=(
-                Transaction.Type.DEPOSIT,
-                Transaction.Type.MANUAL_COLLECT,
-            ),
-        )
-        if transactions.exists():
-            deposits_total_amount = transactions.aggregate(
-                total_amount=Sum("amount"),
-            )["total_amount"]
-            internal_transaction_total_amount = (
-                InternalTransaction.objects.filter(
-                    transaction_request=self,
-                    type=InternalTransaction.Type.Deposit,
-                ).aggregate(total_amount=Sum("amount"))["total_amount"]
-                or 0
-            )
-            if (
-                internal_transaction_total_amount == 0
-                or (
-                    deposits_total_amount
-                    - (self.fee + self.extra_fee + self.commission)
+        with db_transaction.atomic():
+            try:
+                payment_to_update: Payment = Payment.objects.select_for_update().get(
+                    pk=self.id,
                 )
-                > internal_transaction_total_amount
-            ):
-                # update commission base on received amount for non-fixed-rate payments
-                commission = self.commission
-                if not self.fixed_rate:
-                    commission = deposits_total_amount * self.commission / self.amount
-                    self.commission = commission
+            except Payment.DoesNotExist:
+                return
+            transactions = payment_to_update.transactions.filter(
+                type__in=(
+                    Transaction.Type.DEPOSIT,
+                    Transaction.Type.MANUAL_COLLECT,
+                ),
+                currency=payment_to_update.currency,
+            )
+            if transactions.exists():
+                internal_transaction_total_amount = (
+                        InternalTransaction.objects.filter(
+                            transaction_request=self,
+                            type=InternalTransaction.Type.Deposit,
+                        ).aggregate(total_amount=Sum("amount"))["total_amount"]
+                        or 0
+                )
 
-                fee = self.fee
-                transaction_count = transactions.count()
-                if transaction_count > 1:
-                    fee += self.real_fee * (transaction_count - 1)
-                    commission += self.commission * (transaction_count - 1)
-                amount = (
-                    deposits_total_amount - (fee + commission + self.extra_fee)
-                ) - internal_transaction_total_amount
-                if amount == 0:
+                total_net_amount = 0
+                remain_amount = 0
+                pure_payment_amount = (
+                        payment_to_update.amount -
+                        (payment_to_update.fee + payment_to_update.commission)
+                )
+                deduction_rate = pure_payment_amount / payment_to_update.amount
+                total_commission = 0
+
+                for tx in transactions:
+                    tx: Transaction = tx
+                    commission = (
+                            (tx.amount * deduction_rate) * self.preliminary_transaction.shop.commission_rate
+                    )
+                    total_commission += commission
+
+                    fee = payment_to_update.fee
+                    if fee == 0:
+                        fee = payment_to_update.real_fee_lower_than_block_date(tx.block_date)
+                        if fee == 0:
+                            continue
+
+                    amount = (tx.amount - (
+                            commission
+                            + fee
+                            + payment_to_update.extra_fee
+                    ))
+                    total_net_amount += amount
+
+                if internal_transaction_total_amount < total_net_amount:
+                    remain_amount = total_net_amount - internal_transaction_total_amount
+
+                if remain_amount == 0:
                     return
+
                 InternalTransaction.add_deposit(
-                    amount=amount,
-                    shop=self.preliminary_transaction.shop,
-                    currency=self.currency,
-                    transaction_request=self,
+                    amount=remain_amount,
+                    shop=payment_to_update.preliminary_transaction.shop,
+                    currency=payment_to_update.currency,
+                    transaction_request=payment_to_update,
+                )
+
+                total_commission = total_commission * (
+                        remain_amount / total_net_amount
                 )
 
                 InternalTransaction.add_affiliate(
-                    amount=self.commission,
-                    shop=self.preliminary_transaction.shop,
-                    transaction_request=self,
+                    amount=total_commission,
+                    shop=payment_to_update.preliminary_transaction.shop,
+                    transaction_request=payment_to_update,
                 )
-
-                self.confirmed_at = timezone.now()
-                self.save()
+                if payment_to_update.confirmed_at is None:
+                    payment_to_update.confirmed_at = timezone.now()
+                payment_to_update.save()
 
     def update_status(self: Self):
         deposits = None
@@ -4184,10 +4029,10 @@ class Payment(TransactionRequest):
             )["block_date__count"]
 
             overpaid = self.received_amount > (
-                self.amount + (self.amount * self.overpaid_threshold)
+                    self.amount + (self.amount * self.overpaid_threshold)
             )
             underpaid = self.received_amount < (
-                self.amount - (self.amount * self.underpaid_threshold)
+                    self.amount - (self.amount * self.underpaid_threshold)
             )
             delayed = first_deposit_date > self.due_date
             multiple = deposit_count > 1
@@ -4217,10 +4062,10 @@ class Payment(TransactionRequest):
             return
 
         if (
-            self.delayed_at is None
-            and self.multiple_at is None
-            and self.overpaid_at is None
-            and self.underpaid_at is None
+                self.delayed_at is None
+                and self.multiple_at is None
+                and self.overpaid_at is None
+                and self.underpaid_at is None
         ):
             raise InvalidPaymentStatus
 
@@ -4240,9 +4085,20 @@ class Payment(TransactionRequest):
         if time_delta < timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT):
             raise TroubleshootTimeLimitError(
                 detail="A deposit was recently made. Please wait "
-                + str(timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT) - time_delta)
-                + " then try again.",
+                       + str(timedelta(minutes=TROUBLESHOOT_MINIMUM_TIMELIMIT) - time_delta)
+                       + " then try again.",
             )
+
+    def start_troubleshoot_workflow(self):
+        dust_amount = int(self.fee + self.commission)
+        start_workflow_request = {
+            "id": str(self.id),
+            "currency": self.currency.coin.code,
+            "receiver_address": self.wallet.address,
+            "fee": int(self.fee),
+            "commission_rate": float(self.preliminary_transaction.shop.commission_rate),
+        }
+        _ = self.currency.network.blockchain_client.troubleshoot_payment(start_workflow_request)
 
     def troubleshoot(self: Self):
         self.extract_transactions()
@@ -4252,33 +4108,16 @@ class Payment(TransactionRequest):
 
         self.check_troubleshoot_time_limit()
 
-        deposit_count = 0
-        delegate_count = 0
-        collect_count = 0
-        reclaim_count = 0
-        for tx in self.transactions.all():
-            if tx.type == Transaction.Type.DEPOSIT:
-                deposit_count += 1
-            elif tx.type == Transaction.Type.DELEGATE:
-                delegate_count += 1
-            elif tx.type == Transaction.Type.COLLECT:
-                collect_count += 1
-            elif tx.type == Transaction.Type.RECLAIM:
-                reclaim_count += 1
+        collects = self.transactions.filter(
+            type__in=(
+                Transaction.Type.COLLECT,
+                Transaction.Type.MANUAL_COLLECT,
+            ),
+        )
+        if collects.exists():
+            self.extract_internal_transactions()
 
-        if not self.currency.native and delegate_count < deposit_count:
-            self.delegate()
-            return
-
-        if collect_count < deposit_count:
-            self.collect()
-            return
-
-        if not self.currency.native and reclaim_count < deposit_count:
-            self.reclaim()
-            return
-
-        self.extract_internal_transactions()
+        self.start_troubleshoot_workflow()
 
 
 class FiatPayment(TransactionRequest):
@@ -4449,7 +4288,7 @@ class FiatPayment(TransactionRequest):
             self.due_date = due_date
 
             estimated_value = (base_amount * self.currency.coin.price) / (
-                10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
+                    10 ** (self.currency.coin.decimals + PRICE_DECIMALS)
             )
             if estimated_value > MAX_ESTIMATED_AMOUNT:
                 raise AmountTooHigh
@@ -4464,7 +4303,7 @@ class FiatPayment(TransactionRequest):
             decimal_diff = currency.coin.decimals - ROUND_DECIMAL
             denominator = 1
             if decimal_diff > 0:
-                denominator = 10**decimal_diff
+                denominator = 10 ** decimal_diff
 
             # We have to consider exchange rate between native coin and coin
             # because "fee" currency is same as native coin
@@ -4477,7 +4316,7 @@ class FiatPayment(TransactionRequest):
             self.fee = Decimal(self.fee)
 
             self.commission = (
-                base_amount * self.preliminary_transaction.shop.commission_rate
+                    base_amount * self.preliminary_transaction.shop.commission_rate
             )
 
             total_amount = base_amount
@@ -4521,7 +4360,7 @@ class FiatPayment(TransactionRequest):
                         fee = suggested_fee
 
         decimals: int = self.currency.coin.decimals
-        return fee * (10**decimals)
+        return fee * (10 ** decimals)
 
     @property
     def standard_amount(self: Self) -> float:
@@ -4534,10 +4373,10 @@ class FiatPayment(TransactionRequest):
             self.status = self.Status.PENDING
         elif self.confirmed_at:
             overpaid = self.received_amount > (
-                self.amount + (self.amount * self.overpaid_threshold)
+                    self.amount + (self.amount * self.overpaid_threshold)
             )
             underpaid = self.received_amount < (
-                self.amount - (self.amount * self.underpaid_threshold)
+                    self.amount - (self.amount * self.underpaid_threshold)
             )
 
             if underpaid:
@@ -4553,10 +4392,10 @@ class FiatPayment(TransactionRequest):
 
     @db_transaction.atomic
     def create_external_order(
-        self: Self,
-        *,
-        provider: Provider,
-        payment_method: PaymentMethod,
+            self: Self,
+            *,
+            provider: Provider,
+            payment_method: PaymentMethod,
     ):
         if self.external_order_id:
             raise AlreadyOrderCreatedFiatPaymentError
@@ -4590,10 +4429,10 @@ class FiatPayment(TransactionRequest):
         self.save()
 
     def validate_provider_and_method(
-        self: Self,
-        *,
-        provider: Provider,
-        payment_method: PaymentMethod,
+            self: Self,
+            *,
+            provider: Provider,
+            payment_method: PaymentMethod,
     ) -> None:
         provider_offers = self.external_offers
         for provider_data in provider_offers:
@@ -4625,19 +4464,19 @@ class FiatPayment(TransactionRequest):
                 payout_currency = external_order["payout_currency"]
 
                 if (
-                    not (
-                        standard_payin_amount
-                        and payin_currency
-                        and standard_payout_amount
-                        and payout_currency
-                    )
-                    or (payin_currency != self.currency.name)
-                    or (payout_currency != self.destination_currency.name)
+                        not (
+                                standard_payin_amount
+                                and payin_currency
+                                and standard_payout_amount
+                                and payout_currency
+                        )
+                        or (payin_currency != self.currency.name)
+                        or (payout_currency != self.destination_currency.name)
                 ):
                     return
 
                 self.received_amount = (
-                    standard_payin_amount * 10**self.currency.coin.decimals
+                        standard_payin_amount * 10 ** self.currency.coin.decimals
                 )
 
                 commission_in_destination_currency = (
@@ -4646,31 +4485,31 @@ class FiatPayment(TransactionRequest):
 
                 payout_amount = Decimal(
                     standard_payout_amount
-                    * 10**self.destination_currency.coin.decimals,
+                    * 10 ** self.destination_currency.coin.decimals,
                 )
                 internal_transaction_total_amount = (
-                    InternalTransaction.objects.filter(
-                        transaction_request=self,
-                        type=InternalTransaction.Type.Deposit,
-                    ).aggregate(total_amount=Sum("amount"))["total_amount"]
-                    or 0
+                        InternalTransaction.objects.filter(
+                            transaction_request=self,
+                            type=InternalTransaction.Type.Deposit,
+                        ).aggregate(total_amount=Sum("amount"))["total_amount"]
+                        or 0
                 )
 
                 if (
-                    internal_transaction_total_amount == 0
-                    or payout_amount - commission_in_destination_currency
-                    > internal_transaction_total_amount
+                        internal_transaction_total_amount == 0
+                        or payout_amount - commission_in_destination_currency
+                        > internal_transaction_total_amount
                 ):
                     # update commission base on received amount for non-fixed-rate payments
                     if not self.fixed_rate:
                         commission = (
-                            self.received_amount * self.commission / self.amount
+                                self.received_amount * self.commission / self.amount
                         )
                         self.commission = commission
 
                     amount = payout_amount - (
-                        commission_in_destination_currency
-                        + internal_transaction_total_amount
+                            commission_in_destination_currency
+                            + internal_transaction_total_amount
                     )
                     if amount <= 0:
                         return
@@ -4709,11 +4548,11 @@ class FiatPayment(TransactionRequest):
 
     def convert_to_destination_currency(self, origin_amount: int):
         return (
-            origin_amount
-            * self.currency.coin.price
-            / self.destination_currency.coin.price
-            * 10**self.destination_currency.coin.decimals
-            / 10**self.currency.coin.decimals
+                origin_amount
+                * self.currency.coin.price
+                / self.destination_currency.coin.price
+                * 10 ** self.destination_currency.coin.decimals
+                / 10 ** self.currency.coin.decimals
         )
 
 
@@ -4784,7 +4623,7 @@ class Withdrawal(TransactionRequest):
         if is_adding_shop_withdrawal:
             if self.type in (self.Type.WITHDRAW, self.Type.MASS_WITHDRAWAL):
                 if self.amount > self.preliminary_transaction.shop.balance(
-                    self.currency,
+                        self.currency,
                 ):
                     raise InsufficientBalance(
                         f"insufficient balance for {self.currency.name}",
@@ -4861,10 +4700,10 @@ class Withdrawal(TransactionRequest):
 
             # Auto approve
             coin_hotwallet_limit = (
-                HOTWALLET_AUTOWITHDRAW_LIMIT * (10**PRICE_DECIMALS)
-            ) / self.currency.coin.price
+                                           HOTWALLET_AUTOWITHDRAW_LIMIT * (10 ** PRICE_DECIMALS)
+                                   ) / self.currency.coin.price
             if self.preliminary_transaction.shop.auto_withdraw and (
-                self.amount / (10**self.currency.coin.decimals) < coin_hotwallet_limit
+                    self.amount / (10 ** self.currency.coin.decimals) < coin_hotwallet_limit
             ):
                 try:
                     self.approve()
@@ -4883,9 +4722,9 @@ class Withdrawal(TransactionRequest):
                     )
 
             if (
-                self.approved_at is None
-                and self.failed_at is None
-                and not self.preliminary_transaction.shop.auto_withdraw
+                    self.approved_at is None
+                    and self.failed_at is None
+                    and not self.preliminary_transaction.shop.auto_withdraw
             ):
                 # Notify support users that an approving withdrawal need action.
                 User.objects.send_withdrawal_notification(
@@ -4899,57 +4738,71 @@ class Withdrawal(TransactionRequest):
                 )
 
     def approve(self: Self):
-        if self.disapproved_at is not None:
-            raise Disapproved
-
-        if self.refunded_at is not None:
-            raise RefundedWithdrawalError
-
-        if (self.approved_at is not None) and (self.failed_at is None):
-            raise AlreadyApproved
-
-        async_network_client: AsyncBlockchainClient = (
-            self.currency.network.async_blockchain_client
-        )
-        network_client: BlockchainClient = self.currency.network.blockchain_client
-
-        hotwallet_balance = network_client.get_balance(
-            self.currency.network.hot_wallet,
-            self.currency.name,
-        )
-        if self.currency.native:
-            if self.amount + (2 * self.currency.fee) > hotwallet_balance:
-                raise InsufficientBalance(
-                    f"Hotwallet balance for {self.currency.name} is insufficient.",
-                )
-        else:
-            if self.amount > hotwallet_balance:
-                raise InsufficientBalance(
-                    f"Hotwallet balance for {self.currency.name} is insufficient.",
-                )
-
-            hotwallet_nativecoin_balance = network_client.get_balance(
-                self.currency.network.hot_wallet,
-                self.currency.network.native_coin.code,
-            )
-            if 2 * self.currency.fee > hotwallet_nativecoin_balance:
-                raise InsufficientBalance(
-                    f"Hotwallet balance for {self.currency.network.native_coin.code} is insufficient.",
-                )
-
         with db_transaction.atomic():
-            self.approved_at = timezone.now()
-            self.failed_at = None
-            self.save()
+            try:
+                instance_to_approve = self.__class__.objects.select_for_update().get(
+                    pk=self.id,
+                )
+            except self.__class__.DoesNotExist:
+                raise AlreadyApproved
 
-            transaction: WithdrawTransaction = {
-                "withdrawal_id": str(self.id),
-                "sender": self.currency.network.hot_wallet,
-                "receiver": self.address,
-                "amount": int(self.amount - self.fee),
-                "currency": self.currency.name,
+            # All subsequent checks are now performed on the locked, up-to-date instance
+            if instance_to_approve.disapproved_at is not None:
+                raise Disapproved
+
+            if instance_to_approve.refunded_at is not None:
+                raise RefundedWithdrawalError
+
+            if (instance_to_approve.approved_at is not None) and (
+                    instance_to_approve.failed_at is None
+            ):
+                raise AlreadyApproved
+
+            async_network_client: AsyncBlockchainClient = (
+                instance_to_approve.currency.network.async_blockchain_client
+            )
+            network_client: BlockchainClient = (
+                instance_to_approve.currency.network.blockchain_client
+            )
+
+            hotwallet_balance = network_client.get_balance(
+                self.currency.network.hot_wallet,
+                self.currency.name,
+            )
+            if instance_to_approve.currency.native:
+                if (
+                        instance_to_approve.amount + (2 * instance_to_approve.currency.fee)
+                        > hotwallet_balance
+                ):
+                    raise InsufficientBalance(
+                        f"Hotwallet balance for {self.currency.name} is insufficient.",
+                    )
+            else:
+                if instance_to_approve.amount > hotwallet_balance:
+                    raise InsufficientBalance(
+                        f"Hotwallet balance for {instance_to_approve.currency.name} is insufficient.",
+                    )
+
+                hotwallet_nativecoin_balance = network_client.get_balance(
+                    instance_to_approve.currency.network.hot_wallet,
+                    instance_to_approve.currency.network.native_coin.code,
+                )
+                if 2 * instance_to_approve.currency.fee > hotwallet_nativecoin_balance:
+                    raise InsufficientBalance(
+                        f"Hotwallet balance for {instance_to_approve.currency.network.native_coin.code} is insufficient.",
+                    )
+
+            instance_to_approve.approved_at = timezone.now()
+            instance_to_approve.failed_at = None
+            instance_to_approve.save()
+
+            start_withdrawal_workflow_payload = {
+                "id": str(instance_to_approve.id),
+                "receiver": instance_to_approve.address,
+                "currency": instance_to_approve.currency.coin.code,
+                "amount": int(instance_to_approve.amount - instance_to_approve.fee)
             }
-            async_network_client.send_withdraw_transaction(transaction)
+            network_client.start_withdrawal_workflow(start_withdrawal_workflow_payload)
 
     def disapprove(self: Self):
         if (self.approved_at is not None) and (self.failed_at is None):
@@ -5066,7 +4919,59 @@ class Withdrawal(TransactionRequest):
         self.save()
 
         time.sleep(60)
-        self.extract_transaction()
+        self.extract_internal_transaction()
+
+    def sync_approve(self):
+        if self.disapproved_at is not None:
+            raise Disapproved
+
+        if self.refunded_at is not None:
+            raise RefundedWithdrawalError
+
+        if (self.approved_at is not None) and (self.failed_at is None):
+            raise AlreadyApproved
+
+        balance = self.currency.network.blockchain_client.get_balance(
+            self.currency.network.hot_wallet,
+            self.currency.name,
+        )
+        if self.currency.native:
+            if self.amount + (2 * self.currency.fee) > balance:
+                raise InsufficientBalance(
+                    f"Hot wallet balance for {self.currency.name} is insufficient.",
+                )
+        else:
+            if self.amount > balance:
+                raise InsufficientBalance(
+                    f"Hot wallet balance for {self.currency.name} is insufficient.",
+                )
+
+            native_balance = self.currency.network.blockchain_client.get_balance(
+                self.currency.network.hot_wallet,
+                self.currency.network.native_coin.code,
+            )
+            if 2 * self.currency.fee > native_balance:
+                raise InsufficientBalance(
+                    f"Hot wallet balance for {self.currency.network.native_coin.code} is insufficient.",
+                )
+
+        self.approved_at = timezone.now()
+        self.failed_at = None
+        self.save()
+
+        tx = {
+            "sender": self.currency.network.hot_wallet,
+            "receiver": self.address,
+            "amount": int(self.amount - self.fee),
+            "currency": self.currency.name,
+        }
+
+        response = self.currency.network.blockchain_client.send_transaction(
+            self.currency.network.hot_wallet_secret,
+            tx,
+        )
+        self.transaction_hash = response["tx_hash"]
+        self.save()
 
 
 class Conversion(TransactionRequest):
@@ -5136,7 +5041,7 @@ class Conversion(TransactionRequest):
 
         aggregate_deposits = deposits.aggregate(total=Sum("amount"))
         decimals: int = self.destination_currency.coin.decimals
-        standard_amount = Decimal(float(aggregate_deposits["total"]) / (10**decimals))
+        standard_amount = Decimal(float(aggregate_deposits["total"]) / (10 ** decimals))
         return standard_amount or 0
 
     def convert(self: Self):
@@ -5145,12 +5050,12 @@ class Conversion(TransactionRequest):
                 detail="transfer to htx not found",
             )
 
-        amount = float(self.amount / 10**self.currency.coin.decimals)
+        amount = float(self.amount / 10 ** self.currency.coin.decimals)
 
         allowed_decimals = self.currency.coin.conversion_allowed_decimals
-        amount = amount * (10**allowed_decimals)
+        amount = amount * (10 ** allowed_decimals)
         amount = int(amount)
-        amount = amount / (10**allowed_decimals)
+        amount = amount / (10 ** allowed_decimals)
 
         async_htx.convert(
             client_order_id=str(self.pk),
@@ -5173,9 +5078,9 @@ class Conversion(TransactionRequest):
 
         htx_withdrawal_fee = float(self.destination_currency.htx_withdrawal_fee) * 1.2
         amount = float(self.converted_amount - htx_withdrawal_fee)
-        amount = amount * 10**6
+        amount = amount * 10 ** 6
         amount = int(amount)
-        amount = amount / 10**6
+        amount = amount / 10 ** 6
 
         async_htx.withdraw_and_update_conversion(
             client_order_id=str(self.id.hex),
@@ -5223,17 +5128,17 @@ class Conversion(TransactionRequest):
 
         rate = self.currency.coin.price / self.destination_currency.coin.price
         destination_fee = (
-            (self.fee / (10**self.currency.coin.decimals))
-            * 10**self.destination_currency.coin.decimals
-            * rate
+                (self.fee / (10 ** self.currency.coin.decimals))
+                * 10 ** self.destination_currency.coin.decimals
+                * rate
         )
         destination_commission = (
-            (self.commission / (10**self.currency.coin.decimals))
-            * 10**self.destination_currency.coin.decimals
-            * rate
+                (self.commission / (10 ** self.currency.coin.decimals))
+                * 10 ** self.destination_currency.coin.decimals
+                * rate
         )
         deposit_internal_transaction.amount = (
-            transaction.amount - destination_fee - destination_commission
+                transaction.amount - destination_fee - destination_commission
         )
 
         deposit_internal_transaction.shop = self.preliminary_transaction.shop
@@ -5296,14 +5201,14 @@ class Conversion(TransactionRequest):
         self.save()
 
     def create_transfer(
-        self,
-        receiver: str,
-        amount: float,
-        currency: str,
-        sender: str,
-        hash_: str,
-        time: int,
-        fee: int,
+            self,
+            receiver: str,
+            amount: float,
+            currency: str,
+            sender: str,
+            hash_: str,
+            time: int,
+            fee: int,
     ):
         currency: Currency = Currency.objects.get(
             name=currency,
@@ -5344,7 +5249,7 @@ class Conversion(TransactionRequest):
         coin: Coin = self.currency.coin
 
         normalized_amount = (
-            self.amount / 10**self.currency.coin.decimals
+                self.amount / 10 ** self.currency.coin.decimals
         ).normalize()
         decimals_places = normalized_amount.as_tuple().exponent * -1
         if coin.conversion_allowed_decimals < decimals_places:
@@ -5356,9 +5261,9 @@ class Conversion(TransactionRequest):
         is_adding = self._state.adding
         if is_adding and self.type == self.Type.MANUAL_CONVERT:
             min_amount = (
-                (MIN_CONVERTABLE_AMOUNT * 10**PRICE_DECIMALS)
-                / self.currency.coin.price
-            ) * 10**self.currency.coin.decimals
+                                 (MIN_CONVERTABLE_AMOUNT * 10 ** PRICE_DECIMALS)
+                                 / self.currency.coin.price
+                         ) * 10 ** self.currency.coin.decimals
 
             if min_amount > self.amount:
                 raise UnderMinimumAcceptedAmount
@@ -5367,7 +5272,7 @@ class Conversion(TransactionRequest):
 
             self.fee = self.currency.calculated_fee * 2
             self.commission = (
-                self.amount * self.preliminary_transaction.shop.commission_rate
+                    self.amount * self.preliminary_transaction.shop.commission_rate
             )
             if (self.fee + self.commission) >= self.amount:
                 raise DustTransaction
@@ -5458,8 +5363,11 @@ class Transaction(BaseAbstractModel):
 
     @property
     def dust(self: Self) -> bool:
+        commission = (
+                self.amount * self.transaction_request.preliminary_transaction.shop.commission_rate
+        )
         return (
-            self.transaction_request.fee + self.transaction_request.commission
+                self.transaction_request.fee + commission
         ) > self.amount
 
     @property
@@ -5487,25 +5395,16 @@ class Transaction(BaseAbstractModel):
 
     def standardize_crypto(self: Self, crypto_amount: Decimal) -> float:
         decimals: int = self.currency.coin.decimals
-        return float(crypto_amount / (10**decimals))
+        return float(crypto_amount / (10 ** decimals))
 
     def confirmations(self: Self):
-        current_block: Block = (
-            Block.objects.filter(
-                network=self.currency.network,
-            )
-            .order_by("-height")
-            .first()
-        )
-        if self.height:
-            return current_block.height - self.height
-        return 0
+        return 1
 
     def send_deposit_for_kyt(self: Self):
         if (
-            self.type != Transaction.Type.DEPOSIT
-            or self.kyt_rejected_at
-            or self.kyt_verified_at
+                self.type != Transaction.Type.DEPOSIT
+                or self.kyt_rejected_at
+                or self.kyt_verified_at
         ):
             return
 
@@ -5552,28 +5451,25 @@ class Transaction(BaseAbstractModel):
                 if DISABLE_KYT:
                     self.kyt_risk_score = 0
                     self.kyt_verified_at = timezone.now()
-
-                    payment: Payment = Payment.objects.filter(
-                        pk=self.transaction_request_id,
-                    ).first()
-                    payment.collect_or_delegate()
                 else:
                     # send deposit transaction for kyt
                     self.send_deposit_for_kyt()
-
-            elif self.type == self.Type.DELEGATE:
-                super().save(*args, **kwargs)
-
-                payment = self.transaction_request.payment
-                if payment.status == Payment.Status.MULTIPLE:
-                    payment.extract_internal_transactions()
 
             elif self.type == self.Type.COLLECT:
                 super().save(*args, **kwargs)
 
                 payment = self.transaction_request.payment
-                if payment.status == Payment.Status.MULTIPLE and self.currency.native:
+                if payment.currency.coin == payment.currency.network.native_coin:
+                    payment.expired_at = None
+                    payment.save()
                     payment.extract_internal_transactions()
+            elif self.type == self.Type.RECLAIM:
+                super().save(*args, **kwargs)
+                payment = self.transaction_request.payment
+
+                payment.expired_at = None
+                payment.save()
+                payment.extract_internal_transactions()
             else:
                 super().save(*args, **kwargs)
         else:
@@ -5590,7 +5486,7 @@ class Transaction(BaseAbstractModel):
                     if self.kyt_risk_score > 0:
                         if self.kyt_risk_score < KYT_MAX_ACCEPTABLE_RISK_SCORE:
                             self.kyt_verified_at = timezone.now()
-                            payment.collect_or_delegate()
+                            # TODO: payment.collect_or_delegate()
                         else:
                             self.kyt_rejected_at = timezone.now()
                             payment.rejected_at = self.kyt_rejected_at
@@ -5632,117 +5528,6 @@ class Transaction(BaseAbstractModel):
         time = int(self.block_date.timestamp() * 1000)
         self.price = self.currency.coin.get_price_history(time)
         self.save()
-
-
-class Block(BaseAbstractModel):
-    height: DecimalField[int] = DecimalField(
-        max_digits=64,
-        decimal_places=0,
-    )
-    date: DateTimeField[datetime] = DateTimeField()
-    network: ForeignKey[Network] = ForeignKey(
-        to=Network,
-        on_delete=RESTRICT,
-    )
-
-    def publish_active_payments(self: Self):
-        payments = Payment.objects.filter(
-            currency__network=self.network,
-            due_date__gt=self.date,
-            expired_at__isnull=True,
-            confirmed_at__isnull=True,
-            rejected_at__isnull=True,
-            transactions__isnull=True,
-        )
-        active_wallets = []
-        for payment in payments:
-            active_wallets.append(
-                {
-                    "address": payment.wallet.address,
-                    "payment": str(payment.id),
-                    "currency_name": payment.currency.name,
-                },
-            )
-
-        if len(active_wallets) == 0:
-            return
-
-        network: Network = self.network
-        network.async_extractor_client.public_active_wallet(
-            {
-                "height": int(self.height),
-                "time": int(self.date.timestamp()),
-                "network": network.native_coin.code,
-            },
-            active_wallets,
-        )
-
-    def save(self: Self, *args, **kwargs) -> None:
-        super().save(*args, **kwargs)
-        self.publish_active_payments()
-        self.confirm_payments()
-
-    def confirm_payments(self: Self):
-        network: Network = self.network
-        payments = Payment.objects.filter(
-            currency__network=network,
-            expired_at__isnull=True,
-            rejected_at__isnull=True,
-            confirmed_at__isnull=True,
-            transactions__type__in=(
-                Transaction.Type.COLLECT,
-                Transaction.Type.MANUAL_COLLECT,
-            ),
-        )
-        for payment in payments:
-            payment: Payment = payment
-
-            for transaction_ in payment.transactions.filter(
-                type__in=(
-                    Transaction.Type.DEPOSIT,
-                    Transaction.Type.MANUAL_COLLECT,
-                ),
-            ):
-                condition = (
-                    transaction_.type == Transaction.Type.DEPOSIT
-                    and not payment.currency.native
-                    and not payment.transactions.filter(
-                        type=Transaction.Type.RECLAIM,
-                    ).exists()
-                )
-                if condition:
-                    continue
-
-                txs: list[
-                    HeightTransaction
-                ] = payment.blockchain_client.get_transaction(
-                    transaction_.transaction_hash,
-                )
-                for tx in txs:
-                    if (
-                        transaction_.type == Transaction.Type.DEPOSIT
-                        and tx["receiver"].lower() == payment.wallet.address.lower()
-                    ) or (
-                        transaction_.type == Transaction.Type.MANUAL_COLLECT
-                        and tx["receiver"].lower() == payment.hot_wallet.lower()
-                    ):
-                        completed = False
-                        if payment.currency.native:
-                            if payment.transaction_collect:
-                                completed = True
-                        elif (
-                            payment.transaction_collect and payment.transaction_reclaim
-                        ) or transaction_.type == Transaction.Type.MANUAL_COLLECT:
-                            completed = True
-                        if completed:
-                            if tx["height"] == transaction_.height:
-                                if not payment.fixed_rate:
-                                    payment.fee = payment.real_fee
-
-                                payment.extract_internal_transactions()
-                            else:
-                                payment.rejected_at = timezone.now()
-                                payment.save()
 
 
 class InternalTransaction(BaseAbstractModel):
@@ -5792,7 +5577,7 @@ class InternalTransaction(BaseAbstractModel):
     @classmethod
     def estimated_value_calculator(cls) -> CombinedExpression:
         estimated_value = (F("amount") * F("currency__coin__price")) / (
-            10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
+                10 ** (F("currency__coin__decimals") + PRICE_DECIMALS)
         )
         return estimated_value
 
@@ -5842,10 +5627,10 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def add_deposit(
-        amount: int,
-        shop: Shop,
-        currency: Currency,
-        transaction_request: TransactionRequest = None,
+            amount: int,
+            shop: Shop,
+            currency: Currency,
+            transaction_request: TransactionRequest = None,
     ):
         input_tx: InternalTransaction = InternalTransaction(
             created_at=transaction_request.created_at,
@@ -5859,17 +5644,17 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def add_affiliate(
-        amount: int,
-        shop: Shop,
-        transaction_request: TransactionRequest = None,
+            amount: int,
+            shop: Shop,
+            transaction_request: TransactionRequest = None,
     ):
         affiliation_currency: Currency = Currency.objects.get(name="USDTTRC20")
         rate = transaction_request.currency.coin.price / affiliation_currency.coin.price
 
         amount_in_affiliate_currency = (
-            (amount / (10**transaction_request.currency.coin.decimals))
-            * 10**affiliation_currency.coin.decimals
-            * rate
+                (amount / (10 ** transaction_request.currency.coin.decimals))
+                * 10 ** affiliation_currency.coin.decimals
+                * rate
         )
 
         max_levels = max(list(AFFILIATION_REWARD_RATE.keys()))
@@ -5895,9 +5680,9 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def add_initial_withdraw(
-        shop: Shop,
-        transaction_request: TransactionRequest,
-        amount: int,
+            shop: Shop,
+            transaction_request: TransactionRequest,
+            amount: int,
     ):
         type_: InternalTransaction.Type
 
@@ -5905,22 +5690,22 @@ class InternalTransaction(BaseAbstractModel):
             transaction_request,
             "conversion",
         ) and transaction_request.conversion.type in (
-            Conversion.Type.CONVERT,
-            Conversion.Type.MANUAL_CONVERT,
-        )
+                            Conversion.Type.CONVERT,
+                            Conversion.Type.MANUAL_CONVERT,
+                        )
 
         is_withdrawal = hasattr(
             transaction_request,
             "withdrawal",
         ) and transaction_request.withdrawal.type in (
-            Withdrawal.Type.WITHDRAW,
-            Withdrawal.Type.MASS_WITHDRAWAL,
-        )
+                            Withdrawal.Type.WITHDRAW,
+                            Withdrawal.Type.MASS_WITHDRAWAL,
+                        )
 
         is_affiliate_withdrawal = (
-            hasattr(transaction_request, "withdrawal")
-            and transaction_request.withdrawal.type
-            == Withdrawal.Type.AFFILIATE_WITHDRAW
+                hasattr(transaction_request, "withdrawal")
+                and transaction_request.withdrawal.type
+                == Withdrawal.Type.AFFILIATE_WITHDRAW
         )
 
         if is_conversion or is_withdrawal:
@@ -5941,8 +5726,8 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def remove_initial_withdrawal(
-        shop: Shop,
-        transaction_request: TransactionRequest,
+            shop: Shop,
+            transaction_request: TransactionRequest,
     ):
         if transaction_request.confirmed_at is not None:
             return
@@ -5956,7 +5741,7 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def annotate_estimated_value(
-        transactions: QuerySet[InternalTransaction],
+            transactions: QuerySet[InternalTransaction],
     ) -> QuerySet[InternalTransaction]:
         internal_txs_annotated = transactions.annotate(
             estimated_price=InternalTransaction.estimated_value_calculator(),
@@ -5965,7 +5750,7 @@ class InternalTransaction(BaseAbstractModel):
 
     @staticmethod
     def transactions_accumulated(
-        transactions: QuerySet[InternalTransaction],
+            transactions: QuerySet[InternalTransaction],
     ) -> float:
         internal_txs_annotated = InternalTransaction.annotate_estimated_value(
             transactions,
@@ -6090,8 +5875,8 @@ class DailyCurrencyDepositViewTable(ViewTable):
 
         result = result.annotate(
             percentage=(
-                (F("value") * Value(99.99, output_field=DecimalField()))
-                / Value(total, output_field=DecimalField())
+                    (F("value") * Value(99.99, output_field=DecimalField()))
+                    / Value(total, output_field=DecimalField())
             ),
         )
 
@@ -6391,8 +6176,8 @@ class DailyTotalDepositStatsViewTable(ViewTable):
 
         result = result.annotate(
             percentage=(
-                (F("value") * Value(99.99, output_field=DecimalField()))
-                / Value(total, output_field=DecimalField())
+                    (F("value") * Value(99.99, output_field=DecimalField()))
+                    / Value(total, output_field=DecimalField())
             ),
         )
 
@@ -6413,8 +6198,8 @@ class DailyTotalDepositStatsViewTable(ViewTable):
 
         result = result.annotate(
             percentage=(
-                (F("value") * Value(99.99, output_field=DecimalField()))
-                / Value(total, output_field=DecimalField())
+                    (F("value") * Value(99.99, output_field=DecimalField()))
+                    / Value(total, output_field=DecimalField())
             ),
         )
 
@@ -6486,8 +6271,8 @@ class DailyTotalNetworkStatsViewTable(ViewTable):
 
         result = result.annotate(
             fee_percentage=(
-                (F("fee") * Value(99.99, output_field=DecimalField()))
-                / Value(total, output_field=DecimalField())
+                    (F("fee") * Value(99.99, output_field=DecimalField()))
+                    / Value(total, output_field=DecimalField())
             ),
         )
 
@@ -6517,8 +6302,8 @@ class MonthlyTotalBalanceViewTable(ViewTable):
                 ),
             )
             & (
-                Q(transaction_request__payment__isnull=False)
-                | Q(transaction_request__withdrawal__isnull=False)
+                    Q(transaction_request__payment__isnull=False)
+                    | Q(transaction_request__withdrawal__isnull=False)
             ),
         )
 
@@ -6547,6 +6332,5 @@ class MonthlyTotalBalanceViewTable(ViewTable):
             )
             .decode()
         )
-
 
 # endregion

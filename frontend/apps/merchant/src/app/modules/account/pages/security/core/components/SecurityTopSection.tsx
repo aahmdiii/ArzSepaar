@@ -1,10 +1,10 @@
 import { FC } from 'react';
-import { MainContainer } from '@new-zion/theme-ui';
+import { MainContainer } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const SecurityTopSection: FC = () => {
   const { t } = useTranslation();
@@ -16,7 +16,7 @@ const SecurityTopSection: FC = () => {
           <Typography
             variant="smallMedium"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
             sx={{ opacity: '0.6' }}
           >

@@ -2,10 +2,10 @@ import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { IToolTip, ITooltipDivider } from './model';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
-import { currencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-arzsepaar/theme-ui';
 import {getFormattedCurrencyLabel} from '../../../../../utils';
 
 const TooltipDivider = styled(Divider)<ITooltipDivider>(({ theme, data, index }) => ({
@@ -34,7 +34,7 @@ const TooltipNetwork: FC<IToolTip> = ({ data, index, currencyList }) => {
       <TooltipDivider data={data} index={index} />
       <Box>
         <Box
-          color={(theme) => (theme.palette.secondary as ZionColor)['500']}
+          color={(theme) => (theme.palette.secondary as ArzSepaarColor)['500']}
           marginLeft="7px"
           mt="-5px"
         >

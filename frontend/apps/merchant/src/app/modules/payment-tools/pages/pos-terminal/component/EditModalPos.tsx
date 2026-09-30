@@ -1,4 +1,4 @@
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
@@ -14,7 +14,7 @@ import {useTranslation} from 'react-i18next';
 const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSlug, isLoading }) => {
   const {t} = useTranslation();
   return(
-    <ZionModal description={t('posPage.ThisLinkAllowsYou')} title={t('posPage.editPOS')} setIsOpen={setOpen} isOpen={openEditModal} minWidth="50%" >
+    <ArzSepaarModal description={t('posPage.ThisLinkAllowsYou')} title={t('posPage.editPOS')} setIsOpen={setOpen} isOpen={openEditModal} minWidth="50%" >
       <Box display="flex" flexDirection="column">
         <Box display="flex" flexDirection="column" mt={2}>
           <Box mt={2}>
@@ -52,7 +52,7 @@ const EditModalPos:FC<IPosEdit> = ({ setOpen, openEditModal, addPos, slug, setSl
           </Box>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   )
 }
 

@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import {ArzSepaarBaseCard} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import WidgetCoinSetting from '@merchant/app/modules/settings/pages/coins-settings/components/WidgetCoinSetting';
 import {useTranslation} from 'react-i18next';
@@ -99,7 +99,7 @@ const CoinsSettings:FC = ()  => {
 
   return (
     <>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         isLine={false}
         moreDescription={t('settings.coinSetting.moreDescribe')}
         description={t('settings.coinSetting.describe')}

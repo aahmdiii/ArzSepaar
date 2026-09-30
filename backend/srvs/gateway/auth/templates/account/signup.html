@@ -138,13 +138,13 @@
                     </a>
                 </label>
                 <div class="recaptcha_wrapper">
-                    {{ form.captcha }}
+                    {{ form.turnstile }}
                 </div>
-                {% if form.errors.captcha and form.errors.referral %}
+                {% if form.errors.turnstile and form.errors.referral %}
                 <div class="validation-container">
                     <div class="validation"
                          style="margin-left: auto; margin-right: auto ">
-                        {{ form.errors.captcha }}
+                        {{ form.errors.turnstile }}
                         {{ form.errors.referral }}
                     </div>
                 </div>

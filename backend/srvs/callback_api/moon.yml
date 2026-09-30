@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: callback-api
+  description: 'The callback api'

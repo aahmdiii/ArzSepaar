@@ -7,7 +7,7 @@ import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {IFilterSessionIncome, IIncomes} from '../../../core/model';
 import Stack from '@mui/material/Stack';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
-import baggage from '@new-zion/assets/png/baggage.png';
+import baggage from '@new-arzsepaar/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 import FilterSection from '@merchant/app/modules/affiliate/pages/dashboard/income/components/FilterSection';
 import TableSection from '@merchant/app/modules/affiliate/pages/dashboard/income/components/TableSection';

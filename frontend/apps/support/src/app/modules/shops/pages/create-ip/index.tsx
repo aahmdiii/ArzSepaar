@@ -1,11 +1,11 @@
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
-import { Back } from '@new-zion/theme-ui';
+import { Back } from '@new-arzsepaar/theme-ui';
 import { shopsApi } from '../../core/service';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
@@ -39,7 +39,7 @@ const CreateIp = () => {
     <Box>
       <Back link={-1} />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard title="Create ip">
+      <ArzSepaarBaseCard title="Create ip">
         <Grid container>
           <Grid item xs={8} lg={6} padding="20px">
             <TextField
@@ -67,7 +67,7 @@ const CreateIp = () => {
             </Button>
           </Box>
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

@@ -7,7 +7,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
 import { IExportPDF } from './model';
 import colors from '../../config/variable/colors';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { toast } from 'react-toastify';
 
 const ExportPdf: FC<IExportPDF> = ({
@@ -76,7 +76,7 @@ const ExportPdf: FC<IExportPDF> = ({
         disabled={isLoading}
         sx={{
           marginRight: 2,
-          color: (theme) => (theme.palette.tertiary as ZionColor)['100'],
+          color: (theme) => (theme.palette.tertiary as ArzSepaarColor)['100'],
         }}
       >
         {t('global.downloadPDF')}

@@ -1,33 +1,33 @@
 // @ts-ignore
-import tether from '@new-zion/assets/svg/usdt.svg?url';
+import tether from '@new-arzsepaar/assets/svg/usdt.svg?url';
 // @ts-ignore
-import bitcoin from '@new-zion/assets/svg/btc.svg?url';
+import bitcoin from '@new-arzsepaar/assets/svg/btc.svg?url';
 // @ts-ignore
-import tron from '@new-zion/assets/svg/trx.svg?url';
+import tron from '@new-arzsepaar/assets/svg/trx.svg?url';
 // @ts-ignore
-import bitcoinCash from '@new-zion/assets/svg/bch.svg?url';
+import bitcoinCash from '@new-arzsepaar/assets/svg/bch.svg?url';
 // @ts-ignore
-import bNB from '@new-zion/assets/svg/bnb.svg?url';
+import bNB from '@new-arzsepaar/assets/svg/bnb.svg?url';
 // @ts-ignore
-import binanceUSD from '@new-zion/assets/svg/busd.svg?url';
+import binanceUSD from '@new-arzsepaar/assets/svg/busd.svg?url';
 // @ts-ignore
-import dash from '@new-zion/assets/svg/dash.svg?url';
+import dash from '@new-arzsepaar/assets/svg/dash.svg?url';
 // @ts-ignore
-import dogecoin from '@new-zion/assets/svg/doge.svg?url';
+import dogecoin from '@new-arzsepaar/assets/svg/doge.svg?url';
 // @ts-ignore
-import ethereum from '@new-zion/assets/svg/eth.svg?url';
+import ethereum from '@new-arzsepaar/assets/svg/eth.svg?url';
 // @ts-ignore
-import litecoin from '@new-zion/assets/svg/ltc.svg?url';
+import litecoin from '@new-arzsepaar/assets/svg/ltc.svg?url';
 // @ts-ignore
-import monero from '@new-zion/assets/svg/xmr.svg?url';
+import monero from '@new-arzsepaar/assets/svg/xmr.svg?url';
 // @ts-ignore
-import xRP from '@new-zion/assets/svg/xrp.svg?url';
+import xRP from '@new-arzsepaar/assets/svg/xrp.svg?url';
 // @ts-ignore
-import uSDCoin from '@new-zion/assets/svg/usdc.svg?url';
+import uSDCoin from '@new-arzsepaar/assets/svg/usdc.svg?url';
 // @ts-ignore
-import zcash from '@new-zion/assets/svg/zec.svg?url';
+import zcash from '@new-arzsepaar/assets/svg/zec.svg?url';
 // @ts-ignore
-import ton from '@new-zion/assets/svg/toncoin.svg?url';
+import ton from '@new-arzsepaar/assets/svg/toncoin.svg?url';
 
 interface CoinInfo {
   color: string;

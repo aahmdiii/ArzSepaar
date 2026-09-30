@@ -1616,7 +1616,7 @@
     "fields": {
       "converted": true,
       "converted_amount": 380.8188,
-      "binance_withdraw_id": "9d0755f69e3447faa6545e8e75e6abcc",
+      "htx_withdraw_id": "9d0755f69e3447faa6545e8e75e6abcc",
       "destination_currency": [
         "TRX"
       ],

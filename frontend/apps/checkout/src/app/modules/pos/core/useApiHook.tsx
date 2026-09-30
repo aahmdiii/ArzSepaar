@@ -4,7 +4,7 @@ import { IShopCurrency } from '@checkout/core/models';
 import { LoadingContext } from '@checkout/core/context/Loading';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
-import SuccessIcon from '@new-zion/assets/svg/check-icon.svg';
+import SuccessIcon from '@new-arzsepaar/assets/svg/check-icon.svg';
 import { posApi } from '@checkout/app/modules/pos/core/service';
 import { IPos, IPosDtoOut } from '@checkout/app/modules/pos/core/model';
 import Stack from '@mui/material/Stack';

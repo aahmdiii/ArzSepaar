@@ -18,7 +18,6 @@ from rest_framework_nested import (
 )
 
 from backend.srvs.gateway.core.views import (
-    BlockViewSet,
     CoinViewSet,
     ConversionViewSet,
     CurrencyViewSet,
@@ -95,11 +94,6 @@ private_router.register(
     r"withdrawals",
     WithdrawalViewSet,
     basename="_withdrawals",
-)
-private_router.register(
-    r"blocks",
-    BlockViewSet,
-    basename="_blocks",
 )
 private_router.register(
     r"transactions",
@@ -180,6 +174,7 @@ if GATEWAY_TYPE == "DOC":
     from drf_spectacular.views import (
         SpectacularAPIView,
         SpectacularRedocView,
+        SpectacularSwaggerView
     )
 
     swagger_urls = [
@@ -193,13 +188,9 @@ if GATEWAY_TYPE == "DOC":
             ),
             name="schema",
         ),
-        path(
-            "",
-            SpectacularRedocView.as_view(
-                url_name="schema",
-            ),
-            name="schema-redoc",
-        ),
+        path("swagger/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+
+        path("", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
     ]
 elif settings.DEBUG:
     from drf_spectacular.views import (
@@ -226,7 +217,7 @@ elif settings.DEBUG:
         ),
     ]
 
-    if settings.ENABLE_DEBUG_TOOLBAR:
-        urlpatterns += [
-            path("__debug__/", include("debug_toolbar.urls")),
-        ]
+if settings.DEBUG and settings.ENABLE_DEBUG_TOOLBAR:
+    urlpatterns += [
+        path("__debug__/", include("debug_toolbar.urls")),
+    ]

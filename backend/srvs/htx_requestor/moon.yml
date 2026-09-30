@@ -1,0 +1,6 @@
+type: 'application'
+language: 'python'
+
+project:
+  name: htx-requestor
+  description: 'The htx requestor'

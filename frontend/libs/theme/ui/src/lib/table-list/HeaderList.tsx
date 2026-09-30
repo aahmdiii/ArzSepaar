@@ -7,9 +7,9 @@ import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import SvgIcon from '@mui/material/SvgIcon';
-import Question from '@new-zion/assets/svg/question.svg';
+import Question from '@new-arzsepaar/assets/svg/question.svg';
 import Tooltip from '@mui/material/Tooltip';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const HeaderListTable: FC<IHeader> = ({ headerCells }) => {
   const { t } = useTranslation();
@@ -42,7 +42,7 @@ const HeaderListTable: FC<IHeader> = ({ headerCells }) => {
                     <Typography
                       variant="xxSmallMedium"
                       color={(theme) =>
-                        (theme.palette.tertiary as ZionColor)['main']
+                        (theme.palette.tertiary as ArzSepaarColor)['main']
                       }
                     >
                       {headerCell.tooltip}

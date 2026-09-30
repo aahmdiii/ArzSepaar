@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import moment from 'moment';
 import Box from '@mui/material/Box';
-import {Back, Separator, ZionBaseCard, ZionModal} from '@new-zion/theme-ui';
+import {Back, Separator, ArzSepaarBaseCard, ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import { requestApi } from '../../../../core/service';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
@@ -82,7 +82,7 @@ const DetailsConversion = () => {
     shop_name: 'Shop name',
     owner_email: 'Owner email',
     shop: 'Shop id',
-    commission: 'Zion commission',
+    commission: 'ArzSepaar commission',
     type: 'Type',
     status: 'Status',
     created_at: 'Created at',
@@ -146,7 +146,7 @@ const DetailsConversion = () => {
   return (
     <Box>
       <Back link={-1} />
-      <ZionBaseCard title="Conversions" titleSize="largeBold">
+      <ArzSepaarBaseCard title="Conversions" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (
@@ -180,8 +180,8 @@ const DetailsConversion = () => {
             </Typography>
           </Button>
         </Box>
-      </ZionBaseCard>
-      <ZionModal
+      </ArzSepaarBaseCard>
+      <ArzSepaarModal
         setIsOpen={setIsOpen}
         isOpen={isOpen}
         title="Approve conversion"
@@ -210,7 +210,7 @@ const DetailsConversion = () => {
             submit
           </Button>
         </Box>
-      </ZionModal>
+      </ArzSepaarModal>
     </Box>
   );
 };

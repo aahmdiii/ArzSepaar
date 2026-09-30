@@ -1,4 +1,4 @@
-import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
+import { Footer, MainContainer, ArzSepaarTab } from '@new-arzsepaar/theme-ui';
 import Divider from '@mui/material/Divider';
 import React, { useState } from 'react';
 import {
@@ -14,6 +14,7 @@ import { InvoiceContainer, InvoiceMain } from '@checkout/core/style';
 import CoinCardList from '@checkout/core/components/CoinCardList';
 import Search from '@checkout/core/components/Search';
 import { InvoiceHeader } from '@checkout/app/styled';
+import logo from '@new-arzsepaar/assets/png/logo.png';
 import { IInvoice, IShopCurrency } from '@checkout/core/models';
 import useApiHook from '../core/useApiHook';
 
@@ -33,9 +34,7 @@ const Subscription = () => {
   return (
     <InvoiceContainer>
       <InvoiceHeader>
-        <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
-          Zion payment
-        </Typography>
+        <img src={logo} alt="ArzSepaar" style={{ height: 36, width: 'auto' }} />
       </InvoiceHeader>
       <Container sx={{ maxWidth: 'unset !important' }}>
         <InvoiceMain>
@@ -51,7 +50,7 @@ const Subscription = () => {
                   Please select one of these payment methods
                 </Typography>
               </Stack>
-              <ZionTab
+              <ArzSepaarTab
                 listTabsItem={listTabsInvoice}
                 callback={changeTab}
                 value={url}

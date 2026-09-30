@@ -1,7 +1,7 @@
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 
-export const ZionMain = styled(Box, {
+export const ArzSepaarMain = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'isMiniSidebar',
 })<{ isMiniSidebar: boolean }>(({ theme, isMiniSidebar }) => ({
   width: '100%',

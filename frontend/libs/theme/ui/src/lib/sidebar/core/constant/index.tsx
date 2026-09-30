@@ -1,5 +1,5 @@
-import UnitedKingdom from '@new-zion/assets/svg/gb.svg';
-import Russia from '@new-zion/assets/svg/ru.svg';
+import UnitedKingdom from '@new-arzsepaar/assets/svg/gb.svg';
+import Russia from '@new-arzsepaar/assets/svg/ru.svg';
 import {ILanguageSelect} from '../model/model';
 
 export const language: Array<ILanguageSelect> = [

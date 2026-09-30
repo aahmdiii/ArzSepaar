@@ -1,8 +1,8 @@
 import { FC } from 'react';
-import { Separator, TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { Separator, TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { PercentBox, ZionWrapper } from '@merchant/core/styles';
+import { PercentBox, ArzSepaarWrapper } from '@merchant/core/styles';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { headerList } from '../constant';
@@ -38,12 +38,12 @@ const TableCurrency: FC<IData> = ({ data, isLoading }) => {
                 >
                   {row.percentage}%
                 </Typography>
-                <ZionWrapper width="85%">
+                <ArzSepaarWrapper width="85%">
                   <PercentBox
                     percent={row?.percentage}
                     currency={row?.currency_name}
                   />
-                </ZionWrapper>
+                </ArzSepaarWrapper>
               </Box>
             </TableCell>
             <TableCell align="right">

@@ -1,10 +1,11 @@
 import copy
+import logging
 
 from django.shortcuts import (
     get_object_or_404,
 )
 from ipware import (
-    get_client_ip,
+    get_client_ip as ipware_client_ip,
 )
 from rest_framework.permissions import (
     BasePermission,
@@ -52,6 +53,73 @@ from backend.srvs.gateway.core.settings import (
     IP_REQUIRED,
     OTP_REQUIRED,
 )
+from backend.srvs.gateway.core.utils import (
+    CLIENT_IP_MODE_ENFORCE,
+    CLIENT_IP_MODE_SHADOW,
+    client_ip,
+    client_ip_mode,
+    ip_in_allowlist,
+    log_chain,
+)
+
+logger = logging.getLogger(__name__)
+
+
+def _legacy_client_ip(request):
+    # django-ipware without proxy settings: the left-most X-Forwarded-For element.
+    address, _ = ipware_client_ip(request)
+    return address
+
+
+def _log_ip_denied(gate: str, request, client_ip_value) -> None:
+    logger.warning(
+        "%s denied: mode=%s client_ip=%s remote_addr=%s x_forwarded_for=%s "
+        "cf_connecting_ip=%s",
+        gate,
+        client_ip_mode(),
+        client_ip_value,
+        request.META.get("REMOTE_ADDR"),
+        log_chain(request.META.get("HTTP_X_FORWARDED_FOR")),
+        log_chain(request.META.get("HTTP_CF_CONNECTING_IP")),
+    )
+
+
+def _ip_gate(gate: str, request, is_allowed) -> bool:
+    """
+    Run an IP gate in the configured CLIENT_IP_MODE.
+
+    is_allowed(address, enforce) -> bool; enforce selects the new matching rules
+    together with the new address resolution, so shadow mode changes nothing.
+    """
+    mode = client_ip_mode()
+    if mode == CLIENT_IP_MODE_ENFORCE:
+        address = client_ip(request)
+        allowed = bool(address) and is_allowed(address, True)
+    else:
+        address = _legacy_client_ip(request)
+        allowed = bool(address) and is_allowed(address, False)
+
+    if mode == CLIENT_IP_MODE_SHADOW:
+        new_address = client_ip(request)
+        new_allowed = bool(new_address) and is_allowed(new_address, True)
+        if new_address != address or new_allowed != allowed:
+            logger.warning(
+                "client_ip_shadow_mismatch gate=%s legacy_ip=%s legacy_allowed=%s "
+                "client_ip=%s client_ip_allowed=%s remote_addr=%s "
+                "x_forwarded_for=%s cf_connecting_ip=%s",
+                gate,
+                address,
+                allowed,
+                new_address,
+                new_allowed,
+                request.META.get("REMOTE_ADDR"),
+                log_chain(request.META.get("HTTP_X_FORWARDED_FOR")),
+                log_chain(request.META.get("HTTP_CF_CONNECTING_IP")),
+            )
+
+    if not allowed:
+        _log_ip_denied(gate, request, address)
+    return allowed
 
 
 class WithPasswordPermission(BasePermission):
@@ -256,8 +324,12 @@ class IsIPValidPermission(BasePermission):
         shop_id = view.kwargs.get("shop_pk")
         shop: Shop = get_object_or_404(Shop, pk=shop_id)
 
-        client_ip, _ = get_client_ip(request)
-        if (not client_ip) or (not shop.verify_ip(client_ip)):
+        allowed = _ip_gate(
+            f"IsIPValidPermission shop={shop.pk}",
+            request,
+            lambda address, _enforce: shop.verify_ip(address),
+        )
+        if not allowed:
             raise InvalidIPException
 
         return True
@@ -276,21 +348,23 @@ class IsSupportIPValidPermission(BasePermission):
         if not IP_REQUIRED:
             return True
 
-        client_ip, is_routable = get_client_ip(request)
-        if client_ip:
-            user_groups_ids = request.user.groups.values_list("id", flat=True)
+        user_groups_ids = request.user.groups.values_list("id", flat=True)
+        user_ips_list = SupportGroup.objects.filter(
+            id__in=user_groups_ids,
+        ).values_list("ips", flat=True)
+        entries = [
+            user_ip for user_ips in (user_ips_list or []) for user_ip in user_ips or []
+        ]
 
-            user_ips_list = SupportGroup.objects.filter(
-                id__in=user_groups_ids,
-            ).values_list("ips", flat=True)
+        def is_allowed(address: str, enforce: bool) -> bool:
+            if enforce:
+                return ip_in_allowlist(address, entries)
+            # legacy matching: plain string prefix ("1.2.3.4" admits "1.2.3.40")
+            return any(
+                address == entry or address.startswith(entry) for entry in entries
+            )
 
-            user_ips_list = user_ips_list or []
-            for user_ips in user_ips_list:
-                for user_ip in user_ips:
-                    if client_ip == user_ip or client_ip.startswith(user_ip):
-                        return True
-
-        return False
+        return _ip_gate("IsSupportIPValidPermission", request, is_allowed)
 
     def has_object_permission(self: Self, request, view, obj):
         return self.has_permission(request, view)

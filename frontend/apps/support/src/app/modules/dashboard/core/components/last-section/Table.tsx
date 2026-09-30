@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 
-import { TableRowsLoader, TableList } from '@new-zion/theme-ui';
+import { TableRowsLoader, TableList } from '@new-arzsepaar/theme-ui';
 import { headerTableRange } from '@support/app/modules/dashboard/core/constant';
 import { IListRange } from '@support/app/modules/dashboard/core/model';
 import RangeChart from '@support/app/modules/dashboard/core/components/last-section/RangeChart';

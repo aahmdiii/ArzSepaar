@@ -1,6 +1,6 @@
 {
-  "name": "@new-zion/source",
-  "version": "1.3.0",
+  "name": "@new-arzsepaar/source",
+  "version": "2.0.34",
   "license": "UNLICENSED",
   "scripts": {
     "start-checkout": "nx run checkout:serve",

@@ -171,17 +171,6 @@ class UserViewSet(UpdateModelMixin, ReadOnlyModelViewSet):
         methods=["post"],
         detail=True,
         serializer_class=EmptySerializer,
-        url_path="update-kyc",
-    )
-    def update_kyc(self: Self, request: Request, pk=None) -> Response:
-        user: User = self.get_object()
-        user.update_kyc()
-        return Response(status=HTTP_204_NO_CONTENT)
-
-    @action(
-        methods=["post"],
-        detail=True,
-        serializer_class=EmptySerializer,
         url_path="approve-kyc",
     )
     def approve_kyc(self: Self, request: Request, pk=None) -> Response:

@@ -89,7 +89,6 @@ from backend.srvs.gateway.core.permissions import (
     HasDoneGreetingsPermission,
     IsIPValidPermission,
     IsOwnerOrMemberPermission,
-    WithKYCPermission,
     WithOTPPermission,
 )
 from backend.srvs.gateway.core.serializers import (
@@ -585,7 +584,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     WithOTPPermission,
                 ]
 
@@ -782,6 +780,16 @@ class ShopViewSet(
             payment.resolve()
             return Response(status=HTTP_204_NO_CONTENT)
 
+        def create(self, request, *args, **kwargs):
+            serializer = self.get_serializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            self.perform_create(serializer)
+            payment: Payment = self.get_queryset().get(id=serializer.data["id"])
+
+            response_serializer = self.get_serializer(payment)
+            headers = self.get_success_headers(serializer.data)
+            return Response(response_serializer.data, status=HTTP_201_CREATED, headers=headers)
+
     class FiatPaymentViewSet(
         CreateModelMixin,
         ListModelMixin,
@@ -955,7 +963,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     WithOTPPermission,
                 ]
 
@@ -998,7 +1005,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     IsIPValidPermission,
                 ]
 
@@ -1040,7 +1046,6 @@ class ShopViewSet(
             permission_classes: list = self.permission_classes.copy()
             if self.action == "create":
                 permission_classes += [
-                    WithKYCPermission,
                     WithOTPPermission,
                 ]
 

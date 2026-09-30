@@ -8,11 +8,11 @@ import Skeleton from '@mui/material/Skeleton';
 import { TextField } from '@mui/material';
 import {
   Back,
-  ZionBaseCard,
+  ArzSepaarBaseCard,
   Separator,
-  ZionSelect,
-  ZionModal,
-} from '@new-zion/theme-ui';
+  ArzSepaarSelect,
+  ArzSepaarModal,
+} from '@new-arzsepaar/theme-ui';
 import LabelValue from '../../../../../../../core/components/label-value';
 import Button from '@mui/material/Button';
 import { toast } from 'react-toastify';
@@ -326,7 +326,7 @@ const DetailsPayment = () => {
     amount: 'Amount',
     received_amount: 'Received amount',
     outcome_amount: 'Outcome amount',
-    commission: 'Zion commission',
+    commission: 'ArzSepaar commission',
     rate: 'Rate',
     fee_paid_by_user: 'Fee paid by user',
     commission_paid_by_user: 'Commission paid by user',
@@ -346,7 +346,7 @@ const DetailsPayment = () => {
   return (
     <Box>
       <Back link={'/transactions'} />
-      <ZionBaseCard title="Payments" titleSize="largeBold">
+      <ArzSepaarBaseCard title="Payments" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (
@@ -401,12 +401,12 @@ const DetailsPayment = () => {
             >
               <Typography variant="xxSmallMedium"> Manual Collect </Typography>
             </Button>
-            <ZionModal
+            <ArzSepaarModal
               setIsOpen={setIsOpenModalOfCurrencyChange}
               isOpen={isOpenModalOfCurrencyChange}
             >
               <Box mt={2}>
-                <ZionSelect
+                <ArzSepaarSelect
                   options={selectOption}
                   callback={(event) => setCoinSelect(event as string)}
                   value={coinSelect}
@@ -424,8 +424,8 @@ const DetailsPayment = () => {
                 )}
                 Change
               </Button>
-            </ZionModal>
-            <ZionModal
+            </ArzSepaarModal>
+            <ArzSepaarModal
               setIsOpen={setIsOpenModalOfManualCollect}
               isOpen={isOpenModalOfManualCollect}
             >
@@ -468,7 +468,7 @@ const DetailsPayment = () => {
                   </Button>
                 </Box>
               </Box>
-            </ZionModal>
+            </ArzSepaarModal>
           </Box>
           <Box marginTop="60px" marginBottom="10px">
             {paymentLoading ? (
@@ -478,7 +478,7 @@ const DetailsPayment = () => {
             )}
           </Box>
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

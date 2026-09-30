@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import ZionHero from '@merchant/app/modules/affiliate/pages/start/components/ZionHero';
+import ArzSepaarHero from '@merchant/app/modules/affiliate/pages/start/components/ArzSepaarHero';
 import OurPrograms from '@merchant/app/modules/affiliate/pages/start/components/OurPrograms';
 import ContactUs from '@merchant/core/components/contact-us/ContactUs';
 import {useMutation} from '@tanstack/react-query';
@@ -31,7 +31,7 @@ const Start = () => {
   };
   return (
     <Box>
-      <ZionHero/>
+      <ArzSepaarHero/>
       <Box marginTop="20px">
         <OurPrograms/>
       </Box>

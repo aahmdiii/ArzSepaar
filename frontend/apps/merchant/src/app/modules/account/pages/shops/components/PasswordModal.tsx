@@ -1,5 +1,5 @@
 import React, { FC, useState } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
@@ -7,8 +7,8 @@ import InputBase from '@mui/material/InputBase';
 import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
 import SvgIcon from '@mui/material/SvgIcon';
-import VisibilityOff from '@new-zion/assets/svg/eye-black.svg';
-import Visibility from '@new-zion/assets/svg/eye-slash.svg';
+import VisibilityOff from '@new-arzsepaar/assets/svg/eye-black.svg';
+import Visibility from '@new-arzsepaar/assets/svg/eye-slash.svg';
 import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
 
@@ -29,7 +29,7 @@ const PasswordModal: FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
     event.preventDefault();
   };
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="330px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="330px">
       <Box>
         <Box mb={1}>
           <Typography variant="xLarge">{t('Your password')}</Typography>
@@ -71,7 +71,7 @@ const PasswordModal: FC<IPassModal> = ({ setIsOpen, isOpen, activeShop }) => {
           {t('submit')}
         </Button>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

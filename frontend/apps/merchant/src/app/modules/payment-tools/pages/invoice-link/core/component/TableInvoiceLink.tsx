@@ -1,4 +1,4 @@
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import {
   headerInvoiceTableTable,
   headerInvoiceTableTableMobile,
@@ -6,7 +6,7 @@ import {
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
-import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import EyeIcon from '@new-arzsepaar/assets/svg/eye.svg';
 import { ITableInvoiceLink } from '@merchant/app/modules/payment-tools/core/model';
 import React, { FC, useCallback, useState, useEffect } from 'react';
 import moment from 'moment-timezone';
@@ -16,8 +16,8 @@ import CopyIcon from '/assets/copyMini.svg?url';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import {Separator} from '@new-zion/theme-ui';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
+import {Separator} from '@new-arzsepaar/theme-ui';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 import { getFormattedCurrencyLabel } from 'libs/utils';
 
@@ -65,9 +65,9 @@ export const TableInvoiceLink: FC<ITableInvoiceLink> = ({
             <Typography
               variant="xxxSmallSemiBold"
               sx={{
-                color: (theme) => (theme.palette.success as ZionColor)['main'],
+                color: (theme) => (theme.palette.success as ArzSepaarColor)['main'],
                 backgroundColor: (theme) =>
-                  (theme.palette.success as ZionColor)['50'],
+                  (theme.palette.success as ArzSepaarColor)['50'],
                 borderRadius: '4px',
                 padding: '1px 4px',
               }}

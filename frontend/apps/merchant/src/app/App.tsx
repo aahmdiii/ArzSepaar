@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import Container from '@mui/material/Container';
-import { colors, Footer, Loading, Sidebar } from '@new-zion/theme-ui';
-import { ZionMain } from './styled';
+import { colors, Footer, Loading, Sidebar } from '@new-arzsepaar/theme-ui';
+import { ArzSepaarMain } from './styled';
 import Box from '@mui/material/Box';
 import { sidebarBottom, sidebarTop } from '@merchant/core/constant/sidebar';
 import { useEffect, useState } from 'react';
@@ -113,7 +113,7 @@ function App () {
             profile={profile?.status}
             auth={`${import.meta.env.VITE_AUTH}`}
           />
-          <ZionMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
+          <ArzSepaarMain marginX={'auto'} isMiniSidebar={isMiniSidebar}>
             <Container sx={{ maxWidth: 'unset !important' }}>
               <Box
                 display="flex"
@@ -125,7 +125,7 @@ function App () {
               </Box>
             </Container>
             <Footer footerText={footerText}/>
-          </ZionMain>
+          </ArzSepaarMain>
           <ActiveShopModal
             allShops={allShops}
             setIsCreateNewShop={() => {
