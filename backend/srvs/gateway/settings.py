@@ -264,10 +264,10 @@ with open(
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
     "DESCRIPTION": description,
-    "VERSION": "2.0.27",
+    "VERSION": "2.0.28",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
-"REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.5.4",
+    "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.5.4",
     "POSTPROCESSING_HOOKS": [
         "backend.srvs.gateway.core.utils.human_readable_operation_ids",
     ],
