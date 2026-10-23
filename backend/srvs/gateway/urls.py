@@ -174,6 +174,7 @@ if GATEWAY_TYPE == "DOC":
     from drf_spectacular.views import (
         SpectacularAPIView,
         SpectacularRedocView,
+        SpectacularSwaggerView
     )
 
     swagger_urls = [
@@ -187,13 +188,9 @@ if GATEWAY_TYPE == "DOC":
             ),
             name="schema",
         ),
-        path(
-            "",
-            SpectacularRedocView.as_view(
-                url_name="schema",
-            ),
-            name="schema-redoc",
-        ),
+        path("swagger/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+
+        path("", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
     ]
 elif settings.DEBUG:
     from drf_spectacular.views import (
