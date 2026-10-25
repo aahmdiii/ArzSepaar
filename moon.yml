@@ -7,6 +7,8 @@ project:
 
 tasks:
   docker-merchant:
+    options:
+      cache: false
     command: |
       docker
       build
@@ -23,6 +25,8 @@ tasks:
       -t registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG} 
       .
   docker-support:
+    options:
+      cache: false
     command: |
       docker
       build
@@ -36,6 +40,8 @@ tasks:
       -t registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG} 
       .
   docker-checkout:
+    options:
+      cache: false
     command: |
       docker
       build
@@ -48,28 +54,82 @@ tasks:
       -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} 
       -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} 
       .
+  docker-embeds:
+    options:
+      cache: false
+    command: |
+      docker
+      build
+      -f frontend/Dockerfile
+      --build-arg VITE_BASE_URL=${PUBLIC_URL}
+      --build-arg VITE_AUTH=${AUTH_URL}
+      --build-arg VITE_CHECKOUT=${CHECKOUT_URL}
+      --build-arg VITE_MERCHANT=${MERCHANT_URL}
+      --build-arg VITE_LANDING=${LANDING_URL}
+      --build-arg APP_NAME=embeds
+      -t registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG_LATEST}
+      -t registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG}
+      .
+  smoke-merchant:
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG} --kind frontend'
+    deps:
+      - '~:docker-merchant'
+    options:
+      cache: false
+  smoke-support:
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG} --kind frontend'
+    deps:
+      - '~:docker-support'
+    options:
+      cache: false
+  smoke-checkout:
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} --kind frontend'
+    deps:
+      - '~:docker-checkout'
+    options:
+      cache: false
+  smoke-embeds:
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG} --kind frontend'
+    deps:
+      - '~:docker-embeds'
+    options:
+      cache: false
   publish-merchant:
     command: 'docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG}'
     deps:
-      - '~:docker-merchant'
+      - '~:smoke-merchant'
+    options:
+      cache: false
   publish-support:
     command: 'docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG}'
     deps:
-      - '~:docker-support'
+      - '~:smoke-support'
+    options:
+      cache: false
   publish-checkout:
     command: 'docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG}'
     deps:
-      - '~:docker-checkout'
+      - '~:smoke-checkout'
+    options:
+      cache: false
+  publish-embeds:
+    command: 'docker push registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG}'
+    deps:
+      - '~:smoke-embeds'
+    options:
+      cache: false
   docker-frontend:
     deps:
       - '~:docker-merchant'
       - '~:docker-support'
       - '~:docker-checkout'
+      - '~:docker-embeds'
   publish-frontend:
     deps:
       - '~:publish-merchant'
       - '~:publish-support'
       - '~:publish-checkout'
+      - '~:publish-embeds'
   generate:
     command: 'buf generate'
     options:

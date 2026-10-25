@@ -1,4 +1,4 @@
-ARG CI_IMAGE_TAG_LATEST
+ARG CI_IMAGE_TAG_LATEST=latest
 FROM registry.digitalocean.com/zion-registry/gateway:$CI_IMAGE_TAG_LATEST as BUILD
 
 ENV DEBUG=false
@@ -28,10 +28,10 @@ ENV TELEGRAM_BOT_URL=xxxed006006ae78755c9dfbbda2b655b1c359ebead9148982170e47ce03
 # extract static files
 RUN /backend/srvs/gateway/manage.py collectstatic --noinput
 
-FROM nginx:1.25-bookworm
+FROM nginx:1.30.6-trixie@sha256:a7675fcee220f59b4a99f7098c06a0d5d999c2c0ee37c0211efb780536e5cb20 AS runtime
 
 # remove default nginx index page
-RUN rm -rf /usr/share/nginx/html/*
+RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
 # compy config file
 COPY backend/srvs/static_api/nginx.conf /etc/nginx/nginx.conf
@@ -41,4 +41,5 @@ COPY backend/srvs/static_api/404.html /usr/share/nginx/html/
 COPY backend/srvs/static_api/50x.html /usr/share/nginx/html/
 
 # copy Django static files
+FROM runtime AS production
 COPY --from=BUILD /build /usr/share/nginx/html

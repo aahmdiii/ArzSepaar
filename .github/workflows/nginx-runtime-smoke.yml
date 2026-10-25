@@ -1,0 +1,37 @@
+name: Nginx runtime smoke tests
+
+on:
+  pull_request:
+    paths:
+      - 'frontend/Dockerfile'
+      - 'backend/srvs/static_api/**'
+      - 'nginx/**'
+      - 'scripts/ci/nginx_smoke.py'
+      - 'scripts/ci/test_nginx_smoke.py'
+      - 'moon.yml'
+      - '.github/workflows/nginx-runtime-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dockerfile: frontend/Dockerfile
+            kind: frontend
+          - dockerfile: backend/srvs/static_api/Dockerfile
+            kind: static
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check probe regression tests
+        run: python3 -m unittest discover -s scripts/ci -p 'test_nginx_smoke.py' -v
+      - name: Build runtime without application secrets or registry login
+        run: docker build --target runtime -f '${{ matrix.dockerfile }}' -t 'zion-nginx-ci:${{ matrix.kind }}' .
+      - name: Check real HTTP routing and assets
+        run: python3 scripts/ci/nginx_smoke.py 'zion-nginx-ci:${{ matrix.kind }}' --kind '${{ matrix.kind }}' --runtime-only

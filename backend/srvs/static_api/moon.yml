@@ -4,3 +4,20 @@ language: 'python'
 project:
   name: static-api
   description: 'The static api'
+
+tasks:
+  docker:
+    options:
+      cache: false
+  smoke-nginx:
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/static-api:${CI_IMAGE_TAG} --kind static'
+    deps:
+      - '~:docker'
+    options:
+      cache: false
+      runFromWorkspaceRoot: true
+  publish:
+    deps:
+      - '~:smoke-nginx'
+    options:
+      cache: false

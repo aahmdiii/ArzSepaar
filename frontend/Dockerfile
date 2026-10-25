@@ -30,13 +30,15 @@ ARG VITE_SUPPORT_TELEGRAM
 RUN yarn run build-$APP_NAME
 
 
-FROM nginx:1.25-alpine3.18
+FROM nginx:1.30.6-alpine@sha256:47928bf67eb62a1863cb08d9ecb52d3e704304ba614eaee17884204677702951 AS runtime
 
 # remove default nginx index page
 RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
 
-RUN mkdir /etc/nginx/templates/
+RUN mkdir -p /etc/nginx/templates/
 COPY nginx/nginx.conf.template /etc/nginx/templates/nginx.conf.template
+
+FROM runtime AS production
 
 # copy build files from previous stage
 ARG APP_NAME
