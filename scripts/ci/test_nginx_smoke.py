@@ -58,6 +58,12 @@ class SecurityHeaders(unittest.TestCase):
             check_security_headers(HEADERS, frame_ancestors="*")
         check_security_headers({**HEADERS, "Content-Security-Policy": "frame-ancestors *"}, frame_ancestors="*")
 
+    def test_frame_ancestors_any_alias_means_star(self):
+        check_security_headers({**HEADERS, "Content-Security-Policy": "frame-ancestors *"}, frame_ancestors="any")
+        check_security_headers({**HEADERS, "Content-Security-Policy": "frame-ancestors *"}, frame_ancestors="ANY")
+        with self.assertRaisesRegex(RuntimeError, "frame-ancestors"):
+            check_security_headers(HEADERS, frame_ancestors="any")
+
     def test_wrong_csp_header_name_fails(self):
         with self.assertRaisesRegex(RuntimeError, "missing full policy"):
             check_security_headers(HEADERS, csp_header="Content-Security-Policy-Enforced")
