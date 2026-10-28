@@ -25,6 +25,8 @@ ARG VITE_EMBEDS
 # checkout payment page redesign — optional support wiring (safe defaults in code)
 ARG VITE_SUPPORT_ENDPOINT
 ARG VITE_SUPPORT_TELEGRAM
+# checkout anonymous visit analytics endpoint (empty = disabled)
+ARG VITE_CHECKOUT_ANALYTICS_URL
 
 # build the project
 RUN yarn run build-$APP_NAME

@@ -24,6 +24,12 @@ import PaymentAction, {
   ActionGroup,
 } from '@checkout/app/modules/payment/core/components/PaymentAction';
 import PaymentInfoPanel from '@checkout/app/modules/payment/core/components/PaymentInfoPanel';
+import {
+  INITIAL_LANG_SRC,
+  trackLangChange,
+  trackPageView,
+  trackSupportOpen,
+} from '@checkout/app/modules/payment/core/visitAnalytics';
 
 const REDIRECT_DELAY = 5000;
 
@@ -148,12 +154,29 @@ const Payment = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, id, paymentInfo?.success_url, paymentInfo?.cancel_url, noRedirect]);
 
+  // Anonymous page_view: once, after the first paymentInfo load (polling does not repeat it).
+  useEffect(() => {
+    if (paymentInfo && id)
+      trackPageView({
+        pid: id.toLowerCase(),
+        ui: lang,
+        us: INITIAL_LANG_SRC,
+        st: paymentInfo.status,
+        th: dark ? 'dark' : 'light',
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!paymentInfo, id]);
+
   const changeLang = (l: Lang) => {
+    if (id && l !== lang) trackLangChange({ pid: id.toLowerCase(), from: lang, to: l, st: status ?? '' });
     persistLang(l);
     setLang(l);
   };
 
-  const openSupport = () => setSupportOpen(true);
+  const openSupport = (src: 'action' | 'info' | 'footer') => {
+    if (id) trackSupportOpen({ pid: id.toLowerCase(), src, st: status ?? '' });
+    setSupportOpen(true);
+  };
   const tgPayLink = isNotFound || !id ? tgBotBase : `${tgBotBase}?start=p_${id}`;
   const showTimebar = group === 'pending' && !isNotFound && !!vm;
   const showLoader = isLoading && !vm && !isNotFound;
@@ -209,7 +232,7 @@ const Payment = () => {
                   cancelHref={cancelHref}
                   landing={landing}
                   autoReturn={autoReturn}
-                  onSupport={openSupport}
+                  onSupport={() => openSupport('action')}
                 />
               </section>
               <aside className="zp-info">
@@ -223,7 +246,7 @@ const Payment = () => {
                   countdown={countdown}
                   langCode={lang}
                   tgPayLink={tgPayLink}
-                  onSupport={openSupport}
+                  onSupport={() => openSupport('info')}
                 />
               </aside>
             </div>
@@ -242,7 +265,7 @@ const Payment = () => {
             <a href={`${landing}agreement/`} target="_blank" rel="noopener noreferrer">
               {t.nav[1]}
             </a>
-            <button type="button" onClick={openSupport}>
+            <button type="button" onClick={() => openSupport('footer')}>
               {t.nav[2]}
             </button>
           </nav>

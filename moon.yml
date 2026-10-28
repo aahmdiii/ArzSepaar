@@ -50,6 +50,7 @@ tasks:
       --build-arg VITE_AUTH=${AUTH_URL}
       --build-arg VITE_MERCHANT=${MERCHANT_URL}
       --build-arg VITE_LANDING=${LANDING_URL}
+      --build-arg VITE_CHECKOUT_ANALYTICS_URL=${CHECKOUT_ANALYTICS_URL}
       --build-arg APP_NAME=checkout
       -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} 
       -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} 
