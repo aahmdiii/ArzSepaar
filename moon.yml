@@ -91,7 +91,7 @@ tasks:
     options:
       cache: false
   smoke-embeds:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG} --kind frontend --expect-frame-ancestors "*"'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG} --kind frontend --expect-frame-ancestors any'
     deps:
       - '~:docker-embeds'
     options:

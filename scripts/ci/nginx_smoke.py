@@ -149,6 +149,17 @@ def directives(policy):
     return result
 
 
+
+# "any" is accepted as an alias for "*" so task runners never have to pass a bare
+# glob character: moon re-joins parsed arguments for the shell, and an unquoted "*"
+# expands to the repository listing (seen on the v2.0.30b1 stage build).
+FRAME_ANCESTORS_ALIASES = {"any": "*"}
+
+
+def frame_ancestors_value(raw):
+    """Resolve the CLI/test spelling of an expected frame-ancestors value."""
+    return FRAME_ANCESTORS_ALIASES.get(raw.strip().lower(), raw)
+
 def check_security_headers(headers, where="response", frame_ancestors="'none'", csp_header=DEFAULT_CSP_HEADER, connect=None):
     """Validate security headers; raises RuntimeError on failure.
 
@@ -164,6 +175,7 @@ def check_security_headers(headers, where="response", frame_ancestors="'none'", 
     require(normalized["x-content-type-options"][0].strip().lower() == "nosniff", f"{where}: X-Content-Type-Options is not nosniff")
     enforced = normalized.get(ENFORCED_CSP, [])
     require(enforced, f"{where}: missing enforced Content-Security-Policy")
+    frame_ancestors = frame_ancestors_value(frame_ancestors)
     expected = [item.lower() for item in frame_ancestors.split()]
     found = [[item.lower() for item in directives(policy).get("frame-ancestors", [])] for policy in enforced]
     require(expected in found, f"{where}: frame-ancestors is not {frame_ancestors}")
@@ -222,7 +234,7 @@ def main():
     parser.add_argument("image")
     parser.add_argument("--kind", choices=("frontend", "static"), required=True)
     parser.add_argument("--runtime-only", action="store_true", help="Use synthetic public assets to test a Dockerfile runtime target without private build dependencies")
-    parser.add_argument("--expect-frame-ancestors", default="'none'", help="Expected enforced frame-ancestors value")
+    parser.add_argument("--expect-frame-ancestors", default="'none'", help="Expected enforced frame-ancestors value; 'any' means *")
     parser.add_argument("--expect-csp-header", default=DEFAULT_CSP_HEADER, help="Header name carrying the full policy")
     parser.add_argument("--expect-connect", help="URL that must be present in connect-src of the full policy")
     args = parser.parse_args()
