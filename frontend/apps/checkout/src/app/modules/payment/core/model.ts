@@ -15,6 +15,7 @@ export enum PAYMENT_STATUS {
   EXPIRED='Expired',
   REJECTED='Rejected',
   CANCELED='Canceled',
+  RESOLVED='Resolved',
 }
 
 export type PaymentParam={
@@ -48,5 +49,11 @@ export type PaymentInfoType= {
   commission?: number;
   fee_paid_by_user?: boolean;
   commission_paid_by_user?: boolean;
+  // Final-result fields (absent on older gateway deployments → the checkout
+  // falls back to a screen without amounts). Decimal strings; "0" before confirmation.
+  received_amount?: string | number | null;
+  outcome_amount?: string | number | null;
+  // Zion commission actually charged; null when the server can't split it exactly.
+  commission_charged?: string | number | null;
 }
 

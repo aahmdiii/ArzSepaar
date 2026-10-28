@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 import { Dict, Lang } from '@checkout/app/modules/payment/core/i18n';
-import { PageVM } from '@checkout/app/modules/payment/core/vm';
+import { PageVM, SuccessKind } from '@checkout/app/modules/payment/core/vm';
 import { Countdown } from '@checkout/app/modules/payment/core/useCountdown';
 import StatusStepper, {
   StepGroup,
@@ -14,6 +14,7 @@ interface Props {
   t: Dict;
   vm: PageVM | null;
   group: PanelGroup;
+  kind: SuccessKind;
   tr: (s: string) => string;
   trHtml: (s: string) => string;
   countdown: Countdown;
@@ -54,6 +55,7 @@ const PaymentInfoPanel: FC<Props> = ({
   t,
   vm,
   group,
+  kind,
   tr,
   trHtml,
   countdown,
@@ -90,7 +92,7 @@ const PaymentInfoPanel: FC<Props> = ({
         </div>
       )}
 
-      <StatusStepper t={t} group={group} tr={tr} />
+      <StatusStepper t={t} group={group} kind={kind} tr={tr} />
 
       <dl className="zp-ordr">
         <div>
@@ -146,6 +148,76 @@ const PaymentInfoPanel: FC<Props> = ({
                 </div>
               </dl>
             )}
+          </details>
+        )}
+        {group === 'success' && vm.fin && (
+          <details open>
+            <summary>{t.fin_q}</summary>
+            <dl className="zp-ordr" style={{ marginTop: 8 }}>
+              <div>
+                <dt>{t.fin_invoice}</dt>
+                <dd className="mono">
+                  {vm.fin.invoice} {vm.coin}
+                </dd>
+              </div>
+              <div>
+                <dt>{t.fin_paid}</dt>
+                <dd className="mono">
+                  {vm.fin.paid} {vm.coin}
+                </dd>
+              </div>
+              {vm.fin.diff && (
+                <div>
+                  <dt>{vm.fin.diff.kind === 'under' ? t.fin_under : t.fin_over}</dt>
+                  <dd className="mono" style={{ color: 'var(--amber)' }}>
+                    {vm.fin.diff.abs} {vm.coin}
+                  </dd>
+                </div>
+              )}
+              {vm.fin.split ? (
+                <>
+                  <div>
+                    <dt>
+                      {t.fin_fee}
+                      <small style={{ display: 'block', color: 'var(--mut)', fontWeight: 400 }}>
+                        {vm.fin.split.feeByPayer ? t.fin_by_payer : t.fin_by_shop}
+                      </small>
+                    </dt>
+                    <dd className="mono">
+                      −{vm.fin.split.fee} {vm.coin}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>
+                      {t.fin_comm}
+                      <small style={{ display: 'block', color: 'var(--mut)', fontWeight: 400 }}>
+                        {vm.fin.split.commByPayer ? t.fin_by_payer : t.fin_by_shop}
+                      </small>
+                    </dt>
+                    <dd className="mono">
+                      −{vm.fin.split.commission} {vm.coin}
+                    </dd>
+                  </div>
+                </>
+              ) : (
+                vm.fin.deductions !== null && (
+                  <div>
+                    <dt>{t.fin_fees}</dt>
+                    <dd className="mono">
+                      −{vm.fin.deductions} {vm.coin}
+                    </dd>
+                  </div>
+                )
+              )}
+              {vm.fin.credited !== null && (
+                <div style={{ borderTop: '1px solid var(--line)', paddingTop: 7, marginTop: 2 }}>
+                  <dt style={{ color: 'var(--ink)', fontWeight: 700 }}>{t.fin_credited}</dt>
+                  <dd className="mono" style={{ fontWeight: 700 }}>
+                    {vm.fin.credited} {vm.coin}
+                  </dd>
+                </div>
+              )}
+            </dl>
           </details>
         )}
         <details>

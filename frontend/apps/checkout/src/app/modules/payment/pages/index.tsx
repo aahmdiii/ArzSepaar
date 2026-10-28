@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { PAYMENT_STATUS } from '@checkout/app/modules/payment/core/model';
 import usePaymentStatus from '@checkout/app/modules/payment/core/useApiHook';
 import { useCountdown } from '@checkout/app/modules/payment/core/useCountdown';
@@ -13,6 +13,7 @@ import {
   buildVM,
   makeTr,
   makeTrHtml,
+  successKind,
   withParams,
 } from '@checkout/app/modules/payment/core/vm';
 import { PAYMENT_CSS } from '@checkout/app/modules/payment/core/styles';
@@ -51,6 +52,7 @@ function groupFor(status: PAYMENT_STATUS): ActionGroup {
     case PAYMENT_STATUS.UNDERPAID:
     case PAYMENT_STATUS.MULTIPLE:
     case PAYMENT_STATUS.DELAYED:
+    case PAYMENT_STATUS.RESOLVED:
       // Underpaid is still credited on our side — no separate underpaid screen.
       return 'success';
     case PAYMENT_STATUS.EXPIRED:
@@ -69,6 +71,9 @@ const prefersDark = (): boolean =>
 
 const Payment = () => {
   const { id } = useParams();
+  // `?noredirect=1|true` disables the automatic return to the shop (to view the page as the customer does).
+  const [searchParams] = useSearchParams();
+  const noRedirect = ['1', 'true'].includes((searchParams.get('noredirect') || '').toLowerCase());
   const { paymentInfo, status, isLoading, isNotFound } = usePaymentStatus();
 
   const [dark, setDark] = useState<boolean>(prefersDark);
@@ -117,10 +122,13 @@ const Payment = () => {
     paymentInfo?.cancel_url && id
       ? withParams(paymentInfo.cancel_url, id, status ?? '')
       : null;
-  const autoReturn = status !== null && SUCCESS_REDIRECT.includes(status) && !!successHref;
+  const autoReturn =
+    !noRedirect && status !== null && SUCCESS_REDIRECT.includes(status) && !!successHref;
+  const kind = successKind(status);
 
   // Redirect from an effect (never during render), with payment_id + status params.
   useEffect(() => {
+    if (noRedirect) return;
     if (!paymentInfo || !id || !status) return;
     if (SUCCESS_REDIRECT.includes(status) && paymentInfo.success_url) {
       const url = withParams(paymentInfo.success_url, id, status);
@@ -138,7 +146,7 @@ const Payment = () => {
     }
     return;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status, id, paymentInfo?.success_url, paymentInfo?.cancel_url]);
+  }, [status, id, paymentInfo?.success_url, paymentInfo?.cancel_url, noRedirect]);
 
   const changeLang = (l: Lang) => {
     persistLang(l);
@@ -194,6 +202,7 @@ const Payment = () => {
                   t={t}
                   vm={vm}
                   group={group}
+                  kind={kind}
                   tr={tr}
                   trHtml={trHtml}
                   successHref={successHref}
@@ -208,6 +217,7 @@ const Payment = () => {
                   t={t}
                   vm={vm}
                   group={group}
+                  kind={kind}
                   tr={tr}
                   trHtml={trHtml}
                   countdown={countdown}

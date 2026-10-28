@@ -1,4 +1,4 @@
-import { PaymentInfoType } from '@checkout/app/modules/payment/core/model';
+import { PAYMENT_STATUS, PaymentInfoType } from '@checkout/app/modules/payment/core/model';
 import { PayView, interpolate } from '@checkout/app/modules/payment/core/i18n';
 
 /** Display-ready view model for the payment page. */
@@ -22,6 +22,44 @@ export interface PageVM extends PayView {
    * UI simply hides the section in that case, no backend dependency to ship.
    */
   breakdown: { base: string; extra: string; shopCovers: boolean } | null;
+  /**
+   * Final result (success group only meaningful), or null when the gateway
+   * doesn't report a positive received_amount (older gateway / nothing received).
+   */
+  fin: FinalVM | null;
+}
+
+export type SuccessKind = 'completed' | 'resolved' | 'multiple' | 'underpaid' | 'overpaid' | 'delayed';
+
+export interface FinalVM {
+  invoice: string;
+  paid: string;
+  /** Invoice vs. received difference; null when equal. */
+  diff: { kind: 'under' | 'over'; abs: string } | null;
+  /** Exact network / Zion split, or null when the server couldn't provide it. */
+  split: { fee: string; commission: string; feeByPayer: boolean; commByPayer: boolean } | null;
+  /** received − outcome, shown as a single line when there is no exact split. */
+  deductions: string | null;
+  /** Credited to the shop, or null if not credited yet. */
+  credited: string | null;
+}
+
+/** Maps a success-group status to the screen variant. */
+export function successKind(status: PAYMENT_STATUS | null): SuccessKind {
+  switch (status) {
+    case PAYMENT_STATUS.RESOLVED:
+      return 'resolved';
+    case PAYMENT_STATUS.MULTIPLE:
+      return 'multiple';
+    case PAYMENT_STATUS.UNDERPAID:
+      return 'underpaid';
+    case PAYMENT_STATUS.OVERPAID:
+      return 'overpaid';
+    case PAYMENT_STATUS.DELAYED:
+      return 'delayed';
+    default:
+      return 'completed';
+  }
 }
 
 /** Round to 8 decimals and strip floating-point noise for display. */
@@ -37,6 +75,72 @@ function buildBreakdown(p: PaymentInfoType): PageVM['breakdown'] {
   const base = Number(p.amount) - extra;
   if (!Number.isFinite(base) || base < 0) return null; // defensive — don't show a nonsensical split
   return { base: trimNum(base), extra: trimNum(extra), shopCovers: extra <= 0 };
+}
+
+const MICRO = 6;
+// BigInt literals (0n) need an ES2020 target; this app targets lower.
+const ZERO = BigInt(0);
+
+/** Decimal string/number → BigInt micro-units (6 decimals, truncated); null if absent/invalid. */
+function toMicro(v: string | number | null | undefined): bigint | null {
+  if (v == null || v === '') return null;
+  const s = String(v).trim();
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null; // e.g. exponent notation → don't guess
+  const neg = s.startsWith('-');
+  const n = BigInt(toBaseUnits(s, MICRO));
+  return neg ? -n : n;
+}
+
+/** BigInt micro-units → decimal string without trailing zeros. */
+function fmtMicro(n: bigint): string {
+  const neg = n < ZERO;
+  const abs = (neg ? -n : n).toString().padStart(MICRO + 1, '0');
+  const int = abs.slice(0, -MICRO);
+  const frac = abs.slice(-MICRO).replace(/0+$/, '');
+  return `${neg ? '-' : ''}${int}${frac ? `.${frac}` : ''}`;
+}
+
+/** API amount as it came (no arithmetic), normalised to a string. */
+const asStr = (v: string | number): string => String(v);
+
+function buildFinal(p: PaymentInfoType): FinalVM | null {
+  const received = toMicro(p.received_amount);
+  if (received == null || received <= ZERO) return null; // field absent, null, or nothing received
+  const invoice = toMicro(p.amount);
+  const outcome = toMicro(p.outcome_amount);
+  const credited = outcome != null && outcome > ZERO;
+
+  let diff: FinalVM['diff'] = null;
+  if (invoice != null && invoice !== received) {
+    diff =
+      received < invoice
+        ? { kind: 'under', abs: fmtMicro(invoice - received) }
+        : { kind: 'over', abs: fmtMicro(received - invoice) };
+  }
+
+  let split: FinalVM['split'] = null;
+  let deductions: string | null = null;
+  if (credited && outcome != null) {
+    if (p.commission_charged != null && p.commission_charged !== '' && p.fee != null) {
+      split = {
+        fee: asStr(p.fee),
+        commission: asStr(p.commission_charged),
+        feeByPayer: !!p.fee_paid_by_user,
+        commByPayer: !!p.commission_paid_by_user,
+      };
+    } else if (received >= outcome) {
+      deductions = fmtMicro(received - outcome);
+    }
+  }
+
+  return {
+    invoice: asStr(p.amount),
+    paid: asStr(p.received_amount as string | number),
+    diff,
+    split,
+    deductions,
+    credited: credited && outcome != null ? asStr(p.outcome_amount as string | number) : null,
+  };
 }
 
 export const escapeHtml = (s: string): string =>
@@ -116,6 +220,8 @@ export function buildVM(p: PaymentInfoType, id: string): PageVM {
   const netfull = std ? `${network} (${std})` : network;
   const netChip = [std, network].filter(Boolean).join(' · ') || network || coin;
 
+  const fin = buildFinal(p);
+
   return {
     id,
     idShort: short(id, 8, 4),
@@ -135,12 +241,17 @@ export function buildVM(p: PaymentInfoType, id: string): PageVM {
     iconKey: (p.currency || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, ''),
     qrValue: buildQrValue(p),
     breakdown: buildBreakdown(p),
+    fin,
+    received: fin ? fin.paid : '',
+    diff: fin?.diff ? fin.diff.abs : '',
   };
 }
 
 /** Raw (text) interpolation values. */
 export const payViewText = (vm: PageVM): PayView => ({
   amount: vm.amount,
+  received: vm.received,
+  diff: vm.diff,
   coin: vm.coin,
   shop: vm.shop,
   network: vm.network,
@@ -151,6 +262,8 @@ export const payViewText = (vm: PageVM): PayView => ({
 /** HTML-escaped interpolation values, for strings rendered via dangerouslySetInnerHTML. */
 export const payViewHtml = (vm: PageVM): PayView => ({
   amount: escapeHtml(vm.amount),
+  received: escapeHtml(vm.received),
+  diff: escapeHtml(vm.diff),
   coin: escapeHtml(vm.coin),
   shop: escapeHtml(vm.shop),
   network: escapeHtml(vm.network),

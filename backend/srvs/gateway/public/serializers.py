@@ -1,3 +1,7 @@
+from django.db.models import (
+    Count,
+    Sum,
+)
 from rest_framework.fields import (
     BooleanField,
     CharField,
@@ -33,6 +37,7 @@ from backend.srvs.gateway.core.models import (
     ShopCurrency,
     Subscription,
     SubscriptionCustomer,
+    Transaction,
 )
 from backend.srvs.gateway.core.serializers import (
     BaseInvoiceSerializer,
@@ -501,12 +506,12 @@ class PaymentSerializer(BaseSerializer):
     success_url: CharField = CharField(allow_null=True, read_only=True)
     cancel_url: CharField = CharField(allow_null=True, read_only=True)
     # Checkout payment page: optional "amount breakdown" (base cost vs. service
-    # fee, or "shop covers all fees"). Additive, read-only — existing
-    # consumers of this endpoint are unaffected. deposit_count-multiplication
-    # on standard_fee/standard_commission (MULTIPLE status, several partial
-    # deposits) means this breakdown is only meaningful while amount is still
-    # the single-deposit total — the checkout frontend only renders it for
-    # PENDING/CONFIRMING statuses.
+    # fee, or "shop covers all fees"). Additive, read-only: existing consumers
+    # of this endpoint are unaffected.
+    # `fee` and `commission` are nominal values multiplied by the deposit count
+    # (N): standard_fee/standard_commission scale by N for MULTIPLE payments
+    # with several partial deposits. After the payment is confirmed, the final
+    # figures are `received_amount` / `outcome_amount` / `commission_charged`.
     fee: DecimalField = DecimalField(
         source="standard_fee",
         decimal_places=ROUND_DECIMAL,
@@ -523,6 +528,61 @@ class PaymentSerializer(BaseSerializer):
     )
     fee_paid_by_user: BooleanField = BooleanField(read_only=True)
     commission_paid_by_user: BooleanField = BooleanField(read_only=True)
+    received_amount: DecimalField = DecimalField(
+        source="standard_received_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    outcome_amount: DecimalField = DecimalField(
+        source="standard_outcome_amount",
+        max_digits=CRYPTO_MAX_DIGITS,
+        decimal_places=ROUND_DECIMAL,
+        read_only=True,
+        normalize_output=True,
+    )
+    commission_charged = SerializerMethodField()
+
+    def get_commission_charged(self: Self, obj: Payment) -> str | None:
+        # Actual Zion commission, derived from the identity
+        #   received - outcome - (fee + extra_fee) * N = commission.
+        # Returned only when the decomposition is exact, otherwise None.
+        # See extract_internal_transactions in core/models.py: when
+        # payment.fee == 0 it falls back to real_fee_lower_than_block_date()
+        # per deposit (or skips the deposit if that is 0 too), so the identity
+        # does not hold and we must not guess, hence the `fee > 0` guard.
+        if not obj.confirmed_at or obj.fee <= 0:
+            return None
+
+        deposits = obj.transactions.filter(
+            type__in=(
+                Transaction.Type.DEPOSIT,
+                Transaction.Type.MANUAL_COLLECT,
+            ),
+            currency=obj.currency,
+        ).aggregate(total=Sum("amount"), count=Count("id"))
+        # Deposits in another currency break the identity.
+        if not deposits["count"] or deposits["total"] != obj.received_amount:
+            return None
+
+        outcome = obj.outcome_amount
+        if outcome <= 0:
+            return None
+
+        charged = (
+            deposits["total"]
+            - outcome
+            - (obj.fee + obj.extra_fee) * deposits["count"]
+        )
+        if charged < 0:
+            return None
+
+        return DecimalField(
+            max_digits=CRYPTO_MAX_DIGITS,
+            decimal_places=ROUND_DECIMAL,
+            normalize_output=True,
+        ).to_representation(obj.standardize_crypto(charged))
 
     class Meta:
         model = Payment
@@ -552,6 +612,9 @@ class PaymentSerializer(BaseSerializer):
             "commission",
             "fee_paid_by_user",
             "commission_paid_by_user",
+            "received_amount",
+            "outcome_amount",
+            "commission_charged",
         ]
 
 

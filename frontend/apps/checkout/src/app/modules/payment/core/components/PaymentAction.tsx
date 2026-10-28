@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import currencyInfo from '@checkout/core/constant/curency-info';
 import { Dict } from '@checkout/app/modules/payment/core/i18n';
-import { PageVM } from '@checkout/app/modules/payment/core/vm';
+import { PageVM, SuccessKind } from '@checkout/app/modules/payment/core/vm';
 import { StepGroup } from '@checkout/app/modules/payment/core/components/StatusStepper';
 import CopyButton from '@checkout/app/modules/payment/core/components/CopyButton';
 import Rich from '@checkout/app/modules/payment/core/components/Rich';
@@ -22,6 +22,7 @@ interface Props {
   t: Dict;
   vm: PageVM | null;
   group: ActionGroup;
+  kind: SuccessKind;
   tr: (s: string) => string;
   trHtml: (s: string) => string;
   successHref: string | null;
@@ -35,6 +36,7 @@ const PaymentAction: FC<Props> = ({
   t,
   vm,
   group,
+  kind,
   tr,
   trHtml,
   successHref,
@@ -149,13 +151,40 @@ const PaymentAction: FC<Props> = ({
   }
 
   if (group === 'success') {
+    // Never show the invoice amount as "received": without a reported received
+    // amount (older gateway) the body carries no amounts at all.
+    const hasFin = vm.fin !== null;
+    const title =
+      kind === 'resolved'
+        ? t.s_res_t
+        : kind === 'underpaid'
+          ? t.s_under_t
+          : kind === 'overpaid'
+            ? t.s_over_t
+            : kind === 'multiple'
+              ? t.s_multi_t
+              : kind === 'delayed'
+                ? t.s_late_t
+                : t.s_done_t;
+    const body = !hasFin
+      ? t.s_done_b0
+      : kind === 'underpaid'
+        ? t.s_under_b
+        : kind === 'overpaid'
+          ? t.s_over_b
+          : kind === 'multiple'
+            ? t.s_multi_b
+            : kind === 'delayed'
+              ? t.s_late_b
+              : t.s_done_b;
+    const warn = kind === 'underpaid' || kind === 'overpaid' || kind === 'delayed';
     return (
       <div className="zp-state">
-        <div className="zp-sicon ok">
-          <IconCheck />
+        <div className={`zp-sicon ${warn ? 'warn' : 'ok'}`}>
+          {warn ? <b style={{ fontSize: 26, lineHeight: 1 }}>!</b> : <IconCheck />}
         </div>
-        <div className="zp-stitle">{t.s_done_t}</div>
-        <Rich tag="p" className="zp-sbody" html={trHtml(t.s_done_b)} />
+        <div className="zp-stitle">{title}</div>
+        <Rich tag="p" className="zp-sbody" html={trHtml(body)} />
         <div className="zp-btns" style={{ marginTop: 8 }}>
           <a className="zp-btn pri" href={successHref || landing} target={successHref ? undefined : '_blank'} rel="noopener noreferrer">
             <IconBack />
