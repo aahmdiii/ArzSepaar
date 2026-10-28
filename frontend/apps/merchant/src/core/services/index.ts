@@ -5,9 +5,6 @@ const apiService = axios.create({
   baseURL: import.meta.env.VITE_BASE_URL,
   timeout: 12000,
   withCredentials: true,
-  headers: {
-    Authorization: import.meta.env.VITE_AUTH_KEY,
-  },
 });
 
 apiService.interceptors.request.use(

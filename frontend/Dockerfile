@@ -14,7 +14,6 @@ COPY tsconfig.base.json /code
 # set environment variables
 ARG PUBLIC_URL
 ARG VITE_BASE_URL
-ARG VITE_AUTH_KEY
 ARG VITE_CHECKOUT
 ARG VITE_AUTH
 ARG VITE_MERCHANT
