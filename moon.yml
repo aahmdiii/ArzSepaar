@@ -67,29 +67,30 @@ tasks:
       --build-arg VITE_MERCHANT=${MERCHANT_URL}
       --build-arg VITE_LANDING=${LANDING_URL}
       --build-arg APP_NAME=embeds
+      '--build-arg=CSP_FRAME_ANCESTORS=*'
       -t registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG_LATEST}
       -t registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG}
       .
   smoke-merchant:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG} --kind frontend'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${API_URL}'
     deps:
       - '~:docker-merchant'
     options:
       cache: false
   smoke-support:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG} --kind frontend'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${SUPPORT_URL}'
     deps:
       - '~:docker-support'
     options:
       cache: false
   smoke-checkout:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} --kind frontend'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${PUBLIC_URL}'
     deps:
       - '~:docker-checkout'
     options:
       cache: false
   smoke-embeds:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG} --kind frontend'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG} --kind frontend --expect-frame-ancestors "*"'
     deps:
       - '~:docker-embeds'
     options:

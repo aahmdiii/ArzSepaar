@@ -25,6 +25,10 @@ TEMPLATE_ENV = {
         "MEDIA_SRC", "FONT_SRC", "FRAME_SRC",
     )},
 }
+# Headers every frontend response must carry (lower-case names).
+REQUIRED_HEADERS = ("strict-transport-security", "x-content-type-options", "referrer-policy", "permissions-policy")
+ENFORCED_CSP = "content-security-policy"
+DEFAULT_CSP_HEADER = "Content-Security-Policy-Report-Only"
 
 
 def command(*args):
@@ -67,12 +71,19 @@ def script_paths(body):
     return parser.paths
 
 
-def request(port, path):
+def request(port, path, method="GET", with_headers=False):
+    """Return (status, content_type, body); with_headers adds {lower-cased name: [values]}."""
     connection = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
     try:
-        connection.request("GET", path, headers={"Host": "ci.zion.invalid"})
+        connection.request(method, path, headers={"Host": "ci.zion.invalid"})
         response = connection.getresponse()
-        return response.status, response.getheader("Content-Type", ""), response.read()
+        result = (response.status, response.getheader("Content-Type", ""), response.read())
+        if with_headers:
+            collected = {}
+            for name, value in response.getheaders():
+                collected.setdefault(name.lower(), []).append(value)
+            return result + (collected,)
+        return result
     finally:
         connection.close()
 
@@ -90,9 +101,9 @@ def fixture(directory, kind):
         (directory / "ci-smoke.css").write_text("/* zion-ci-static */\n")
         for name in ("404.html", "50x.html"):
             shutil.copyfile(ROOT / "backend/srvs/static_api" / name, directory / name)
-    for file in directory.rglob("*"):
-        if file.is_file():
-            file.chmod(0o644)
+    for path in directory.rglob("*"):
+        # Directories need the x bit; umask 0077 would leave assets/ unreadable for nginx workers.
+        path.chmod(0o755 if path.is_dir() else 0o644)
 
 
 @contextmanager
@@ -128,16 +139,67 @@ def running_image(image, webroot=None):
         subprocess.run(["docker", "rm", "--force", container], check=True, stdout=subprocess.DEVNULL)
 
 
-def check_frontend(port):
-    status, _, index = request(port, "/")
+def directives(policy):
+    """Parse a CSP string into {directive: [sources]}."""
+    result = {}
+    for part in policy.split(";"):
+        tokens = part.split()
+        if tokens:
+            result.setdefault(tokens[0].lower(), tokens[1:])
+    return result
+
+
+def check_security_headers(headers, where="response", frame_ancestors="'none'", csp_header=DEFAULT_CSP_HEADER, connect=None):
+    """Validate security headers; raises RuntimeError on failure.
+
+    headers maps a name (any case) to a string or a list of strings: nginx sends
+    several Content-Security-Policy headers in phase 2 and none may be dropped.
+    """
+    normalized = {}
+    for name, value in headers.items():
+        values = [value] if isinstance(value, str) else list(value)
+        normalized.setdefault(name.lower(), []).extend(values)
+    for name in REQUIRED_HEADERS:
+        require(any(normalized.get(name, [])), f"{where}: missing header {name}")
+    require(normalized["x-content-type-options"][0].strip().lower() == "nosniff", f"{where}: X-Content-Type-Options is not nosniff")
+    enforced = normalized.get(ENFORCED_CSP, [])
+    require(enforced, f"{where}: missing enforced Content-Security-Policy")
+    expected = [item.lower() for item in frame_ancestors.split()]
+    found = [[item.lower() for item in directives(policy).get("frame-ancestors", [])] for policy in enforced]
+    require(expected in found, f"{where}: frame-ancestors is not {frame_ancestors}")
+    candidates = [directives(policy) for policy in normalized.get(csp_header.lower(), [])]
+    require(candidates, f"{where}: missing full policy header {csp_header}")
+    full = [policy for policy in candidates if "script-src" in policy]
+    require(full, f"{where}: missing full policy with script-src in {csp_header}")
+    policy = full[0]
+    require([item.lower() for item in policy.get("object-src", [])] == ["'none'"], f"{where}: object-src is not 'none'")
+    for directive in ("script-src", "script-src-elem"):
+        for source in policy.get(directive, []):
+            require(source.lower() not in ("'unsafe-inline'", "'unsafe-eval'"), f"{where}: {directive} allows {source}")
+    if connect is not None:
+        require(connect.strip(), "--expect-connect must not be empty")
+        require(connect.rstrip("/") in [item.rstrip("/") for item in policy.get("connect-src", [])], f"{where}: connect-src has no {connect}")
+
+
+def check_frontend(port, frame_ancestors="'none'", csp_header=DEFAULT_CSP_HEADER, connect=None):
+    def verify(where, headers):
+        check_security_headers(headers, where, frame_ancestors, csp_header, connect)
+
+    status, _, index, headers = request(port, "/", with_headers=True)
     require(status == 200, f"Application index returned {status}")
+    verify("GET /", headers)
     paths = script_paths(index)
-    status, content_type, asset = request(port, quote(paths[0], safe="/%:@-._~"))
+    status, content_type, asset, headers = request(port, quote(paths[0], safe="/%:@-._~"), with_headers=True)
+    verify("GET asset", headers)
     require(status == 200 and asset and asset != index, "JavaScript asset is missing or replaced by the SPA index")
     check_body(asset)
     require("javascript" in content_type.lower() and b"<html" not in asset[:200].lower(), "Asset is not JavaScript")
-    status, _, fallback = request(port, "/__nginx_ci_deep_link__")
+    status, _, fallback, headers = request(port, "/__nginx_ci_deep_link__", with_headers=True)
     require(status == 200 and fallback == index, "SPA deep-link fallback changed")
+    verify("GET deep-link", headers)
+    status, _, _, headers = request(port, "/", method="POST", with_headers=True)
+    require(status == 405, f"POST / returned {status}, not 405")
+    verify("POST /", headers)
 
 
 def check_static(container, port):
@@ -160,6 +222,9 @@ def main():
     parser.add_argument("image")
     parser.add_argument("--kind", choices=("frontend", "static"), required=True)
     parser.add_argument("--runtime-only", action="store_true", help="Use synthetic public assets to test a Dockerfile runtime target without private build dependencies")
+    parser.add_argument("--expect-frame-ancestors", default="'none'", help="Expected enforced frame-ancestors value")
+    parser.add_argument("--expect-csp-header", default=DEFAULT_CSP_HEADER, help="Header name carrying the full policy")
+    parser.add_argument("--expect-connect", help="URL that must be present in connect-src of the full policy")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="zion-nginx-smoke-") as temporary:
         webroot = Path(temporary) if args.runtime_only else None
@@ -167,7 +232,7 @@ def main():
             fixture(webroot, args.kind)
         with running_image(args.image, webroot) as (container, port):
             if args.kind == "frontend":
-                check_frontend(port)
+                check_frontend(port, args.expect_frame_ancestors, args.expect_csp_header, args.expect_connect)
             else:
                 check_static(container, port)
     print(json.dumps({"image": args.image, "kind": args.kind, "nginx": EXPECTED_VERSION, "runtime_only": args.runtime_only, "result": "passed"}))
