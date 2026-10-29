@@ -1,18 +1,19 @@
-// 7-language dictionaries for the redesigned invoice page (coin & network picker).
+// 8-language dictionaries for the redesigned invoice page (coin & network picker; fr added 2026-10).
 // Strings copied verbatim from the approved demo (en/ru inline dictionaries) and
 // the es/pl/hi/vi/id translation exports. Demo-only literals (sample order
 // description, mock "payment created" alert) are intentionally not part of the
 // page and were not carried over. Same localStorage key ('i18n') as the payment
 // page so the language choice is shared across checkout screens.
 
-export type Lang = 'en' | 'ru' | 'es' | 'pl' | 'hi' | 'vi' | 'id';
+export type Lang = 'en' | 'ru' | 'es' | 'fr' | 'pl' | 'hi' | 'vi' | 'id';
 
-export const SUPPORTED: Lang[] = ['en', 'ru', 'es', 'pl', 'hi', 'vi', 'id'];
+export const SUPPORTED: Lang[] = ['en', 'ru', 'es', 'fr', 'pl', 'hi', 'vi', 'id'];
 
 export const LANGS: { code: Lang; native: string }[] = [
   { code: 'en', native: 'English' },
   { code: 'ru', native: 'Русский' },
   { code: 'es', native: 'Español' },
+  { code: 'fr', native: 'Français' },
   { code: 'pl', native: 'Polski' },
   { code: 'hi', native: 'हिन्दी' },
   { code: 'vi', native: 'Tiếng Việt' },
@@ -146,6 +147,23 @@ export const DICTS: Record<Lang, Dict> = {
     empty: 'No hay resultados para «{q}»',
     empty_btn: 'Mostrar todas las monedas',
     nav: ['Privacidad', 'Condiciones', 'Ayuda'],
+  },
+  fr: {
+    to_pay: 'Montant à payer',
+    order: 'Commande',
+    step1: 'Choisissez une cryptomonnaie',
+    step2: 'Choisissez un réseau',
+    back: 'Retour aux cryptomonnaies',
+    tabs: ['Populaires', 'Stablecoins', 'Toutes'],
+    search_ph: 'Rechercher : BTC, USDT…',
+    nets_forms: ['{n} réseau', '{n} réseaux'],
+    speed: '≈ {s} min',
+    cta: 'Passer au paiement · {coin}',
+    cta_wait: 'Création du paiement…',
+    cta_hint: 'L\'adresse et le montant exact s\'afficheront à l\'étape suivante. Le taux est verrouillé à la création du paiement.',
+    empty: 'Aucun résultat pour « {q} »',
+    empty_btn: 'Afficher toutes les cryptomonnaies',
+    nav: ['Confidentialité', 'Conditions', 'Aide'],
   },
   pl: {
     to_pay: 'Do zapłaty',
