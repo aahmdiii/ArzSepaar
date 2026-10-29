@@ -132,6 +132,9 @@ func (b EthBackend) SendTransaction(ctx context.Context, sender string, ok strin
 		if err != nil {
 			return nil, fmt.Errorf("ethereum: %w", err)
 		}
+		if b.nativeCoin == "ETH" {
+			gasPrice = new(big.Int).Mul(gasPrice, big.NewInt(2))
+		}
 
 		gasLimit := uint64(21000)
 
