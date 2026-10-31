@@ -3,13 +3,11 @@ package ethereum
 import (
 	"context"
 	"crypto/ecdsa"
-	"encoding/hex"
 	"fmt"
 	"math/big"
 	"regexp"
 	"time"
 
-	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
@@ -22,7 +20,6 @@ import (
 	"github.com/xeptan/zion/apps/backend/evm/internal/blockchain"
 	"github.com/xeptan/zion/apps/backend/evm/internal/config"
 	oapi "github.com/xeptan/zion/apps/backend/evm/internal/gen/evmoapi"
-	"golang.org/x/crypto/sha3"
 )
 
 type EthBackend struct {
@@ -541,53 +538,15 @@ func (b EthBackend) GetFee(ctx context.Context, currency *string) (*big.Int, err
 		return nil, fmt.Errorf("ethereum: %w", err)
 	}
 
+	gasLimit := 35000
+	if b.nativeCoin == "ETH" {
+		gasPrice = new(big.Int).Mul(gasPrice, big.NewInt(2))
+		gasLimit = 55000
+	}
+
 	if currency == nil || *currency == b.nativeCoin {
 		return gasPrice.Mul(gasPrice, big.NewInt(21000)), nil
 	}
-
-	tokenAddress := common.HexToAddress(*currency)
-	fromAddress := common.HexToAddress(b.feeWalletAddress)
-	toAddress := common.HexToAddress("0xbf316aea7C18F308aAE9839A7b29CFfDA19ddF97")
-
-	amount := big.NewInt(1000000)
-	if b.nativeCoin == "BNB" {
-		amount = big.NewInt(1000000000000000000)
-	}
-
-	transferFnSignature := []byte("transfer(address,uint256)")
-	hash := sha3.NewLegacyKeccak256()
-	hash.Write(transferFnSignature)
-	methodID := hash.Sum(nil)[:4]
-	fmt.Println(hex.EncodeToString(methodID))
-
-	paddedAddress := common.LeftPadBytes(toAddress.Bytes(), 32)
-	paddedAmount := common.LeftPadBytes(amount.Bytes(), 32)
-
-	var data []byte
-	data = append(data, methodID...)
-	data = append(data, paddedAddress...)
-	data = append(data, paddedAmount...)
-
-	priorityFee, gasFeeCap, err := b.gases(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("ethereum: %w", err)
-	}
-
-	msg := ethereum.CallMsg{
-		From:      fromAddress,
-		To:        &tokenAddress,
-		Value:     big.NewInt(0),
-		Data:      data,
-		GasTipCap: priorityFee,
-		GasFeeCap: gasFeeCap,
-	}
-
-	gasLimit, err := client.EstimateGas(ctx, msg)
-	if err != nil {
-		return nil, fmt.Errorf("ethereum: %w", err)
-	}
-
-	fmt.Printf("Estimated Gas Limit: %d\n", gasLimit)
 
 	total := gasPrice.Mul(gasPrice, big.NewInt(int64(gasLimit)))
 	return total, nil
