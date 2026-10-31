@@ -1,7 +1,13 @@
+import ipaddress
+import logging
+import re
 from pathlib import (
     Path,
 )
 
+from django.core.exceptions import (
+    ImproperlyConfigured,
+)
 from environs import (
     Env,
 )
@@ -216,6 +222,64 @@ USE_I18N = True
 USE_L10N = True
 USE_TZ = True
 
+def _cidr_list(name: str) -> list:
+    """Comma-separated CIDRs from env; empty items dropped, invalid ones fail."""
+    cidrs = [item.strip() for item in env.list(name, default=[]) if item.strip()]
+    for cidr in cidrs:
+        try:
+            ipaddress.ip_network(cidr, strict=False)
+        except ValueError as exc:
+            message = f"{name}: {cidr!r} is not an IP network"
+            raise ImproperlyConfigured(message) from exc
+    return cidrs
+
+
+def _check_header_name(name: str, value: str) -> None:
+    # Letters, digits and dashes only: runserver drops headers containing "_".
+    if value and not re.fullmatch(r"[A-Za-z0-9-]+", value):
+        message = f"{name} may contain only letters, digits and dashes: {value!r}"
+        raise ImproperlyConfigured(message)
+
+
+# Client IP behind proxies (backend.srvs.gateway.core.utils.client_ip).
+# X-Forwarded-For is read right to left: hops in these ranges are our own proxies
+# (istio sidecar, ingress, nodes); a Cloudflare hop hands over to
+# CF-Connecting-IP; the first other hop is the client. Empty = built-in defaults:
+# RFC 1918 + ULA, and https://www.cloudflare.com/ips/. Loopback (127.0.0.0/8,
+# ::1, incl. the istio sidecar 127.0.0.6) is always trusted on top of these.
+TRUSTED_PROXY_CIDRS = _cidr_list("TRUSTED_PROXY_CIDRS")
+# Added on top of TRUSTED_PROXY_CIDRS: only a forwarder that overwrites
+# X-Forwarded-For with the real client address. Never an L4 load balancer.
+EXTRA_TRUSTED_PROXY_CIDRS = _cidr_list("EXTRA_TRUSTED_PROXY_CIDRS")
+CLOUDFLARE_IP_CIDRS = _cidr_list("CLOUDFLARE_IP_CIDRS")
+# Proof that a request went through our zone: a Transform Rule sets
+# CF_ORIGIN_SECRET_HEADER: CF_ORIGIN_SECRET (a trusted forwarder must send it
+# too). When set, IP gates accept CF-Connecting-IP only with a matching secret
+# and reject everything else. Unset = rely on Authenticated Origin Pulls on the
+# istio gateway (a Cloudflare source IP alone proves nothing). Change both
+# values together (one helm / Vault change).
+CF_ORIGIN_SECRET_HEADER = env.str("CF_ORIGIN_SECRET_HEADER", "").strip()
+CF_ORIGIN_SECRET = env.str("CF_ORIGIN_SECRET", "")
+if bool(CF_ORIGIN_SECRET_HEADER) != bool(CF_ORIGIN_SECRET):
+    raise ImproperlyConfigured(
+        "Set both CF_ORIGIN_SECRET_HEADER and CF_ORIGIN_SECRET, or neither.",
+    )
+_check_header_name("CF_ORIGIN_SECRET_HEADER", CF_ORIGIN_SECRET_HEADER)
+# legacy: django-ipware (left-most X-Forwarded-For) decides, as before;
+# shadow: legacy decides, differences with client_ip() are logged as
+#         client_ip_shadow_mismatch;
+# enforce: client_ip() decides.
+CLIENT_IP_MODE = env.str("CLIENT_IP_MODE", "shadow").strip().lower()
+if CLIENT_IP_MODE not in ("legacy", "shadow", "enforce"):
+    raise ImproperlyConfigured(
+        f"CLIENT_IP_MODE must be legacy, shadow or enforce, not {CLIENT_IP_MODE!r}.",
+    )
+if CLIENT_IP_MODE == "enforce" and not CF_ORIGIN_SECRET:
+    logging.getLogger(__name__).warning(
+        "CLIENT_IP_MODE=enforce without CF_ORIGIN_SECRET: CF-Connecting-IP is "
+        "trusted by source range only; Authenticated Origin Pulls must be on.",
+    )
+
 # Django Rest Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
@@ -225,7 +289,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": ("rest_framework.pagination.LimitOffsetPagination"),
     "PAGE_SIZE": 10,
     "DEFAULT_THROTTLE_CLASSES": [
-        "rest_framework.throttling.ScopedRateThrottle",
+        "backend.srvs.gateway.core.throttling.ScopedRateThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {
         "public": f"{env.int('PUBLIC_RATE_LIMIT', 1)}/min",

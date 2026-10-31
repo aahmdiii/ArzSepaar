@@ -35,6 +35,11 @@ from backend.srvs.gateway.core.settings import (
     HOOKER_QUEUE,
     RABBIT_URL,
 )
+from backend.srvs.gateway.core.utils import (
+    CLIENT_IP_MODE_ENFORCE,
+    client_ip_mode,
+    soft_client_ip,
+)
 from backend.srvs.gateway.merchant.serializers import (
     PaymentHookSerializer,
 )
@@ -103,6 +108,10 @@ def send_payment_email(sender: Payment, instance, **kwargs):
 
 
 def get_client_ip(request):
+    if client_ip_mode() == CLIENT_IP_MODE_ENFORCE:
+        address = soft_client_ip(request)
+        if address:
+            return address
     x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
     if x_forwarded_for:
         ip = x_forwarded_for.split(",")[0]
