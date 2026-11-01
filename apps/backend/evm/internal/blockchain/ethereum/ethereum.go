@@ -540,8 +540,12 @@ func (b EthBackend) GetFee(ctx context.Context, currency *string) (*big.Int, err
 
 	gasLimit := 35000
 	if b.nativeCoin == "ETH" {
-		gasPrice = new(big.Int).Mul(gasPrice, big.NewInt(2))
-		gasLimit = 55000
+		_, gasFeeCap, err := b.gases(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("ethereum: %w", err)
+		}
+		gasPrice = gasFeeCap
+		gasLimit = 45000
 	}
 
 	if currency == nil || *currency == b.nativeCoin {
