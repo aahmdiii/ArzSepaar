@@ -3,7 +3,6 @@ package workflows
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"math/big"
 	"strings"
@@ -280,7 +279,7 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 	}
 	ctx = workflow.WithActivityOptions(ctx, activityOptions)
 
-	var allWallets []client.Wallet
+	walletSet := make(map[string]struct{})
 	more := true
 	offset := int(0)
 	for more {
@@ -291,65 +290,82 @@ func (w *Workflow) IndexBlockWorkflow(ctx workflow.Context, start uint64, end ui
 			return fmt.Errorf("eth workflow: %w", err)
 		}
 
-		allWallets = append(allWallets, wallets.Items...)
+		for _, wallet := range wallets.Items {
+			walletSet[wallet.Address] = struct{}{}
+		}
 
 		more = wallets.More
 		offset += len(wallets.Items)
 	}
+	walletSet[w.hotWalletAddress] = struct{}{}
+
+	blockActivityOptions := workflow.ActivityOptions{
+		StartToCloseTimeout: 5 * time.Minute,
+		RetryPolicy: &temporal.RetryPolicy{
+			MaximumAttempts: 1,
+		},
+	}
+	blockCtx := workflow.WithActivityOptions(ctx, blockActivityOptions)
 
 	for start <= end {
 		if blocksProcessed >= maxBlocksPerRun {
 			return workflow.NewContinueAsNewError(ctx, w.IndexBlockWorkflow, start, end)
 		}
 
-		var blockResponse blockchainclient.BlockResponse
+		var block *client.Block
+		attempt := int32(0)
 
-		height := int64(start)
+		for attempt < maximumAttempts {
+			var blockResponse blockchainclient.BlockResponse
 
-		_ = workflow.ExecuteActivity(ctx, w.blockchainClient.GetBlock, &height).Get(ctx, &blockResponse)
-		if blockResponse.Block == nil && blockResponse.NotFound == nil && *blockResponse.CurrentAttempt < maximumAttempts {
-			return errors.New("eth workflow: failed to retrieve block")
+			height := int64(start)
+
+			err := workflow.ExecuteActivity(blockCtx, w.blockchainClient.GetBlock, &height).Get(ctx, &blockResponse)
+			if err == nil {
+				if blockResponse.NotFound != nil {
+					err := workflow.Sleep(ctx, 30*time.Second)
+					if err != nil {
+						return err
+					}
+
+					continue
+				}
+
+				if blockResponse.Block != nil {
+					block = blockResponse.Block
+
+					break
+				}
+			}
+
+			attempt++
 		}
 
-		if blockResponse.CurrentAttempt != nil && *blockResponse.CurrentAttempt == maximumAttempts {
+		if block == nil {
 			start++
 			blocksProcessed++
 
 			continue
 		}
 
-		if blockResponse.NotFound != nil || blockResponse.Block == nil {
-			err := workflow.Sleep(ctx, 30*time.Second)
-			if err != nil {
-				return err
-			}
-			continue
-		}
-
-		block := blockResponse.Block
-
 		for _, tx := range block.Transactions {
-			for _, wallet := range allWallets {
-				if wallet.Address == tx.Receiver ||
-					wallet.Address == tx.Sender ||
-					w.hotWalletAddress == tx.Receiver ||
-					w.hotWalletAddress == tx.Sender {
-					var createTransaction client.Transaction
-
-					err := copier.Copy(&createTransaction, &tx)
-					if err != nil {
-						return fmt.Errorf("eth workflow: %w", err)
-					}
-
-					err = workflow.ExecuteActivity(ctx, w.blockchainClient.CreateTransaction, &createTransaction).Get(ctx, nil)
-					if err != nil {
-						return fmt.Errorf("eth workflow: %w", err)
-					}
-
-					break
+			if _, ok := walletSet[tx.Receiver]; !ok {
+				if _, ok := walletSet[tx.Sender]; !ok {
+					continue
 				}
 			}
 
+			var createTransaction client.Transaction
+
+			err := copier.Copy(&createTransaction, &tx)
+			if err != nil {
+				return fmt.Errorf("eth workflow: %w", err)
+			}
+
+			err = workflow.ExecuteActivity(ctx, w.blockchainClient.CreateTransaction, &createTransaction).Get(ctx, nil)
+			if err != nil {
+				return fmt.Errorf("eth workflow: %w", err)
+			}
 		}
 
 		start++
