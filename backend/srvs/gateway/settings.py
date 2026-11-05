@@ -328,7 +328,7 @@ with open(
 SPECTACULAR_SETTINGS = {
     "TITLE": "Zion API",
     "DESCRIPTION": description,
-    "VERSION": "2.0.33",
+    "VERSION": "2.0.34",
     "SERVE_INCLUDE_SCHEMA": True,
     "SERVE_PUBLIC": True,
     "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.5.4",
