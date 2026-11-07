@@ -1,19 +1,20 @@
-// 8-language dictionaries for the redesigned invoice page (coin & network picker; fr added 2026-10).
+// 9-language dictionaries for the redesigned invoice page (coin & network picker; fr, pt added 2026-10/11).
 // Strings copied verbatim from the approved demo (en/ru inline dictionaries) and
 // the es/pl/hi/vi/id translation exports. Demo-only literals (sample order
 // description, mock "payment created" alert) are intentionally not part of the
 // page and were not carried over. Same localStorage key ('i18n') as the payment
 // page so the language choice is shared across checkout screens.
 
-export type Lang = 'en' | 'ru' | 'es' | 'fr' | 'pl' | 'hi' | 'vi' | 'id';
+export type Lang = 'en' | 'ru' | 'es' | 'fr' | 'pt' | 'pl' | 'hi' | 'vi' | 'id';
 
-export const SUPPORTED: Lang[] = ['en', 'ru', 'es', 'fr', 'pl', 'hi', 'vi', 'id'];
+export const SUPPORTED: Lang[] = ['en', 'ru', 'es', 'fr', 'pt', 'pl', 'hi', 'vi', 'id'];
 
 export const LANGS: { code: Lang; native: string }[] = [
   { code: 'en', native: 'English' },
   { code: 'ru', native: 'Русский' },
   { code: 'es', native: 'Español' },
   { code: 'fr', native: 'Français' },
+  { code: 'pt', native: 'Português' },
   { code: 'pl', native: 'Polski' },
   { code: 'hi', native: 'हिन्दी' },
   { code: 'vi', native: 'Tiếng Việt' },
@@ -164,6 +165,23 @@ export const DICTS: Record<Lang, Dict> = {
     empty: 'Aucun résultat pour « {q} »',
     empty_btn: 'Afficher toutes les cryptomonnaies',
     nav: ['Confidentialité', 'Conditions', 'Aide'],
+  },
+  pt: {
+    to_pay: 'Montante a pagar',
+    order: 'Encomenda',
+    step1: 'Escolha uma criptomoeda',
+    step2: 'Escolha uma rede',
+    back: 'Voltar às criptomoedas',
+    tabs: ['Populares', 'Stablecoins', 'Todas'],
+    search_ph: 'Pesquisar: BTC, USDT…',
+    nets_forms: ['{n} rede', '{n} redes'],
+    speed: '≈ {s} min',
+    cta: 'Continuar para o pagamento · {coin}',
+    cta_wait: 'A criar o pagamento…',
+    cta_hint: 'O endereço e o montante exato aparecem no passo seguinte. A taxa de câmbio fica bloqueada quando o pagamento é criado.',
+    empty: 'Sem resultados para «{q}»',
+    empty_btn: 'Mostrar todas as criptomoedas',
+    nav: ['Privacidade', 'Termos', 'Ajuda'],
   },
   pl: {
     to_pay: 'Do zapłaty',

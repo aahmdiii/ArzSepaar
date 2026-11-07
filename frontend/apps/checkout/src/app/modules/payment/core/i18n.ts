@@ -1,19 +1,20 @@
-// 8-language dictionaries for the checkout payment page redesign (fr added 2026-10).
+// 9-language dictionaries for the checkout payment page redesign (fr, pt added 2026-10/11).
 // Strings copied verbatim from the approved demo (en/ru) and the es/pl/hi/vi/id
 // translation exports; payment-specific literals were replaced with
 // {amount} {coin} {shop} {std} {netfull} tokens that are interpolated at render
 // time (see interpolate() below). This file is the source of truth — edit the
 // dictionary strings here directly.
 
-export type Lang = 'en' | 'ru' | 'es' | 'fr' | 'pl' | 'hi' | 'vi' | 'id';
+export type Lang = 'en' | 'ru' | 'es' | 'fr' | 'pt' | 'pl' | 'hi' | 'vi' | 'id';
 
-export const SUPPORTED: Lang[] = ['en', 'ru', 'es', 'fr', 'pl', 'hi', 'vi', 'id'];
+export const SUPPORTED: Lang[] = ['en', 'ru', 'es', 'fr', 'pt', 'pl', 'hi', 'vi', 'id'];
 
 export const LANGS: { code: Lang; native: string }[] = [
   { code: 'en', native: 'English' },
   { code: 'ru', native: 'Русский' },
   { code: 'es', native: 'Español' },
   { code: 'fr', native: 'Français' },
+  { code: 'pt', native: 'Português' },
   { code: 'pl', native: 'Polski' },
   { code: 'hi', native: 'हिन्दी' },
   { code: 'vi', native: 'Tiếng Việt' },
@@ -529,6 +530,114 @@ export const DICTS: Record<Lang, Dict> = {
       "Confidentialité",
       "Conditions",
       "Aide"
+    ]
+  },
+  "pt": {
+    "to_pay": "Montante a pagar",
+    "usd": "≈ $",
+    "addr_label": "Endereço da carteira · apenas rede {std}",
+    "copy_addr": "Copiar endereço",
+    "copy_amt": "Copiar montante",
+    "copied": "Copiado",
+    "timer_label": "O endereço é válido durante",
+    "live": "O estado é atualizado automaticamente",
+    "ord_shop": "Loja",
+    "ord_num": "Encomenda",
+    "ord_desc": "Descrição",
+    "ord_id": "ID do pagamento",
+    "faq1_q": "Como pagar a partir de uma carteira?",
+    "faq1_a": "Abra a sua carteira → «Enviar» → cole o endereço (ou leia o código QR) → introduza o montante exato → escolha a rede {std} → confirme.",
+    "faq2_q": "Quanto tempo demora a confirmação do pagamento?",
+    "faq2_a": "Na rede {std}, normalmente 1 a 3 minutos após o envio. Esta página atualiza-se sozinha, pode mantê-la aberta. Em alguns casos, o crédito pode demorar até 2 horas.",
+    "bd_q": "O que inclui este montante?",
+    "bd_base": "Subtotal",
+    "bd_extra": "Taxa de serviço",
+    "bd_total": "Total",
+    "bd_covered": "Todas as taxas, de rede e de serviço, são suportadas pela loja. Sem custos adicionais.",
+    "s_confirm_t": "Pagamento detetado",
+    "s_confirm_b": "A sua transação foi encontrada na blockchain. A aguardar confirmações: na rede <b>{std}</b>, isto demora normalmente 1 a 3 minutos. A página é atualizada automaticamente.",
+    "s_done_t": "Pago!",
+    "s_done_b": "Recebemos <b>{received} {coin}</b>. Informámos {shop}.",
+    "s_done_btn": "Voltar à loja",
+    "s_done_auto": "Regresso automático dentro de 5 segundos",
+    "s_exp_t": "Prazo expirado",
+    "s_exp_b": "Este endereço já não é válido. Se <b>já enviou</b> os fundos, não se perderam: o pagamento será processado; em caso de dúvidas, contacte a loja.",
+    "s_exp_btn": "Criar uma nova fatura",
+    "s_nf_t": "Pagamento não encontrado",
+    "s_nf_b": "A ligação está desatualizada ou contém um erro. Verifique o endereço indicado no seu e-mail ou volte à loja e comece de novo.",
+    "s_nf_btn": "Voltar à loja",
+    "r_amount": "Montante",
+    "r_addr": "Endereço",
+    "r_net": "Rede",
+    "step_exp": "O pagamento não chegou",
+    "s_done_b0": "Pagamento recebido. Informámos {shop}.",
+    "s_res_t": "Pagamento processado",
+    "s_under_t": "Pago, mas não na totalidade",
+    "s_under_b": "Chegaram apenas <b>{received} de {amount} {coin}</b>: faltam <b>{diff} {coin}</b>. Informámos {shop}; para regularizar a diferença, contacte a loja.",
+    "s_over_t": "Pago com excesso",
+    "s_over_b": "Recebemos <b>{received} {coin}</b>, ou seja, mais <b>{diff} {coin}</b> do que o montante da fatura ({amount} {coin}). Informámos {shop}; para questões sobre a diferença, contacte a loja.",
+    "s_multi_t": "Pago em várias transferências",
+    "s_multi_b": "Recebemos <b>{received} {coin}</b> no total (montante da fatura: {amount} {coin}). Informámos {shop}.",
+    "s_late_t": "Pagamento recebido com atraso",
+    "s_late_b": "Recebemos <b>{received} {coin}</b> depois de a fatura ter expirado (montante da fatura: {amount} {coin}). Informámos {shop}; se a sua encomenda não for confirmada, contacte a loja.",
+    "fin_q": "Resumo do pagamento",
+    "fin_invoice": "Montante da fatura",
+    "fin_paid": "Pago",
+    "fin_under": "Em falta",
+    "fin_over": "Em excesso",
+    "fin_fee": "Taxa de rede",
+    "fin_comm": "Comissão Zion",
+    "fin_fees": "Taxa de rede e comissão Zion",
+    "fin_credited": "Creditado à loja",
+    "fin_by_payer": "incluída na fatura",
+    "fin_by_shop": "a cargo da loja",
+    "step_under": "Recebido montante inferior ao da fatura",
+    "step_over": "Recebido montante superior ao da fatura",
+    "step_late": "Recebido após o prazo da fatura",
+    "step_multi": "Recebido em várias transferências",
+    "sup_btn": "Contactar o suporte",
+    "sup_short": "Suporte",
+    "sup_title": "Suporte Zion",
+    "sup_sub": "Os dados do seu pagamento são anexados automaticamente, não precisa de procurar nada.",
+    "sup_or": "ou escreva-nos aqui",
+    "sup_email_l": "E-mail para resposta",
+    "sup_email_ph": "you@example.com",
+    "sup_msg_l": "Descreva o problema",
+    "sup_msg_ph": "Ex.: enviei a transferência há 20 minutos e o estado não mudou…",
+    "sup_send": "Enviar pedido",
+    "sup_sent_t": "Pedido enviado",
+    "sup_sent_b": "Responderemos para o seu e-mail. No Telegram, a conversa continua com o mesmo número de pedido.",
+    "sup_ref": "Pedido n.º",
+    "sup_sent_tg": "Continuar no Telegram",
+    "sup_close": "Fechar",
+    "warn": [
+      "Envie exatamente <b>{amount} {coin}</b> numa única transferência; caso contrário, o pagamento chegará incompleto.",
+      "Apenas <b>{netfull}</b>. Os fundos enviados por outra rede serão perdidos.",
+      "Este endereço aceita apenas <b>{coin}</b>: qualquer outra criptomoeda, incluindo a da própria rede, não pode ser recuperada.",
+      "Este endereço é de utilização única: não envie mais fundos para ele depois de pagar."
+    ],
+    "steps": [
+      [
+        "A aguardar pagamento",
+        "Envie a transferência a partir da sua carteira"
+      ],
+      [
+        "Pagamento detetado",
+        "Transação encontrada na blockchain"
+      ],
+      [
+        "Confirmação da rede",
+        "{std} — normalmente 1 a 3 minutos"
+      ],
+      [
+        "Concluído",
+        "A loja recebeu o seu pagamento"
+      ]
+    ],
+    "nav": [
+      "Privacidade",
+      "Termos",
+      "Ajuda"
     ]
   },
   "pl": {

@@ -24,7 +24,7 @@ export const INVOICE_CSS = `
 .zinv a{text-decoration:none;color:inherit}
 .zi-wrap{max-width:880px;margin:0 auto}
 
-.zi-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 14px}
+.zi-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 14px}
 .zi-shop{display:flex;align-items:center;gap:11px;min-width:0}
 .zi-shopname{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
 .zi-mark{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mut);flex:0 0 auto;text-decoration:none}
@@ -39,8 +39,9 @@ export const INVOICE_CSS = `
 .zi-lang svg{width:14px;height:14px;flex:0 0 auto}
 .zi-lang .zi-chev{width:12px;height:12px;transition:transform .2s}
 .zi-lang[aria-expanded='true'] .zi-chev{transform:rotate(180deg)}
-.zi-langmenu{position:absolute;top:calc(100% + 6px);right:0;background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:0 16px 40px -16px rgba(0,0,0,.45);padding:5px;min-width:184px;z-index:12;max-height:280px;overflow:auto}
-.zi-langmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;font:inherit;font-size:13.5px;color:var(--ink);padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left}
+.zi-langmenu{position:absolute;top:calc(100% + 6px);right:0;background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:0 16px 40px -16px rgba(0,0,0,.45);padding:5px;width:max-content;max-width:calc(100vw - 24px);z-index:12;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.zi-langmenu button{display:flex;width:100%;min-width:0;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;font:inherit;font-size:13.5px;color:var(--ink);padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;white-space:nowrap}
+.zi-langmenu button span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .zi-langmenu button:hover{background:var(--tint)}
 .zi-langmenu button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .zi-langmenu button.on{color:var(--accent-deep);font-weight:700;background:var(--accent-soft)}
@@ -155,7 +156,21 @@ export const INVOICE_CSS = `
   .zi-order-meta{text-align:left}
   .zi-ctabar{position:sticky;bottom:8px;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:14px;box-shadow:0 -8px 30px -18px rgba(0,0,0,.4)}
   .zi-top{flex-wrap:wrap}
+  .zi-top-right{margin-left:auto}
   .zi-shopname{font-size:20px}
+}
+/* phones: the lang button is not flush right (the brand mark follows it), so a
+   button-anchored 2-column menu (~364px) would run off the left edge below ~510px.
+   Here it is anchored to the header (.zi-top, position:relative) instead and spans
+   its full width, 6px below the last header row. */
+@media (max-width:560px){
+  .zi-langwrap{position:static}
+  .zi-langmenu{top:calc(100% - 8px);left:0;right:0;width:auto;max-width:none}
+  .zi-langmenu button{font-size:13px;padding:9px 8px;gap:6px}
+}
+/* narrow phones (360px class): drop the redundant code badge so full names fit */
+@media (max-width:374px){
+  .zi-langmenu button .lc{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .zinv *,.zinv *::before,.zinv *::after{animation:none!important;transition:none!important}
