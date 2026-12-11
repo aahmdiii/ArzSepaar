@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import FilterSection from '../core/component/FilterSection';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import TableSection from '../core/component/TableSection';
 import { useMutation } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
@@ -10,7 +10,7 @@ import Pagination from '@mui/material/Pagination';
 import { walletApi } from '../core/service';
 import { IFilterSession } from '../core/model';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const Wallets = () => {
   const [walletsData, setWalletsData] = useState<IListWallet[] | undefined>();
@@ -81,7 +81,7 @@ const Wallets = () => {
   }, [shop]);
   return (
     <Box>
-      <ZionBaseCard title="Wallets">
+      <ArzSepaarBaseCard title="Wallets">
         <FilterSection
           setInputValues={setInputValues}
           inputValues={inputValues}
@@ -105,13 +105,13 @@ const Wallets = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               No data here yet
             </Typography>
           </Box>
         )}
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       {data?.data.count > 0 && !loading && (
         <Stack padding="10px">
           <Pagination

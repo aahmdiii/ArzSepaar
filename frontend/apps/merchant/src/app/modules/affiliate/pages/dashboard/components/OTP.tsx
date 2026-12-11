@@ -1,4 +1,4 @@
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import {FC, useState} from 'react';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
@@ -14,7 +14,7 @@ const OTP:FC<ISendOtp> = ({ sendOtp, isOpenModalOtp, setIsOpenModalOtp }) => {
   const {t} = useTranslation();
   const [ otpCode, setOtpCode ] = useState('');
   return (
-    <ZionModal isOpen={isOpenModalOtp} setIsOpen={setIsOpenModalOtp} minWidth="400px">
+    <ArzSepaarModal isOpen={isOpenModalOtp} setIsOpen={setIsOpenModalOtp} minWidth="400px">
       <TextField
         placeholder={t('global.pleaseEnterOTP')}
         sx={{ mt: 2 }}
@@ -26,7 +26,7 @@ const OTP:FC<ISendOtp> = ({ sendOtp, isOpenModalOtp, setIsOpenModalOtp }) => {
       <Button variant="outlined" color="error" onClick={() => setIsOpenModalOtp(false)} sx={{ ml:2 }}>
         {t('global.cancel')}
       </Button>
-    </ZionModal>
+    </ArzSepaarModal>
   )
 }
 

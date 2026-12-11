@@ -6,8 +6,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jinzhu/copier"
-	db2 "github.com/xeptan/zion/apps/backend/evm/internal/gen/db"
-	oapi "github.com/xeptan/zion/apps/backend/evm/internal/gen/evmoapi"
+	db2 "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/db"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
 )
 
 type BlockRepository struct {

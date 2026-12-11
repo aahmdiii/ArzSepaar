@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import HumberIcon from '@new-zion/assets/svg/menu-button-black.svg';
+import HumberIcon from '@new-arzsepaar/assets/svg/menu-button-black.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import {FC} from 'react';
 
@@ -15,7 +15,7 @@ export const HeaderMenu: FC<IHeaderMenu> = ({callback}) => {
       <Box></Box>
       <Box>
         <Typography variant='xLargeMedium'>
-          Zion payment
+          ArzSepaar payment
         </Typography>
       </Box>
       <Box marginTop={2} onClick={callback}>

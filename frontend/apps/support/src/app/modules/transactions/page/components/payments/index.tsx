@@ -9,7 +9,7 @@ import StyledContainer from '../../../core/styled/bottom-components';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const Payments = () => {
   const [paymentsData, setPaymentsData] = useState<
@@ -196,7 +196,7 @@ const Payments = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               No data here yet
             </Typography>

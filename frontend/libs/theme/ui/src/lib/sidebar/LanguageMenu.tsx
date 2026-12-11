@@ -1,7 +1,7 @@
 import {LanguageItem} from './core/style/styled';
 import SvgIcon from '@mui/material/SvgIcon';
 // @ts-ignore
-import LanguageIcon from '@new-zion/assets/svg/translate.svg';
+import LanguageIcon from '@new-arzsepaar/assets/svg/translate.svg';
 import Menu from '@mui/material/Menu';
 import Typography from '@mui/material/Typography';
 import React, { FC, useEffect, useState } from 'react';

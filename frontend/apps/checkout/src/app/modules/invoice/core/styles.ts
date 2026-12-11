@@ -3,7 +3,7 @@
 // `.zpay`, but the root class and every inner class are renamed (.zinv / .zi-*)
 // so the two style blocks can never collide. The demo's container queries are
 // converted to viewport media queries for the real full-page render; the global
-// MUI theme (@new-zion/theme-ui) is untouched.
+// MUI theme (@new-arzsepaar/theme-ui) is untouched.
 export const INVOICE_CSS = `
 .zinv{
   --bg:#F1F5F1; --card:#FFFFFF; --tint:#F7FAF7; --line:#E1E8E1; --ink:#132119; --mut:#65786C;

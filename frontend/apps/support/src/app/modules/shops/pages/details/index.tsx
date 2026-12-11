@@ -3,7 +3,7 @@ import Shop from './components/Shop';
 import PaymentsSetting from './components/PaymentsSetting';
 import Currencies from './components/Currencies';
 import Divider from '@mui/material/Divider';
-import { Back } from '@new-zion/theme-ui';
+import { Back } from '@new-arzsepaar/theme-ui';
 import { useLocation } from 'react-router-dom';
 import { shopsApi } from '../../core/service';
 import { useEffect, useState } from 'react';

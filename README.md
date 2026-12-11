@@ -1,4 +1,4 @@
-# Zion: A New Generation Digital Bank
+# ArzSepaar: A New Generation Digital Bank
 
 [![Go Version](https://img.shields.io/badge/Go-1.24.5-blue.svg)](https://golang.org/doc/devel/release.html)
 
@@ -43,40 +43,40 @@ docker compose up
 - [Money Movement](https://miro.com/app/board/uXjVMH_fxmU=/)
 - [Presentation 1](https://docs.google.com/presentation/d/1DtffsFszfExi9IsTgPLMWLxYIfI23TqV4PBhTDmjWtY)
 - [Presentation 2](https://docs.google.com/presentation/d/168uvAqazICjW8OnEi5qIK6xFch_IJtWwZ-Vpj1Y0sgw)
-- [New Domain](https://zionpayment.com)
+- [New Domain](https://arzsepaar.com)
 
 ## Links
 
 |       Name       | Environment |    Server    | URL                                                 |
 |:----------------:|:-----------:|:------------:|-----------------------------------------------------|
-|     website      | production  |  kubernetes  | https://zionpayment.com/                            |
-|       argo       | production  |  kubernetes  | https://zion-argo.devastation.ru/                   |
-|     grafana      | production  |  kubernetes  | https://zion-grafana.devastation.ru/                |
-|      admin       | production  |  kubernetes  | https://zion-admin.devastation.ru/                  |
-|      rabbit      | production  |  kubernetes  | https://zion-rabbitmq-admin.devastation.ru/         |
-|     website      |    stage    |  kubernetes  | https://stage-zion.devastation.ru/                  |
-|      admin       |    stage    |  kubernetes  | https://stage-zion-admin.devastation.ru/            |
-|      rabbit      |    stage    |  kubernetes  | https://zion-rabbitmq-admin-stage.devastation.ru/   |
-|     landing      | development | 158.160.5.44 | https://dev-zion.devastation.ru/                    |
-|       auth       | development | 158.160.5.44 | https://dev-zion-auth.devastation.ru/               |
-|      admin       | development | 158.160.5.44 | https://dev-zion-admin.devastation.ru/              |
-|  merchant panel  | development | 158.160.5.44 | https://dev-zion-merchant.devastation.ru/           |
-|   merchant api   | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/                |
-| merchant swagger | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/swagger/        |
-|  merchant redoc  | development | 158.160.5.44 | https://dev-zion-api.devastation.ru/redoc/          |
-|    public api    | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/         |
-|  public swagger  | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/swagger/ |
-|   public redoc   | development | 158.160.5.44 | https://dev-zion-public-api.devastation.ru/redoc/   |
-|      static      | development | 158.160.5.44 | https://dev-zion-static.devastation.ru/             |
-|  provider panel  | development | 158.160.5.44 | https://dev-zion-provider-panel.devastation.ru/     |
-|   provider api   | development | 158.160.5.44 | https://dev-zion-provider-api.devastation.ru/       |
+|     website      | production  |  kubernetes  | https://arzsepaar.com/                            |
+|       argo       | production  |  kubernetes  | https://arzsepaar-argo.devastation.ru/                   |
+|     grafana      | production  |  kubernetes  | https://arzsepaar-grafana.devastation.ru/                |
+|      admin       | production  |  kubernetes  | https://arzsepaar-admin.devastation.ru/                  |
+|      rabbit      | production  |  kubernetes  | https://arzsepaar-rabbitmq-admin.devastation.ru/         |
+|     website      |    stage    |  kubernetes  | https://stage-arzsepaar.devastation.ru/                  |
+|      admin       |    stage    |  kubernetes  | https://stage-arzsepaar-admin.devastation.ru/            |
+|      rabbit      |    stage    |  kubernetes  | https://arzsepaar-rabbitmq-admin-stage.devastation.ru/   |
+|     landing      | development | 158.160.5.44 | https://dev-arzsepaar.devastation.ru/                    |
+|       auth       | development | 158.160.5.44 | https://dev-arzsepaar-auth.devastation.ru/               |
+|      admin       | development | 158.160.5.44 | https://dev-arzsepaar-admin.devastation.ru/              |
+|  merchant panel  | development | 158.160.5.44 | https://dev-arzsepaar-merchant.devastation.ru/           |
+|   merchant api   | development | 158.160.5.44 | https://dev-arzsepaar-api.devastation.ru/                |
+| merchant swagger | development | 158.160.5.44 | https://dev-arzsepaar-api.devastation.ru/swagger/        |
+|  merchant redoc  | development | 158.160.5.44 | https://dev-arzsepaar-api.devastation.ru/redoc/          |
+|    public api    | development | 158.160.5.44 | https://dev-arzsepaar-public-api.devastation.ru/         |
+|  public swagger  | development | 158.160.5.44 | https://dev-arzsepaar-public-api.devastation.ru/swagger/ |
+|   public redoc   | development | 158.160.5.44 | https://dev-arzsepaar-public-api.devastation.ru/redoc/   |
+|      static      | development | 158.160.5.44 | https://dev-arzsepaar-static.devastation.ru/             |
+|  provider panel  | development | 158.160.5.44 | https://dev-arzsepaar-provider-panel.devastation.ru/     |
+|   provider api   | development | 158.160.5.44 | https://dev-arzsepaar-provider-api.devastation.ru/       |
 
 # Encrypt and decrypt
 
 Generate a new private key:
 
 ```shell
-ssh-keygen -t rsa -b 4096 -C "keymaster@zionpayment.com"
+ssh-keygen -t rsa -b 4096 -C "keymaster@arzsepaar.com"
 ```
 
 encode to base64:

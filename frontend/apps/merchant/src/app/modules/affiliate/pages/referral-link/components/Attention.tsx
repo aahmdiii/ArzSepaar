@@ -1,8 +1,8 @@
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import {FC} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import Button from '@mui/material/Button';
 
@@ -20,9 +20,9 @@ const Attention: FC<AttentionProps> = (
 ) => {
   const {t} = useTranslation();
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="380px" maxWidth="380px" title="Attention!">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="380px" maxWidth="380px" title="Attention!">
       <Box>
-        <Typography typography="smallMedium" color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+        <Typography typography="smallMedium" color={(theme) => (theme.palette.primary as ArzSepaarColor)['contrastText']}
           sx={{opacity: '0.6'}}>
           {t('affiliate.referralLink.whenCreatingAReferralLink')}
         </Typography>
@@ -32,7 +32,7 @@ const Attention: FC<AttentionProps> = (
           Continue
         </Button>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import WidgetSelectShop from '@merchant/core/components/WidgetSelectShop';
@@ -48,7 +48,7 @@ const ActiveShopModal: FC<IActiveShopModal> = ({
     }
   }, [allShops]);
   return (
-    <ZionModal
+    <ArzSepaarModal
       setIsOpen={setIsOpenModalCreate}
       isOpen={isOpenModalCreate}
       maxWidth="400px"
@@ -88,7 +88,7 @@ const ActiveShopModal: FC<IActiveShopModal> = ({
           </Button>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

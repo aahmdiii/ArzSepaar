@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { ZionBaseCard, ZionSelect } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import InformationCard from '@merchant/app/modules/account/pages/general/components/InformationCard';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,7 @@ import { useShopContext } from '@merchant/core/context/ShopProvider';
 import ModalMember from '@merchant/app/modules/account/pages/general/components/ModalMember';
 import Typography from '@mui/material/Typography';
 import { optionMemberShipSelect } from '@merchant/app/modules/account/core/constant';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { toast } from 'react-toastify';
 import {
   IMemberShipItem,
@@ -34,7 +34,7 @@ export const MemberShipSelect: FC<IMemberShipSelect> = ({
         <Typography
           variant="smallMedium"
           color={(theme) =>
-            (theme.palette.primary as ZionColor)['contrastText']
+            (theme.palette.primary as ArzSepaarColor)['contrastText']
           }
           sx={{ opacity: '0.6' }}
         >
@@ -42,7 +42,7 @@ export const MemberShipSelect: FC<IMemberShipSelect> = ({
         </Typography>
       </Box>
       <Box width="60%">
-        <ZionSelect
+        <ArzSepaarSelect
           options={optionMemberShipSelect}
           value={valueMemberSelect}
           callback={(event) => callbackMember(event as string)}
@@ -157,7 +157,7 @@ const SecurityGeneral: FC = () => {
 
   return (
     <>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title={t('account.general.profile')}
         description={t('account.general.description')}
         opacity="0.6"
@@ -187,7 +187,7 @@ const SecurityGeneral: FC = () => {
             informationText={profileInformation?.data.results[0].status}
           />
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       <Box mt={2}>
         <MemberShipSection
           openEditModal={(event) => editUser(event)}

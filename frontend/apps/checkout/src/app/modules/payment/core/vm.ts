@@ -36,7 +36,7 @@ export interface FinalVM {
   paid: string;
   /** Invoice vs. received difference; null when equal. */
   diff: { kind: 'under' | 'over'; abs: string } | null;
-  /** Exact network / Zion split, or null when the server couldn't provide it. */
+  /** Exact network / ArzSepaar split, or null when the server couldn't provide it. */
   split: { fee: string; commission: string; feeByPayer: boolean; commByPayer: boolean } | null;
   /** received − outcome, shown as a single line when there is no exact split. */
   deductions: string | null;
@@ -230,7 +230,7 @@ export function buildVM(p: PaymentInfoType, id: string): PageVM {
     amount: String(p.amount),
     coin,
     usd: String(p.amount_value),
-    shop: (p.shop_name || 'Zion').trim(),
+    shop: (p.shop_name || 'ArzSepaar').trim(),
     order: p.order_id || '',
     desc: p.order_description || '',
     network,

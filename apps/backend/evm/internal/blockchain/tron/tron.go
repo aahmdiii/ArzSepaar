@@ -18,9 +18,9 @@ import (
 	"github.com/fbsobreira/gotron-sdk/pkg/proto/api"
 	"github.com/fbsobreira/gotron-sdk/pkg/proto/core"
 	"github.com/golang/protobuf/proto"
-	"github.com/xeptan/zion/apps/backend/evm/internal/config"
-	oapi "github.com/xeptan/zion/apps/backend/evm/internal/gen/evmoapi"
-	"github.com/xeptan/zion/libs/openapi"
+	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/config"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
+	"github.com/xeptan/arzsepaar/libs/openapi"
 )
 
 type TrxBackend struct {

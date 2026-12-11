@@ -7,9 +7,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jinzhu/copier"
-	"github.com/xeptan/zion/apps/backend/ton/internal/config"
-	db2 "github.com/xeptan/zion/apps/backend/ton/internal/gen/db"
-	oapi "github.com/xeptan/zion/apps/backend/ton/internal/gen/tonoapi"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/config"
+	db2 "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/db"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
 )
 
 type BlockRepository struct {

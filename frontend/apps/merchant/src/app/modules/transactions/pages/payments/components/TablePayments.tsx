@@ -1,5 +1,5 @@
 import React, {FC, useState} from 'react';
-import {TableList, TableRowsLoader} from '@new-zion/theme-ui';
+import {TableList, TableRowsLoader} from '@new-arzsepaar/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {
@@ -18,7 +18,7 @@ import Typography from '@mui/material/Typography';
 import PaymentModal from './PaymentModal';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import {Separator} from '@new-zion/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {useMutation} from '@tanstack/react-query';
 import {transactions} from '@merchant/app/modules/transactions/core/services';

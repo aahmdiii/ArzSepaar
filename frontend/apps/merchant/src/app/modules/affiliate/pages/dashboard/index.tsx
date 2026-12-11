@@ -2,12 +2,12 @@ import React, { FC, useState, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import SummaryWidget from './components/SummaryWidget';
 import Box from '@mui/material/Box';
-import { ZionTab } from '@new-zion/theme-ui';
+import { ArzSepaarTab } from '@new-arzsepaar/theme-ui';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import { useTranslation } from 'react-i18next';
 import { tabTableReferral } from './core/constant';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/top-main-container';
 
 const Dashboard: FC = () => {
@@ -36,20 +36,20 @@ const Dashboard: FC = () => {
             <Typography
               variant="smallMedium"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
             >
               {t('affiliate.dashboard.descriptionTable')}
               <Typography
                 variant="smallSemiBold"
-                color={(theme) => (theme.palette.success as ZionColor)['400']}
+                color={(theme) => (theme.palette.success as ArzSepaarColor)['400']}
               >
                 &nbsp;{t('affiliate.dashboard.reedMore')}
               </Typography>
             </Typography>
           </Box>
           <Box paddingLeft={1}>
-            <ZionTab
+            <ArzSepaarTab
               listTabsItem={tabTableReferral}
               callback={(event) => changeTab(event)}
               value={url}

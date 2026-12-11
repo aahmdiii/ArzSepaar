@@ -5,7 +5,7 @@ payment system.
 
 ## Login
 
-Login with your username and password at https://zion.ae/login/.
+Login with your username and password at https://arzsepaar.ae/login/.
 
 ![login-page](resources/login-page.png)
 
@@ -49,7 +49,7 @@ You can change your credentials in the example below:
 
 ```shell
 curl --request POST \
-  --url https://zion.ae/self/shops/<YOUR-SHOP-ID-HERE>/generate-invoice/ \
+  --url https://arzsepaar.ae/self/shops/<YOUR-SHOP-ID-HERE>/generate-invoice/ \
   --header 'Authorization: Token <YOUR-API-KEY-HERE>' \
   --header 'Content-Type: application/json' \
   --data '{
@@ -61,7 +61,7 @@ The final request can look something like this:
 
 ```shell
 curl --request POST \
-  --url https://zion.ae/self/shops/9f043cb2-a006-4c44-9ba8-1f4468c178c2/generate-invoice/ \
+  --url https://arzsepaar.ae/self/shops/9f043cb2-a006-4c44-9ba8-1f4468c178c2/generate-invoice/ \
   --header 'Authorization: Token 263f33390ddc255edc1f64a3f88a972b9cc1a684' \
   --header 'Content-Type: application/json' \
   --data '{
@@ -90,7 +90,7 @@ You are going to utilize this ID to redirect your consumer to our website.
 To redirect your customer to the payment page, create a simple URL like this:
 
 ```shell
-https://zion.ae/payment/?id=<YOUR-INVOICE-ID>
+https://arzsepaar.ae/payment/?id=<YOUR-INVOICE-ID>
 ```
 
 Users will be redirected to a payment page with your shop's name and invoice

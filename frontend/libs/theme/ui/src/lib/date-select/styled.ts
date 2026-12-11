@@ -1,5 +1,5 @@
 import { styled } from '@mui/material/styles';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Box from '@mui/material/Box';
 import FilledInput from '@mui/material/FilledInput';
 import Button from '@mui/material/Button';
@@ -24,7 +24,7 @@ export const DatePickerSelect = styled(Box)(({ theme }) => ({
     borderBottomLeftRadius: '0px !important',
   },
   '& .green .rmdp-range': {
-    backgroundColor: (theme.palette.secondary as ZionColor)[700],
+    backgroundColor: (theme.palette.secondary as ArzSepaarColor)[700],
     color: 'black',
     boxShadow: 'unset',
   },
@@ -34,12 +34,12 @@ export const DatePickerSelect = styled(Box)(({ theme }) => ({
   },
   '& .rmdp-range-hover': {
     backgroundColor: `${
-      (theme.palette.secondary as ZionColor)[700]
+      (theme.palette.secondary as ArzSepaarColor)[700]
     } !important`,
     color: 'black !important',
   },
   '& .rmdp-week-day': {
-    color: (theme.palette.tertiary as ZionColor)[100],
+    color: (theme.palette.tertiary as ArzSepaarColor)[100],
     fontWeight: '600',
     fontSize: '10px'
   },
@@ -49,14 +49,14 @@ export const PopoverDateContent = styled(Box)(({ theme }) => ({
   borderRadius: '8px',
   paddingTop: '10px',
   border: '1px solid',
-  borderColor: (theme.palette.secondary as ZionColor)[800],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)[800],
   backgroundColor: theme.palette.secondary.main,
 }));
 
 export const DatePickerInputBox = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
-  backgroundColor: (theme.palette.secondary as ZionColor)[100],
+  backgroundColor: (theme.palette.secondary as ArzSepaarColor)[100],
   borderRadius: 8,
   padding: 3,
   border: '1px solid',
@@ -64,7 +64,7 @@ export const DatePickerInputBox = styled(Box)(({ theme }) => ({
 }));
 
 export const DatePickerInput = styled(FilledInput)(({ theme }) => ({
-  backgroundColor: `${(theme.palette.secondary as ZionColor)[100]} !important`,
+  backgroundColor: `${(theme.palette.secondary as ArzSepaarColor)[100]} !important`,
   maxWidth: '110px',
   '& .MuiInputBase-input.Mui-disabled': {
     WebkitTextFillColor: ' black',
@@ -83,7 +83,7 @@ export const ShowDateButton = styled(Button)(({ theme }) => ({
   width: '100%',
   borderRadius: 8,
   border: '1px solid',
-  borderColor: (theme.palette.secondary as ZionColor)[600],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)[600],
   padding: '7px 0 7px 0',
   color: 'black',
   display: 'unset',

@@ -1,10 +1,10 @@
-import CryptoRush from '@new-zion/assets/png/cryptorush.png';
-import FeeFree from '@new-zion/assets/png/fee_free.png';
-import Acquiring from '@new-zion/assets/png/acquiring_service.png';
+import CryptoRush from '@new-arzsepaar/assets/png/cryptorush.png';
+import FeeFree from '@new-arzsepaar/assets/png/fee_free.png';
+import Acquiring from '@new-arzsepaar/assets/png/acquiring_service.png';
 
 export const boundList = [
   {
-    title: 'start.zionCryptorush',
+    title: 'start.arzsepaarCryptorush',
     description:'start.yourTransactionFee',
     icon: {
       path: CryptoRush,

@@ -53,7 +53,7 @@ export type PaymentInfoType= {
   // falls back to a screen without amounts). Decimal strings; "0" before confirmation.
   received_amount?: string | number | null;
   outcome_amount?: string | number | null;
-  // Zion commission actually charged; null when the server can't split it exactly.
+  // ArzSepaar commission actually charged; null when the server can't split it exactly.
   commission_charged?: string | number | null;
 }
 

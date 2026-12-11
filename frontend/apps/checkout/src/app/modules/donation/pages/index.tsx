@@ -1,4 +1,4 @@
-import { MainContainer } from '@new-zion/theme-ui';
+import { MainContainer } from '@new-arzsepaar/theme-ui';
 import React, { useState } from 'react';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';

@@ -1,8 +1,8 @@
 import { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import {MainContainer, Separator} from '@new-zion/theme-ui';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import {MainContainer, Separator} from '@new-arzsepaar/theme-ui';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { IWidget } from '@support/app/modules/dashboard/core/model';
 import Skeleton from '@mui/material/Skeleton';
 
@@ -12,7 +12,7 @@ const WidgetCard: FC<IWidget> = ({ title, value, isLoading, percent }) => {
       <Box padding="15px">
         <Box>
           <Typography
-            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             variant="medium"
           >
             {title}
@@ -21,7 +21,7 @@ const WidgetCard: FC<IWidget> = ({ title, value, isLoading, percent }) => {
         <Box margin="20px 0">
           <Typography
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
             variant="xLargeMedium"
           >
@@ -35,17 +35,17 @@ const WidgetCard: FC<IWidget> = ({ title, value, isLoading, percent }) => {
                 borderRadius="4px"
                 sx={{
                   backgroundColor: (theme) =>
-                    (theme.palette.success as ZionColor)['50'],
+                    (theme.palette.success as ArzSepaarColor)['50'],
                 }}
                 padding="1px 3px"
                 variant="xxSmallMedium"
-                color={(theme) => (theme.palette.success as ZionColor)['800']}
+                color={(theme) => (theme.palette.success as ArzSepaarColor)['800']}
               >
                 {percent} %
               </Typography>
             </Box>
             <Typography
-              color={(theme) => (theme.palette.tertiary as ZionColor)['200']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['200']}
               variant="smallMedium"
             >
               {' '}

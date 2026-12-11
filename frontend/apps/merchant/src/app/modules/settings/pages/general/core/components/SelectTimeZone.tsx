@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import Box from '@mui/material/Box';
-import { ZionBaseCard, ZionSelect } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import Skeleton from '@mui/material/Skeleton';
 import { useTranslation } from 'react-i18next';
 
@@ -17,7 +17,7 @@ const SelectTimeZone: FC<SelectTimeZoneProps> = ({ timeZones, selectTimeZone, se
 
   return (
     <Box mt={3}>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         isLine={false}
         title={t('Select Timezone')}
         description={t('Select your Timezone')}
@@ -25,7 +25,7 @@ const SelectTimeZone: FC<SelectTimeZoneProps> = ({ timeZones, selectTimeZone, se
       >
         <Box width={{ lg: '22%', xs: '100%' }} paddingBottom={3} paddingX={2}>
           {!isLoading ? (
-            <ZionSelect
+            <ArzSepaarSelect
               options={timeZones}
               value={selectTimeZone}
               callback={(e) => {
@@ -35,7 +35,7 @@ const SelectTimeZone: FC<SelectTimeZoneProps> = ({ timeZones, selectTimeZone, se
             />
           ) : <Skeleton animation="wave" variant="rounded" />}
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

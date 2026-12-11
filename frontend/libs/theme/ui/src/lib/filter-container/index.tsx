@@ -8,12 +8,12 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { ResultSearch } from '@new-zion/theme-ui';
+import { ResultSearch } from '@new-arzsepaar/theme-ui';
 import { IFilterContainer } from './model';
 import ExportPdf from '../export-pdf';
 import ExportExcel from '../export-excel';
-import { ZionAccordion } from './styled';
-import DownloadSvgIcon from '@new-zion/assets/svg/green-icon-download.svg';
+import { ArzSepaarAccordion } from './styled';
+import DownloadSvgIcon from '@new-arzsepaar/assets/svg/green-icon-download.svg';
 import SvgIcon from '@mui/material/SvgIcon';
 import Divider from '@mui/material/Divider';
 
@@ -47,7 +47,7 @@ const FilterContainer: FC<IFilterContainer> = ({
 
   return (
     <Box>
-      <ZionAccordion>
+      <ArzSepaarAccordion>
         <AccordionSummary id="panel1a-header">
           <Typography variant="smallMedium">
             {t('global.openFilter')}
@@ -131,7 +131,7 @@ const FilterContainer: FC<IFilterContainer> = ({
             </Box>
           </Box>
         </AccordionDetails>
-      </ZionAccordion>
+      </ArzSepaarAccordion>
       <Divider />
     </Box>
   );

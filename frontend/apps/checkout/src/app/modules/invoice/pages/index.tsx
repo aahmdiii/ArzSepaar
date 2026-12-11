@@ -21,7 +21,7 @@ import {
   IconArrowRight,
   IconBack,
   IconSearch,
-  ZionMark,
+  ArzSepaarMark,
 } from '@checkout/app/modules/invoice/core/icons';
 import LangSwitcher from '@checkout/app/modules/invoice/core/components/LangSwitcher';
 import { useCreatePayment } from '@checkout/app/modules/invoice/core/useApiHook';
@@ -65,9 +65,9 @@ const Invoice: FC<Props> = ({ invoice }) => {
   }, []);
 
   const landing =
-    (import.meta.env.VITE_LANDING as string | undefined) || 'https://zionpayment.com/';
+    (import.meta.env.VITE_LANDING as string | undefined) || 'https://arzsepaar.com/';
   const tgBotBase = `https://t.me/${
-    (import.meta.env.VITE_SUPPORT_TELEGRAM as string | undefined) || 'ZionTechSupportBot'
+    (import.meta.env.VITE_SUPPORT_TELEGRAM as string | undefined) || 'ArzSepaarTechSupportBot'
   }`;
 
   const t = dictFor(lang);
@@ -360,8 +360,8 @@ const Invoice: FC<Props> = ({ invoice }) => {
           <div className="zi-top-right">
             <LangSwitcher current={lang} onChange={changeLang} />
             <a className="zi-mark" href={landing} target="_blank" rel="noopener noreferrer">
-              <ZionMark />
-              <span>Zion&nbsp;Payment</span>
+              <ArzSepaarMark />
+              <span>ArzSepaar&nbsp;Payment</span>
             </a>
           </div>
         </header>
@@ -375,8 +375,8 @@ const Invoice: FC<Props> = ({ invoice }) => {
 
         <footer className="zi-foot">
           <a className="zi-foot-brand" href={landing} target="_blank" rel="noopener noreferrer">
-            <ZionMark />
-            <span>Powered by</span>&nbsp;<b>Zionpayment</b>&nbsp;<span>© 2026</span>
+            <ArzSepaarMark />
+            <span>Powered by</span>&nbsp;<b>ArzSepaar</b>&nbsp;<span>© 2026</span>
           </a>
           <nav>
             <a href={`${landing}policy/`} target="_blank" rel="noopener noreferrer">

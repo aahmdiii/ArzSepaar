@@ -1,12 +1,12 @@
 import React, { FC, useEffect, useState } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import TableSubscriptions from '@merchant/app/modules/payment-tools/pages/subscribtion/components/TableSubscriptions';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from '@tanstack/react-query';
 import { subscription } from '@merchant/app/modules/payment-tools/core/service';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Pagination from '@mui/material/Pagination';
@@ -67,7 +67,7 @@ const Subscriptions: FC = () => {
 
   return (
     <Box>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         isLine={true}
         title="subscription.title"
         description="subscription.describe"
@@ -85,7 +85,7 @@ const Subscriptions: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>
@@ -99,7 +99,7 @@ const Subscriptions: FC = () => {
           setIsOpen={setIsOpen}
           setSubscriptionsListList={setSubscriptionsListList}
         />
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       {data?.data.count > 0 && !isLoading && (
         <Stack padding="10px">
           <Pagination

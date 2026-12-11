@@ -1059,7 +1059,7 @@ class User(AbstractUser):
 
     def send_phone_otp(self: Self, phone: PhoneNumber):
         code = randint(100000, 999999)
-        message = f"Hi there! Welcome to Zion. Your verification code is {code}."
+        message = f"Hi there! Welcome to ArzSepaar. Your verification code is {code}."
 
         if phone.country_code and str(phone.country_code) == "7":  # Russia country code
             try:

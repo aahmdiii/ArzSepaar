@@ -2,7 +2,7 @@ import {styled} from '@mui/material/styles';
 import TableRow from '@mui/material/TableRow';
 import Radio from '@mui/material/Radio';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 
 
 export const TableRowCommission = styled(TableRow)(({ theme }) => ({
@@ -25,7 +25,7 @@ export const RadioButton = styled(Radio)(({ theme }) => ({
 export const FormControlLabelPaymentTab = styled(FormControlLabel)(({ theme }) => ({
   color: 'red',
   '& .MuiFormControlLabel-label': {
-    color: (theme.palette.primary as ZionColor)['contrastText'],
+    color: (theme.palette.primary as ArzSepaarColor)['contrastText'],
     fontWeight: '500'
   },
 }))

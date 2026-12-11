@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { TableList, TableRowsLoader, ZionBaseCard } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader, ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import currencyInfo from '@merchant/core/constant/curency-info';
 import TableCell from '@mui/material/TableCell';
 import { headerTableCommissionsSettings } from '../constant';
@@ -23,7 +23,7 @@ disableChange
  }) => {
   const { t } = useTranslation();
   return (
-    <ZionBaseCard
+    <ArzSepaarBaseCard
       title={t('settings.payments.commission')}
       description={t('settings.payments.commissionDescription')}
       moreDescription={t('settings.payments.moreCommissionDescription')}
@@ -85,7 +85,7 @@ disableChange
           </>
         ))}
       </TableList>
-    </ZionBaseCard>
+    </ArzSepaarBaseCard>
   )
 }
 

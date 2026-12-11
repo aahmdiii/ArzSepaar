@@ -1,9 +1,9 @@
 import { Meta, StoryFn } from '@storybook/react';
-import ZionSwitch from './index';
+import ArzSepaarSwitch from './index';
 import React from 'react';
 
 export default {
-  component: ZionSwitch,
+  component: ArzSepaarSwitch,
   parameters: {
     layout: 'centered',
   },
@@ -19,8 +19,8 @@ export default {
   },
 } as Meta;
 
-const Template: StoryFn<typeof ZionSwitch> = (args) => {
-  return <ZionSwitch {...args} />;
+const Template: StoryFn<typeof ArzSepaarSwitch> = (args) => {
+  return <ArzSepaarSwitch {...args} />;
 };
 
 export const Playground = Template.bind({});

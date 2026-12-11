@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import {IFilterSessionWithdrawal, IWithdrawalHistory,} from '../../../core/model';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import StyledContainer from '@merchant/app/modules/affiliate/core/styled/bottom-components';
-import baggage from '@new-zion/assets/png/baggage.png';
+import baggage from '@new-arzsepaar/assets/png/baggage.png';
 import NotFoundData from '@merchant/app/modules/affiliate/core/components/NotFoundData';
 import TableSection from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history/components/TableSection';
 import FilterSection from '@merchant/app/modules/affiliate/pages/dashboard/withdrawal-history/components/FilterSection';

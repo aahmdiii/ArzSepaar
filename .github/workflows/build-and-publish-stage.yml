@@ -16,15 +16,15 @@ jobs:
         run: |
           echo "CI_IMAGE_TAG=${GITHUB_REF##*/}" >> $GITHUB_ENV
           echo "CI_IMAGE_TAG_LATEST=stage-latest" >> $GITHUB_ENV
-          echo "API_URL=https://stage-zion-api.devastation.ru/" >> $GITHUB_ENV
-          echo "AUTH_URL=https://stage-zion-auth.devastation.ru/" >> $GITHUB_ENV
-          echo "MERCHANT_URL=https://stage-zion-merchant.devastation.ru/" >> $GITHUB_ENV
-          echo "LANDING_URL=https://stage-zion.devastation.ru/" >> $GITHUB_ENV
-          echo "CHECKOUT_URL=https://stage-zion-checkout.devastation.ru/" >> $GITHUB_ENV
-          echo "SWAGGER_URL=https://stage-zion-reference.devastation.ru/" >> $GITHUB_ENV
-          echo "EMBEDS_URL=https://stage-zion-embeds.devastation.ru/" >> $GITHUB_ENV
-          echo "SUPPORT_URL=https://stage-zion-support-api.devastation.ru/" >> $GITHUB_ENV
-          echo "PUBLIC_URL=https://stage-zion-public-api.devastation.ru/" >> $GITHUB_ENV
+          echo "API_URL=https://stage-arzsepaar-api.devastation.ru/" >> $GITHUB_ENV
+          echo "AUTH_URL=https://stage-arzsepaar-auth.devastation.ru/" >> $GITHUB_ENV
+          echo "MERCHANT_URL=https://stage-arzsepaar-merchant.devastation.ru/" >> $GITHUB_ENV
+          echo "LANDING_URL=https://stage-arzsepaar.devastation.ru/" >> $GITHUB_ENV
+          echo "CHECKOUT_URL=https://stage-arzsepaar-checkout.devastation.ru/" >> $GITHUB_ENV
+          echo "SWAGGER_URL=https://stage-arzsepaar-reference.devastation.ru/" >> $GITHUB_ENV
+          echo "EMBEDS_URL=https://stage-arzsepaar-embeds.devastation.ru/" >> $GITHUB_ENV
+          echo "SUPPORT_URL=https://stage-arzsepaar-support-api.devastation.ru/" >> $GITHUB_ENV
+          echo "PUBLIC_URL=https://stage-arzsepaar-public-api.devastation.ru/" >> $GITHUB_ENV
           echo "TEMPORAL_DEPLOYMENT_VERSION=${GITHUB_REF##*/}" >> $GITHUB_ENV
       - name: Checkout the repo
         uses: actions/checkout@v3

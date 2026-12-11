@@ -1,11 +1,11 @@
 import React, { FC } from 'react';
 import Box from '@mui/material/Box';
-import { WidgetCard } from '@new-zion/theme-ui';
+import { WidgetCard } from '@new-arzsepaar/theme-ui';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { IStatsData } from '../../../core/model';
 import Skeleton from '@mui/material/Skeleton';
-import {Separator} from '@new-zion/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 
 const BottomSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
   const { t } = useTranslation();

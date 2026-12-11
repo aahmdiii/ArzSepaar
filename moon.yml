@@ -2,8 +2,8 @@ type: 'configuration'
 language: 'bash'
 
 project:
-  name: zion
-  description: 'Zion for everyone'
+  name: arzsepaar
+  description: 'ArzSepaar for everyone'
 
 tasks:
   docker-merchant:
@@ -21,8 +21,8 @@ tasks:
       --build-arg VITE_SWAGGER=${SWAGGER_URL}
       --build-arg VITE_EMBEDS=${EMBEDS_URL}
       --build-arg APP_NAME=merchant
-      -t registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} 
-      -t registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG} 
+      -t registry.digitalocean.com/arzsepaar-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/arzsepaar-registry/merchant-frontend:${CI_IMAGE_TAG} 
       .
   docker-support:
     options:
@@ -36,8 +36,8 @@ tasks:
       --build-arg VITE_MERCHANT=${MERCHANT_URL}
       --build-arg VITE_LANDING=${LANDING_URL}
       --build-arg APP_NAME=support
-      -t registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST} 
-      -t registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG} 
+      -t registry.digitalocean.com/arzsepaar-registry/support-frontend:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/arzsepaar-registry/support-frontend:${CI_IMAGE_TAG} 
       .
   docker-checkout:
     options:
@@ -52,8 +52,8 @@ tasks:
       --build-arg VITE_LANDING=${LANDING_URL}
       --build-arg VITE_CHECKOUT_ANALYTICS_URL=${CHECKOUT_ANALYTICS_URL}
       --build-arg APP_NAME=checkout
-      -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} 
-      -t registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} 
+      -t registry.digitalocean.com/arzsepaar-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/arzsepaar-registry/checkout-frontend:${CI_IMAGE_TAG} 
       .
   docker-embeds:
     options:
@@ -69,53 +69,53 @@ tasks:
       --build-arg VITE_LANDING=${LANDING_URL}
       --build-arg APP_NAME=embeds
       '--build-arg=CSP_FRAME_ANCESTORS=*'
-      -t registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG_LATEST}
-      -t registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG}
+      -t registry.digitalocean.com/arzsepaar-registry/embeds-frontend:${CI_IMAGE_TAG_LATEST}
+      -t registry.digitalocean.com/arzsepaar-registry/embeds-frontend:${CI_IMAGE_TAG}
       .
   smoke-merchant:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${API_URL}'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/merchant-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${API_URL}'
     deps:
       - '~:docker-merchant'
     options:
       cache: false
   smoke-support:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${SUPPORT_URL}'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/support-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${SUPPORT_URL}'
     deps:
       - '~:docker-support'
     options:
       cache: false
   smoke-checkout:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${PUBLIC_URL}'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/checkout-frontend:${CI_IMAGE_TAG} --kind frontend --expect-connect ${PUBLIC_URL}'
     deps:
       - '~:docker-checkout'
     options:
       cache: false
   smoke-embeds:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG} --kind frontend --expect-frame-ancestors any'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/embeds-frontend:${CI_IMAGE_TAG} --kind frontend --expect-frame-ancestors any'
     deps:
       - '~:docker-embeds'
     options:
       cache: false
   publish-merchant:
-    command: 'docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/merchant-frontend:${CI_IMAGE_TAG}'
+    command: 'docker push registry.digitalocean.com/arzsepaar-registry/merchant-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/arzsepaar-registry/merchant-frontend:${CI_IMAGE_TAG}'
     deps:
       - '~:smoke-merchant'
     options:
       cache: false
   publish-support:
-    command: 'docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/support-frontend:${CI_IMAGE_TAG}'
+    command: 'docker push registry.digitalocean.com/arzsepaar-registry/support-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/arzsepaar-registry/support-frontend:${CI_IMAGE_TAG}'
     deps:
       - '~:smoke-support'
     options:
       cache: false
   publish-checkout:
-    command: 'docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/checkout-frontend:${CI_IMAGE_TAG}'
+    command: 'docker push registry.digitalocean.com/arzsepaar-registry/checkout-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/arzsepaar-registry/checkout-frontend:${CI_IMAGE_TAG}'
     deps:
       - '~:smoke-checkout'
     options:
       cache: false
   publish-embeds:
-    command: 'docker push registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/embeds-frontend:${CI_IMAGE_TAG}'
+    command: 'docker push registry.digitalocean.com/arzsepaar-registry/embeds-frontend:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/arzsepaar-registry/embeds-frontend:${CI_IMAGE_TAG}'
     deps:
       - '~:smoke-embeds'
     options:

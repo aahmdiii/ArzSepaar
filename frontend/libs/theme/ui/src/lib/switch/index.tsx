@@ -4,7 +4,7 @@ import { CustomSelectedSwitch } from './styled';
 import { FC } from 'react';
 import { ISwitch } from './model';
 
-const ZionSwitch: FC<ISwitch> = ({
+const ArzSepaarSwitch: FC<ISwitch> = ({
   label,
   callback,
   isChecked = false,
@@ -31,5 +31,5 @@ const ZionSwitch: FC<ISwitch> = ({
     </FormGroup>
   );
 };
-ZionSwitch.displayName = 'ZionSwitch';
-export default ZionSwitch;
+ArzSepaarSwitch.displayName = 'ArzSepaarSwitch';
+export default ArzSepaarSwitch;

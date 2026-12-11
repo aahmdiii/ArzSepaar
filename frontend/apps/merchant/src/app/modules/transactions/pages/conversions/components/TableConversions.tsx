@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {
@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
 import { ITableConversionsProps } from '@merchant/app/modules/transactions/core/model';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { Separator } from '@new-zion/theme-ui';
+import { Separator } from '@new-arzsepaar/theme-ui';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 import { getDestinationFormattedCurrencyLabel, getFormattedCurrencyLabel } from 'libs/utils';
 

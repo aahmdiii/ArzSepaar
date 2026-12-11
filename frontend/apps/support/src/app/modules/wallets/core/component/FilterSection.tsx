@@ -1,4 +1,4 @@
-import { FilterContainer } from '@new-zion/theme-ui';
+import { FilterContainer } from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { FC } from 'react';

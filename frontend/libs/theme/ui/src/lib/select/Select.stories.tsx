@@ -1,10 +1,10 @@
 import type { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import ZionSelect from './index';
+import ArzSepaarSelect from './index';
 import Box from '@mui/material/Box';
 
-const meta: Meta<typeof ZionSelect> = {
-  component: ZionSelect,
+const meta: Meta<typeof ArzSepaarSelect> = {
+  component: ArzSepaarSelect,
   parameters: {
     layout: 'centered',
   },
@@ -12,7 +12,7 @@ const meta: Meta<typeof ZionSelect> = {
 };
 
 export default meta;
-const Template: StoryFn<typeof ZionSelect> = (args) => <ZionSelect {...args} />;
+const Template: StoryFn<typeof ArzSepaarSelect> = (args) => <ArzSepaarSelect {...args} />;
 
 export const Playground = Template.bind({});
 let value = 'value';
@@ -31,7 +31,7 @@ Playground.args = {
 
 export const Default = () => (
   <Box minWidth={'200px'} my="2rem">
-    <ZionSelect
+    <ArzSepaarSelect
       options={[
         { label: 'label', value: 'value' },
         { label: 'label2', value: 'value1' },

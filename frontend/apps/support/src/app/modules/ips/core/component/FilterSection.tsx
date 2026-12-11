@@ -1,5 +1,5 @@
 import {status} from '../constant';
-import {FilterContainer, ZionSelect} from '@new-zion/theme-ui';
+import {FilterContainer, ArzSepaarSelect} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField';
 import {FC} from 'react';
@@ -25,7 +25,7 @@ const FilterSection: FC<IFilter> = ({
     >
       <Grid container gap={1}>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={status}
             value={inputValues.status}
             callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}

@@ -9,10 +9,10 @@ import Typography from '@mui/material/Typography';
 import { colorStatus } from '@merchant/app/modules/transactions/core/constant';
 import TrashCan from '/assets/trashcan.svg';
 import SkeletonLatestSessions from '@merchant/app/modules/account/pages/security/core/components/SkeletonLatestSessions';
-import { TableList } from '@new-zion/theme-ui';
+import { TableList } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import { useTranslation } from 'react-i18next';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import moment from 'moment/moment';
 
 const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading, deletedIps }) => {
@@ -27,7 +27,7 @@ const IpsTable: FC<IIpsTable> = ({ ipsList, count, isLoading, deletedIps }) => {
             <Box textAlign="left" padding="0 0 20px 20px">
               <Typography
                 variant="xMedium"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+                color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
               >
                 {t('global.NoDataYet')}
               </Typography>

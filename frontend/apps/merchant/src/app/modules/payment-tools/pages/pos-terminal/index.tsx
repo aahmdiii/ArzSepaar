@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import TablePosTerminal from '@merchant/app/modules/payment-tools/pages/pos-terminal/component/TablePosTerminal';
@@ -10,7 +10,7 @@ import Pagination from '@mui/material/Pagination';
 import { IPosDto } from '@merchant/app/modules/payment-tools/core/model';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Typography from '@mui/material/Typography';
 import CreateModalPos from '@merchant/app/modules/payment-tools/pages/pos-terminal/component/CreateModalPos';
 
@@ -103,7 +103,7 @@ const PosTerminal: FC = () => {
   };
   return (
     <>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title="posPage.posTerminals"
         description="posPage.describe"
         moreDescription={t('posPage.moreDescribe')}
@@ -124,13 +124,13 @@ const PosTerminal: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>
           </Box>
         )}
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       <EditModalPos
         addPos={() => editModal()}
         openEditModal={isOpenEditModal}

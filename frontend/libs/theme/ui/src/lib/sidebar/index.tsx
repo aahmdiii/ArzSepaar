@@ -2,14 +2,14 @@ import React, {FC, useEffect, useState} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import SvgIcon from '@mui/material/SvgIcon';
-import ArrowLeft from '@new-zion/assets/svg/chevron-double-left.svg';
-import ArrowRight from '@new-zion/assets/svg/chevron-double-right.svg';
+import ArrowLeft from '@new-arzsepaar/assets/svg/chevron-double-left.svg';
+import ArrowRight from '@new-arzsepaar/assets/svg/chevron-double-right.svg';
 import {HeaderMenu} from './HeaderMenu';
-import IconClose from '@new-zion/assets/svg/close-menu.svg';
+import IconClose from '@new-arzsepaar/assets/svg/close-menu.svg';
 import {UserShopSelect} from './UserShopSelect';
 import {LogoSidebar, ScrollbarStyle, SidebarContent,} from './core/style/styled';
 import {LanguageMenu} from './LanguageMenu';
-import LogoutIcon from '@new-zion/assets/svg/logout-outline.svg';
+import LogoutIcon from '@new-arzsepaar/assets/svg/logout-outline.svg';
 import SidebarMenuItem from './SidebarMenuItem';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
@@ -17,9 +17,9 @@ import {INavItem} from './core/model/model';
 import Link from '@mui/material/Link';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
-import SidebarLogo from '@new-zion/assets/svg/logo-sidebar.svg';
-import { ZionModal } from '@new-zion/theme-ui';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import SidebarLogo from '@new-arzsepaar/assets/svg/logo-sidebar.svg';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 
 export interface ISidebar {
   sidebarBottom?: INavItem[];
@@ -167,7 +167,7 @@ const Sidebar: FC<ISidebar> = ({
               }
               {
                 isModalKyc && (
-                  <ZionModal
+                  <ArzSepaarModal
                     setIsOpen={setIsModalKyc}
                     isOpen={isModalKyc}
                     maxWidth="350px"
@@ -180,18 +180,18 @@ const Sidebar: FC<ISidebar> = ({
                       <Typography
                         variant="xxSmallMedium"
                         marginTop="10px"
-                        color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+                        color={(theme) => (theme.palette.primary as ArzSepaarColor)['contrastText']}
                         sx={{opacity: '0.6'}}
                       >
                         {t('sidebar.toAccessAllTheFeatures')}<br />
                         <br />
                         {t('sidebar.pleaseFollow')}
                         <a href={`${auth}kyc/`}>
-                          &nbsp;https://auth.zionpayment.com/kyc/
+                          &nbsp;https://auth.arzsepaar.com/kyc/
                         </a>
                       </Typography>
                     </Box>
-                  </ZionModal>
+                  </ArzSepaarModal>
                 )
               }
               <Divider/>
@@ -214,7 +214,7 @@ const Sidebar: FC<ISidebar> = ({
               <Box>
                 {!isMiniSidebar && (
                   <Typography noWrap={true}>
-                    Zion {t('sidebar.payment')}
+                    ArzSepaar {t('sidebar.payment')}
                   </Typography>
                 )}
               </Box>

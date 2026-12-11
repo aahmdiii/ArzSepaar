@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Back, ZionBaseCard } from '@new-zion/theme-ui';
+import { Back, ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import LabelValue from '../../../../../core/components/label-value';
 import { usersApi } from '../../core/service';
@@ -103,7 +103,7 @@ const Details = () => {
   return (
     <Box>
       <Back link={-1} />
-      <ZionBaseCard title="Details" titleSize="largeBold">
+      <ArzSepaarBaseCard title="Details" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             return (
@@ -132,7 +132,7 @@ const Details = () => {
             }
           </Button>
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

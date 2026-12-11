@@ -1,7 +1,7 @@
 // Scoped styles for the redesigned checkout payment page.
 // Ported 1:1 from the approved demo (`.zpay` block). Every rule is scoped under
 // the `.zpay` root so nothing leaks into the rest of the app; the global MUI
-// theme (@new-zion/theme-ui) is untouched. Container queries from the demo
+// theme (@new-arzsepaar/theme-ui) is untouched. Container queries from the demo
 // preview are converted to viewport media queries for the real full-page render.
 export const PAYMENT_CSS = `
 .zpay{

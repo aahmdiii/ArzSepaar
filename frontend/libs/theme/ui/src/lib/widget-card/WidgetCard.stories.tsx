@@ -3,7 +3,7 @@ import React from 'react';
 import WidgetCard from './index';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Question from '@new-zion/assets/svg/question.svg';
+import Question from '@new-arzsepaar/assets/svg/question.svg';
 
 const meta: Meta<typeof WidgetCard> = {
   component: WidgetCard,

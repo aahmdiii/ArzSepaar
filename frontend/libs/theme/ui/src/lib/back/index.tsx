@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import { useNavigate } from 'react-router-dom';
 
 // @ts-ignore
-import ArrowLeft from '@new-zion/assets/svg/arrow-left.svg';
+import ArrowLeft from '@new-arzsepaar/assets/svg/arrow-left.svg';
 
 interface ILink {
   link: number | string;

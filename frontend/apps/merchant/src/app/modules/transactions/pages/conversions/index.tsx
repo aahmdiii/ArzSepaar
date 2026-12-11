@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import { DateSelect, FilterContainer, ZionSelect, } from '@new-zion/theme-ui';
+import { DateSelect, FilterContainer, ArzSepaarSelect, } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import {conversionsTransactionStatus} from '@merchant/app/modules/transactions/core/constant';
@@ -10,7 +10,7 @@ import TableConversions from '@merchant/app/modules/transactions/pages/conversio
 import Pagination from '@mui/material/Pagination';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 import {IGridSection} from '@merchant/app/modules/payment-tools/core/model';
 import moment from 'moment-timezone';
@@ -227,7 +227,7 @@ const Conversions: FC = () => {
         >
           <Grid container gap={1}>
             <GridSection>
-              <ZionSelect
+              <ArzSepaarSelect
                 options={conversionsTransactionStatus}
                 value={fieldInput.status}
                 callback={(e) =>
@@ -239,7 +239,7 @@ const Conversions: FC = () => {
               />
             </GridSection>
             <GridSection>
-              <ZionSelect
+              <ArzSepaarSelect
                 options={currencyList}
                 value={fieldInput.currency__name}
                 callback={(e) =>
@@ -251,7 +251,7 @@ const Conversions: FC = () => {
               />
             </GridSection>
             <GridSection>
-              <ZionSelect
+              <ArzSepaarSelect
                 options={currencyTo}
                 value={fieldInput.destination_currency__name}
                 callback={(e) =>
@@ -280,7 +280,7 @@ const Conversions: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>

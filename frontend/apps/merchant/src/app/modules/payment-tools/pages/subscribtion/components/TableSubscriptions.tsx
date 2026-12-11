@@ -1,9 +1,9 @@
 import React, { FC } from 'react';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
-import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import EyeIcon from '@new-arzsepaar/assets/svg/eye.svg';
 import {
   tableSubscriptionsHeader,
   tableSubscriptionsHeaderMobile,
@@ -15,7 +15,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import EditIcon from '/assets/EditIcon.svg';
 import { useNavigate } from 'react-router-dom';
-import {Separator} from '@new-zion/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 type SubscriptionsProps = {

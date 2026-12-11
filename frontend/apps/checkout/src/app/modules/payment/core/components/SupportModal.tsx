@@ -14,7 +14,7 @@ interface Props {
   onClose: () => void;
 }
 
-const SUPPORT_EMAIL = 'support@zionpayment.com';
+const SUPPORT_EMAIL = 'support@arzsepaar.com';
 
 const SupportModal: FC<Props> = ({ t, vm, tgBotBase, onClose }) => {
   const [email, setEmail] = useState('');
@@ -41,7 +41,7 @@ const SupportModal: FC<Props> = ({ t, vm, tgBotBase, onClose }) => {
         `Amount: ${vm.amount} ${vm.coin} · ${vm.std}`,
       ]
     : [];
-  const subject = vm ? `Zion payment ${vm.idShort}` : 'Zion payment support';
+  const subject = vm ? `ArzSepaar payment ${vm.idShort}` : 'ArzSepaar payment support';
   const mailBody = (extra: string) =>
     [...contextLines, '', extra].join('\n');
   const emailChannelHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(

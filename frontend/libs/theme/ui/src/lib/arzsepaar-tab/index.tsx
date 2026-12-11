@@ -10,13 +10,13 @@ export interface IListTansItem {
   isDisable: boolean;
 }
 
-export interface IZionTabProps {
+export interface IArzSepaarTabProps {
   listTabsItem: Array<IListTansItem>;
   value?: string;
   callback: (newValue: string) => void;
 }
 
-const ZionTab: FC<IZionTabProps> = ({ listTabsItem, value, callback }) => {
+const ArzSepaarTab: FC<IArzSepaarTabProps> = ({ listTabsItem, value, callback }) => {
   const onChange = (_event: SyntheticEvent, newValue: string) => {
     callback(newValue);
   };
@@ -42,4 +42,4 @@ const ZionTab: FC<IZionTabProps> = ({ listTabsItem, value, callback }) => {
   );
 };
 
-export default ZionTab;
+export default ArzSepaarTab;

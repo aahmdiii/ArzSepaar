@@ -4,7 +4,7 @@ package ton_api;
 
 import "google/protobuf/empty.proto";
 
-option go_package = "github.com/xeptan/zion/backend/srvs/ton_api/pb";
+option go_package = "github.com/xeptan/arzsepaar/backend/srvs/ton_api/pb";
 
 service TonAPIService {
   rpc CreateWallet(google.protobuf.Empty) returns (Wallet) {}

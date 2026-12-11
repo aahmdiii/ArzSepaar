@@ -3,12 +3,12 @@ package main
 import (
 	"log"
 
-	"github.com/xeptan/zion/apps/backend/ton/internal/blockchain"
-	"github.com/xeptan/zion/apps/backend/ton/internal/config"
-	repository2 "github.com/xeptan/zion/apps/backend/ton/internal/repository"
-	"github.com/xeptan/zion/apps/backend/ton/internal/server"
-	"github.com/xeptan/zion/apps/backend/ton/internal/temporal"
-	"github.com/xeptan/zion/libs/encrtption"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/blockchain"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/config"
+	repository2 "github.com/xeptan/arzsepaar/apps/backend/ton/internal/repository"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/server"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/temporal"
+	"github.com/xeptan/arzsepaar/libs/encrtption"
 )
 
 func main() {

@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
-	"github.com/xeptan/zion/libs/openapi"
+	"github.com/xeptan/arzsepaar/backend/libs/pkg/gen/ton-api"
+	"github.com/xeptan/arzsepaar/libs/openapi"
 )
 
 type Client struct {

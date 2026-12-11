@@ -1,5 +1,5 @@
 import React, {FC} from 'react';
-import {TableList} from '@new-zion/theme-ui';
+import {TableList} from '@new-arzsepaar/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import {ITableMassPayouts} from '@merchant/app/modules/payment-tools/core/model';

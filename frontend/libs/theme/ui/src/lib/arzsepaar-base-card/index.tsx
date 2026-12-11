@@ -2,8 +2,8 @@ import React, { FC } from 'react';
 import MainContainer from '../main-container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { IZionBaseCardProp } from './model';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { IArzSepaarBaseCardProp } from './model';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
 import Divider from '@mui/material/Divider';
@@ -34,7 +34,7 @@ export const WithButton: FC<IWithButton> = ({ callBack, label, isLoading, disabl
   );
 };
 
-const ZionBaseCard: FC<IZionBaseCardProp> = ({
+const ArzSepaarBaseCard: FC<IArzSepaarBaseCardProp> = ({
   title,
   labelButton,
   description,
@@ -64,7 +64,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
                 variant={titleSize ? titleSize : 'xLarge'}
                 // @ts-ignore
                 color={(theme) =>
-                  (theme.palette.primary as ZionColor)['contrastText']
+                  (theme.palette.primary as ArzSepaarColor)['contrastText']
                 }
               >
                 {title && t(title)}
@@ -81,7 +81,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
               <Typography
                 variant="smallMedium"
                 color={(theme) =>
-                  (theme.palette.primary as ZionColor)['contrastText']
+                  (theme.palette.primary as ArzSepaarColor)['contrastText']
                 }
                 sx={{ opacity: opacity ? opacity : '' }}
               >
@@ -89,7 +89,7 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
                 <Typography
                   variant="smallSemiBold"
                   color={(theme) =>
-                    (theme.palette.success as ZionColor)['main']
+                    (theme.palette.success as ArzSepaarColor)['main']
                   }
                 >
                   &nbsp;
@@ -116,5 +116,5 @@ const ZionBaseCard: FC<IZionBaseCardProp> = ({
   );
 };
 
-ZionBaseCard.displayName = 'ZionBaseCard';
-export default ZionBaseCard;
+ArzSepaarBaseCard.displayName = 'ArzSepaarBaseCard';
+export default ArzSepaarBaseCard;

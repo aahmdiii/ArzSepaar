@@ -1,7 +1,7 @@
-import IconFacebook from '@new-zion/assets/svg/facebook-icon.svg';
-import IconTwitter from '@new-zion/assets/svg/twitter-icon.svg';
-import IconYoutube from '@new-zion/assets/svg/youtube-icon.svg';
-import IconTelegram from '@new-zion/assets/svg/telegram.svg';
+import IconFacebook from '@new-arzsepaar/assets/svg/facebook-icon.svg';
+import IconTwitter from '@new-arzsepaar/assets/svg/twitter-icon.svg';
+import IconYoutube from '@new-arzsepaar/assets/svg/youtube-icon.svg';
+import IconTelegram from '@new-arzsepaar/assets/svg/telegram.svg';
 
 export const footerText = [
   {
@@ -32,10 +32,10 @@ export const footerICon = [
   // },
   {
     icon: <IconYoutube />,
-    link: ' https://www.youtube.com/@zionpayment'
+    link: ' https://www.youtube.com/@arzsepaar'
   },
   {
     icon: <IconTelegram />,
-    link: 'https://t.me/zionpay_media'
+    link: 'https://t.me/arzsepaarpay_media'
   },
 ];

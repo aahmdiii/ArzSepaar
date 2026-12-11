@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { ZionModal, ZionSelect } from '@new-zion/theme-ui';
+import { ArzSepaarModal, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
@@ -27,7 +27,7 @@ const CreateModal: FC<ICreateModal> = ({
   });
 
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} maxWidth="500px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} maxWidth="500px">
       <Box display="flex" flexDirection="column" gap={2}>
         <Typography variant="xLarge">
           {t('affiliate.referralLink.modal.title')}
@@ -35,7 +35,7 @@ const CreateModal: FC<ICreateModal> = ({
         <Typography color="GrayText">
           {t('affiliate.referralLink.modal.descriptionFirst')}
         </Typography>
-        <ZionSelect
+        <ArzSepaarSelect
           options={optionDataReferral}
           value={fieldCreateReferral.page}
           callback={(e) =>
@@ -93,7 +93,7 @@ const CreateModal: FC<ICreateModal> = ({
           </Button>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

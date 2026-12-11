@@ -1,6 +1,6 @@
 package gateway
 
-import "github.com/xeptan/zion/libs/openapi"
+import "github.com/xeptan/arzsepaar/libs/openapi"
 
 type GatewayTx struct {
 	TransactionHash string         `json:"transaction_hash"`

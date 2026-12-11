@@ -1,6 +1,6 @@
 import React, {FC} from 'react';
 import Button from '@mui/material/Button';
-import {colors} from '@new-zion/theme-ui';
+import {colors} from '@new-arzsepaar/theme-ui';
 
 export interface IFilterDateCard {
   callback: () => void,

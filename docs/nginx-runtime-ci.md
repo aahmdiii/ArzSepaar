@@ -61,10 +61,10 @@ Run locally from the repository root:
 
 ```sh
 python3 -m unittest discover -s scripts/ci -p 'test_nginx_smoke.py' -v
-docker build --target runtime -f frontend/Dockerfile -t zion-nginx-ci:frontend .
-python3 scripts/ci/nginx_smoke.py zion-nginx-ci:frontend --kind frontend --runtime-only
-docker build --target runtime -f backend/srvs/static_api/Dockerfile -t zion-nginx-ci:static .
-python3 scripts/ci/nginx_smoke.py zion-nginx-ci:static --kind static --runtime-only
+docker build --target runtime -f frontend/Dockerfile -t arzsepaar-nginx-ci:frontend .
+python3 scripts/ci/nginx_smoke.py arzsepaar-nginx-ci:frontend --kind frontend --runtime-only
+docker build --target runtime -f backend/srvs/static_api/Dockerfile -t arzsepaar-nginx-ci:static .
+python3 scripts/ci/nginx_smoke.py arzsepaar-nginx-ci:static --kind static --runtime-only
 ```
 
 ## Releases: check actual application assets before push
@@ -93,8 +93,8 @@ image-updater settings are not changed by these checks.
 Example checks for complete images already built by the release workflow:
 
 ```sh
-python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/checkout-frontend:YOUR_TAG --kind frontend
-python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/static-api:YOUR_TAG --kind static
+python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/checkout-frontend:YOUR_TAG --kind frontend
+python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/static-api:YOUR_TAG --kind static
 ```
 
 Deploy only a reviewed release built after merging the fix. Keep the external

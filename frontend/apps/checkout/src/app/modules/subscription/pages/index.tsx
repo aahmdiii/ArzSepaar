@@ -1,4 +1,4 @@
-import { Footer, MainContainer, ZionTab } from '@new-zion/theme-ui';
+import { Footer, MainContainer, ArzSepaarTab } from '@new-arzsepaar/theme-ui';
 import Divider from '@mui/material/Divider';
 import React, { useState } from 'react';
 import {
@@ -34,7 +34,7 @@ const Subscription = () => {
     <InvoiceContainer>
       <InvoiceHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
-          Zion payment
+          ArzSepaar payment
         </Typography>
       </InvoiceHeader>
       <Container sx={{ maxWidth: 'unset !important' }}>
@@ -51,7 +51,7 @@ const Subscription = () => {
                   Please select one of these payment methods
                 </Typography>
               </Stack>
-              <ZionTab
+              <ArzSepaarTab
                 listTabsItem={listTabsInvoice}
                 callback={changeTab}
                 value={url}

@@ -7,11 +7,11 @@ import {
   KeyboardBtnGroup,
   KeyboardIconSvg
 } from '@checkout/app/modules/pos/core/styled';
-import { colors } from '@new-zion/theme-ui';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import ClearIcon from '@new-zion/assets/svg/close-circle.svg';
-import Backspace from '@new-zion/assets/svg/backspace-fill.svg';
-import SubmitIcon from '@new-zion/assets/svg/arrow-right.svg';
+import { colors } from '@new-arzsepaar/theme-ui';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
+import ClearIcon from '@new-arzsepaar/assets/svg/close-circle.svg';
+import Backspace from '@new-arzsepaar/assets/svg/backspace-fill.svg';
+import SubmitIcon from '@new-arzsepaar/assets/svg/arrow-right.svg';
 // Component for one Button
 export const KeyboardButton: FC<KeyboardButtonType> = ({
   value,
@@ -62,7 +62,7 @@ const Keyboard: FC<IKeyboard> = ({ onButtonClickKeyboard }) => {
       <KeyboardButton value="." callback={handleButtonClick} />
       <KeyboardButton
         value={'clear'}
-        color={(colors.error as ZionColor).main}
+        color={(colors.error as ArzSepaarColor).main}
         callback={handleButtonClick}
       >
         <KeyboardIconSvg>

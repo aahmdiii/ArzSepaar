@@ -624,8 +624,8 @@
       "is_staff": true,
       "is_active": true,
       "date_joined": "2022-08-29T14:53:39.307Z",
-      "username": "admin@zion.ae",
-      "email": "admin@zion.ae",
+      "username": "admin@arzsepaar.ae",
+      "email": "admin@arzsepaar.ae",
       "phone": "0",
       "allowed_ip": null,
       "company": "",
@@ -656,8 +656,8 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-08-29T15:04:21.845Z",
-      "username": "max@zion.ae",
-      "email": "max@zion.ae",
+      "username": "max@arzsepaar.ae",
+      "email": "max@arzsepaar.ae",
       "phone": "0",
       "allowed_ip": null,
       "company": "",
@@ -690,8 +690,8 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-08-29T15:04:54Z",
-      "username": "julia@zion.ae",
-      "email": "julia@zion.ae",
+      "username": "julia@arzsepaar.ae",
+      "email": "julia@arzsepaar.ae",
       "phone": "+12125552368",
       "allowed_ip": null,
       "company": "",
@@ -762,8 +762,8 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-08-29T15:01:34.390Z",
-      "username": "ali@zion.ae",
-      "email": "ali@zion.ae",
+      "username": "ali@arzsepaar.ae",
+      "email": "ali@arzsepaar.ae",
       "phone": "0",
       "allowed_ip": null,
       "company": "",
@@ -796,8 +796,8 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-08-29T15:03:50.942Z",
-      "username": "vitaly@zion.ae",
-      "email": "vitaly@zion.ae",
+      "username": "vitaly@arzsepaar.ae",
+      "email": "vitaly@arzsepaar.ae",
       "phone": "0",
       "allowed_ip": null,
       "company": "",
@@ -834,8 +834,8 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-08-29T15:04:08.144Z",
-      "username": "milad@zion.ae",
-      "email": "milad@zion.ae",
+      "username": "milad@arzsepaar.ae",
+      "email": "milad@arzsepaar.ae",
       "phone": "0",
       "allowed_ip": null,
       "company": "",
@@ -868,8 +868,8 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-08-29T15:03:09.787Z",
-      "username": "georg@zion.ae",
-      "email": "georg@zion.ae",
+      "username": "georg@arzsepaar.ae",
+      "email": "georg@arzsepaar.ae",
       "phone": "0",
       "allowed_ip": null,
       "company": "",
@@ -936,8 +936,8 @@
       "is_staff": false,
       "is_active": true,
       "date_joined": "2022-08-29T15:03:28.119Z",
-      "username": "pavel@zion.ae",
-      "email": "pavel@zion.ae",
+      "username": "pavel@arzsepaar.ae",
+      "email": "pavel@arzsepaar.ae",
       "phone": "0",
       "allowed_ip": null,
       "company": "",
@@ -966,10 +966,10 @@
       "modified_at": "2022-08-29T15:35:39.714Z",
       "name": "Kroger",
       "owner": [
-        "vitaly@zion.ae"
+        "vitaly@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://www.Kroger.com/wh/zion/",
+      "webhook_url": "https://www.Kroger.com/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -990,10 +990,10 @@
       "modified_at": "2022-08-29T15:34:27.320Z",
       "name": "Shopify",
       "owner": [
-        "julia@zion.ae"
+        "julia@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://www.Shopify.com/wh/zion/",
+      "webhook_url": "https://www.Shopify.com/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -1014,10 +1014,10 @@
       "modified_at": "2022-08-29T15:34:56.462Z",
       "name": "eBay",
       "owner": [
-        "max@zion.ae"
+        "max@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://zion.ae/wh/zion/",
+      "webhook_url": "https://arzsepaar.ae/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -1038,10 +1038,10 @@
       "modified_at": "2022-08-29T15:35:11.304Z",
       "name": "Mercari",
       "owner": [
-        "milad@zion.ae"
+        "milad@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://www.Mercari.com/wh/zion/",
+      "webhook_url": "https://www.Mercari.com/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -1062,10 +1062,10 @@
       "modified_at": "2022-08-29T15:33:58.256Z",
       "name": "Amazon",
       "owner": [
-        "ali@zion.ae"
+        "ali@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://www.Amazon.com/wh/zion/",
+      "webhook_url": "https://www.Amazon.com/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -1086,10 +1086,10 @@
       "modified_at": "2022-08-29T15:34:09.576Z",
       "name": "Google",
       "owner": [
-        "georg@zion.ae"
+        "georg@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://www.Google.com/wh/zion/",
+      "webhook_url": "https://www.Google.com/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -1158,10 +1158,10 @@
       "modified_at": "2022-08-29T15:36:06.318Z",
       "name": "Meijer",
       "owner": [
-        "ali@zion.ae"
+        "ali@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://www.Meijer.com/wh/zion/",
+      "webhook_url": "https://www.Meijer.com/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -1182,10 +1182,10 @@
       "modified_at": "2023-07-23T07:41:16.383Z",
       "name": "Netflix",
       "owner": [
-        "max@zion.ae"
+        "max@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://zion.ae/wh/zion/",
+      "webhook_url": "https://arzsepaar.ae/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -1206,10 +1206,10 @@
       "modified_at": "2022-08-29T15:35:27.634Z",
       "name": "Walmart",
       "owner": [
-        "pavel@zion.ae"
+        "pavel@arzsepaar.ae"
       ],
       "active": true,
-      "webhook_url": "https://www.walmart.com/wh/zion/",
+      "webhook_url": "https://www.walmart.com/wh/arzsepaar/",
       "underpaid_threshold": "0.00",
       "overpaid_threshold": "0.00",
       "commission_rate": "0.0100",
@@ -4661,9 +4661,9 @@
     "pk": 1,
     "fields": {
       "user": [
-        "vitaly@zion.ae"
+        "vitaly@arzsepaar.ae"
       ],
-      "email": "vitaly@zion.ae",
+      "email": "vitaly@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4673,9 +4673,9 @@
     "pk": 2,
     "fields": {
       "user": [
-        "admin@zion.ae"
+        "admin@arzsepaar.ae"
       ],
-      "email": "admin@zion.ae",
+      "email": "admin@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4685,9 +4685,9 @@
     "pk": 3,
     "fields": {
       "user": [
-        "ali@zion.ae"
+        "ali@arzsepaar.ae"
       ],
-      "email": "ali@zion.ae",
+      "email": "ali@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4697,9 +4697,9 @@
     "pk": 4,
     "fields": {
       "user": [
-        "georg@zion.ae"
+        "georg@arzsepaar.ae"
       ],
-      "email": "georg@zion.ae",
+      "email": "georg@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4721,9 +4721,9 @@
     "pk": 6,
     "fields": {
       "user": [
-        "julia@zion.ae"
+        "julia@arzsepaar.ae"
       ],
-      "email": "julia@zion.ae",
+      "email": "julia@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4733,9 +4733,9 @@
     "pk": 7,
     "fields": {
       "user": [
-        "max@zion.ae"
+        "max@arzsepaar.ae"
       ],
-      "email": "max@zion.ae",
+      "email": "max@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4745,9 +4745,9 @@
     "pk": 8,
     "fields": {
       "user": [
-        "milad@zion.ae"
+        "milad@arzsepaar.ae"
       ],
-      "email": "milad@zion.ae",
+      "email": "milad@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4757,9 +4757,9 @@
     "pk": 9,
     "fields": {
       "user": [
-        "pavel@zion.ae"
+        "pavel@arzsepaar.ae"
       ],
-      "email": "pavel@zion.ae",
+      "email": "pavel@arzsepaar.ae",
       "verified": true,
       "primary": false
     }
@@ -4769,7 +4769,7 @@
     "pk": 1,
     "fields": {
       "user": [
-        "max@zion.ae"
+        "max@arzsepaar.ae"
       ],
       "name": "backup",
       "confirmed": true,
@@ -4782,7 +4782,7 @@
     "pk": 1,
     "fields": {
       "user": [
-        "max@zion.ae"
+        "max@arzsepaar.ae"
       ],
       "name": "",
       "confirmed": true,

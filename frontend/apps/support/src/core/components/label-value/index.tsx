@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography';
 import Skeleton from '@mui/material/Skeleton';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { ILabelValue } from '../label-value/model';
 import Button from '@mui/material/Button';
 
@@ -32,7 +32,7 @@ const LabelValue: FC<ILabelValue> = ({
         <Box>
           <Typography
             variant="xxSmallBold"
-            color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+            color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
           >
             {label}
           </Typography>
@@ -52,7 +52,7 @@ const LabelValue: FC<ILabelValue> = ({
               <Typography
                 variant="xxSmallMedium"
                 color={(theme) =>
-                  (theme.palette.primary as ZionColor)['contrastText']
+                  (theme.palette.primary as ArzSepaarColor)['contrastText']
                 }
                 sx={{ lineBreak: 'anywhere' }}
               >
@@ -63,7 +63,7 @@ const LabelValue: FC<ILabelValue> = ({
             <Typography
               variant="xxSmallMedium"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
               sx={{ lineBreak: 'anywhere' }}
             >

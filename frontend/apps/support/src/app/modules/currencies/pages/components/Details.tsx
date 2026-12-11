@@ -1,4 +1,4 @@
-import { Back, Separator, ZionBaseCard } from '@new-zion/theme-ui';
+import { Back, Separator, ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import LabelValue from '../../../../../core/components/label-value';
@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { currencyApi } from '../../core/service';
-import { ZionSwitch } from '@new-zion/theme-ui';
+import { ArzSepaarSwitch } from '@new-arzsepaar/theme-ui';
 import moment from 'moment';
 import { getFormattedCurrencyLabel } from 'libs/utils';
 
@@ -77,7 +77,7 @@ const Details = () => {
     <Box>
       <Back link={-1} />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard title="Details" titleSize="largeBold">
+      <ArzSepaarBaseCard title="Details" titleSize="largeBold">
         <Box padding="20px">
           {Object.keys(title).map((key) => {
             if (key === 'convertable') {
@@ -86,7 +86,7 @@ const Details = () => {
                   key={key}
                   label={title[key]}
                   value={
-                    <ZionSwitch
+                    <ArzSepaarSwitch
                       label={dataCurrencies.convertable ? 'True' : 'False'}
                       isChecked={dataCurrencies.convertable}
                       isDisabled ={loading}
@@ -114,7 +114,7 @@ const Details = () => {
             );
           })}
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

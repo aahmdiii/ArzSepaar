@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
@@ -29,7 +29,7 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
   const [name, setName] = useState('');
 
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="400px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="400px">
       <Box>
         <Box mb={1}>
           <Typography variant="xLarge">
@@ -66,7 +66,7 @@ const AddNewShopModal: FC<IAddNewShopModal> = ({
           }
         </Button>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

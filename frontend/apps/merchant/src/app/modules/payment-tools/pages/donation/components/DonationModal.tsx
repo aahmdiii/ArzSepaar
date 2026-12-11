@@ -1,8 +1,8 @@
-import {ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import React, {FC, ReactNode} from 'react';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import {InputLabelEmail} from '@merchant/app/modules/account/core/style';
 import {FilledInputCallBack} from '@merchant/app/modules/settings/pages/general/core/style';
 import FormControl from '@mui/material/FormControl';
@@ -44,7 +44,7 @@ const DonationModal: FC<IDonationModal> = ({
 }) => {
   const {t} = useTranslation();
   return (
-    <ZionModal
+    <ArzSepaarModal
       setIsOpen={setIsOpenModal}
       isOpen={isOpenModal}
       title={titleModal}
@@ -58,7 +58,7 @@ const DonationModal: FC<IDonationModal> = ({
         </Typography>
         <Typography
           variant="smallMedium"
-          color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+          color={(theme) => (theme.palette.primary as ArzSepaarColor)['contrastText']}
           sx={{marginTop: '7px', opacity: '0.6'}}
         >
           {t('donation.chooseTheAddress')}
@@ -76,7 +76,7 @@ const DonationModal: FC<IDonationModal> = ({
             startAdornment={
               <InputAdornment position="start">
                 <Typography variant="smallSemiBold" color={(theme) =>
-                  (theme.palette.secondary as ZionColor)['A200']
+                  (theme.palette.secondary as ArzSepaarColor)['A200']
                 }>
                   {`${import.meta.env.VITE_CHECKOUT.substr(0, 20)}...donation/`}
                 </Typography>
@@ -88,7 +88,7 @@ const DonationModal: FC<IDonationModal> = ({
           <Typography variant="largeBold">{t('donation.shownFields')}</Typography>
           <Typography
             variant="smallMedium"
-            color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+            color={(theme) => (theme.palette.primary as ArzSepaarColor)['contrastText']}
             sx={{marginTop: '5px', opacity: '0.6'}}
           >
             {t('donation.HereYouCanCreateYourDonation')}
@@ -111,7 +111,7 @@ const DonationModal: FC<IDonationModal> = ({
           </Button>
         </Box>
       </ModalDonation>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

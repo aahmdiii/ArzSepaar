@@ -2,9 +2,9 @@ import React, { FC, ReactNode, useEffect, useState } from 'react';
 import {
   DateSelect,
   FilterContainer,
-  ZionMultiSelect,
-  ZionSelect,
-} from '@new-zion/theme-ui';
+  ArzSepaarMultiSelect,
+  ArzSepaarSelect,
+} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
@@ -26,7 +26,7 @@ import { transactions } from '@merchant/app/modules/transactions/core/services';
 import Pagination from '@mui/material/Pagination';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import moment from 'moment-timezone';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/bottom-components';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
@@ -368,14 +368,14 @@ const Payments: FC = () => {
               />
             </GridSection>
             <Grid item xs={12} lg={12} xl={3.5}>
-              <ZionMultiSelect
+              <ArzSepaarMultiSelect
                 options={paymentsTransactionsStatus}
                 selectedStatus={fieldInput.status__in}
                 setSelectedStatus={handleStatusChange}
               />
             </Grid>
             <GridSection>
-              <ZionSelect
+              <ArzSepaarSelect
                 options={paymentsTransactionsFixedRate}
                 value={fieldInput.fixed_rate as string}
                 callback={(e) =>
@@ -387,7 +387,7 @@ const Payments: FC = () => {
               />
             </GridSection>
             <GridSection>
-              <ZionSelect
+              <ArzSepaarSelect
                 options={currencyList}
                 value={fieldInput.currency__name}
                 callback={(e) =>
@@ -399,7 +399,7 @@ const Payments: FC = () => {
               />
             </GridSection>
             <GridSection>
-              <ZionSelect
+              <ArzSepaarSelect
                 options={feePaidByUser}
                 value={fieldInput.fee_paid_by_user}
                 callback={(e) =>
@@ -431,7 +431,7 @@ const Payments: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>

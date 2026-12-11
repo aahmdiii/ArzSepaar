@@ -1,9 +1,9 @@
 import React, { FC, useCallback } from 'react';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import SvgIcon from '@mui/material/SvgIcon';
-import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import EyeIcon from '@new-arzsepaar/assets/svg/eye.svg';
 import {
   headerTableReferral,
   headerTableReferralMobile,
@@ -15,7 +15,7 @@ import Typography from '@mui/material/Typography';
 import useTheme from '@mui/material/styles/useTheme';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { ITableReferral } from '@merchant/app/modules/affiliate/core/model';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const TableReferral: FC<ITableReferral> = ({
   setOpenAction,
@@ -53,9 +53,9 @@ const TableReferral: FC<ITableReferral> = ({
                     variant="xxxSmallSemiBold"
                     sx={{
                       color: (theme) =>
-                        (theme.palette.success as ZionColor)['main'],
+                        (theme.palette.success as ArzSepaarColor)['main'],
                       backgroundColor: (theme) =>
-                        (theme.palette.success as ZionColor)['100A'],
+                        (theme.palette.success as ArzSepaarColor)['100A'],
                       borderRadius: '4px',
                       padding: '1px 4px',
                       marginLeft: '5px',

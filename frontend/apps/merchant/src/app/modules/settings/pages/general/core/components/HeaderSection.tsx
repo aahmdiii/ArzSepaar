@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
@@ -10,7 +10,7 @@ import {
   InputLabelCallBack,
 } from '@merchant/app/modules/settings/pages/general/core/style';
 import Skeleton from '@mui/material/Skeleton';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 export interface IHeaderSection {
   userName: string;
@@ -29,7 +29,7 @@ const HeaderSection: FC<IHeaderSection> = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <ZionBaseCard
+    <ArzSepaarBaseCard
       title={t('settings.general.shopSetting')}
       description={t('settings.general.shopSettingDescription')}
       isLine
@@ -41,7 +41,7 @@ const HeaderSection: FC<IHeaderSection> = ({
           <Typography
             variant="smallMedium"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
             sx={{ opacity: '0.6' }}
           >
@@ -72,7 +72,7 @@ const HeaderSection: FC<IHeaderSection> = ({
           <Typography
             variant="smallMedium"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
             sx={{ opacity: '0.6' }}
           >
@@ -105,7 +105,7 @@ const HeaderSection: FC<IHeaderSection> = ({
           </Box>
         </Box>
       </Box>
-    </ZionBaseCard>
+    </ArzSepaarBaseCard>
   );
 };
 export default HeaderSection;

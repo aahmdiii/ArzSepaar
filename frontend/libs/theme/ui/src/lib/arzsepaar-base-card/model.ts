@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 
 type TypographyVariant = 'xLarge' | 'largeBold';
 
-export interface IZionBaseCardProp {
+export interface IArzSepaarBaseCardProp {
   title?: string;
   labelButton?: string;
   description?: string;

@@ -1,13 +1,13 @@
 import styled from '@mui/material/styles/styled';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Box, { BoxProps } from '@mui/material/Box';
-// import { currencyInfo } from '@new-zion/theme-ui';
+// import { currencyInfo } from '@new-arzsepaar/theme-ui';
 
 const StyledWidget = styled(Box)(({ theme }) => ({
-  backgroundColor: (theme.palette.success as ZionColor)['100A'],
+  backgroundColor: (theme.palette.success as ArzSepaarColor)['100A'],
   borderRadius: '8px',
   border: '1px solid',
-  borderColor: (theme.palette.secondary as ZionColor)['800'],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)['800'],
   width: '100%',
 }));
 
@@ -17,16 +17,16 @@ export interface IPercentBox extends BoxProps {
   percent?: number;
 }
 
-export const ZionWrapper = styled(Box)(({ theme }) => ({
+export const ArzSepaarWrapper = styled(Box)(({ theme }) => ({
   overflow: 'hidden',
   height: '15px',
   borderRadius: '8px',
-  backgroundColor: (theme.palette.secondary as ZionColor)['500'],
+  backgroundColor: (theme.palette.secondary as ArzSepaarColor)['500'],
 }));
 export const PercentBox = styled(Box)<IPercentBox>(({ theme, percent }) => ({
   width: `${percent}%`,
   height: '100%',
-  backgroundColor: (theme.palette.success as ZionColor)['main'],
+  backgroundColor: (theme.palette.success as ArzSepaarColor)['main'],
   cursor: 'pointer',
   padding: '5px',
   display: 'flex',

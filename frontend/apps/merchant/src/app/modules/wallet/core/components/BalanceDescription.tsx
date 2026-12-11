@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 
 const BalanceDescription: FC = () => {
   const { t } = useTranslation();
@@ -16,14 +16,14 @@ const BalanceDescription: FC = () => {
         <Box display="flex" justifyContent="space-between">
           <Box>
             <Typography
-              color={(theme) => (theme.palette.tertiary as ZionColor)['200']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['200']}
             >
               {t('wallet.balanceConversions')}
             </Typography>
             <Typography
               variant="xxSmallMedium"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
               sx={{ opacity: '0.6' }}
             >

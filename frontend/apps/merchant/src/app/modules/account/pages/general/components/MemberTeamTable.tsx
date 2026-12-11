@@ -1,4 +1,4 @@
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import Typography from '@mui/material/Typography';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
@@ -7,7 +7,7 @@ import React, { FC } from 'react';
 import { headerTableMemberShip } from '@merchant/app/modules/account/core/constant';
 import { IMemberTeamTable } from '@merchant/app/modules/account/core/model';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
@@ -29,7 +29,7 @@ const MemberTeamTable: FC<IMemberTeamTable> = ({
             <Box textAlign="left" padding="0 0 20px 20px">
               <Typography
                 variant="xMedium"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+                color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
               >
                 {t('global.NoDataYet')}
               </Typography>

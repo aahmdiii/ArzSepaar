@@ -5,12 +5,12 @@ import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import Skeleton from '@mui/material/Skeleton';
 import CircularProgress from '@mui/material/CircularProgress';
-import { MainContainer } from '@new-zion/theme-ui';
-import ArrowLeftIcon from '@new-zion/assets/svg/arrow-left.svg';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { MainContainer } from '@new-arzsepaar/theme-ui';
+import ArrowLeftIcon from '@new-arzsepaar/assets/svg/arrow-left.svg';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ZionSelect } from '@new-zion/theme-ui';
+import { ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import TextField from '@mui/material/TextField';
 import { useMutation } from '@tanstack/react-query';
 import { walletApi } from '@merchant/app/modules/wallet/core/services';
@@ -148,7 +148,7 @@ const Convert = () => {
           <Box display="flex" flexDirection="column">
             <Typography
               variant="xLarge"
-              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             >
               {t('wallet.convert.balanceConvert')}
             </Typography>
@@ -156,7 +156,7 @@ const Convert = () => {
               sx={{ mt: 1, opacity: '0.6' }}
               variant="smallMedium"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
             >
               {t('wallet.convert.sellCryptocurrencies')}
@@ -166,7 +166,7 @@ const Convert = () => {
             <Box>
               <Typography
                 variant="largeBold"
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               >
                 {t('wallet.convert.chooseCryptocurrencyForSale')}
               </Typography>
@@ -176,7 +176,7 @@ const Convert = () => {
                 sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
               >
                 {currencyList ? (
-                  <ZionSelect
+                  <ArzSepaarSelect
                     options={currencyList}
                     value={conversionData.currency}
                     callback={(selectedCurrency) =>
@@ -196,7 +196,7 @@ const Convert = () => {
                 <Typography
                   variant="xxSmallMedium"
                   color={(theme) =>
-                    (theme.palette.primary as ZionColor)['contrastText']
+                    (theme.palette.primary as ArzSepaarColor)['contrastText']
                   }
                 >
                   {t('wallet.available')}: &nbsp;
@@ -213,7 +213,7 @@ const Convert = () => {
             <Box marginTop="30px">
               <Typography
                 variant="largeBold"
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               >
                 {t('wallet.convert.chooseCurrencyOfPurchase')}
               </Typography>
@@ -223,7 +223,7 @@ const Convert = () => {
                 sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
               >
                 {currencyList ? (
-                  <ZionSelect
+                  <ArzSepaarSelect
                     options={currencyList}
                     value={conversionData.destination_currency}
                     callback={(e) =>
@@ -243,7 +243,7 @@ const Convert = () => {
             <Box marginTop="30px">
               <Typography
                 variant="largeBold"
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               >
                 {t('wallet.convert.sellPrice')}
                 &nbsp;
@@ -256,7 +256,7 @@ const Convert = () => {
                 sx={{
                   width: { xs: '70%', lg: '55%', md: '55%' },
                   backgroundColor: (theme) =>
-                    (theme.palette.secondary as ZionColor)['100'],
+                    (theme.palette.secondary as ArzSepaarColor)['100'],
                   borderRadius: '8px',
                 }}
               >
@@ -272,7 +272,7 @@ const Convert = () => {
             <Box marginTop="30px">
               <Typography
                 variant="largeBold"
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               >
                 {getFormattedCurrencyLabel(conversionData.currency)}
                 &nbsp;
@@ -303,7 +303,7 @@ const Convert = () => {
           <Typography
             variant="xxSmallMedium"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
           >
             {t('wallet.afterThisAction')}
@@ -312,7 +312,7 @@ const Convert = () => {
             <Typography
               variant="xxSmallSemiBold"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
               marginTop="5px"
             >
@@ -326,7 +326,7 @@ const Convert = () => {
           )}
           <Typography
             variant="largeBold"
-            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             marginTop="24px"
           >
             {t('wallet.youReceive')}
@@ -334,7 +334,7 @@ const Convert = () => {
           {conversionData.currency.name ? (
             <Typography
               variant="xLarge"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
               marginTop="5px"
               sx={{ lineBreak: 'anywhere' }}
             >

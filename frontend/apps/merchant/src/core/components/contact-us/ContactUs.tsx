@@ -5,7 +5,7 @@ import TextField from '@mui/material/TextField';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
-import { colors } from '@new-zion/theme-ui';
+import { colors } from '@new-arzsepaar/theme-ui';
 import { contactsList } from '@merchant/core/components/contact-us/constant';
 import {IconContainer} from '@merchant/core/components/contact-us/constant';
 import Button from '@mui/material/Button';

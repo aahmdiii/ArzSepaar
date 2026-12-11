@@ -10,7 +10,7 @@ tasks:
     options:
       cache: false
   smoke-nginx:
-    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/zion-registry/static-api:${CI_IMAGE_TAG} --kind static'
+    command: 'python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/static-api:${CI_IMAGE_TAG} --kind static'
     deps:
       - '~:docker'
     options:

@@ -326,7 +326,7 @@ with open(
 
 # OpenAPI/Swagger
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Zion API",
+    "TITLE": "ArzSepaar API",
     "DESCRIPTION": description,
     "VERSION": "2.0.34",
     "SERVE_INCLUDE_SCHEMA": True,
@@ -385,7 +385,7 @@ OTP_TOTP_DEFAULT_TOLERANCE = env.int("OTP_TOTP_DEFAULT_TOLERANCE", 2)
 OTP_MAX_THROTTLING_FAILURE_COUNT = env.int("OTP_MAX_THROTTLING_FAILURE_COUNT", 5)
 
 ALLAUTH_2FA_FORMS = {
-    "authenticate": "backend.srvs.gateway.auth.forms.ZionTOTPAuthenticateForm",
+    "authenticate": "backend.srvs.gateway.auth.forms.ArzSepaarTOTPAuthenticateForm",
 }
 
 SOCIALACCOUNT_LOGIN_ON_GET = True

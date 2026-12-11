@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {ZionBaseCard} from '@new-zion/theme-ui';
+import {ArzSepaarBaseCard} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import IpsTable from '@merchant/app/modules/account/pages/security/core/components/IpsTable';
 import {IIpSection} from '@merchant/app/modules/account/pages/security/core/constant';
@@ -10,14 +10,14 @@ const IpsSection:FC<IIpSection> = ({ ipsList, callbackCreateIp, deleteIps, count
   const {t} = useTranslation();
   return (
     <Box mb={2}>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title={t('account.security.shopIPs')}
         labelButton={t('account.security.addNewIP')}
         isLine={true}
         callBack={callbackCreateIp}
       >
         <IpsTable deletedIps={deleteIps} ipsList={ipsList} count={count} isLoading={isLoading} />
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   )
 }

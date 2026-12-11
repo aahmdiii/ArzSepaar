@@ -5,7 +5,7 @@ import {
 } from '@merchant/app/modules/payment-tools/pages/subscribtion/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { TableList, TableRowsLoader } from '@new-zion/theme-ui';
+import { TableList, TableRowsLoader } from '@new-arzsepaar/theme-ui';
 import EditIcon from '/assets/EditIcon.svg';
 import { toast } from 'react-toastify';
 import MiniCopy from '/assets/copyMini.svg?url';

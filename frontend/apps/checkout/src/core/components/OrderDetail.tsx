@@ -6,7 +6,7 @@ import React, {FC, useContext} from 'react';
 import Divider from '@mui/material/Divider';
 import {LoadingContext} from '@checkout/core/context/Loading';
 import Skeleton from '@mui/material/Skeleton';
-import {Separator} from '@new-zion/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 
 type Props = {
   shopName: string;

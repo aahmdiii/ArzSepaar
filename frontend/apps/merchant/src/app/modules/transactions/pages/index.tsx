@@ -1,12 +1,12 @@
 import React, {FC, useEffect, useState} from 'react';
-import { ZionTab } from '@new-zion/theme-ui';
+import { ArzSepaarTab } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { listTabsItemTransactions } from '@merchant/app/modules/transactions/core/constant';
 import Divider from '@mui/material/Divider';
 import { useTranslation } from 'react-i18next';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import StyledContainer from '@merchant/app/modules/transactions/core/styled/top-main-container';
 
 const Transactions: FC = () => {
@@ -31,20 +31,20 @@ const Transactions: FC = () => {
           <Typography
             variant="smallMedium"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
           >
             {t('transactions.description')}
             <Typography
               variant="smallSemiBold"
-              color={(theme) => (theme.palette.success as ZionColor)['400']}
+              color={(theme) => (theme.palette.success as ArzSepaarColor)['400']}
             >
               &nbsp;{t('transactions.moreDescription')}
             </Typography>
           </Typography>
         </Box>
         <Box paddingLeft={2}>
-          <ZionTab
+          <ArzSepaarTab
             listTabsItem={listTabsItemTransactions}
             callback={(event) => changeTab(event) }
             value={url}

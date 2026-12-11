@@ -1,6 +1,6 @@
 import React, { FC, useState, useEffect, useCallback } from 'react';
 import Box from '@mui/material/Box';
-import { WidgetCard } from '@new-zion/theme-ui';
+import { WidgetCard } from '@new-arzsepaar/theme-ui';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import ArrowRight from '/assets/arrow-right.svg';
@@ -10,15 +10,15 @@ import { IStatsData } from '../../../core/model';
 import { toast } from 'react-toastify';
 import Skeleton from '@mui/material/Skeleton';
 import CopyIcon from '/assets/copyMini.svg';
-import { ZionColor } from '@mui/material/styles/createPalette';
-import {Separator} from '@new-zion/theme-ui';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
+import {Separator} from '@new-arzsepaar/theme-ui';
 
 const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
   const { t } = useTranslation();
   const txt = (
     <Typography
       variant="medium"
-      color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+      color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
     >
       {t('affiliate.dashboard.linkNotFound')}
     </Typography>
@@ -55,7 +55,7 @@ const TopSummary: FC<IStatsData> = ({ statsData, isLoading }) => {
           direction: 'rtl',
           textAlign: 'right',
         }}
-        color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+        color={(theme) => (theme.palette.primary as ArzSepaarColor)['contrastText']}
         variant="smallSemiBold"
       >
         {`${import.meta.env.VITE_AUTH}ref/${statsData?.referral_link}/`}

@@ -2,8 +2,8 @@ import React, { FC } from 'react';
 import {
   DateSelect,
   FilterContainer,
-  ZionSelect,
-} from '@new-zion/theme-ui';
+  ArzSepaarSelect,
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { status } from '../../../core/constant';
@@ -52,7 +52,7 @@ const FilterSection: FC<IFilter> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={status}
             value={inputValues.active}
             callback={(e) => HandleInputChange({ field: 'active', value: e, setInputValues, inputValues })}
@@ -66,7 +66,7 @@ const FilterSection: FC<IFilter> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={mock}
             value={inputValues.mock}
             callback={(e) => HandleInputChange({ field: 'mock', value: e, setInputValues, inputValues })}

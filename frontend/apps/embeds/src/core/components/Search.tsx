@@ -1,5 +1,5 @@
 import TextField from '@mui/material/TextField';
-import SearchIcon from '@new-zion/assets/svg/search.svg';
+import SearchIcon from '@new-arzsepaar/assets/svg/search.svg';
 import React, { FC, useState } from 'react';
 import { SearchBox } from '@embeds/core/style';
 

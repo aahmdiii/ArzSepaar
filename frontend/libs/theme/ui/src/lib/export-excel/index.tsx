@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
 import { IExportExcel } from './model';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { toast } from 'react-toastify';
 import ExcelJS from 'exceljs';
 
@@ -51,7 +51,7 @@ const ExportExcel: FC<IExportExcel> = ({
         disabled={isLoading}
         sx={{
           marginRight: 2,
-          color: (theme) => (theme.palette.tertiary as ZionColor)['100'],
+          color: (theme) => (theme.palette.tertiary as ArzSepaarColor)['100'],
         }}
       >
         {t('global.downloadExcel')}

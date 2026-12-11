@@ -3,7 +3,7 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { TableRowsLoader, TableList, ActionsTable } from '@new-zion/theme-ui';
+import { TableRowsLoader, TableList, ActionsTable } from '@new-arzsepaar/theme-ui';
 import { IUserList } from '../model';
 import moment from 'moment/moment';
 import { headerTable, headerTableMobile } from '../constant';

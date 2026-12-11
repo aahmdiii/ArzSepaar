@@ -1,10 +1,10 @@
 import {styled} from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
-export const ZionMain = styled(Box)(({ theme }) => ({
+export const ArzSepaarMain = styled(Box)(({ theme }) => ({
   width: '100%',
   marginX: 'auto',
   transition: '0.5s all ease-in-out',
@@ -48,9 +48,9 @@ export const SearchBox = styled(Stack)(({ theme }) => ({
     fontSize: '14px',
     fontWeight: 700,
     height: '25px',
-    color: (theme.palette.tertiary as ZionColor)['200'],
+    color: (theme.palette.tertiary as ArzSepaarColor)['200'],
     '&::placeholder': {
-      color: (theme.palette.tertiary as ZionColor)['200'],
+      color: (theme.palette.tertiary as ArzSepaarColor)['200'],
       opacity: 0.7,
     },
   },
@@ -72,7 +72,7 @@ export const CoinCardItem = styled(Button)(({ theme }) => ({
   gap: '20px',
   padding: '15px',
   width: '100%',
-  border: `1px solid ${(theme.palette.secondary as ZionColor)['600']}`,
+  border: `1px solid ${(theme.palette.secondary as ArzSepaarColor)['600']}`,
   borderRadius: '8px',
   textAlign: 'start',
   cursor: 'pointer',

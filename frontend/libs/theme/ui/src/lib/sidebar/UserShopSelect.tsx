@@ -4,8 +4,8 @@
   import { IUserShopSelect } from './core/model/model';
   import {UserShopContainer, WidgetIconContent} from './core/style/styled';
   import { useTranslation } from 'react-i18next';
-  import ShopIcon from '@new-zion/assets/png/shop_icon.png';
-  // import OutletIcon from '@new-zion/assets/png/api.png';
+  import ShopIcon from '@new-arzsepaar/assets/png/shop_icon.png';
+  // import OutletIcon from '@new-arzsepaar/assets/png/api.png';
   import Link from '@mui/material/Link';
 
   export const UserShopSelect: FC<IUserShopSelect> = ({

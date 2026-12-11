@@ -1,7 +1,7 @@
 $schema: 'https://moonrepo.dev/schemas/workspace.json'
 
 projects:
-  zion: .
+  arzsepaar: .
   gateway: backend/srvs/gateway
   binance-api: backend/srvs/binance_api
   binance-requestor: backend/srvs/binance_requestor

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	oapi "github.com/xeptan/zion/apps/backend/ton/internal/gen/tonoapi"
-	"github.com/xeptan/zion/libs/openapi"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
+	"github.com/xeptan/arzsepaar/libs/openapi"
 	"github.com/xssnick/tonutils-go/address"
 	"github.com/xssnick/tonutils-go/liteclient"
 	"github.com/xssnick/tonutils-go/tlb"
@@ -133,7 +133,7 @@ func (b *Blockchain) SendTonV5(
 
 	addr := address.MustParseAddr(receiver)
 
-	transfer, err := w.BuildTransfer(addr, tlb.FromNanoTON(&amount), false, "zion")
+	transfer, err := w.BuildTransfer(addr, tlb.FromNanoTON(&amount), false, "arzsepaar")
 	if err != nil {
 		return nil, err
 	}
@@ -213,7 +213,7 @@ func (b *Blockchain) SendJettonV5(ctx context.Context, sender string, pk string,
 	}
 	log.Println(tokenBalance.String())
 
-	comment, err := wallet.CreateCommentCell("Zion")
+	comment, err := wallet.CreateCommentCell("ArzSepaar")
 	if err != nil {
 		return nil, err
 	}

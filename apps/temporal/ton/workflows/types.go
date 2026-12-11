@@ -1,10 +1,10 @@
 package workflows
 
 import (
-	client "github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
-	"github.com/xeptan/zion/libs/openapi"
-	gatewayclient "github.com/xeptan/zion/libs/sdk/client/gateway"
-	blockchainclient "github.com/xeptan/zion/libs/sdk/client/ton"
+	client "github.com/xeptan/arzsepaar/backend/libs/pkg/gen/ton-api"
+	"github.com/xeptan/arzsepaar/libs/openapi"
+	gatewayclient "github.com/xeptan/arzsepaar/libs/sdk/client/gateway"
+	blockchainclient "github.com/xeptan/arzsepaar/libs/sdk/client/ton"
 )
 
 type Workflow struct {

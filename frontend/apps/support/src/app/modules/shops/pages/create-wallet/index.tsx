@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Back, ZionBaseCard, ZionSelect } from '@new-zion/theme-ui';
+import { Back, ArzSepaarBaseCard, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
@@ -72,11 +72,11 @@ const CreateWallet = () => {
     <Box>
       <Back link={-1} />
       <Divider sx={{ marginBottom: '20px' }} />
-      <ZionBaseCard title="Create wallet">
+      <ArzSepaarBaseCard title="Create wallet">
         <Grid container>
           <Box display="flex" flexDirection="column" width="100%">
             <Grid item xs={8} lg={6} padding="20px">
-              <ZionSelect
+              <ArzSepaarSelect
                 options={currencyList}
                 value={data.currency}
                 callback={(event) =>
@@ -119,7 +119,7 @@ const CreateWallet = () => {
             </Button>
           </Box>
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

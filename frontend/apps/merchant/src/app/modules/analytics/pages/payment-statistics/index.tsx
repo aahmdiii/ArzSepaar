@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {Charts} from '@new-zion/theme-ui';
+import {Charts} from '@new-arzsepaar/theme-ui';
 import {optionBar, optionsLine} from './core/constant';
 import {useShopContext} from '@merchant/core/context/ShopProvider';
 import {useMutation} from '@tanstack/react-query';
@@ -7,7 +7,7 @@ import {analyticsAPI} from '../../core/service';
 import moment from 'moment/moment';
 import FilterTab from '../../core/component/FilterTab';
 import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 
 interface IChart {
   created_at?: string;
@@ -137,7 +137,7 @@ const PaymentStatistics: FC = () => {
           borderRadius="8px"
           sx={{
             backgroundColor: (theme) =>
-              (theme.palette.secondary as ZionColor)['300'],
+              (theme.palette.secondary as ArzSepaarColor)['300'],
           }}
         >
           <Charts
@@ -152,7 +152,7 @@ const PaymentStatistics: FC = () => {
           borderRadius="8px"
           sx={{
             backgroundColor: (theme) =>
-              (theme.palette.secondary as ZionColor)['300'],
+              (theme.palette.secondary as ArzSepaarColor)['300'],
           }}
         >
           <Charts

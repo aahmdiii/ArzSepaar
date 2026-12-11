@@ -16,7 +16,7 @@ const Pose = () => {
     <Stack width={'100%'} maxWidth={375} margin={'0 auto'} gap={'20px'}>
       <PoseHeader>
         <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
-          Zion
+          ArzSepaar
         </Typography>
       </PoseHeader>
       {step === 0 ? stepOne() : stepTwo()}

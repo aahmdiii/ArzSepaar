@@ -1,12 +1,12 @@
 import type { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import ZionTab from './index';
+import ArzSepaarTab from './index';
 import Tabs from '@mui/material/Tabs';
 import { TabItem } from './styled';
 import Box from '@mui/material/Box';
 
-const meta: Meta<typeof ZionTab> = {
-  component: ZionTab,
+const meta: Meta<typeof ArzSepaarTab> = {
+  component: ArzSepaarTab,
   parameters: {
     layout: 'centered',
   },
@@ -20,7 +20,7 @@ const meta: Meta<typeof ZionTab> = {
 };
 
 export default meta;
-const Template: StoryFn<typeof ZionTab> = (args) => <ZionTab {...args} />;
+const Template: StoryFn<typeof ArzSepaarTab> = (args) => <ArzSepaarTab {...args} />;
 
 export const Playground = Template.bind({});
 

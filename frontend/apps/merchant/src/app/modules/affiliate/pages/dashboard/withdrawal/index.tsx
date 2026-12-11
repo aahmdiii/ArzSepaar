@@ -7,9 +7,9 @@ import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { ContentPage } from '@merchant/app/modules/wallet/core/style';
 import { useNavigate } from 'react-router-dom';
-import ArrowLeftIcon from '@new-zion/assets/svg/arrow-left.svg';
-import { OTP, ZionSelect } from '@new-zion/theme-ui';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import ArrowLeftIcon from '@new-arzsepaar/assets/svg/arrow-left.svg';
+import { OTP, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { affiliateService } from '../../../core/services';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
@@ -209,7 +209,7 @@ const WithdrawalReferral: FC = () => {
           <Box display="flex" flexDirection="column">
             <Typography
               variant="xLarge"
-              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               textTransform="capitalize"
             >
               {t('global.withdrawal')}
@@ -217,7 +217,7 @@ const WithdrawalReferral: FC = () => {
             <Typography
               sx={{ mt: 1, opacity: '0.6' }}
               variant="smallMedium"
-              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             >
               {t('wallet.withdrawYourMoney')}
             </Typography>
@@ -226,7 +226,7 @@ const WithdrawalReferral: FC = () => {
             <Box>
               <Typography
                 variant="largeBold"
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               >
                 {t('wallet.chooseCryptocurrency')}
               </Typography>
@@ -235,7 +235,7 @@ const WithdrawalReferral: FC = () => {
                 marginBottom="5px"
                 sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
               >
-                <ZionSelect
+                <ArzSepaarSelect
                   options={currencyList}
                   callback={(selectedCurrency) =>
                     withdrawDataChange('currency', selectedCurrency)
@@ -247,7 +247,7 @@ const WithdrawalReferral: FC = () => {
                 <Typography
                   variant="xxSmallMedium"
                   color={(theme) =>
-                    (theme.palette.primary as ZionColor)['contrastText']
+                    (theme.palette.primary as ArzSepaarColor)['contrastText']
                   }
                 >
                   {t('wallet.available')}: &nbsp;
@@ -264,7 +264,7 @@ const WithdrawalReferral: FC = () => {
             <Box marginTop="20px">
               <Typography
                 variant="largeBold"
-                color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+                color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
               >
                 {t('wallet.walletAddress')}
               </Typography>
@@ -273,7 +273,7 @@ const WithdrawalReferral: FC = () => {
                 marginBottom="5px"
                 sx={{ width: { xs: '70%', lg: '55%', md: '55%' } }}
               >
-                <ZionSelect
+                <ArzSepaarSelect
                   options={walletList}
                   callback={(selectedCurrency) =>
                     withdrawDataChange('address', selectedCurrency)
@@ -292,7 +292,7 @@ const WithdrawalReferral: FC = () => {
           <Box>
             <Typography
               variant="largeBold"
-              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             >
               {t('global.amount')}
             </Typography>
@@ -310,7 +310,7 @@ const WithdrawalReferral: FC = () => {
             <Typography
               variant="xxSmallMedium"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
             >
               {t('wallet.networkFee')}: &nbsp;
@@ -318,7 +318,7 @@ const WithdrawalReferral: FC = () => {
                 <Typography
                   variant="xxSmallSemiBold"
                   color={(theme) =>
-                    (theme.palette.primary as ZionColor)['contrastText']
+                    (theme.palette.primary as ArzSepaarColor)['contrastText']
                   }
                   marginTop="5px"
                 >
@@ -335,7 +335,7 @@ const WithdrawalReferral: FC = () => {
           <Box marginTop="30px">
             <Typography
               variant="largeBold"
-              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             >
               {t('wallet.note')}
             </Typography>
@@ -359,7 +359,7 @@ const WithdrawalReferral: FC = () => {
           <Typography
             variant="xxSmallMedium"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
           >
             {t('wallet.afterThisAction')}
@@ -368,7 +368,7 @@ const WithdrawalReferral: FC = () => {
             <Typography
               variant="xxSmallSemiBold"
               color={(theme) =>
-                (theme.palette.primary as ZionColor)['contrastText']
+                (theme.palette.primary as ArzSepaarColor)['contrastText']
               }
               marginTop="5px"
             >
@@ -383,7 +383,7 @@ const WithdrawalReferral: FC = () => {
           )}
           <Typography
             variant="largeBold"
-            color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+            color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             marginTop="20px"
           >
             {t('wallet.youReceive')}
@@ -391,7 +391,7 @@ const WithdrawalReferral: FC = () => {
           {withdrawData.currency.name ? (
             <Typography
               variant="xLarge"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
               marginTop="5px"
               sx={{ lineBreak: 'anywhere' }}
             >

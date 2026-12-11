@@ -1,17 +1,17 @@
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import ListItem from '@mui/material/ListItem';
 import Card from '@mui/material/Card';
 import List from '@mui/material/List';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { colors } from '@new-zion/theme-ui';
+import { colors } from '@new-arzsepaar/theme-ui';
 
 export const StartContainer = styled(Box)(({ theme }) => ({
   width: '100%',
-  // backgroundColor: (theme.palette.secondary as ZionColor)['50'],
+  // backgroundColor: (theme.palette.secondary as ArzSepaarColor)['50'],
 }));
 export const WelcomeContainer = styled(Box)(({ theme }) => ({
   overflow: 'clip',
@@ -25,10 +25,10 @@ export const WelcomeContainer = styled(Box)(({ theme }) => ({
 export const WelcomeTitle = styled(Typography)(({ theme }) => ({
   fontSize: '40px',
   fontWeight: 700,
-  color: (theme.palette.secondary as ZionColor)['50'],
+  color: (theme.palette.secondary as ArzSepaarColor)['50'],
 }));
 
-export const WelcomeTitleZion = styled(WelcomeTitle)({
+export const WelcomeTitleArzSepaar = styled(WelcomeTitle)({
   color: '#09BA69',
 });
 
@@ -54,7 +54,7 @@ export const WelcomeListItem = styled(ListItem)(({theme}) => ({
 
 export const BoundCard = styled(Card)(({ theme }) => ({
   height: '100%',
-  border: `1px solid ${(theme.palette.secondary as ZionColor)['800']}`,
+  border: `1px solid ${(theme.palette.secondary as ArzSepaarColor)['800']}`,
   boxShadow: 'unset',
   borderRadius: '8px',
 }));

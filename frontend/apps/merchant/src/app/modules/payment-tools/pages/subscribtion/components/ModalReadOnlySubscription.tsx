@@ -1,11 +1,11 @@
 import { FC } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import SubscriptionTableModal from './SubscriptionTableModal';
 import { useTranslation } from 'react-i18next';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import {
   ISubscriptionInfo,
   ISubscriptions,
@@ -19,7 +19,7 @@ import {
 } from '@merchant/app/modules/payment-tools/core/service';
 import { toast } from 'react-toastify';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
-import {Separator} from '@new-zion/theme-ui';
+import {Separator} from '@new-arzsepaar/theme-ui';
 import useFormattedDate from '@merchant/core/hooks/useFormattedDate';
 
 export interface IModalReadOnlySubscription {
@@ -85,7 +85,7 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
   const { t } = useTranslation();
   const navigate = useNavigate();
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="800px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} minWidth="800px">
       <Typography sx={{ paddingLeft: '2rem' }} variant="xLarge">
         {t('subscription.subscriptionDetails')}
       </Typography>
@@ -101,7 +101,7 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
             {Object.keys(title).map((key, index: number) => (
               <Typography
                 variant="xxSmallSemiBold"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+                color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
                 key={index}
               >
                 {t(title[key])}
@@ -138,7 +138,7 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
               return (
                 <Typography
                   color={(theme) =>
-                    (theme.palette.primary as ZionColor)['contrastText']
+                    (theme.palette.primary as ArzSepaarColor)['contrastText']
                   }
                   variant="xxSmallSemiBold"
                   key={index}
@@ -176,7 +176,7 @@ const ModalReadOnlySubscription: FC<IModalReadOnlySubscription> = ({
           </Button>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

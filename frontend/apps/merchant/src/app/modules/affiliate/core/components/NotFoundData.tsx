@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import React, {FC} from 'react';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import {useTranslation} from 'react-i18next';
 
 type NotFound = {
@@ -16,7 +16,7 @@ const NotFoundData:FC<NotFound> = ({img}) => {
       </Box>
       <Typography
         variant="smallMedium"
-        color={(theme) => (theme.palette.primary as ZionColor)['contrastText']}
+        color={(theme) => (theme.palette.primary as ArzSepaarColor)['contrastText']}
         marginRight="87px"
       >
         {t('global.notFoundData')}

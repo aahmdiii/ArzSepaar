@@ -1,9 +1,9 @@
 import React, { FC, useState, useEffect } from 'react';
 import {
   DateSelect,
-  FilterContainer, ZionMultiSelect,
-  ZionSelect
-} from '@new-zion/theme-ui';
+  FilterContainer, ArzSepaarMultiSelect,
+  ArzSepaarSelect
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import { IFilterPayment } from '../../../../core/model';
@@ -177,38 +177,38 @@ const FilterSection: FC<IFilterPayment> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionMultiSelect options={status} selectedStatus={inputValues.status__in} setSelectedStatus={handleStatusChange} />
+          <ArzSepaarMultiSelect options={status} selectedStatus={inputValues.status__in} setSelectedStatus={handleStatusChange} />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={currencyList}
             value={inputValues.currency__name}
             callback={(e) => HandleInputChange({ field: 'currency__name', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={typePayment}
             value={inputValues.type}
             callback={(e) => HandleInputChange({ field: 'type', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={FixRate}
             value={inputValues.fixed_rate}
             callback={(e) => HandleInputChange({ field: 'fixed_rate', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={FeePaidByUser}
             value={inputValues.fee_paid_by_user}
             callback={(e) => HandleInputChange({ field: 'fee_paid_by_user', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={mock}
             value={inputValues.preliminary_transaction__shop__mock}
             callback={(e) => HandleInputChange({ field: 'preliminary_transaction__shop__mock', value: e, setInputValues, inputValues })}

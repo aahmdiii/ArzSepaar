@@ -32,6 +32,6 @@ jobs:
       - name: Check probe regression tests
         run: python3 -m unittest discover -s scripts/ci -p 'test_nginx_smoke.py' -v
       - name: Build runtime without application secrets or registry login
-        run: docker build --target runtime -f '${{ matrix.dockerfile }}' -t 'zion-nginx-ci:${{ matrix.kind }}' .
+        run: docker build --target runtime -f '${{ matrix.dockerfile }}' -t 'arzsepaar-nginx-ci:${{ matrix.kind }}' .
       - name: Check real HTTP routing and assets
-        run: python3 scripts/ci/nginx_smoke.py 'zion-nginx-ci:${{ matrix.kind }}' --kind '${{ matrix.kind }}' --runtime-only
+        run: python3 scripts/ci/nginx_smoke.py 'arzsepaar-nginx-ci:${{ matrix.kind }}' --kind '${{ matrix.kind }}' --runtime-only

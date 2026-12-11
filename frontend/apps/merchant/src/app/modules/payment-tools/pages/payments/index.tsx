@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useTranslation } from 'react-i18next';
 import { ContentPage } from '../../core/style';
-import { Back, ZionCheckbox, ZionSelect } from '@new-zion/theme-ui';
+import { Back, ArzSepaarCheckbox, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import { useNavigate } from 'react-router-dom';
 import { payment } from '@merchant/app/modules/payment-tools/pages/payments/core/service';
 import { toast } from 'react-toastify';
@@ -94,7 +94,7 @@ const Payments: FC = () => {
             {t('global.chooseCryptocurrency')}
           </Typography>
           <Box mt="10px" sx={{ width: { xs: '100%', lg: '55%', md: '85%' } }}>
-            <ZionSelect
+            <ArzSepaarSelect
               value={invoiceField.currency}
               options={currencyList}
               callback={(event) =>
@@ -166,7 +166,7 @@ const Payments: FC = () => {
             {/*    <Typography*/}
             {/*      variant="xxSmallMedium"*/}
             {/*      color={(theme) =>*/}
-            {/*        (theme.palette.tertiary as ZionColor)['main']*/}
+            {/*        (theme.palette.tertiary as ArzSepaarColor)['main']*/}
             {/*      }*/}
             {/*    >*/}
             {/*      Lorem ipsum dolor sit amet, consectetur adipiscing elit.*/}
@@ -183,7 +183,7 @@ const Payments: FC = () => {
           </Box>
           <Box display="flex" flexDirection="column" mt="10px">
             <Box display="flex" alignItems="center">
-              <ZionCheckbox
+              <ArzSepaarCheckbox
                 variant="filled"
                 callback={(isCheck) =>
                   updateCreateInvoiceField('fixed_rate', isCheck)
@@ -192,7 +192,7 @@ const Payments: FC = () => {
                 label={t('global.fixRate')}
               />
             </Box>
-            <ZionCheckbox
+            <ArzSepaarCheckbox
               variant="filled"
               callback={(isCheck) =>
                 updateCreateInvoiceField('fee_paid_by_user', isCheck)
@@ -200,7 +200,7 @@ const Payments: FC = () => {
               isChecked={invoiceField.fee_paid_by_user}
               label={t('global.feePaidUser')}
             />
-            <ZionCheckbox
+            <ArzSepaarCheckbox
               variant="filled"
               callback={(isCheck) =>
                 updateCreateInvoiceField('commission_paid_by_user', isCheck)

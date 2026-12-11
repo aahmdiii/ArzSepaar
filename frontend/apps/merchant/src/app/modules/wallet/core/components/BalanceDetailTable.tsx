@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { MainContainer, TableList } from '@new-zion/theme-ui';
+import { MainContainer, TableList } from '@new-arzsepaar/theme-ui';
 import currencyInfo from '@merchant/core/constant/curency-info';
 import {
   headerTable,
@@ -11,10 +11,10 @@ import Typography from '@mui/material/Typography';
 import SkeletonTable from '@merchant/app/modules/wallet/core/components/SkeletonTable';
 import { useTranslation } from 'react-i18next';
 import React, { FC } from 'react';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
-import { Separator } from '@new-zion/theme-ui';
-import { PercentBox, ZionWrapper } from '@merchant/core/styles';
+import { Separator } from '@new-arzsepaar/theme-ui';
+import { PercentBox, ArzSepaarWrapper } from '@merchant/core/styles';
 import { getFormattedNonFiatCurrencies } from 'libs/utils';
 import { useMemo } from 'react';
 export interface IBalanceDetailTable {
@@ -36,7 +36,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
             variant="xLarge"
             // @ts-ignore
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
           >
             {t('global.availableBalance')}
@@ -44,7 +44,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
           <Typography
             variant="smallMedium"
             color={(theme) =>
-              (theme.palette.primary as ZionColor)['contrastText']
+              (theme.palette.primary as ArzSepaarColor)['contrastText']
             }
             sx={{ opacity: '0.6' }}
           >
@@ -59,7 +59,7 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
             <Box textAlign="left" padding="0 0 20px 20px">
               <Typography
                 variant="xMedium"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+                color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
               >
                 {t('global.NoDataYet')}
               </Typography>
@@ -91,12 +91,12 @@ const BalanceDetailTable: FC<IBalanceDetailTable> = ({
                       >
                         {row.percentage}%
                       </Typography>
-                      <ZionWrapper width="85%">
+                      <ArzSepaarWrapper width="85%">
                         <PercentBox
                           percent={row?.percentage}
                           currency={row?.currency_name ?? ''}
                         />
-                      </ZionWrapper>
+                      </ArzSepaarWrapper>
                     </Box>
                   </TableCell>
                   <TableCell align="right">

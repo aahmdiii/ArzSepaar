@@ -3,8 +3,8 @@ import Box from '@mui/material/Box';
 import {
   DateSelect,
   FilterContainer,
-  ZionBaseCard, ZionSelect
-} from '@new-zion/theme-ui';
+  ArzSepaarBaseCard, ArzSepaarSelect
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import {useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
@@ -20,7 +20,7 @@ import TableFiat from './core/component/TableFiat';
 import { useMutation } from '@tanstack/react-query';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Typography from '@mui/material/Typography';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import moment from 'moment-timezone';
 import createColumnExcel from '@merchant/core/helper/createColumnExcel';
 import { GridSection } from '@merchant/app/modules/transactions/pages/conversions';
@@ -223,7 +223,7 @@ const Fiat: FC = () => {
 
   return (
     <>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title={t('Fiat')}
         labelButton={currentShop?.membership?.payments_tools !== 'CHANGE' && currentShop?.membership !== null ? undefined : t('global.create')}
         callBack={() => navigate('/transactions/fiat/create')}
@@ -247,7 +247,7 @@ const Fiat: FC = () => {
           >
             <Grid container gap={1}>
               <GridSection>
-                <ZionSelect
+                <ArzSepaarSelect
                   options={FiatStatus}
                   value={fieldInput.status}
                   callback={(e) =>
@@ -259,7 +259,7 @@ const Fiat: FC = () => {
                 />
               </GridSection>
               {/*<GridSection>*/}
-              {/*  <ZionSelect*/}
+              {/*  <ArzSepaarSelect*/}
               {/*    options={currencyList}*/}
               {/*    value={fieldInput.currency__name}*/}
               {/*    callback={(e) =>*/}
@@ -271,7 +271,7 @@ const Fiat: FC = () => {
               {/*  />*/}
               {/*</GridSection>*/}
               {/*<GridSection>*/}
-              {/*  <ZionSelect*/}
+              {/*  <ArzSepaarSelect*/}
               {/*    options={currencyTo}*/}
               {/*    value={fieldInput.destination_currency__name}*/}
               {/*    callback={(e) =>*/}
@@ -303,13 +303,13 @@ const Fiat: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>
           </Box>
         )}
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
       <ModalWatchTableItem
         itemsModal={informationModal}
         setIsOpen={setIsOpen}

@@ -3,13 +3,13 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import {TableRowsLoader, TableList, Separator} from '@new-zion/theme-ui';
+import {TableRowsLoader, TableList, Separator} from '@new-arzsepaar/theme-ui';
 import { headerTable, headerTableMobile } from '../constant';
 import { ICurrencies } from '../model';
 import moment from 'moment';
 import TooltipDate from '@support/core/components/tooltip';
 import SvgIcon from '@mui/material/SvgIcon';
-import EyeIcon from '@new-zion/assets/svg/eye.svg';
+import EyeIcon from '@new-arzsepaar/assets/svg/eye.svg';
 import {useNavigate} from 'react-router-dom';
 import { getFormattedCurrencyLabel } from 'libs/utils';
 

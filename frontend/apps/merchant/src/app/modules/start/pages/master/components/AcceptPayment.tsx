@@ -7,7 +7,7 @@ import {
   ListItemPayment,
   StepButton,
 } from '@merchant/app/modules/start/core/style/master';
-import { colors } from '@new-zion/theme-ui';
+import { colors } from '@new-arzsepaar/theme-ui';
 import { Link, useNavigate } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Button from '@mui/material/Button';
@@ -89,7 +89,7 @@ const AcceptPayment:FC<IAcceptPayment> = ({ action }) => {
                   color={'primary.contrastText'}
                   sx={{ opacity: 0.76 }}
                 >
-                  {t('start.integrateZion')}
+                  {t('start.integrateArzSepaar')}
                 </Typography>
                 <Link to={import.meta.env.VITE_SWAGGER} target={'_blank'} style={{ textDecoration: 'unset' }}>
                   <Typography

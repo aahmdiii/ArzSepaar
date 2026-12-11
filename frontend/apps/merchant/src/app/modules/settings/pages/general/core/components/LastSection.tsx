@@ -1,5 +1,5 @@
 import React, { FC, useCallback } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import CopyIcon from '/assets/copyMini.svg?url';
@@ -10,7 +10,7 @@ import Skeleton from '@mui/material/Skeleton';
 import TokenTable from '@merchant/app/modules/settings/pages/general/core/components/TokenTable';
 import { ITokenListItem } from '@merchant/app/modules/settings/pages/general/core/model';
 import CircularProgress from '@mui/material/CircularProgress';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { toast } from 'react-toastify';
 import Link from '@mui/material/Link';
 
@@ -43,7 +43,7 @@ const LastSection: FC<ILastSection> = ({
 
   return (
     <Box my={3} mb={6}>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         isLine={true}
         title={t('settings.general.shopSetting')}
         description={t('settings.general.footerDescription')}
@@ -98,7 +98,7 @@ const LastSection: FC<ILastSection> = ({
                 mt={1}
                 variant="smallMedium"
                 color={(theme) =>
-                  (theme.palette.primary as ZionColor)['contrastText']
+                  (theme.palette.primary as ArzSepaarColor)['contrastText']
                 }
               >
                 {t('settings.general.apiKeyDescription')}
@@ -129,7 +129,7 @@ const LastSection: FC<ILastSection> = ({
           <Divider />
           <TokenTable tokenList={tokenList} count={1} isLoading={isLoading} />
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

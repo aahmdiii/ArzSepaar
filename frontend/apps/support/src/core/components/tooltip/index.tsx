@@ -2,7 +2,7 @@ import {FC} from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Tooltip from '@mui/material/Tooltip';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 
 type TooltipProps = {
   tooltipText: string;
@@ -15,7 +15,7 @@ const TooltipDate: FC<TooltipProps> = ({tooltipText, mainText}) => {
       title={
         <Typography
           variant="xxSmallMedium"
-          color={(theme) => (theme.palette.tertiary as ZionColor)['main']}
+          color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['main']}
           sx={{display: 'flex', justifyContent: 'center'}}
         >
           {tooltipText}

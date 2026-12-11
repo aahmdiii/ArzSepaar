@@ -16,16 +16,16 @@ jobs:
         run: |
           echo "CI_IMAGE_TAG=${GITHUB_REF##*/}" >> $GITHUB_ENV
           echo "CI_IMAGE_TAG_LATEST=latest" >> $GITHUB_ENV
-          echo "API_URL=https://api.zionpayment.com/" >> $GITHUB_ENV
-          echo "AUTH_URL=https://auth.zionpayment.com/" >> $GITHUB_ENV
-          echo "MERCHANT_URL=https://merchant.zionpayment.com/" >> $GITHUB_ENV
-          echo "LANDING_URL=https://zionpayment.com/" >> $GITHUB_ENV
-          echo "CHECKOUT_URL=https://checkout.zionpayment.com/" >> $GITHUB_ENV
-          echo "SWAGGER_URL=https://reference.zionpayment.com/" >> $GITHUB_ENV
-          echo "EMBEDS_URL=https://embeds.zionpayment.com/" >> $GITHUB_ENV
-          echo "SUPPORT_URL=https://support-api.zionpayment.com/" >> $GITHUB_ENV
-          echo "PUBLIC_URL=https://public-api.zionpayment.com/" >> $GITHUB_ENV
-          echo "CHECKOUT_ANALYTICS_URL=https://pay.zion.ae/cv/v1/events" >> $GITHUB_ENV
+          echo "API_URL=https://api.arzsepaar.com/" >> $GITHUB_ENV
+          echo "AUTH_URL=https://auth.arzsepaar.com/" >> $GITHUB_ENV
+          echo "MERCHANT_URL=https://merchant.arzsepaar.com/" >> $GITHUB_ENV
+          echo "LANDING_URL=https://arzsepaar.com/" >> $GITHUB_ENV
+          echo "CHECKOUT_URL=https://checkout.arzsepaar.com/" >> $GITHUB_ENV
+          echo "SWAGGER_URL=https://reference.arzsepaar.com/" >> $GITHUB_ENV
+          echo "EMBEDS_URL=https://embeds.arzsepaar.com/" >> $GITHUB_ENV
+          echo "SUPPORT_URL=https://support-api.arzsepaar.com/" >> $GITHUB_ENV
+          echo "PUBLIC_URL=https://public-api.arzsepaar.com/" >> $GITHUB_ENV
+          echo "CHECKOUT_ANALYTICS_URL=https://pay.arzsepaar.ae/cv/v1/events" >> $GITHUB_ENV
           echo "TEMPORAL_DEPLOYMENT_VERSION=${GITHUB_REF##*/}" >> $GITHUB_ENV
       - name: Checkout the repo
         uses: actions/checkout@v3

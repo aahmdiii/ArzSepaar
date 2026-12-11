@@ -14,13 +14,13 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/jinzhu/copier"
-	"github.com/xeptan/zion/apps/backend/ton/internal/blockchain"
-	"github.com/xeptan/zion/apps/backend/ton/internal/config"
-	oapi "github.com/xeptan/zion/apps/backend/ton/internal/gen/tonoapi"
-	repository2 "github.com/xeptan/zion/apps/backend/ton/internal/repository"
-	"github.com/xeptan/zion/apps/backend/ton/internal/temporal"
-	"github.com/xeptan/zion/libs/encrtption"
-	"github.com/xeptan/zion/libs/openapi"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/blockchain"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/config"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
+	repository2 "github.com/xeptan/arzsepaar/apps/backend/ton/internal/repository"
+	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/temporal"
+	"github.com/xeptan/arzsepaar/libs/encrtption"
+	"github.com/xeptan/arzsepaar/libs/openapi"
 )
 
 type Server struct {

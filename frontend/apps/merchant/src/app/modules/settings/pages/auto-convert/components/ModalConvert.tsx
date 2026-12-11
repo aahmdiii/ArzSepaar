@@ -1,18 +1,18 @@
 import { FC } from 'react';
-import { Search, ZionModal, ZionSelect } from '@new-zion/theme-ui';
+import { Search, ArzSepaarModal, ArzSepaarSelect } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TableCurrency from './TableCurrency';
 import { useTranslation } from 'react-i18next';
 import { IOptionSelect, ITableCurrency } from '@merchant/app/modules/settings/core/model';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { styled } from '@mui/material/styles';
 import { getFormattedConvertibleCurrencies } from 'libs/utils';
 
 export interface IModalConvert extends ITableCurrency {
   setIsOpen: (event: boolean) => void;
   isOpen: boolean;
-  zionSelectOptions: IOptionSelect[];
+  arzsepaarSelectOptions: IOptionSelect[];
   callbackSelectBox: (event: string) => void;
   autoConvertValue: string;
   setSearchCoin: (event: string) => void;
@@ -33,7 +33,7 @@ const ModalConvert: FC<IModalConvert> = ({
   isOpen,
   listCurrency,
   changeAutoConvertStatus,
-  zionSelectOptions,
+  arzsepaarSelectOptions,
   callbackSelectBox,
   autoConvertValue,
   setSearchCoin,
@@ -43,18 +43,18 @@ const ModalConvert: FC<IModalConvert> = ({
   const formattedConvertibleCurrencies = getFormattedConvertibleCurrencies(listCurrency);
 
   return (
-    <ZionModal setIsOpen={setIsOpen} isOpen={isOpen} maxWidth="1000px">
+    <ArzSepaarModal setIsOpen={setIsOpen} isOpen={isOpen} maxWidth="1000px">
       <Box display="flex" flexDirection="column" lineHeight={2}>
         <Typography
           variant="xLarge"
-          color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+          color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
         >
           {t('settings.autoConvert.modal.title')}
         </Typography>
         <Typography
           variant="smallMedium"
           color={(theme) =>
-            (theme.palette.primary as ZionColor)['contrastText']
+            (theme.palette.primary as ArzSepaarColor)['contrastText']
           }
           sx={{ opacity: '0.6' }}
         >
@@ -64,8 +64,8 @@ const ModalConvert: FC<IModalConvert> = ({
           {t('settings.autoConvert.modal.labelSelectBox')}
         </Typography>
         <Box width={{ lg: '20%', xs: '100%' }} my={1}>
-          <ZionSelect
-            options={zionSelectOptions}
+          <ArzSepaarSelect
+            options={arzsepaarSelectOptions}
             value={autoConvertValue}
             callback={(e) => callbackSelectBox(e as string)}
           />
@@ -88,7 +88,7 @@ const ModalConvert: FC<IModalConvert> = ({
           }
         />
       </CoinsContainerStyle>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

@@ -1,5 +1,5 @@
 import Button from '@mui/material/Button';
-import ErrorIcon from '@new-zion/assets/svg/error_img.svg?url';
+import ErrorIcon from '@new-arzsepaar/assets/svg/error_img.svg?url';
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ErrorContainer } from '@embeds/app/modules/errors/core/styled';

@@ -8,7 +8,7 @@ import { LoadingContext } from '@checkout/core/context/Loading';
 import { useMutation } from '@tanstack/react-query';
 import { donationApi } from '@checkout/app/modules/donation/core/service';
 import { toast } from 'react-toastify';
-import SuccessIcon from '@new-zion/assets/svg/check-icon.svg';
+import SuccessIcon from '@new-arzsepaar/assets/svg/check-icon.svg';
 import { IShopCurrency } from '@checkout/core/models';
 
 type Props = {

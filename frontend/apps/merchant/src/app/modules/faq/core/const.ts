@@ -4,16 +4,16 @@ export const accordionQuestions = [
     answer: 'help.toStartReceivingPayout'
   },
   {
-    question: 'help.whyShouldISwitchToZion',
-    answer: 'help.zionProvidesSecure'
+    question: 'help.whyShouldISwitchToArzSepaar',
+    answer: 'help.arzsepaarProvidesSecure'
   },
   {
-    question: 'help.isZionSecure',
+    question: 'help.isArzSepaarSecure',
     answer: 'help.licenseAndLegality'
   },
   {
     question: 'help.whenCanIWithdraw',
-    answer: 'help.onTheZionPlatform'
+    answer: 'help.onTheArzSepaarPlatform'
   },
   {
     question: 'help.howAutoConversionCanHelp',

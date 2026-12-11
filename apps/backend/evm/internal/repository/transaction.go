@@ -9,10 +9,10 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jinzhu/copier"
-	"github.com/xeptan/zion/apps/backend/evm/internal/config"
-	db2 "github.com/xeptan/zion/apps/backend/evm/internal/gen/db"
-	oapi "github.com/xeptan/zion/apps/backend/evm/internal/gen/evmoapi"
-	"github.com/xeptan/zion/libs/openapi"
+	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/config"
+	db2 "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/db"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
+	"github.com/xeptan/arzsepaar/libs/openapi"
 )
 
 type TransactionRepository struct {

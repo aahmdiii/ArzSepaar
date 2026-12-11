@@ -4,7 +4,7 @@ import WidgetCard from '@support/app/modules/dashboard/core/components/top-secti
 import StyledWidget from '@support/app/modules/dashboard/core/style';
 import Typography from '@mui/material/Typography';
 import searching from '../../assets/searching.png';
-import { MainContainer } from '@new-zion/theme-ui';
+import { MainContainer } from '@new-arzsepaar/theme-ui';
 import MapChart from '@support/app/modules/dashboard/core/components/top-section/MapChart';
 import {useProfileContext} from '@support/core/context/ProfileProvider';
 
@@ -34,7 +34,7 @@ const TopSection: FC<Top> = ({
                   Welcome Back {profile?.first_name ? profile?.first_name : ''}
                 </Typography>
                 <Typography sx={{ marginTop: '10px' }} variant="smallMedium">
-                  Zion Support
+                  ArzSepaar Support
                 </Typography>
               </Box>
               <Box display="flex" alignItems="end">
@@ -62,7 +62,7 @@ const TopSection: FC<Top> = ({
           marginTop="20px"
         >
           <WidgetCard
-            title="Zion commission"
+            title="ArzSepaar commission"
             value={commission?.toFixed(6)}
             isLoading={dailyNetworkLoading}
             percent="+0"

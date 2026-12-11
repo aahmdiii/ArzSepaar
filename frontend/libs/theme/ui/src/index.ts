@@ -1,15 +1,15 @@
 import {MuiTheme} from './lib/theme-ui';
 import WidgetCard from './lib/widget-card';
-import ZionSelect from './lib/select';
-import ZionMultiSelect from './lib/select/MultiSelect';
-import ZionSwitch from './lib/switch';
+import ArzSepaarSelect from './lib/select';
+import ArzSepaarMultiSelect from './lib/select/MultiSelect';
+import ArzSepaarSwitch from './lib/switch';
 import Search from './lib/search';
 import ResultSearch from './lib/result-search';
 import MainContainer from './lib/main-container';
-import ZionBaseCard from './lib/zion-base-card';
-import ZionCheckbox from './lib/checkbox';
-import ZionModal from './lib/modal';
-import ZionTab from './lib/zion-tab';
+import ArzSepaarBaseCard from './lib/arzsepaar-base-card';
+import ArzSepaarCheckbox from './lib/checkbox';
+import ArzSepaarModal from './lib/modal';
+import ArzSepaarTab from './lib/arzsepaar-tab';
 import Footer from './lib/footer';
 import Sidebar from './lib/sidebar';
 import SuccessAlert from './lib/alert';
@@ -40,17 +40,17 @@ import Loading from './lib/loading';
 export {
   MuiTheme,
   WidgetCard,
-  ZionSelect,
-  ZionMultiSelect,
-  ZionCheckbox,
-  ZionSwitch,
+  ArzSepaarSelect,
+  ArzSepaarMultiSelect,
+  ArzSepaarCheckbox,
+  ArzSepaarSwitch,
   Search,
   ResultSearch,
   MainContainer,
-  ZionBaseCard,
+  ArzSepaarBaseCard,
   Sidebar,
-  ZionModal,
-  ZionTab,
+  ArzSepaarModal,
+  ArzSepaarTab,
   Footer,
   SuccessAlert,
   FilterContainer,

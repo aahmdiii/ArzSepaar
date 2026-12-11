@@ -5,9 +5,9 @@ import {
   IDataCurrencyShares,
   IListShop,
 } from '@support/app/modules/dashboard/core/model';
-import { MainContainer } from '@new-zion/theme-ui';
+import { MainContainer } from '@new-arzsepaar/theme-ui';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Divider from '@mui/material/Divider';
 import Skeleton from '@mui/material/Skeleton';
 import TableSection from '@support/app/modules/dashboard/core/components/button-section/TableSection';
@@ -79,7 +79,7 @@ const ButtonSection: FC<ButtonSection> = ({
           <Box padding="10px">
             <Typography
               variant="largeBold"
-              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             >
               Currency shares
             </Typography>
@@ -88,7 +88,7 @@ const ButtonSection: FC<ButtonSection> = ({
               display="flex"
               mb={1}
               justifyContent="space-between"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['500']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['500']}
             >
               <Typography variant="smallMediumBold">Currency</Typography>
               <Box width="45%" display="flex" justifyContent="space-between">
@@ -139,7 +139,7 @@ const ButtonSection: FC<ButtonSection> = ({
                           </Typography>
                           <Typography
                             color={(theme) =>
-                              (theme.palette.success as ZionColor)['main']
+                              (theme.palette.success as ArzSepaarColor)['main']
                             }
                             variant="xxSmallMedium"
                           >
@@ -161,7 +161,7 @@ const ButtonSection: FC<ButtonSection> = ({
           <Box padding="10px">
             <Typography
               variant="largeBold"
-              color={(theme) => (theme.palette.primary as ZionColor)['dark']}
+              color={(theme) => (theme.palette.primary as ArzSepaarColor)['dark']}
             >
               Shops
             </Typography>

@@ -17,7 +17,7 @@ from urllib.parse import quote, urlsplit
 
 EXPECTED_VERSION = "1.30.6"
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURE_MARKER = "zion-ci-application"
+FIXTURE_MARKER = "arzsepaar-ci-application"
 TEMPLATE_ENV = {
     "FRAME_OPTIONS": "SAMEORIGIN",
     **{name: "https://ci.invalid" for name in (
@@ -75,7 +75,7 @@ def request(port, path, method="GET", with_headers=False):
     """Return (status, content_type, body); with_headers adds {lower-cased name: [values]}."""
     connection = http.client.HTTPConnection("127.0.0.1", port, timeout=3)
     try:
-        connection.request(method, path, headers={"Host": "ci.zion.invalid"})
+        connection.request(method, path, headers={"Host": "ci.arzsepaar.invalid"})
         response = connection.getresponse()
         result = (response.status, response.getheader("Content-Type", ""), response.read())
         if with_headers:
@@ -96,9 +96,9 @@ def fixture(directory, kind):
             f'<!doctype html><title>{FIXTURE_MARKER}</title>'
             '<script src="/assets/ci-smoke.js"></script>\n'
         )
-        (directory / "assets/ci-smoke.js").write_text("/* zion-ci-javascript */\n")
+        (directory / "assets/ci-smoke.js").write_text("/* arzsepaar-ci-javascript */\n")
     else:
-        (directory / "ci-smoke.css").write_text("/* zion-ci-static */\n")
+        (directory / "ci-smoke.css").write_text("/* arzsepaar-ci-static */\n")
         for name in ("404.html", "50x.html"):
             shutil.copyfile(ROOT / "backend/srvs/static_api" / name, directory / name)
     for path in directory.rglob("*"):
@@ -238,7 +238,7 @@ def main():
     parser.add_argument("--expect-csp-header", default=DEFAULT_CSP_HEADER, help="Header name carrying the full policy")
     parser.add_argument("--expect-connect", help="URL that must be present in connect-src of the full policy")
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="zion-nginx-smoke-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="arzsepaar-nginx-smoke-") as temporary:
         webroot = Path(temporary) if args.runtime_only else None
         if webroot:
             fixture(webroot, args.kind)

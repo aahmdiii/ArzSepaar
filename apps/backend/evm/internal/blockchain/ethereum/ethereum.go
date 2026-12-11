@@ -17,9 +17,9 @@ import (
 	"github.com/ethereum/go-ethereum/ethclient"
 	"github.com/ethereum/go-ethereum/params"
 	"github.com/ethereum/go-ethereum/rpc"
-	"github.com/xeptan/zion/apps/backend/evm/internal/blockchain"
-	"github.com/xeptan/zion/apps/backend/evm/internal/config"
-	oapi "github.com/xeptan/zion/apps/backend/evm/internal/gen/evmoapi"
+	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/blockchain"
+	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/config"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
 )
 
 type EthBackend struct {

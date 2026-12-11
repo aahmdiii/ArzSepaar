@@ -1,13 +1,13 @@
 import React from 'react';
 import { FC } from 'react';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import { IWidgetCardProp } from './model';
 import SvgIcon from '@mui/material/SvgIcon';
-import Question from '@new-zion/assets/svg/question.svg';
+import Question from '@new-arzsepaar/assets/svg/question.svg';
 import Tooltip from '@mui/material/Tooltip';
 
 const WidgetCard: FC<IWidgetCardProp> = ({ children, title, tooltipText }) => {
@@ -20,7 +20,7 @@ const WidgetCard: FC<IWidgetCardProp> = ({ children, title, tooltipText }) => {
         alignItems="center"
       >
         <Typography
-          color={(theme) => (theme.palette.tertiary as ZionColor)['200']}
+          color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['200']}
           variant="smallMedium"
         >
           {title}
@@ -31,7 +31,7 @@ const WidgetCard: FC<IWidgetCardProp> = ({ children, title, tooltipText }) => {
             title={
               <Typography
                 variant="xxSmallMedium"
-                color={(theme) => (theme.palette.tertiary as ZionColor)['main']}
+                color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['main']}
               >
                 {tooltipText}
               </Typography>

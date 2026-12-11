@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -9,7 +9,7 @@ const TwoFactorAuthentication: FC = () => {
   const {t} = useTranslation();
   return (
     <Box mb={2}>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title={t('account.security.twoFactorAuthentication')}
         description={t('account.security.thisOptionWillMake')}
         isLine={false}
@@ -22,7 +22,7 @@ const TwoFactorAuthentication: FC = () => {
             </Link>
           </Button>
         </Box>
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
     </Box>
   );
 };

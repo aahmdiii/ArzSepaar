@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from 'react';
-import { ZionBaseCard } from '@new-zion/theme-ui';
+import { ArzSepaarBaseCard } from '@new-arzsepaar/theme-ui';
 import { useTranslation } from 'react-i18next';
 import ActionModal from './components/ActionModal';
 import CreateModal from './components/CreateModal';
@@ -12,7 +12,7 @@ import { toast } from 'react-toastify';
 import { useShopContext } from '@merchant/core/context/ShopProvider';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import Attention from '@merchant/app/modules/affiliate/pages/referral-link/components/Attention';
 
 const ReferralLink: FC = () => {
@@ -120,7 +120,7 @@ const ReferralLink: FC = () => {
 
   return (
     <>
-      <ZionBaseCard
+      <ArzSepaarBaseCard
         title="affiliate.referralLink.title"
         description="affiliate.referralLink.description"
         moreDescription={t('affiliate.referralLink.moreDescription')}
@@ -137,13 +137,13 @@ const ReferralLink: FC = () => {
           <Box textAlign="left" padding="0 0 20px 20px">
             <Typography
               variant="xMedium"
-              color={(theme) => (theme.palette.tertiary as ZionColor)['100']}
+              color={(theme) => (theme.palette.tertiary as ArzSepaarColor)['100']}
             >
               {t('global.NoDataYet')}
             </Typography>
           </Box>
         )}
-      </ZionBaseCard>
+      </ArzSepaarBaseCard>
 
       {countPage > 0 && (
         <Pagination

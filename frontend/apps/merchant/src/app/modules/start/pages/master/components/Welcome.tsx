@@ -1,10 +1,10 @@
 import Box from '@mui/material/Box';
-import digitalBank from '@new-zion/assets/png/digital_anking.png';
+import digitalBank from '@new-arzsepaar/assets/png/digital_anking.png';
 import {
   WelcomeContainer,
   WelcomeListItem,
   WelcomeTitle,
-  WelcomeTitleZion,
+  WelcomeTitleArzSepaar,
 } from '@merchant/app/modules/start/core/style/master';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -15,7 +15,7 @@ import {
 } from '@merchant/app/modules/start/core/constant/welcome';
 import SvgIcon from '@mui/material/SvgIcon';
 import {useTranslation} from 'react-i18next';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 
 const Welcome = () => {
   const {t} = useTranslation();
@@ -26,7 +26,7 @@ const Welcome = () => {
         <Stack gap={'10px'} padding={'20px 20px 0'}>
           <Box display={'flex'} flexWrap={'wrap'} alignItems={'center'} gap={'10px'}>
             <WelcomeTitle>{t('start.welcome')}</WelcomeTitle>
-            <WelcomeTitleZion color={(theme) => (theme.palette.success as ZionColor)['main']}>{t('start.zion')}</WelcomeTitleZion>
+            <WelcomeTitleArzSepaar color={(theme) => (theme.palette.success as ArzSepaarColor)['main']}>{t('start.arzsepaar')}</WelcomeTitleArzSepaar>
           </Box>
           <Stack>
             <Typography

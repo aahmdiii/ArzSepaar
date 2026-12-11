@@ -1,7 +1,7 @@
 import {incomeListHeaderTable} from '@merchant/app/modules/affiliate/pages/dashboard/core/constant';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {Separator, TableList, TableRowsLoader} from '@new-zion/theme-ui';
+import {Separator, TableList, TableRowsLoader} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import moment from 'moment/moment';
 import Typography from '@mui/material/Typography';

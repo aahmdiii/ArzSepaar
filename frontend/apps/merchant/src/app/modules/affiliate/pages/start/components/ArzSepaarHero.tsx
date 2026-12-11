@@ -1,21 +1,21 @@
   import Box from '@mui/material/Box';
-import {ZionColor} from '@mui/material/styles/createPalette';
+import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 import Typography from '@mui/material/Typography';
 import {useTranslation} from 'react-i18next';
-import {colors} from '@new-zion/theme-ui';
+import {colors} from '@new-arzsepaar/theme-ui';
 import Divider from '@mui/material/Divider';
 import earth from '/assets/earth.svg';
 import funds from '/assets/money.svg';
 import Button from '@mui/material/Button';
 import {shapeImage} from '../../../core/constant';
-import anonymous from '@new-zion/assets/png/anonymous.png';
+import anonymous from '@new-arzsepaar/assets/png/anonymous.png';
 
-const ZionHero = () => {
+const ArzSepaarHero = () => {
   const {t} = useTranslation();
   return (
     <Box
       width="100%"
-      sx={{backgroundColor: (theme) => (theme.palette.tertiary as ZionColor)['700'], borderRadius: '8px'}}
+      sx={{backgroundColor: (theme) => (theme.palette.tertiary as ArzSepaarColor)['700'], borderRadius: '8px'}}
       display="flex"
     >
       <Box width={{xs: '100%', lg: '45%'}}>
@@ -24,21 +24,21 @@ const ZionHero = () => {
             <Typography
               fontSize="40px"
               fontWeight="700"
-              color={(theme) => (theme.palette.success as ZionColor)['main']}
+              color={(theme) => (theme.palette.success as ArzSepaarColor)['main']}
             >
-              {t('start.zion')}
+              {t('start.arzsepaar')}
             </Typography>
             <Typography
               fontSize="40px"
               fontWeight="700"
-              color={(theme) => (theme.palette.secondary as ZionColor)['main']}
+              color={(theme) => (theme.palette.secondary as ArzSepaarColor)['main']}
               ml={1}
             >
               {t('affiliate.start.hero')}
             </Typography>
           </Box>
           <Box>
-            <Typography variant="smallMedium" color={(theme) => (theme.palette.secondary as ZionColor)['main']}>
+            <Typography variant="smallMedium" color={(theme) => (theme.palette.secondary as ArzSepaarColor)['main']}>
               {t('affiliate.start.affiliateProgramThatWillGive')}
             </Typography>
           </Box>
@@ -47,28 +47,28 @@ const ZionHero = () => {
           <Box display="flex" padding="10px 20px">
             <img src={funds} alt="funds" width="20px" height="20px"/>
             <Box display="flex" flexDirection="column" ml={2}>
-              <Typography variant="largeBold" color={(theme) => (theme.palette.secondary as ZionColor)['main']}>
+              <Typography variant="largeBold" color={(theme) => (theme.palette.secondary as ArzSepaarColor)['main']}>
                 {t('affiliate.start.earnUpTo')}
               </Typography>
               <Typography
                 variant="xxSmallMedium"
-                color={(theme) => (theme.palette.secondary as ZionColor)['main']}
+                color={(theme) => (theme.palette.secondary as ArzSepaarColor)['main']}
                 sx={{opacity: '0.6'}}
               >
                 {t('affiliate.start.bonusesForTurnoverVolume')}
               </Typography>
             </Box>
           </Box>
-          <Divider sx={{background: (theme) => (theme.palette.tertiary as ZionColor)['900']}}/>
+          <Divider sx={{background: (theme) => (theme.palette.tertiary as ArzSepaarColor)['900']}}/>
           <Box display="flex" padding="10px 20px">
             <img src={earth} alt="earth" width="20px" height="20px"/>
             <Box display="flex" flexDirection="column" ml={2}>
-              <Typography variant="largeBold" color={(theme) => (theme.palette.secondary as ZionColor)['main']}>
+              <Typography variant="largeBold" color={(theme) => (theme.palette.secondary as ArzSepaarColor)['main']}>
                 {t('affiliate.start.countries')}
               </Typography>
               <Typography
                 variant="xxSmallMedium"
-                color={(theme) => (theme.palette.secondary as ZionColor)['main']}
+                color={(theme) => (theme.palette.secondary as ArzSepaarColor)['main']}
                 sx={{opacity: '0.6'}}
               >
                 {t('affiliate.start.closedCommunity')}
@@ -137,4 +137,4 @@ const ZionHero = () => {
   );
 };
 
-export default ZionHero;
+export default ArzSepaarHero;

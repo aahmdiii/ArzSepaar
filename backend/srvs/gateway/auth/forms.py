@@ -181,7 +181,7 @@ class UserResetPasswordForm(ResetPasswordForm):
     turnstile = TurnstileField()
 
 
-class ZionTOTPAuthenticateForm(TOTPAuthenticateForm):
+class ArzSepaarTOTPAuthenticateForm(TOTPAuthenticateForm):
     """
     Login token form that tells a throttled user to wait.
 

@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import {
   IPaymentModal,
   IPaymentTable,
@@ -11,9 +11,9 @@ import {
   titlesOrderTransactionModal,
 } from '@merchant/app/modules/transactions/core/constant';
 import Typography from '@mui/material/Typography';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import { useTranslation } from 'react-i18next';
-import { Separator } from '@new-zion/theme-ui';
+import { Separator } from '@new-arzsepaar/theme-ui';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Link from '@mui/material/Link';
@@ -52,7 +52,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve
   };
 
   return (
-    <ZionModal
+    <ArzSepaarModal
       setIsOpen={setIsOpen}
       isOpen={isOpen}
       minWidth="600px"
@@ -74,7 +74,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve
                   typography="xxSmallSemiBold"
                   width={'30%'}
                   color={(theme) =>
-                    (theme.palette.tertiary as ZionColor)['100']
+                    (theme.palette.tertiary as ArzSepaarColor)['100']
                   }
                 >
                   {t(titlesOrderTransactionModal[item])}: &nbsp;
@@ -108,7 +108,7 @@ const PaymentModal: FC<IPaymentModal> = ({ setIsOpen, isOpen, listTable, resolve
           </Box>
         </Box>
       </Box>
-    </ZionModal>
+    </ArzSepaarModal>
   );
 };
 

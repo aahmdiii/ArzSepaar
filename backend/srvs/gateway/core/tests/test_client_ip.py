@@ -63,7 +63,7 @@ SIDECAR = "127.0.0.6"
 BOX = "116.202.86.99"
 CGNAT_LB = "100.64.0.1"
 MAX_LOG_LINE = 2000
-SECRET_HEADER = "X-Zion-Origin-Auth"  # noqa: S105 (test value)
+SECRET_HEADER = "X-ArzSepaar-Origin-Auth"  # noqa: S105 (test value)
 SECRET = "s3cr3t-from-transform-rule"  # noqa: S105 (test value)
 
 ENFORCE = override_settings(CLIENT_IP_MODE="enforce")
@@ -87,7 +87,7 @@ def make_request(
     if cf_connecting_ip is not None:
         extra["HTTP_CF_CONNECTING_IP"] = cf_connecting_ip
     if origin_secret is not None:
-        extra["HTTP_X_ZION_ORIGIN_AUTH"] = origin_secret
+        extra["HTTP_X_ARZSEPAAR_ORIGIN_AUTH"] = origin_secret
     return RequestFactory().post("/", **extra)
 
 
@@ -558,8 +558,8 @@ class SettingsHelpersTest(SimpleTestCase):
             gateway_settings._cidr_list("X_CIDRS")
 
     def test_header_name_must_survive_runserver(self: Self) -> None:
-        gateway_settings._check_header_name("H", "X-Zion-Origin-Auth")
+        gateway_settings._check_header_name("H", "X-ArzSepaar-Origin-Auth")
         gateway_settings._check_header_name("H", "")
-        for bad in ("X_Zion_Auth", "X Zion", "X-Zion:"):
+        for bad in ("X_ArzSepaar_Auth", "X ArzSepaar", "X-ArzSepaar:"):
             with self.assertRaises(ImproperlyConfigured):
                 gateway_settings._check_header_name("H", bad)

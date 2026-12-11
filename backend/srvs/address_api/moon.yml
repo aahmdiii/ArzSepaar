@@ -10,14 +10,14 @@ tasks:
       docker 
       build 
       --no-cache 
-      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} 
-      -t registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG} 
+      -t registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG_LATEST} 
+      -t registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG} 
       .
     inputs:
       - 'Dockerfile'
       - 'app.js'
   publish:
-    command: 'docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/zion-registry/$project:${CI_IMAGE_TAG}'
+    command: 'docker push registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG}'
     inputs:
       - 'Dockerfile'
       - 'app.js'

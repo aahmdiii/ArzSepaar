@@ -2,8 +2,8 @@ import React, { FC } from 'react';
 import {
   DateSelect,
   FilterContainer,
-  ZionSelect,
-} from '@new-zion/theme-ui';
+  ArzSepaarSelect,
+} from '@new-arzsepaar/theme-ui';
 import Grid from '@mui/material/Grid';
 import { IFilterConversion } from '../../../../core/model';
 import { statusConversion, typeConversion } from '../../../../core/constant';
@@ -34,14 +34,14 @@ const FilterSection: FC<IFilterConversion> = ({
     >
       <Grid container gap={1}>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={statusConversion}
             value={inputValues.status}
             callback={(e) => HandleInputChange({ field: 'status', value: e, setInputValues, inputValues })}
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={typeConversion}
             value={inputValues.type}
             callback={(e) => HandleInputChange({ field: 'type', value: e, setInputValues, inputValues })}
@@ -66,7 +66,7 @@ const FilterSection: FC<IFilterConversion> = ({
           />
         </GridSection>
         <GridSection>
-          <ZionSelect
+          <ArzSepaarSelect
             options={mock}
             value={inputValues.preliminary_transaction__shop__mock}
             callback={(e) => HandleInputChange({ field: 'preliminary_transaction__shop__mock', value: e, setInputValues, inputValues })}

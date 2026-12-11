@@ -1,5 +1,5 @@
 import React, { FC, useState } from 'react';
-import { ZionModal } from '@new-zion/theme-ui';
+import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
@@ -44,9 +44,9 @@ const CreateNewShop:FC<ICreateNewShop> = ({ setIsOpenModal, isOpenModal, createS
 
   return (
     <>
-      <ZionModal setIsOpen={setIsOpenModal} isOpen={isOpenModal}>
+      <ArzSepaarModal setIsOpen={setIsOpenModal} isOpen={isOpenModal}>
         {childrenComponent()}
-      </ZionModal>
+      </ArzSepaarModal>
     </>
   )
 }

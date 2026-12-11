@@ -545,7 +545,7 @@ class PaymentSerializer(BaseSerializer):
     commission_charged = SerializerMethodField()
 
     def get_commission_charged(self: Self, obj: Payment) -> str | None:
-        # Actual Zion commission, derived from the identity
+        # Actual ArzSepaar commission, derived from the identity
         #   received - outcome - (fee + extra_fee) * N = commission.
         # Returned only when the decomposition is exact, otherwise None.
         # See extract_internal_transactions in core/models.py: when

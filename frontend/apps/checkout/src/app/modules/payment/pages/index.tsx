@@ -17,7 +17,7 @@ import {
   withParams,
 } from '@checkout/app/modules/payment/core/vm';
 import { PAYMENT_CSS } from '@checkout/app/modules/payment/core/styles';
-import { ZionMark } from '@checkout/app/modules/payment/core/icons';
+import { ArzSepaarMark } from '@checkout/app/modules/payment/core/icons';
 import LangSwitcher from '@checkout/app/modules/payment/core/components/LangSwitcher';
 import SupportModal from '@checkout/app/modules/payment/core/components/SupportModal';
 import PaymentAction, {
@@ -99,9 +99,9 @@ const Payment = () => {
   }, []);
 
   const landing =
-    (import.meta.env.VITE_LANDING as string | undefined) || 'https://zionpayment.com/';
+    (import.meta.env.VITE_LANDING as string | undefined) || 'https://arzsepaar.com/';
   const tgBotBase = `https://t.me/${
-    (import.meta.env.VITE_SUPPORT_TELEGRAM as string | undefined) || 'ZionTechSupportBot'
+    (import.meta.env.VITE_SUPPORT_TELEGRAM as string | undefined) || 'ArzSepaarTechSupportBot'
   }`;
 
   const t = dictFor(lang);
@@ -196,8 +196,8 @@ const Payment = () => {
           <div className="zp-top-right">
             <LangSwitcher current={lang} onChange={changeLang} />
             <a className="zp-mark" href={landing} target="_blank" rel="noopener noreferrer">
-              <ZionMark />
-              <span>Zion&nbsp;Payment</span>
+              <ArzSepaarMark />
+              <span>ArzSepaar&nbsp;Payment</span>
             </a>
           </div>
         </header>
@@ -255,8 +255,8 @@ const Payment = () => {
 
         <footer className="zp-foot">
           <a className="zp-foot-brand" href={landing} target="_blank" rel="noopener noreferrer">
-            <ZionMark />
-            <span>Powered by</span>&nbsp;<b>Zionpayment</b>&nbsp;<span>© 2026</span>
+            <ArzSepaarMark />
+            <span>Powered by</span>&nbsp;<b>ArzSepaar</b>&nbsp;<span>© 2026</span>
           </a>
           <nav>
             <a href={`${landing}policy/`} target="_blank" rel="noopener noreferrer">

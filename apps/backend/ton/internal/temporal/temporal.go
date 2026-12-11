@@ -6,9 +6,9 @@ import (
 
 	"github.com/jinzhu/copier"
 	"github.com/pborman/uuid"
-	oapi "github.com/xeptan/zion/apps/backend/ton/internal/gen/tonoapi"
-	"github.com/xeptan/zion/apps/temporal/ton/workflows"
-	tonclient "github.com/xeptan/zion/backend/libs/pkg/gen/ton-api"
+	oapi "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
+	"github.com/xeptan/arzsepaar/apps/temporal/ton/workflows"
+	tonclient "github.com/xeptan/arzsepaar/backend/libs/pkg/gen/ton-api"
 	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 )

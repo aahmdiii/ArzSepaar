@@ -1,4 +1,4 @@
-module github.com/xeptan/zion
+module github.com/xeptan/arzsepaar
 
 go 1.25.4
 

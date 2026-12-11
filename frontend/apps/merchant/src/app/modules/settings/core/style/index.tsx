@@ -1,7 +1,7 @@
 import { styled } from '@mui/material/styles';
 import TableRow from '@mui/material/TableRow';
 import Box from '@mui/material/Box';
-import { ZionColor } from '@mui/material/styles/createPalette';
+import { ArzSepaarColor } from '@mui/material/styles/createPalette';
 import {
   ICurrencyBox,
   ICurrencyButton,
@@ -20,7 +20,7 @@ export const CurrencyBox = styled(Box)(({ theme }) => ({
   border: '1px solid',
   alignItems: 'center',
   justifyContent: 'center',
-  borderColor: (theme.palette.secondary as ZionColor)['400'],
+  borderColor: (theme.palette.secondary as ArzSepaarColor)['400'],
   cursor: 'default',
 }));
 
@@ -30,13 +30,13 @@ export const CoinButton = styled(Button)<ICurrencyButton>(
     gap: 2,
     padding: '7px 12px',
     margin: 0,
-    color: (theme.palette.tertiary as ZionColor)['600'],
+    color: (theme.palette.tertiary as ArzSepaarColor)['600'],
     alignItems: 'center',
     border: '1px solid',
-    borderColor: (theme.palette.success as ZionColor)['main'],
+    borderColor: (theme.palette.success as ArzSepaarColor)['main'],
     filter: activeCurrency ? 'unset' : 'grayscale(100%)',
     '&:disabled': {
-      color: `${(theme.palette.tertiary as ZionColor)['600']}!important`,
+      color: `${(theme.palette.tertiary as ArzSepaarColor)['600']}!important`,
     },
   })
 );

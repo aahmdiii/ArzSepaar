@@ -4,7 +4,7 @@ import { PrivateRoutes } from './PrivateRoutes';
 import App from '../App';
 import Dashboard from '@support/app/modules/dashboard/pages';
 import {ProfileProvider} from '@support/core/context/ProfileProvider';
-import {AuthError, ErrorsPage} from '@new-zion/theme-ui';
+import {AuthError, ErrorsPage} from '@new-arzsepaar/theme-ui';
 import Error403 from '@support/core/components/error/Error403';
 
 const AppRoutes: FC = () => {

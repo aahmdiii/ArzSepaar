@@ -1,5 +1,5 @@
 // @ts-ignore
-import ErrorImage from '@new-zion/assets/svg/error_img.svg?url';
+import ErrorImage from '@new-arzsepaar/assets/svg/error_img.svg?url';
 import Box from '@mui/material/Box';
 import { FC } from 'react';
 export interface IError404 {

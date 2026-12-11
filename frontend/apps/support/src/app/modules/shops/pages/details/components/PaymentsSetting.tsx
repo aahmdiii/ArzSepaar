@@ -1,5 +1,5 @@
 import {FC, useState} from 'react';
-import {ZionBaseCard, ZionModal} from '@new-zion/theme-ui';
+import {ArzSepaarBaseCard, ArzSepaarModal} from '@new-arzsepaar/theme-ui';
 import Box from '@mui/material/Box';
 import LabelValue from '../../../../../../core/components/label-value';
 import {IPaymentList} from '../../../core/model';
@@ -49,7 +49,7 @@ const PaymentsSetting: FC<PaymentProps> = ({dataPayment, shopData, id, shopLoadi
     setInputValue({ [field]: value });
   };
   return (
-    <ZionBaseCard title="Payments settings" titleSize="largeBold">
+    <ArzSepaarBaseCard title="Payments settings" titleSize="largeBold">
       <Box padding="20px">
         {Object.keys(title).map((key) => {
             let edit = false;
@@ -69,7 +69,7 @@ const PaymentsSetting: FC<PaymentProps> = ({dataPayment, shopData, id, shopLoadi
         }
         )}
       </Box>
-      <ZionModal setIsOpen={setOpen} isOpen={open} title={`Edit ${title[editingField]}`} minWidth="400px">
+      <ArzSepaarModal setIsOpen={setOpen} isOpen={open} title={`Edit ${title[editingField]}`} minWidth="400px">
         <Box marginTop="10px">
           <TextField
             placeholder={title[editingField]}
@@ -80,8 +80,8 @@ const PaymentsSetting: FC<PaymentProps> = ({dataPayment, shopData, id, shopLoadi
         <Button variant="contained" onClick={() => update()}>
           Send
         </Button>
-      </ZionModal>
-    </ZionBaseCard>
+      </ArzSepaarModal>
+    </ArzSepaarBaseCard>
   )
 }
 

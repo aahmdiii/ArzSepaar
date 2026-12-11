@@ -16,15 +16,15 @@ jobs:
         run: |
           echo "CI_IMAGE_TAG=${GITHUB_REF##*/}" >> $GITHUB_ENV
           echo "CI_IMAGE_TAG_LATEST=dev-latest" >> $GITHUB_ENV
-          echo "API_URL=https://dev-zion-api.devastation.ru/" >> $GITHUB_ENV
-          echo "AUTH_URL=https://dev-zion-auth.devastation.ru/" >> $GITHUB_ENV
-          echo "MERCHANT_URL=https://dev-zion-merchant.devastation.ru/" >> $GITHUB_ENV
-          echo "LANDING_URL=https://dev-zion.devastation.ru/" >> $GITHUB_ENV
-          echo "CHECKOUT_URL=https://dev-zion-checkout.devastation.ru/" >> $GITHUB_ENV
-          echo "SWAGGER_URL=https://dev-zion-reference.devastation.ru/" >> $GITHUB_ENV
-          echo "EMBEDS_URL=https://dev-zion-embeds.devastation.ru/" >> $GITHUB_ENV
-          echo "SUPPORT_URL=https://dev-zion-support-api.devastation.ru/" >> $GITHUB_ENV
-          echo "PUBLIC_URL=https://dev-zion-public-api.devastation.ru/" >> $GITHUB_ENV
+          echo "API_URL=https://dev-arzsepaar-api.devastation.ru/" >> $GITHUB_ENV
+          echo "AUTH_URL=https://dev-arzsepaar-auth.devastation.ru/" >> $GITHUB_ENV
+          echo "MERCHANT_URL=https://dev-arzsepaar-merchant.devastation.ru/" >> $GITHUB_ENV
+          echo "LANDING_URL=https://dev-arzsepaar.devastation.ru/" >> $GITHUB_ENV
+          echo "CHECKOUT_URL=https://dev-arzsepaar-checkout.devastation.ru/" >> $GITHUB_ENV
+          echo "SWAGGER_URL=https://dev-arzsepaar-reference.devastation.ru/" >> $GITHUB_ENV
+          echo "EMBEDS_URL=https://dev-arzsepaar-embeds.devastation.ru/" >> $GITHUB_ENV
+          echo "SUPPORT_URL=https://dev-arzsepaar-support-api.devastation.ru/" >> $GITHUB_ENV
+          echo "PUBLIC_URL=https://dev-arzsepaar-public-api.devastation.ru/" >> $GITHUB_ENV
           echo "TEMPORAL_DEPLOYMENT_VERSION=${GITHUB_REF##*/}" >> $GITHUB_ENV
       - name: Checkout the repo
         uses: actions/checkout@v3
@@ -47,7 +47,7 @@ jobs:
       - name: Publish frontend docker images
         run: moon :publish-frontend
   deploy_dev:
-    runs-on: zion-dev
+    runs-on: arzsepaar-dev
     needs: build_and_push
     steps:
       - name: Run deploy script

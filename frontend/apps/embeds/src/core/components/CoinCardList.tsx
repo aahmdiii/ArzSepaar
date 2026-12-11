@@ -3,7 +3,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import React, { FC, useState } from 'react';
 import { CoinCardItem } from '@embeds/core/style';
-import { currencyInfo } from '@new-zion/theme-ui';
+import { currencyInfo } from '@new-arzsepaar/theme-ui';
 import { IShopCurrency } from '@embeds/core/models';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress/CircularProgress';
