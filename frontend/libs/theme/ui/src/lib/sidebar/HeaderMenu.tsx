@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 import HumberIcon from '@new-arzsepaar/assets/svg/menu-button-black.svg';
+import logo from '@new-arzsepaar/assets/png/logo.png';
 import SvgIcon from '@mui/material/SvgIcon';
 import {FC} from 'react';
 
@@ -14,9 +14,12 @@ export const HeaderMenu: FC<IHeaderMenu> = ({callback}) => {
       left={0} sx={{backgroundColor: '#F8FAFC', display: {md: 'none', xs: 'flex'}}}>
       <Box></Box>
       <Box>
-        <Typography variant='xLargeMedium'>
-          ArzSepaar payment
-        </Typography>
+        <Box
+          component="img"
+          src={logo}
+          alt="ArzSepaar"
+          sx={{ display: 'block', height: 32, width: 'auto' }}
+        />
       </Box>
       <Box marginTop={2} onClick={callback}>
         <SvgIcon sx={{width: 40, height: 40}}>

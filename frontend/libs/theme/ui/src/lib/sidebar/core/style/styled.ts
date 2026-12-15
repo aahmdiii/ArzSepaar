@@ -108,6 +108,8 @@ export const LogoSidebar = styled(Box, {
 })<IBoxSidebarLogo>(({theme, isTopScroll}) => ({
   backgroundColor: (theme.palette.secondary as ArzSepaarColor)['300'],
   zIndex: 99,
-  paddingTop: 0,
-  left: 18
+  display: 'flex',
+  justifyContent: 'flex-start',
+  paddingTop: 16,
+  paddingBottom: 8,
 }));

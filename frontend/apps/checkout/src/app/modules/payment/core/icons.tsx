@@ -2,6 +2,7 @@
 // Self-contained — no external icon fonts/CDN. Sizing is handled by scoped CSS
 // (`.zp-btn svg`, `.zp-sicon svg`, etc.), so these render at the size of their slot.
 import React from 'react';
+import logo from '@new-arzsepaar/assets/png/logo.png';
 
 export const IconCopy = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -90,10 +91,6 @@ export const IconChevron = () => (
   </svg>
 );
 
-// ArzSepaar Payment brand mark (stylized "Z" token). Green comes from currentColor.
 export const ArzSepaarMark = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" opacity="0.14" />
-    <path d="M8 8h8l-8 8h8" stroke="currentColor" strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <img src={logo} alt="ArzSepaar" />
 );

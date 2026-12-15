@@ -30,7 +30,7 @@ export const PAYMENT_CSS = `
 .zp-mark{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mut);flex:0 0 auto;text-decoration:none}
 .zp-mark:hover{color:var(--ink)}
 .zp-mark:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.zp-mark svg{width:18px;height:18px;display:block;color:var(--accent)}
+.zp-mark img{height:32px;width:auto;display:block}
 .zp-top-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .zp-langwrap{position:relative}
 .zp-lang{display:flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:700;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 9px 5px 8px;cursor:pointer;line-height:1}
@@ -176,7 +176,7 @@ export const PAYMENT_CSS = `
 
 .zp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px 0;flex-wrap:wrap}
 .zp-foot-brand{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);text-decoration:none}
-.zp-foot-brand svg{width:15px;height:15px;opacity:.9;color:var(--accent)}
+.zp-foot-brand img{height:24px;width:auto;display:block}
 .zp-foot-brand b{color:var(--ink);font-weight:700}
 .zp-foot-brand:hover b{text-decoration:underline}
 .zp-foot-brand:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}

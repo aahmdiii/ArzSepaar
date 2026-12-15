@@ -54,6 +54,8 @@ hooker = HookerClient(rabbit_url=RABBIT_URL, queue=HOOKER_QUEUE)
 
 @receiver(post_save, sender=Payment)
 def publish_payment_hook(sender: Payment, instance, **kwargs):
+    if kwargs.get("raw"):
+        return
     _ = kwargs
     del kwargs
 
@@ -62,6 +64,9 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
         return
 
     serializer = PaymentHookSerializer(instance=instance)
+
+    if instance.preliminary_transaction_id is None:
+        return
 
     shop: Shop = instance.preliminary_transaction.shop
     if not shop.webhook_url:
@@ -79,6 +84,9 @@ def publish_payment_hook(sender: Payment, instance, **kwargs):
 
 @receiver(pre_save, sender=Payment)
 def send_payment_email(sender: Payment, instance, **kwargs):
+    if kwargs.get("raw") or instance.preliminary_transaction_id is None:
+        return
+
     shop: Shop = instance.preliminary_transaction.shop
 
     if instance.status in (

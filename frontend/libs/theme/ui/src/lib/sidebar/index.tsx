@@ -17,7 +17,7 @@ import {INavItem} from './core/model/model';
 import Link from '@mui/material/Link';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
-import SidebarLogo from '@new-arzsepaar/assets/svg/logo-sidebar.svg';
+import logo from '@new-arzsepaar/assets/png/logo.png';
 import { ArzSepaarModal } from '@new-arzsepaar/theme-ui';
 import {ArzSepaarColor} from '@mui/material/styles/createPalette';
 
@@ -86,10 +86,20 @@ const Sidebar: FC<ISidebar> = ({
       >
         <ScrollbarStyle paddingLeft={3} isTopScroll={isTopScroll}>
           <LogoSidebar isTopScroll={true}>
-            <Box display="flex" justifyContent="space-between" width="100%">
-              <SvgIcon sx={{ width: isMiniSidebar ? '30px' : '80px', height: '80px' }}>
-                <SidebarLogo />
-              </SvgIcon>
+            <Box display="flex" justifyContent="flex-start" alignItems="flex-start" width="100%">
+              <Box
+                component="img"
+                src={logo}
+                alt="ArzSepaar"
+                sx={{
+                  display: 'block',
+                  height: isMiniSidebar ? 28 : 32,
+                  width: isMiniSidebar ? 36 : 'auto',
+                  maxWidth: '100%',
+                  objectFit: isMiniSidebar ? 'cover' : 'contain',
+                  objectPosition: 'left top',
+                }}
+              />
               <SvgIcon
                 sx={{ display: { xs: 'block', md: 'none' }, marginRight: 4 }}
                 onClick={() => setIsOpenSidebar(!isOpenSidebar)}
@@ -214,7 +224,7 @@ const Sidebar: FC<ISidebar> = ({
               <Box>
                 {!isMiniSidebar && (
                   <Typography noWrap={true}>
-                    ArzSepaar {t('sidebar.payment')}
+                    ArzSepaar
                   </Typography>
                 )}
               </Box>

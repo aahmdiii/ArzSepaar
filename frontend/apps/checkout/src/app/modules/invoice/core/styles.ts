@@ -30,7 +30,7 @@ export const INVOICE_CSS = `
 .zi-mark{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mut);flex:0 0 auto;text-decoration:none}
 .zi-mark:hover{color:var(--ink)}
 .zi-mark:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.zi-mark svg{width:18px;height:18px;display:block;color:var(--accent)}
+.zi-mark img{height:32px;width:auto;display:block}
 .zi-top-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .zi-langwrap{position:relative}
 .zi-lang{display:flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:700;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 9px 5px 8px;cursor:pointer;line-height:1}
@@ -141,7 +141,7 @@ export const INVOICE_CSS = `
 
 .zi-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px 0;flex-wrap:wrap}
 .zi-foot-brand{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);text-decoration:none}
-.zi-foot-brand svg{width:15px;height:15px;opacity:.9;color:var(--accent)}
+.zi-foot-brand img{height:24px;width:auto;display:block}
 .zi-foot-brand b{color:var(--ink);font-weight:700}
 .zi-foot-brand:hover b{text-decoration:underline}
 .zi-foot-brand:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}

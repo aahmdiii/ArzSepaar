@@ -361,7 +361,6 @@ const Invoice: FC<Props> = ({ invoice }) => {
             <LangSwitcher current={lang} onChange={changeLang} />
             <a className="zi-mark" href={landing} target="_blank" rel="noopener noreferrer">
               <ArzSepaarMark />
-              <span>ArzSepaar&nbsp;Payment</span>
             </a>
           </div>
         </header>
@@ -375,8 +374,7 @@ const Invoice: FC<Props> = ({ invoice }) => {
 
         <footer className="zi-foot">
           <a className="zi-foot-brand" href={landing} target="_blank" rel="noopener noreferrer">
-            <ArzSepaarMark />
-            <span>Powered by</span>&nbsp;<b>ArzSepaar</b>&nbsp;<span>© 2026</span>
+            <span>Powered by</span>&nbsp;<ArzSepaarMark />&nbsp;<span>© 2026</span>
           </a>
           <nav>
             <a href={`${landing}policy/`} target="_blank" rel="noopener noreferrer">

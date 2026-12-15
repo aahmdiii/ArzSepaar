@@ -6,26 +6,6 @@
       "name": "support",
       "permissions": [
         [
-          "add_block",
-          "core",
-          "block"
-        ],
-        [
-          "change_block",
-          "core",
-          "block"
-        ],
-        [
-          "delete_block",
-          "core",
-          "block"
-        ],
-        [
-          "view_block",
-          "core",
-          "block"
-        ],
-        [
           "add_coin",
           "core",
           "coin"

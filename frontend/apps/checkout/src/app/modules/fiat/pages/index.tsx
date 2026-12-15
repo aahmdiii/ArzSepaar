@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import Container from '@mui/material/Container';
 import { fiatPaymentsType, offersProviderType } from '@checkout/app/modules/fiat/core/model';
 import { Footer, MainContainer } from '@new-arzsepaar/theme-ui';
+import logo from '@new-arzsepaar/assets/png/logo.png';
 import { footerText } from '@checkout/core/constant';
 
 const Fiat = () => {
@@ -56,9 +57,7 @@ const Fiat = () => {
   return (
     <InvoiceContainer>
       <InvoiceHeader>
-        <Typography variant={'xxLargeMedium'} sx={{ fontWeight: 600 }}>
-          ArzSepaar
-        </Typography>
+        <img src={logo} alt="ArzSepaar" style={{ height: 36, width: 'auto' }} />
       </InvoiceHeader>
       {!isLoading && (
         <>
