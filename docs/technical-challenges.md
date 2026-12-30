@@ -276,56 +276,34 @@ Exchange API keys live in `htx-api`, `changelly-api`, and `crystal-api`. The pub
 
 ---
 
-## 10. Challenge: fiat on-ramp is a second payment system
+## *10. Challenge: merchant webhooks must be authentic and isolated*
 
-### The problem
+### *The problem*
 
-Some customers pay with card or bank through Changelly providers such as Banxa, MoonPay, Transak, Wert, and Kado. The merchant still expects a crypto settlement, usually USDT on a chosen network.
+*Merchants need to know when a payment changes status. Their servers can be down, slow, or return errors. A forged webhook could mark an unpaid order as paid on the merchant side.*
 
-### Why it is hard
+### *Why it is hard*
 
-Fiat payments have provider-specific fees, country availability, and asynchronous status. A webhook or poll can arrive twice. Completing the same fiat order twice would credit the shop twice.
+*Webhook delivery is a side effect of payment state. If the gateway posted to merchant URLs inside* `Payment.save()`*, a slow merchant endpoint would block payment processing. If webhooks were unsigned, anyone could fake a completion event.*
 
-### How we solved it
+### *How we solved it*
 
-`FiatPayment` stores the external order and polls or receives status updates. `extract_external_status` runs in a transaction and only advances a payment that is still `PENDING`. On `COMPLETE`, it writes one ledger deposit. Later duplicate updates are ignored because the payment is no longer pending.
+*On payment save, the gateway publishes a hook message unless the shop has no webhook URL or the payment is mock.*
 
-Fiat availability is refreshed on a schedule, because provider coverage changes by country and currency.
+`hooker` *then:*
 
-Inbound provider callbacks are isolated in `callback-api`. Sumsub KYC webhooks are verified with `X-Payload-Digest` before they are queued to the gateway.
+1. *Signs the JSON body with the shop* `hmac_secret`*.*
+2. *Sends* `X-Signature` *using HMAC.*
+3. *Retries a small number of times with a delay.*
+4. *Records the final HTTP status in the* `Hook` *table through the gateway.*
 
-**Meeting line:** fiat is accepted as an external state machine. Internal credit happens once, when that machine first reaches a terminal success state.
+*Merchant servers are expected to recompute the HMAC and compare it. Delivery is isolated from checkout latency. The audit row is what support uses when a merchant says “we never got the callback”.*
 
----
-
-## 11. Challenge: merchant webhooks must be authentic and isolated
-
-### The problem
-
-Merchants need to know when a payment changes status. Their servers can be down, slow, or return errors. A forged webhook could mark an unpaid order as paid on the merchant side.
-
-### Why it is hard
-
-Webhook delivery is a side effect of payment state. If the gateway posted to merchant URLs inside `Payment.save()`, a slow merchant endpoint would block payment processing. If webhooks were unsigned, anyone could fake a completion event.
-
-### How we solved it
-
-On payment save, the gateway publishes a hook message unless the shop has no webhook URL or the payment is mock.
-
-`hooker` then:
-
-1. Signs the JSON body with the shop `hmac_secret`.
-2. Sends `X-Signature` using HMAC.
-3. Retries a small number of times with a delay.
-4. Records the final HTTP status in the `Hook` table through the gateway.
-
-Merchant servers are expected to recompute the HMAC and compare it. Delivery is isolated from checkout latency. The audit row is what support uses when a merchant says “we never got the callback”.
-
-**Meeting line:** payment state changes in our database first. Merchant notification is an asynchronous, signed, retried side effect.
+***Meeting line:** payment state changes in our database first. Merchant notification is an asynchronous, signed, retried side effect.*
 
 ---
 
-## 12. Challenge: one API cannot safely serve checkout, merchants, support, and workers
+## 11. Challenge: one API cannot safely serve checkout, merchants, support, and workers
 
 ### The problem
 
@@ -362,7 +340,7 @@ Frontends are split the same way: merchant, support, checkout, and embeds. Embed
 
 ---
 
-## 13. Challenge: checkout UX has to survive wallets, QR scanners, and impatient retries
+## 12. Challenge: checkout UX has to survive wallets, QR scanners, and impatient retries
 
 ### The problem
 
@@ -385,7 +363,7 @@ Payment creation is not idempotent. A second POST can create a second payment at
 
 ---
 
-## 14. Challenge: keys, secrets, and browser security
+## 13. Challenge: keys, secrets, and browser security
 
 ### The problem
 
@@ -410,7 +388,7 @@ A leaked deposit key lets an attacker sweep a payment. A leaked hot-wallet key i
 
 ---
 
-## 15. Challenge: keeping a large monorepo releasable
+## 14. Challenge: keeping a large monorepo releasable
 
 ### The problem
 
@@ -432,7 +410,7 @@ Without a shared build graph, each service invents its own image, tag, and publi
 
 ---
 
-## 16. End-to-end payment path
+## 15. End-to-end payment path
 
 This is the story to walk through in the meeting.
 
@@ -451,7 +429,7 @@ If the customer underpays, pays twice, or pays late, steps 5–9 still happen, b
 
 ---
 
-## 17. Suggested meeting agenda
+## 16. Suggested meeting agenda
 
 | Time | Topic | Point to land |
 |---|---|---|
@@ -464,7 +442,7 @@ If the customer underpays, pays twice, or pays late, steps 5–9 still happen, b
 
 ---
 
-## 18. Short answers for likely questions
+## 17. Short answers for likely questions
 
 **Why not one shared deposit address per shop?**  
 Because two customers could pay at the same time, and a late transfer could be credited to the wrong invoice.
@@ -478,7 +456,7 @@ Crypto decimals and fee math are not safe in binary floating point. The database
 **Why is USDT not one balance?**  
 USDT on Tron and USDT on Ethereum are different assets on different networks. The ledger keeps them separate.
 
-**Why can a payment be completed on chain and still not be `COMPLETED`?**  
+**Why can a payment be completed on chain and still not be** `COMPLETED`**?**  
 Because the customer may have underpaid, overpaid, paid twice, or paid late. Funds can still be collected. The status tells the merchant what actually happened.
 
 **Why does checkout poll instead of using only webhooks?**  
@@ -486,7 +464,7 @@ The customer is watching the payment page. Merchant webhooks are for the merchan
 
 ---
 
-## 19. Closing statement
+## 18. Closing statement
 
 The core engineering problem in this project is not “accept crypto”. It is to turn irreversible, messy, multi-chain transfers into merchant balances that are attributable, priced, risk-checked, collectable, withdrawable, and explainable.
 

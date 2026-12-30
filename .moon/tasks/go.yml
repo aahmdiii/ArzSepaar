@@ -16,8 +16,8 @@ tasks:
       docker 
       build 
       --no-cache 
-      -t registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG_LATEST} 
-      -t registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG} 
+      -t ghcr.io/ilyagroup/$project:${CI_IMAGE_TAG_LATEST} 
+      -t ghcr.io/ilyagroup/$project:${CI_IMAGE_TAG} 
       .
     inputs:
       - 'Dockerfile'
@@ -25,7 +25,7 @@ tasks:
     deps:
       - '~:build'
   publish:
-    command: 'docker push registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG_LATEST} && docker push registry.digitalocean.com/arzsepaar-registry/$project:${CI_IMAGE_TAG}'
+    command: 'docker push ghcr.io/ilyagroup/$project:${CI_IMAGE_TAG_LATEST} && docker push ghcr.io/ilyagroup/$project:${CI_IMAGE_TAG}'
     inputs:
       - 'Dockerfile'
       - 'bin/app'

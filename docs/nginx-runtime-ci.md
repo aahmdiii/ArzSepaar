@@ -93,8 +93,8 @@ image-updater settings are not changed by these checks.
 Example checks for complete images already built by the release workflow:
 
 ```sh
-python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/checkout-frontend:YOUR_TAG --kind frontend
-python3 scripts/ci/nginx_smoke.py registry.digitalocean.com/arzsepaar-registry/static-api:YOUR_TAG --kind static
+python3 scripts/ci/nginx_smoke.py ghcr.io/ilyagroup/checkout-frontend:YOUR_TAG --kind frontend
+python3 scripts/ci/nginx_smoke.py ghcr.io/ilyagroup/static-api:YOUR_TAG --kind static
 ```
 
 Deploy only a reviewed release built after merging the fix. Keep the external

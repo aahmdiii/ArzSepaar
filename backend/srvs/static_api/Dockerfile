@@ -1,5 +1,5 @@
 ARG CI_IMAGE_TAG_LATEST=latest
-FROM registry.digitalocean.com/arzsepaar-registry/gateway:$CI_IMAGE_TAG_LATEST as BUILD
+FROM ghcr.io/ilyagroup/gateway:$CI_IMAGE_TAG_LATEST as BUILD
 
 ENV DEBUG=false
 ENV DISABLE_CSRF=true
