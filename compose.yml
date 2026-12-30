@@ -18,7 +18,7 @@ x-gateway: &gateway
 services:
   redis:
     <<: *common
-    image: redis:7.0-alpine3.16
+    image: redis:7-alpine
     ports:
       - "127.0.0.1:6379:6379"
     volumes:
@@ -36,7 +36,7 @@ services:
     profiles: [ "full", "basic" ]
   postgres:
     <<: *common
-    image: postgres:15.3-alpine3.18
+    image: postgres:16-alpine
     environment:
       POSTGRES_USER: ${DATABASES_USER?}
       POSTGRES_PASSWORD: ${DATABASES_PASSWORD?}
