@@ -8,6 +8,9 @@ on:
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     strategy:
       matrix:
         python-version: [ '3.11' ]
@@ -29,12 +32,8 @@ jobs:
           echo "TEMPORAL_DEPLOYMENT_VERSION=${GITHUB_REF##*/}" >> $GITHUB_ENV
       - name: Checkout the repo
         uses: actions/checkout@v3
-      - name: Install doctl
-        uses: digitalocean/action-doctl@v2
-        with:
-          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
-      - name: Log in to DO Container Registry
-        run: doctl registry login --expiry-seconds 6000
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Install proto dependencies and cache them
         uses: moonrepo/setup-toolchain@v0
         with:
