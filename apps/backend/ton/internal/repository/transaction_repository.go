@@ -10,10 +10,10 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jinzhu/copier"
-	"github.com/xeptan/arzsepaar/apps/backend/ton/internal/config"
-	db2 "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/db"
-	oapi "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
-	"github.com/xeptan/arzsepaar/libs/openapi"
+	"github.com/ilyagroup/arzsepaar/apps/backend/ton/internal/config"
+	db2 "github.com/ilyagroup/arzsepaar/apps/backend/ton/internal/gen/db"
+	oapi "github.com/ilyagroup/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
+	"github.com/ilyagroup/arzsepaar/libs/openapi"
 )
 
 type TransactionRepository struct {

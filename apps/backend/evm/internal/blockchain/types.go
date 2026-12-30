@@ -4,7 +4,7 @@ import (
 	"context"
 	"math/big"
 
-	oapi "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
+	oapi "github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
 )
 
 type Backend interface {

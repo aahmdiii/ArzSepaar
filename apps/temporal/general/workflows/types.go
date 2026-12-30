@@ -1,7 +1,7 @@
 package workflows
 
 import (
-	gatewayclient "github.com/xeptan/arzsepaar/libs/sdk/client/gateway"
+	gatewayclient "github.com/ilyagroup/arzsepaar/libs/sdk/client/gateway"
 )
 
 type Workflow struct {

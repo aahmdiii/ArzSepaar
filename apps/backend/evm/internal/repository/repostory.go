@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/config"
-	db2 "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/db"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/config"
+	db2 "github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/gen/db"
 )
 
 type Repository struct {

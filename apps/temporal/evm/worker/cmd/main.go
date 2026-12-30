@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/xeptan/arzsepaar/apps/temporal/evm/worker/config"
-	"github.com/xeptan/arzsepaar/apps/temporal/evm/workflows"
+	"github.com/ilyagroup/arzsepaar/apps/temporal/evm/worker/config"
+	"github.com/ilyagroup/arzsepaar/apps/temporal/evm/workflows"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
 )

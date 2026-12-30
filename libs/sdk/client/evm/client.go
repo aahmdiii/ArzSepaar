@@ -5,8 +5,8 @@ import (
 	"errors"
 
 	"github.com/google/uuid"
-	"github.com/xeptan/arzsepaar/backend/libs/pkg/gen/evm-api"
-	"github.com/xeptan/arzsepaar/libs/openapi"
+	"github.com/ilyagroup/arzsepaar/backend/libs/pkg/gen/evm-api"
+	"github.com/ilyagroup/arzsepaar/libs/openapi"
 	"go.temporal.io/sdk/activity"
 )
 

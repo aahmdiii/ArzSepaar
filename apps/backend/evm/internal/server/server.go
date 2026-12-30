@@ -16,13 +16,13 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/gofiber/storage/redis/v3"
 	"github.com/jinzhu/copier"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/blockchain"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/config"
-	oapi "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
-	repository2 "github.com/xeptan/arzsepaar/apps/backend/evm/internal/repository"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/temporal"
-	"github.com/xeptan/arzsepaar/libs/encrtption"
-	"github.com/xeptan/arzsepaar/libs/openapi"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/blockchain"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/config"
+	oapi "github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
+	repository2 "github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/repository"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/temporal"
+	"github.com/ilyagroup/arzsepaar/libs/encrtption"
+	"github.com/ilyagroup/arzsepaar/libs/openapi"
 )
 
 type Server struct {

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/xeptan/arzsepaar/apps/temporal/general/scheduler/config"
-	"github.com/xeptan/arzsepaar/apps/temporal/general/workflows"
+	"github.com/ilyagroup/arzsepaar/apps/temporal/general/scheduler/config"
+	"github.com/ilyagroup/arzsepaar/apps/temporal/general/workflows"
 	"go.temporal.io/api/enums/v1"
 	temporalsdk "go.temporal.io/sdk/client"
 )

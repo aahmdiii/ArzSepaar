@@ -1,4 +1,4 @@
-module github.com/xeptan/arzsepaar
+module github.com/ilyagroup/arzsepaar
 
 go 1.25.4
 

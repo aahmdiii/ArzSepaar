@@ -3,8 +3,8 @@ package main
 import (
 	"log"
 
-	"github.com/xeptan/arzsepaar/apps/temporal/ton/worker/config"
-	"github.com/xeptan/arzsepaar/apps/temporal/ton/workflows"
+	"github.com/ilyagroup/arzsepaar/apps/temporal/ton/worker/config"
+	"github.com/ilyagroup/arzsepaar/apps/temporal/ton/workflows"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
 )

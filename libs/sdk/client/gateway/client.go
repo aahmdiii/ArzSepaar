@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/redis/go-redis/v9"
-	"github.com/xeptan/arzsepaar/backend/libs/httpclient"
+	"github.com/ilyagroup/arzsepaar/backend/libs/httpclient"
 	"go.temporal.io/sdk/activity"
 )
 

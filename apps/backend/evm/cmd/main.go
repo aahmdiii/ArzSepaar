@@ -4,14 +4,14 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/blockchain"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/blockchain/ethereum"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/blockchain/tron"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/config"
-	repository2 "github.com/xeptan/arzsepaar/apps/backend/evm/internal/repository"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/server"
-	"github.com/xeptan/arzsepaar/apps/backend/evm/internal/temporal"
-	"github.com/xeptan/arzsepaar/libs/encrtption"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/blockchain"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/blockchain/ethereum"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/blockchain/tron"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/config"
+	repository2 "github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/repository"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/server"
+	"github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/temporal"
+	"github.com/ilyagroup/arzsepaar/libs/encrtption"
 )
 
 func main() {

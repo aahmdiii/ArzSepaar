@@ -5,12 +5,12 @@ import (
 	"fmt"
 
 	"github.com/jinzhu/copier"
-	oapi "github.com/xeptan/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
-	"github.com/xeptan/arzsepaar/apps/temporal/evm/workflows"
+	oapi "github.com/ilyagroup/arzsepaar/apps/backend/evm/internal/gen/evmoapi"
+	"github.com/ilyagroup/arzsepaar/apps/temporal/evm/workflows"
 	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 
-	ethclient "github.com/xeptan/arzsepaar/backend/libs/pkg/gen/evm-api"
+	ethclient "github.com/ilyagroup/arzsepaar/backend/libs/pkg/gen/evm-api"
 )
 
 type Temporal struct {

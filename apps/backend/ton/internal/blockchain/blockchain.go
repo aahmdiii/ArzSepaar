@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	oapi "github.com/xeptan/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
-	"github.com/xeptan/arzsepaar/libs/openapi"
+	oapi "github.com/ilyagroup/arzsepaar/apps/backend/ton/internal/gen/tonoapi"
+	"github.com/ilyagroup/arzsepaar/libs/openapi"
 	"github.com/xssnick/tonutils-go/address"
 	"github.com/xssnick/tonutils-go/liteclient"
 	"github.com/xssnick/tonutils-go/tlb"

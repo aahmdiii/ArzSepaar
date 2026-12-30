@@ -463,7 +463,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
     Fee:
       type: object
       required:
@@ -474,7 +474,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
     Transaction:
       type: object
       required:
@@ -504,7 +504,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
         currency:
           type: string
         height:
@@ -532,7 +532,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
         currency:
           type: string
         height:
@@ -608,7 +608,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
     SendTokenTransaction:
       type: object
       required:
@@ -629,7 +629,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
         contract_address:
           type: string
     Error:
@@ -670,7 +670,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
     LatestBlock:
       type: object
       required:
@@ -696,7 +696,7 @@ components:
           format: big.Int
           x-go-type: openapi.BigInt
           x-go-type-import:
-            path: github.com/xeptan/arzsepaar/libs/openapi
+            path: github.com/ilyagroup/arzsepaar/libs/openapi
         receiver:
           type: string
         currency:
